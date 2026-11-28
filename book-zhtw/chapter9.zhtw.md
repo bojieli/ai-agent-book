@@ -181,7 +181,7 @@ Andrej Karpathy 用**系統提示學習（System Prompt Learning）**描述一�
 
 [^gepa-2025]: Agrawal, L., et al. *GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning.* arXiv:2507.19457, 2025.
 
-[^karpathy-system-prompt-learning]: Karpathy, A. 「We’re missing (at least one) major paradigm for LLM learning … system prompt learning?」 X, May 11, 2025.
+[^karpathy-system-prompt-learning]: Karpathy, A. “We’re missing (at least one) major paradigm for LLM learning … system prompt learning?” X, May 11, 2025.
 
 ### 將經驗寫成程式
 
@@ -407,13 +407,13 @@ Hermes 將長期資訊分成幾種載體：記錄環境與約定的 `MEMORY.md`�
 - 將已被新證據推翻的知識移出預設檢索範圍，並保留必要的歷史記錄。
 - 根據迴歸結果維護參數版本；需要清理累積影響時，從原始基座重新訓練 LoRA，並與現有版本比較。
 
-[^claude-code-memory]: Anthropic, 「How Claude remembers your project」, 2026.
+[^claude-code-memory]: Anthropic, “How Claude remembers your project”, 2026.
 
 [^hermes-memory]: Nous Research, *Hermes Agent Documentation: Persistent Memory, Skills System, and Curator*, 2026.
 
 [^voyager-2023]: Wang, G., et al. *Voyager: An Open-Ended Embodied Agent with Large Language Models.* arXiv:2305.16291, 2023.
 
-[^weng-harness-2026]: Weng, Lilian. 「Harness Engineering for Self-Improvement」. *Lil’Log*, 2026.
+[^weng-harness-2026]: Weng, Lilian. “Harness Engineering for Self-Improvement”. *Lil’Log*, 2026.
 
 [^ace-2026]: Zhang, Qizheng, et al. *Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models.* ICLR 2026. arXiv:2510.04618.
 

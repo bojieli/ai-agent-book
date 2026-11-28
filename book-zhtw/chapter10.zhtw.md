@@ -67,7 +67,7 @@ RLEF 透過強化學習訓練模型利用程式碼執行回饋，在競爭性程
 
 Anthropic 2026 年的安全研究提供了協作搜尋的案例：45 個 Agent 透過共享論壇交流發現、互相審查，再由獨立 Agent 仲裁結果。研究報告中，協作叢集消耗 2700 萬 token，發現 266 個漏洞；獨立並行方案消耗 650 萬 token，發現 21 個。論壇讓成員能順著別人的發現繼續查，也能知道哪些方向已經有人在做。協作組還用了約四倍的 token，因此 266 與 21 的差距同時包含了通訊方式和計算投入的差異。[^anthropic-multiagent-2026]
 
-[^anthropic-multiagent-2026]: Anthropic Frontier Red Team, 「Patterns and Problems in Emerging Multiagent Systems」, 2026-08-13.
+[^anthropic-multiagent-2026]: Anthropic Frontier Red Team, “Patterns and Problems in Emerging Multiagent Systems”, 2026-08-13.
 
 數學研究中，怎樣讓多支隊伍真正探索不同的路線？三維 Navier–Stokes 方程描述黏性流體的運動。面對光滑的初始條件，解能否一直保持光滑？OpenAI 把兩種相反的目標分給不同小組：有的嘗試證明光滑性，有的設法構造反例。各組先自行探索，團隊再用 Codex 彙總中間成果，讓其他組也能沿有希望的線索走下去。找到反例的小組有約一萬個 Agent 並行工作。從首批 Agent 啟動到找到證明，團隊報告用時約 88 小時，另用 17 小時完成 Lean 形式化與驗證。反例有一個重要條件：流體受到光滑外力作用，仍能在有限時間內出現奇性。團隊據此給出了克雷數學研究所題面中 C、D 兩種表述所要求的反例；若去掉外力，就是另一個問題了。設計這類搜尋，可以先寫明哪些結果足以回答原問題，把彼此競爭的猜想交給不同小組，並給最後的驗證單獨留出時間。[^ch10-ns-search]
 
@@ -226,7 +226,7 @@ Google 在 2025 年的《Budget-Aware Tool-Use Enables Effective Agent Scaling�
 
 實踐先於命名。在 Loop 工程這一名稱流行之前，筆者與團隊在 Pine AI 中就已經用迴圈與驗證處理過早終止。提議者—審核者是組織這類迴圈的一種常用方式，下面會進一步展開。
 
-[^loop-engineering-2026]: Osmani, Addy. 「Loop Engineering」, 2026.
+[^loop-engineering-2026]: Osmani, Addy. “Loop Engineering”, 2026.
 
 **LoopX：儲存跨輪次的工作狀態。** LoopX 將目標、邊界、待辦、門禁、證據與配額放在持久控制面中，由它安排下一輪或下一位執行者的工作。流程可以概括為：**控制面決策 → Agent 執行 → 獨立驗證 → 提交已核實進度**。
 
@@ -272,7 +272,7 @@ Huang 等人的 ICLR 2024 論文《Large Language Models Cannot Self-Correct Rea
 
 Anthropic 2026 年的長程應用開發案例採用規劃者、生成者和評估者三個 Agent。規劃者將需求展開為產品規格；生成者與評估者先約定每輪完成標準，再分別實作和檢查。評估者使用 Playwright 操作應用並提交缺陷報告，角色之間透過檔案交接狀態。該案例展示了產品規格、真實操作和缺陷回饋怎樣連接起來，也需要將增加的執行與審核成本納入方案比較。[^anthropic-harness-2026]
 
-[^anthropic-harness-2026]: Prithvi Rajasekaran, 「Harness Design for Long-Running Application Development」, Anthropic Engineering, 2026-03-24.
+[^anthropic-harness-2026]: Prithvi Rajasekaran, “Harness Design for Long-Running Application Development”, Anthropic Engineering, 2026-03-24.
 
 2026 年 11 月 20 日，數學家 Levent Alpöge 公布了他與 Claude 合作得到的形式化證明，涉及黎曼猜想及其在狄利克雷 $L$ 函式上的推廣。拿到一大批 Lean 檔案，審核者先要問兩個問題：最後那條定理寫的是原來的猜想嗎？每一步推導都能由證明核心重新檢查嗎？MIT 數學家 Andrew Sutherland 先比對了提交的定理與 Lean 數學庫中黎曼猜想的定義，再列出證明所依賴的公理。他在當天公布的記錄中還報告，獨立證明核心 nanoda 已檢查通過匯出的證明。這給審核分工提供了一個具體辦法：讓熟悉問題的人先寫下驗收命題，再讓獨立的工具檢查提交的產物能否推出這個命題。日後數學家想理解作者是怎樣想到這條路線的，還需要一份便於人閱讀的論證。[^ch10-rh-review]
 
@@ -360,7 +360,7 @@ for worker in ["甲", "乙", "甲"]:
 > 可以將工作分給四類 Agent：
 >
 > - **Glossary Agent：整理術語。** 分批閱讀全書，識別反覆出現的專業術語，參考專業詞典與翻譯規範，生成包含英文術語、中文譯法、詞性和使用語境的 JSON 或 CSV 對照表。術語表儲存到共享空間，任務結束後釋放該實例。
-> - **Translation Agent：翻譯章節。** 讀取目前章節、相關術語和翻譯指南，按照目標讀者與語言風格完成譯文。新出現的術語給出候選譯法並標記待審。每個實例維護獨立上下文，譯文儲存到共享空間；不同章節可按依賴依序或並行處理。
+> - **Translation Agent：翻譯章節。** 讀取目前章節、相關術語和翻譯指南，按照目標讀者與語言風格完成譯文。新出現的術語給出候選譯法並標記待審。每個實例維護獨立上下文，譯文儲存到共享空間；不同章節可按依賴循序或並行處理。
 > - **Proofreading Agent：審校全文。** 根據術語表和各章譯文檢查譯法、前後表述與可讀性。透過分章讀取和跨章索引完成全文檢查，將問題位置、依據與修改要求寫入審校報告。
 > - **Manager Agent：安排與回收任務。** 維護目標、計畫、任務狀態、呼叫摘要和產物索引，根據審校報告把需要修改的章節交回翻譯者，再組織複查。
 >
@@ -450,7 +450,7 @@ Claude Code 的動態 Workflow 工具提供了這樣的實作。`agent()` 建立
 
 例如，核實技術稿件中的七組事實時，可以先按方向啟動研究 Agent，再把每組結論分別交給核實 Agent 並行檢查。每條回傳結論保留來源與判定依據；所有分支完成後，彙總 Agent 組織最終報告。這樣，「研究—逐條核實—統一彙總」的分工和階段依賴就都寫入了工作流。
 
-[^dynamic-workflows]: Anthropic, 「Orchestrate subagents at scale with dynamic workflows」, 2026.
+[^dynamic-workflows]: Anthropic, “Orchestrate subagents at scale with dynamic workflows”, 2026.
 
 ### 去中心化模式
 

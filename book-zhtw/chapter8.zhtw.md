@@ -57,7 +57,7 @@ SFT 的效率來自逐 token 的密集示範。對於格式穩定、任務範圍
 
 > **參數高效訓練：LoRA**
 >
-> 全參數微調需要為大量權重儲存梯度和最佳化器狀態。LoRA（Low-Rank Adaptation，低秩適配）凍結原矩陣 $W$，用兩個較小矩陣的乘積表示更新：$W'=W+\gamma BA$。其中秩（rank）控制更新的容量，$\gamma$ 控制縮放；可訓練參數量取決於 rank、目標層和模型結構。LoRA 可以用於 SFT，也可以用於 RL，並支援同一基礎模型載入多個適配器。筆者通常先用 LoRA 建立後訓練基線，以較低的GPU 記憶體和儲存開銷比較資料與訓練方案；適配器容量不足時，再增加 rank 或比較全參數訓練。
+> 全參數微調需要為大量權重儲存梯度和最佳化器狀態。LoRA（Low-Rank Adaptation，低秩適配）凍結原矩陣 $W$，用兩個較小矩陣的乘積表示更新：$W'=W+\gamma BA$。其中秩（rank）控制更新的容量，$\gamma$ 控制縮放；可訓練參數量取決於 rank、目標層和模型結構。LoRA 可以用於 SFT，也可以用於 RL，並支援同一基礎模型載入多個適配器。筆者通常先用 LoRA 建立後訓練基線，以較低的 GPU 記憶體和儲存開銷比較資料與訓練方案；適配器容量不足時，再增加 rank 或比較全參數訓練。
 >
 > 「LoRA Without Regret」的實驗給出了幾項有用的配置線索：把 MLP 等主要權重納入適配，逐步增加 rank 檢查容量是否足夠，並為 LoRA 單獨搜尋學習率。其測試中，適合 LoRA 的學習率約為全參微調的十倍，RL 在較低 rank 下也取得了良好結果。[^ch8-1] 實踐中可將 SFT 的 rank 64～256、RL 的 rank 8～32 作為候選範圍，連同更低 rank 一起比較。
 
@@ -500,7 +500,7 @@ GRPO 的「相對」來自同一問題的多條回答；這裡的 PPO 則用價�
 
 **GRPO（Group Relative Policy Optimization）**由 DeepSeek 提出，透過同一問題下多次嘗試的相對表現構造學習訊號。以一個 SWE-bench 風格的程式碼修復任務為例：Python 專案的 `parser.py` 在空輸入時觸發 `IndexError`，Agent 需要修復實作並保持測試檔案不變。一次訓練迭代可以分為四步。
 
-**第一步：讓策略模型重複嘗試。** 策略模型就是正在訓練的語言模型。系統將相同的初始程式碼和問題描述放入 16 個隔離沙箱，讓模型獨立完成 16 次任務。每次從閱讀程式碼開始，經過修改、測試，直到提交結果；這一整條互動軌跡稱為一次 **rollout**。隨機取樣使相同起點產生不同路徑：有的補齊邊界檢查，有的僅捕獲異常，有的改錯檔案，也有的試圖修改測試。
+**第一步：讓策略模型重複嘗試。** 策略模型就是正在訓練的語言模型。系統將相同的初始程式碼和問題描述放入 16 個隔離沙盒，讓模型獨立完成 16 次任務。每次從閱讀程式碼開始，經過修改、測試，直到提交結果；這一整條互動軌跡稱為一次 **rollout**。隨機取樣使相同起點產生不同路徑：有的補齊邊界檢查，有的僅捕獲異常，有的改錯檔案，也有的試圖修改測試。
 
 **第二步：計算獎勵。** 每條 rollout 結束後，驗證器在乾淨環境中應用補丁並執行測試。假設 16 次嘗試中有 4 次通過全部測試且沒有修改測試檔案，另外 12 次失敗，那麼通過的 4 條得到獎勵 1，其餘 12 條得到獎勵 0。圖8-13 把這 16 條軌跡的判分放在同一張表裡。這類程式碼任務可以直接用測試和規則計算獎勵。對於可讀性、解釋品質等較難寫成測試的目標，還可以結合人工評價或獎勵模型。
 
@@ -907,39 +907,39 @@ Agent 尚未執行測試便宣稱完成，只改完三個需求中的兩個便�
 
 [^ch8-ppo-method]: Schulman 等，*Proximal Policy Optimization Algorithms*，2017，arXiv:1707.06347。
 
-[^ch8-1]: Schulman, John and Thinking Machines Lab, 「LoRA Without Regret」, 2025.
+[^ch8-1]: Schulman, John and Thinking Machines Lab, “LoRA Without Regret”, 2025.
 [^ch8-2]: 姚順雨（Shunyu Yao），「The Second Half」，2025 年 4 月 10 日。
-[^ch8-3]: Chu, Tianzhe et al., 「SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training」, 2025. arXiv:2501.17161.
-[^ch8-4]: Ouyang, Long et al., 「Training Language Models to Follow Instructions with Human Feedback」, OpenAI, 2022.
-[^ch8-5]: Gao, Leo, John Schulman, and Jacob Hilton, 「Scaling Laws for Reward Model Overoptimization」, OpenAI, 2023.
-[^ch8-6]: Rafailov, Rafael et al., 「Direct Preference Optimization: Your Language Model is Secretly a Reward Model」, 2023.
-[^ch8-7]: Lightman, Hunter et al., 「Let's Verify Step by Step」, OpenAI, 2023.
-[^ch8-8]: Silver, David and Richard S. Sutton, 「Welcome to the Era of Experience」, 2025.
-[^ch8-9]: Li, Bojie, and Noah Shi, 「RLVP: Penalize the Path, Reward the Outcome」, 2026. arXiv:2607.07435.
-[^ch8-10]: Thinking Machines Lab, 「On-Policy Distillation」, 2025.
-[^ch8-11]: Li, Bojie, and Noah Shi, 「Agents That Sense Physical Time: Urgency, Persistence, and Vigilance as Missing Controls for LLM Agents」, 2026.
+[^ch8-3]: Chu, Tianzhe et al., “SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training”, 2025. arXiv:2501.17161.
+[^ch8-4]: Ouyang, Long et al., “Training Language Models to Follow Instructions with Human Feedback”, OpenAI, 2022.
+[^ch8-5]: Gao, Leo, John Schulman, and Jacob Hilton, “Scaling Laws for Reward Model Overoptimization”, OpenAI, 2023.
+[^ch8-6]: Rafailov, Rafael et al., “Direct Preference Optimization: Your Language Model is Secretly a Reward Model”, 2023.
+[^ch8-7]: Lightman, Hunter et al., “Let's Verify Step by Step”, OpenAI, 2023.
+[^ch8-8]: Silver, David and Richard S. Sutton, “Welcome to the Era of Experience”, 2025.
+[^ch8-9]: Li, Bojie, and Noah Shi, “RLVP: Penalize the Path, Reward the Outcome”, 2026. arXiv:2607.07435.
+[^ch8-10]: Thinking Machines Lab, “On-Policy Distillation”, 2025.
+[^ch8-11]: Li, Bojie, and Noah Shi, “Agents That Sense Physical Time: Urgency, Persistence, and Vigilance as Missing Controls for LLM Agents”, 2026.
 [^ch8-12]: Kulikov, Ilia, et al. *Autodata: An Agentic Data Scientist to Create High Quality Synthetic Data.* arXiv:2606.25996, 2026.
-[^ch8-13]: Sun, Hao, et al. 「ZeroSearch: Incentivize the Search Capability of LLMs without Searching」, 2025. arXiv:2505.04588.
-[^ch8-14]: 「DreamGym: Scaling Agent Learning via Experience Synthesis」, 2025. arXiv:2511.03773.
-[^ch8-15]: Zhao, Siyan, et al. 「Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models」, 2026. arXiv:2601.18734.
-[^ch8-16]: Shen, Ziqi, et al. 「Purified OPSD: On-Policy Self-Distillation Without Losing How to Think」, 2026. arXiv:2607.02234.
-[^ch8-17]: Tan, Zelin, et al. 「SKT: Skill-Use Training at Scale via Verified Synthetic Data Generation」, 2026. arXiv:2608.02287.
-[^ch8-18]: Wei, Yifan, et al. 「Towards Compositional Generalization of LLMs via Skill Taxonomy Guided Data Synthesis」, 2026. arXiv:2601.03676.
-[^ch8-19]: Zhu, Kaijie, et al. 「TermiGen: High-Fidelity Environment and Robust Trajectory Synthesis for Terminal Agents」, 2026. arXiv:2602.07274.
-[^ch8-20]: Hua, Zhanbo, et al. 「CLI-Universe: Towards Verifiable Task Synthesis Engine for Terminal Agents」, 2026. arXiv:2606.22883.
-[^ch8-21]: Kim, Moo Jin et al., 「OpenVLA: An Open-Source Vision-Language-Action Model」, 2024. arXiv:2406.09246.
-[^ch8-23]: Liu, Zijun et al., 「Inference-Time Scaling for Generalist Reward Modeling」, 2025. arXiv:2504.02495.
-[^ch8-24]: Yang, Jihan et al., 「V-IRL: Grounding Virtual Intelligence in Real Life」, 2024. arXiv:2402.03310.
-[^ch8-25]: Jin, Bowen et al., 「Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning」, 2025. arXiv:2503.09516.
-[^ch8-26]: Feng, Jiazhan et al., 「ReTool: Reinforcement Learning for Strategic Tool Use in LLMs」, 2025. arXiv:2504.11536.
-[^ch8-27]: Yu, Qiying et al., 「DAPO: An Open-Source LLM Reinforcement Learning System at Scale」, 2025. arXiv:2503.14476.
+[^ch8-13]: Sun, Hao, et al. “ZeroSearch: Incentivize the Search Capability of LLMs without Searching”, 2025. arXiv:2505.04588.
+[^ch8-14]: “DreamGym: Scaling Agent Learning via Experience Synthesis”, 2025. arXiv:2511.03773.
+[^ch8-15]: Zhao, Siyan, et al. “Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models”, 2026. arXiv:2601.18734.
+[^ch8-16]: Shen, Ziqi, et al. “Purified OPSD: On-Policy Self-Distillation Without Losing How to Think”, 2026. arXiv:2607.02234.
+[^ch8-17]: Tan, Zelin, et al. “SKT: Skill-Use Training at Scale via Verified Synthetic Data Generation”, 2026. arXiv:2608.02287.
+[^ch8-18]: Wei, Yifan, et al. “Towards Compositional Generalization of LLMs via Skill Taxonomy Guided Data Synthesis”, 2026. arXiv:2601.03676.
+[^ch8-19]: Zhu, Kaijie, et al. “TermiGen: High-Fidelity Environment and Robust Trajectory Synthesis for Terminal Agents”, 2026. arXiv:2602.07274.
+[^ch8-20]: Hua, Zhanbo, et al. “CLI-Universe: Towards Verifiable Task Synthesis Engine for Terminal Agents”, 2026. arXiv:2606.22883.
+[^ch8-21]: Kim, Moo Jin et al., “OpenVLA: An Open-Source Vision-Language-Action Model”, 2024. arXiv:2406.09246.
+[^ch8-23]: Liu, Zijun et al., “Inference-Time Scaling for Generalist Reward Modeling”, 2025. arXiv:2504.02495.
+[^ch8-24]: Yang, Jihan et al., “V-IRL: Grounding Virtual Intelligence in Real Life”, 2024. arXiv:2402.03310.
+[^ch8-25]: Jin, Bowen et al., “Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning”, 2025. arXiv:2503.09516.
+[^ch8-26]: Feng, Jiazhan et al., “ReTool: Reinforcement Learning for Strategic Tool Use in LLMs”, 2025. arXiv:2504.11536.
+[^ch8-27]: Yu, Qiying et al., “DAPO: An Open-Source LLM Reinforcement Learning System at Scale”, 2025. arXiv:2503.14476.
 [^ch8-28]: Pan, Jiayi et al., 「Training Software Engineering Agents and Verifiers with SWE-Gym」, 2024. arXiv:2412.21139；Barres, Victor et al., 「$\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment」, 2025. arXiv:2506.07982；Rawles, Christopher et al., 「AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents」, 2024. arXiv:2405.14573.
 [^ch8-29]: storm, 「長程智能體自我檢查與早停行為：Reward Seeking 現象及其緩解措施」，青稞社區，2026 年 8 月 6 日。
-[^ch8-30]: Gururangan, Suchin et al., 「Don't Stop Pretraining: Adapt Language Models to Domains and Tasks」, ACL, 2020.
-[^ch8-31]: Jiang, Zhengbao et al., 「Instruction-tuned Language Models are Better Knowledge Learners」, ACL, 2024.
-[^ch8-32]: Zheng, Chujie et al., 「Stabilizing Reinforcement Learning with LLMs: Formulation and Practices」, 2025. arXiv:2512.01374.
-[^ch8-33]: Zhong, Tianle et al., 「Diagnosing Training Inference Mismatch in LLM Reinforcement Learning」, 2026. arXiv:2605.14220.
-[^ch8-34]: He, Horace and Thinking Machines Lab, 「Defeating Nondeterminism in LLM Inference」, 2025.
+[^ch8-30]: Gururangan, Suchin et al., “Don't Stop Pretraining: Adapt Language Models to Domains and Tasks”, ACL, 2020.
+[^ch8-31]: Jiang, Zhengbao et al., “Instruction-tuned Language Models are Better Knowledge Learners”, ACL, 2024.
+[^ch8-32]: Zheng, Chujie et al., “Stabilizing Reinforcement Learning with LLMs: Formulation and Practices”, 2025. arXiv:2512.01374.
+[^ch8-33]: Zhong, Tianle et al., “Diagnosing Training Inference Mismatch in LLM Reinforcement Learning”, 2026. arXiv:2605.14220.
+[^ch8-34]: He, Horace and Thinking Machines Lab, “Defeating Nondeterminism in LLM Inference”, 2025.
 
 [^ch8-speech-conditioning]: Orpheus-TTS 的說明包含表達標記和文字—語音上下文條件；Sesame CSM 的介面使用文字、說話人及音訊片段生成後續語音。
 
