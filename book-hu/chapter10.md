@@ -38,7 +38,7 @@ Az együttműködési topológia az ügynökök közötti feladatfüggőségeket
 - **Menedzser-minta** (Orchestration Pattern). Egy központi Menedzser ügynök bontja fel, osztja ki és fésüli össze a feladatokat, az alügynökök pedig a saját szakterületükhöz tartozó munkát végzik.
 - **Decentralizált minta** (Decentralized Pattern). A tagok a szerepük, az üzenetek és a helyi állapot alapján veszik át egymástól a munkát, és közösen döntik el, hogyan haladjon tovább.
 
-> **Terminológia: Gráf-mérnökség.** Az 1. fejezet bemutatta a gráf-mérnökségről 2026 júliusában kibontakozott vitát. Ez a nézőpont a végrehajtási gráfra összpontosít: a csomópontok lehetnek ügynökök, hagyományos programok vagy emberi döntések, az élek függőségeket, feltételes útválasztást és a hiba utáni továbblépés irányát fejezik ki, az állapot pedig a végrehajtási kapcsolatok mentén halad tovább. A többügynökös együttműködési topológia ennek a tervezési szemléletnek az egyik alkalmazása, amelynek középpontjában az áll, hogyan adják át egymásnak a munkát, hogyan dolgoznak párhuzamosan és hogyan adnak visszajelzést a döntéshozó egységek.
+> **Terminológia: Gráfmérnökség.** Az 1. fejezet bemutatta a gráfmérnökségről 2026 júliusában kibontakozott vitát. Ez a nézőpont a végrehajtási gráfra összpontosít: a csomópontok lehetnek ügynökök, hagyományos programok vagy emberi döntések, az élek függőségeket, feltételes útválasztást és a hiba utáni továbblépés irányát fejezik ki, az állapot pedig a végrehajtási kapcsolatok mentén halad tovább. A többügynökös együttműködési topológia ennek a tervezési szemléletnek az egyik alkalmazása, amelynek középpontjában az áll, hogyan adják át egymásnak a munkát, hogyan dolgoznak párhuzamosan és hogyan adnak visszajelzést a döntéshozó egységek.
 
 A társi együttműködés, a Menedzser-minta és a decentralizált tervezés kombinálható is. Például a Menedzser egy írási feladatot egy szerző–bíráló csoportnak ad át, amely belső iterációi után adja vissza az eredményt.
 
@@ -679,7 +679,7 @@ A nyílt platform a felhasználói beállításokat, a platform promptjait és a
 
 ### A virtuális társadalomtól a gazdasági versenyig: Vending-Bench Arena
 
-Az Andon Labs Vending-Bench sorozata üzleti környezetbe helyezi a hosszú távú feladatokat. A **Vending-Bench 2**-ben egyetlen ügynök üzemeltet egy italautomata-vállalkozást: egy szimulált év során piackutatást végez, beszállítókkal tárgyal, beszerez, feltölti a készletet és árakat szab, a végén pedig a számlaegyenleg alapján kap pontot. A több ezer interakciós kör során folyamatosan észben kell tartania a rendeléseket, a készletet és a pénzügyeket, és össze kell hangolnia a rövid távú műveleteket a hosszú távú célokkal.[^vending-bench]
+Az Andon Labs Vending-Bench sorozata üzleti környezetbe helyezi a hosszú távú feladatokat. A **Vending-Bench 2**-ben egyetlen ügynök üzemeltet egy árusítóautomata-vállalkozást: egy szimulált év során piackutatást végez, beszállítókkal tárgyal, beszerez, feltölti a készletet és árakat szab, a végén pedig a számlaegyenleg alapján kap pontot. A több ezer interakciós kör során folyamatosan észben kell tartania a rendeléseket, a készletet és a pénzügyeket, és össze kell hangolnia a rövid távú műveleteket a hosszú távú célokkal.[^vending-bench]
 
 A **Vending-Bench Arena** ugyanarra a helyszínre több üzemeltetőt helyez. Mindegyikük saját automatákat kezel, vevőkért versenyez, e-mailt küldhet, pénzt utalhat és árut cserélhet a többiekkel, a végén pedig külön-külön kapnak pontot. A döntéseknél ezért a versenytársak lépéseit is figyelembe kell venni:
 
