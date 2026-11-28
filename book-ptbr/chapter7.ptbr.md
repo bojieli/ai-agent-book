@@ -762,7 +762,7 @@ Mais tarde, o projeto complementar executou com o Qwen2.5-7B local os 580 testes
 
 As seções anteriores apresentaram o ambiente de avaliação, o conjunto de dados e a análise de relatórios. Incorporar esses métodos ao desenvolvimento do produto exige ainda controle de configuração, divisão em grupos experimentais, rastreamento de versões e coleta de dados. Assim, cada mudança no modelo, no prompt ou no Harness pode ser associada a condições experimentais e resultados de execução bem definidos.
 
-### Infraestrutura de ablação: comparar a contribuição dos recursos
+### Infraestrutura de ablação: comparar a contribuição das funcionalidades
 
 O **experimento de ablação (Ablation Study)** desativa ou substitui um componente e observa a mudança no comportamento do sistema. Em um agente, é possível controlar separadamente o orçamento de raciocínio, a compressão de contexto, a memória automática e as tarefas em segundo plano, ou desativar um conjunto de recursos para estabelecer uma linha de base de engenharia mais simples.
 
@@ -770,7 +770,7 @@ A ablação individual ajuda a avaliar a contribuição marginal de um recurso; 
 
 A configuração deve ser definida antes que o componente a leia. Se um módulo guarda a configuração como constante no carregamento, ela precisa ser injetada antes do carregamento; se o componente aceita configuração em tempo de execução, pode-se fixar um snapshot ao criar a tarefa ou a sessão.
 
-Refazer as ablações antes de atualizações de modelo e de lançamentos importantes permite descobrir a “dívida de recursos”: uma funcionalidade criada para compensar uma deficiência do modelo, que o novo modelo já supera, mas que continua acrescentando chamadas, latência e trabalho de manutenção.
+Refazer as ablações antes de atualizações de modelo e de lançamentos importantes permite descobrir a “dívida de funcionalidades”: uma funcionalidade criada para compensar uma deficiência do modelo, que o novo modelo já supera, mas que continua acrescentando chamadas, latência e trabalho de manutenção.
 
 ### Testes A/B: distinguir o mecanismo da mudança do objetivo de negócio
 

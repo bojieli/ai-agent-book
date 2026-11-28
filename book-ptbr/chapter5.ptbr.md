@@ -158,7 +158,7 @@ A solução da Anthropic para tarefas longas separa a inicialização do ambient
 
 **Verificar ao mesmo tempo o resultado e o processo.** Ao corrigir uma falha de banco de dados, apagar os dados e recriá-los pode restabelecer o serviço, mas viola a exigência de retenção de dados; ao corrigir um erro de compilação, apagar a implementação relacionada pode fazer a compilação passar, mas elimina a funcionalidade. Esses exemplos mostram que a aceitação precisa cobrir os objetivos de negócio e que o processo de execução também precisa de restrições. Para operações como exclusão de dados de produção ou sobrescrita de arquivos, o Harness pode verificar a autorização e o alcance do impacto e acionar o mecanismo de revisão independente apresentado no Capítulo 4.
 
-No treinamento, também é possível penalizar violações já identificadas. O RLVP (penalidade verificada sobre o caminho), discutido no Capítulo 8, incorpora as restrições de processo ao feedback de treinamento e orienta o modelo a respeitar as exigências de execução enquanto busca o resultado. Em tempo de execução, as permissões e a revisão delimitam continuamente as ações executáveis; o feedback de treinamento influencia a forma como o modelo propõe ações.
+No treinamento, também é possível penalizar violações já identificadas. O RLVP (Reinforcement Learning with Verified Penalty, que penaliza de forma verificável o caminho), discutido no Capítulo 8, incorpora as restrições de processo ao feedback de treinamento e orienta o modelo a respeitar as exigências de execução enquanto busca o resultado. Em tempo de execução, as permissões e a revisão delimitam continuamente as ações executáveis; o feedback de treinamento influencia a forma como o modelo propõe ações.
 
 **Controlar a propagação de falhas conforme as dependências.** Ao ler em paralelo três arquivos independentes, se um deles não existir, deve-se retornar o erro desse item e preservar os demais resultados de leitura. Se uma chamada depender da saída da tarefa que falhou, essa cadeia de dependência deve ser interrompida ou reorganizada. O Harness precisa decidir o escopo do cancelamento conforme as relações entre as tarefas e informar ao nível superior o estado de cada item, para que trabalhos independentes não sejam descartados junto. A implementação das chamadas paralelas, da análise em streaming e do cancelamento em cascata é discutida mais adiante.
 
@@ -356,7 +356,7 @@ Essas fronteiras precisam cobrir toda a cadeia de execução. Depois que um coma
 
 **Analisar a estrutura dos comandos e o significado dos argumentos.**
 
-Comandos de shell combinam nome do programa, argumentos, redirecionamentos, pipes e subexpressões. Na revisão, essas estruturas devem ser analisadas para então identificar as operações de leitura, gravação, execução e comunicação envolvidas. **Uma lista negra de comandos não basta para a decisão final de segurança.** A mesma operação pode ser expressa com diferentes combinações de argumentos e chamadas indiretas; a validação precisa entender a estrutura do comando e a função de cada argumento, e as permissões em tempo de execução restringem o alcance real da execução.
+Comandos de shell combinam nome do programa, argumentos, redirecionamentos, pipes e subexpressões. Na revisão, essas estruturas devem ser analisadas para então identificar as operações de leitura, gravação, execução e comunicação envolvidas. **Uma lista de comandos proibidos não basta para a decisão final de segurança.** A mesma operação pode ser expressa com diferentes combinações de argumentos e chamadas indiretas; a validação precisa entender a estrutura do comando e a função de cada argumento, e as permissões em tempo de execução restringem o alcance real da execução.
 
 Por exemplo, uma ferramenta de busca de arquivos pode ter um argumento que executa uma operação para cada correspondência, e a opção de saída de uma ferramenta de download determina onde os dados serão gravados. O validador precisa identificar “qual opção toma o argumento seguinte como valor”, rastrear a função de cada argumento e então verificar o caminho de destino, as permissões de acesso e as operações permitidas. Assim, o resultado da revisão pode chegar ao nível de “quais arquivos serão lidos”, “em que local se gravará” e “qual programa será iniciado”.
 
@@ -421,7 +421,7 @@ O solucionador procura atribuições que satisfaçam todas as restrições, e o 
 >
 > Tome como exemplo a questão com dois personagens, James e Sophia. James diz que Sophia é patife; Sophia diz: “James é cavaleiro se e somente se James for patife”. A segunda afirmação é falsa seja quem for James; portanto, Sophia é patife e James diz a verdade. O primeiro programa enviado pelo modelo escreveu o bicondicional como `james == not james`, que o Python não consegue analisar. Na oitava chamada à ferramenta, o programa já trazia `james == (not james)`, mas a resposta final continuou vazia, e a questão foi contada como errada do mesmo jeito.
 
-**Quanto o Harness deve assumir depende dos limites de capacidade do modelo na tarefa específica.** Para raciocínios que o modelo já realiza de forma estável, etapas adicionais de resolução podem apenas aumentar o custo; as partes em que o modelo tende a errar os cálculos valem ser entregues a computação determinística. Mas o apoio por ferramentas também exige que o modelo faça corretamente a conversão formal, e um erro na tradução das restrições transforma o problema original em outro. Mesmo com as restrições corrigidas, o assistente pode esgotar as rodadas sem tempo de entregar a resposta.
+**Quanto o Harness deve assumir depende dos limites de capacidade do modelo na tarefa específica.** Para raciocínios que o modelo já realiza de forma estável, etapas adicionais de resolução podem apenas aumentar o custo; já as partes em que o modelo tende a errar os cálculos vale a pena entregar à computação determinística. Mas o apoio por ferramentas também exige que o modelo faça corretamente a conversão formal, e um erro na tradução das restrições transforma o problema original em outro. Mesmo com as restrições corrigidas, o assistente pode esgotar as rodadas sem tempo de entregar a resposta.
 
 [^ch5-wolfram]: Stephen Wolfram, *Wolfram|Alpha as the Way to Bring Computational Knowledge Superpowers to ChatGPT*, janeiro de 2023.
 
@@ -559,7 +559,7 @@ Isso compartilha com a aprovação de operações do Capítulo 4 o padrão propo
 >
 > Com base nos slides, o agente pode escrever uma explicação em linguagem falada para cada slide, explicando os objetos, as relações e as conclusões das figuras, e depois chamar um TTS para sintetizar a voz. O roteiro é entregue junto com os slides a um revisor visual, que verifica se os elementos mencionados aparecem na imagem e se as descrições estão de acordo com os gráficos.
 >
-> Para produzir o vídeo, o experimento reaproveita o fluxo de geração da seção anterior e usa uma versão anterior da apresentação, com 22 slides (v2). Extraindo 12 slides em ordem, a última imagem do vídeo vem do slide 21 da versão original. A comparação de pontuação e consumo da seção anterior usou a versão posterior, com 20 slides (v9). Escolhidos os slides, o Kimi gera o roteiro, um modelo visual Qwen revisa a relação entre imagens e texto, e o Fish Audio sintetiza a voz de cada slide. O FFmpeg define o tempo de exibição de cada slide conforme a duração real de cada trecho de áudio e monta um vídeo explicativo de cerca de 8,6 minutos.
+> Para produzir o vídeo, o experimento reaproveita o fluxo de geração da seção anterior e usa uma versão anterior da apresentação, com 22 slides (v2). Como foram extraídos 12 slides em ordem, a última imagem do vídeo vem do slide 21 da versão original. A comparação de pontuação e consumo da seção anterior usou a versão posterior, com 20 slides (v9). Escolhidos os slides, o Kimi gera o roteiro, um modelo visual Qwen revisa a relação entre imagens e texto, e o Fish Audio sintetiza a voz de cada slide. O FFmpeg define o tempo de exibição de cada slide conforme a duração real de cada trecho de áudio e monta um vídeo explicativo de cerca de 8,6 minutos.
 >
 > Na Figura 5-6, slides, roteiro e voz só são reunidos em vídeo no final. Alguns problemas só podem ser percebidos nessa etapa: se uma frase ainda não terminou quando o slide muda, ou se som e imagem ficam cada vez mais dessincronizados.
 >
@@ -692,7 +692,7 @@ Quando o trabalho dura várias horas, como o usuário pode assumi-lo nos interva
 
 **Esclarecer a intenção do usuário.**
 
-Quando o usuário diz “quero comprar uma passagem aérea para Pequim”, o destino já está claro, mas a cidade de partida, a data e a escolha entre ida e ida e volta ainda precisam ser informadas. O agente pode fazer todas as perguntas em uma única rodada de diálogo ou gerar um formulário que apresente as condições relevantes em uma mesma página.
+Quando o usuário diz “quero comprar uma passagem aérea para Pequim”, o destino já está claro, mas a cidade de partida, a data e a escolha entre só ida e ida e volta ainda precisam ser informadas. O agente pode fazer todas as perguntas em uma única rodada de diálogo ou gerar um formulário que apresente as condições relevantes em uma mesma página.
 
 Os controles do formulário correspondem a diferentes tipos de informação: caixas de texto coletam entradas abertas, menus suspensos e botões de opção listam as alternativas, caixas de seleção permitem escolhas múltiplas, e seletores de data ajudam a informar datas. O JavaScript pode expressar relações em cascata, por exemplo exibir a data de volta quando “ida e volta” é selecionado e verificar se a volta não é anterior à partida. Quando a escolha muda, os campos que perderam validade também precisam ser limpos ou ignorados.
 
@@ -702,7 +702,7 @@ A Figura 5-8 vem de uma execução do experimento a seguir. Siga este envio: ent
 
 > **Experimento 5-12 ★★: sistema de esclarecimento de intenção com formulários dinâmicos**
 >
-> Este experimento parte de “quero comprar uma passagem aérea para Pequim” e pede ao modelo que gere um formulário HTML: a cidade de partida usa uma caixa de texto, a data de partida usa um seletor de data, o tipo de viagem oferece as opções ida e ida e volta, e a data de volta aparece quando ida e volta é selecionado.
+> Este experimento parte de “quero comprar uma passagem aérea para Pequim” e pede ao modelo que gere um formulário HTML: a cidade de partida usa uma caixa de texto, a data de partida usa um seletor de data, o tipo de viagem oferece as opções só ida e ida e volta, e a data de volta aparece quando ida e volta é selecionado.
 >
 > O programa devolve ao modelo o pedido inicial junto com os dados do formulário. Se apenas os campos enviados fossem mantidos, mesmo com todos os controles preenchidos corretamente, ainda faltaria o destino.
 >

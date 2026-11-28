@@ -110,7 +110,7 @@ tools: [{                          assistant: {
 }]                                   }]
                                    }
 
-Passo 3: resultado vai ao contexto Passo 4: o modelo responde com base nele
+Passo 3: resultado no contexto     Passo 4: o modelo responde com base nele
 tool: {                            assistant: {
   tool_call_id: "call_1",            content: "Hoje em Pequim faz 28°C, céu limpo."
   content: '{"temp":28,"sky":"limpo"}'
@@ -337,7 +337,7 @@ Essa divisão de trabalho também ajuda a delimitar o sistema. Definições de f
 
 | Função | Responsabilidades e pontos de projeto | Exemplos práticos | Detalhes |
 | --- | --- | --- | --- |
-| **Context (gerenciamento de contexto)** | Selecionar e organizar as informações necessárias à decisão atual; guardar o progresso da tarefa e os fundamentos essenciais | Prompt de sistema, base de conhecimento, barra de status do agente, consultas paralelas via Sidecar | Capítulos 2 e 3 |
+| **Context (gerenciamento de contexto)** | Selecionar e organizar as informações necessárias à decisão atual; guardar o progresso da tarefa e os fundamentos essenciais | Prompt de sistema, base de conhecimento, barra de status do agente, consultas laterais via Sidecar | Capítulos 2 e 3 |
 | **Tools (interfaces de ferramentas)** | Oferecer interfaces de observação e de ação; nomes intuitivos, parâmetros com exemplos, retornos e erros claros | Ferramentas MCP, interpretador de código, ferramentas de busca | Capítulo 4 |
 | **Constrain (restrição)** | Liberar capacidades pelo princípio do menor privilégio e verificar, antes da execução, a operação, os parâmetros e o escopo da autorização | Escopo de acesso a arquivos, limite de valor de reembolso, aprovação de chamadas de ferramentas | Capítulo 4 |
 | **Verify (verificação)** | Conferir as operações com regras verificáveis, resultados de ferramentas e estado do ambiente; verificar também a origem e a validade dos dados | Linter, checagem de tipos, testes, conferência do status da transação | Capítulos 5 e 6 |
@@ -603,7 +603,7 @@ O caso de agentes de longa duração da Anthropic mostra as cinco funções trab
 
 ## Padrões de projeto que permeiam o livro
 
-Imagine um agente encarregado de atualizar a política de atendimento ao cliente. O revisor precisa conseguir encontrar o texto original das cláusulas alteradas; ao executar, o modelo só precisa ver primeiro o índice da política; depois da atualização, ainda é preciso recuperar a versão antiga e verificar as perguntas que antes eram respondidas corretamente. Nessa única tarefa já aparecem vários dos padrões de design a seguir.
+Imagine um agente encarregado de atualizar a política de atendimento ao cliente. O revisor precisa conseguir encontrar o texto original das cláusulas alteradas; ao executar, o modelo só precisa ver primeiro o índice da política; depois da atualização, ainda é preciso recuperar a versão antiga e verificar as perguntas que antes eram respondidas corretamente. Nessa única tarefa já aparecem vários dos padrões de projeto a seguir.
 
 **Proponente–revisor (Proposer–Reviewer)** entrega a produção e a avaliação a dois papéis independentes. No exemplo da atualização da política de atendimento, um agente redige as alterações, e outro as confere com as cláusulas originais em mãos. O método de revisão depende do que é entregue: para revisar slides, pode-se olhar o resultado renderizado; para revisar código, a saída dos testes; para revisar chamadas de ferramentas, os parâmetros. O revisor precisa conhecer o contexto da tarefa e julgar com um contexto independente, reduzindo a influência das conclusões já formadas por quem produziu. A autorrevisão do modelo tende a repetir as premissas anteriores; a revisão independente aumenta a chance de descobrir pontos cegos, enquanto as fronteiras de permissão e as verificações determinísticas continuam responsáveis por restringir a execução. O Capítulo 3 o utiliza para atualizar conhecimento, e o Capítulo 4, para revisar chamadas de ferramentas, apresentando também a variante somente leitura Sidecar; os casos de PPT, vídeo e logs do Capítulo 5, a avaliação de UI do Capítulo 7, a revisão de regras do Capítulo 9 e a colaboração entre pares do Capítulo 10 também usam esse padrão.
 

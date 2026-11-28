@@ -994,7 +994,7 @@ As informações que a barra de status consolida precisam ser escolhidas de ante
 
 ## Estratégias de compressão de contexto
 
-Depois de ler dez páginas longas, uma tarefa de investigação tem janela suficiente para apenas mais dois documentos. Primeiro, pergunte o que o modelo ainda precisa fazer na rodada seguinte: se vai comparar dois orçamentos, mantenha os orçamentos, as condições de validade e as fontes; se vai conferir citações, mantenha a localização que permite recuperar o texto original. O corpo das páginas já consultadas e irrelevantes pode ser arquivado, liberando espaço para novas entradas e saídas. Aqui não basta calcular quanto espaço foi liberado; há outra conta a fazer: se o material descartado for necessário mais adiante, quanto custará recuperá-lo?
+Suponha que, depois de ler dez páginas longas, uma tarefa de investigação só tenha espaço na janela para mais dois documentos. Primeiro, pergunte o que o modelo ainda precisa fazer na rodada seguinte: se vai comparar dois orçamentos, mantenha os orçamentos, as condições de validade e as fontes; se vai conferir citações, mantenha a localização que permite recuperar o texto original. O corpo das páginas já consultadas e irrelevantes pode ser arquivado, liberando espaço para novas entradas e saídas. Aqui não basta calcular quanto espaço foi liberado; há outra conta a fazer: se o material descartado for necessário mais adiante, quanto custará recuperá-lo?
 
 ### Os três objetivos da compressão
 
