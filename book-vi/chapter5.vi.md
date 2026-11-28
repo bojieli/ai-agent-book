@@ -114,7 +114,7 @@ Các mô hình khác nhau cũng tổ chức việc khám phá và sửa đổi t
 
 ### Thực hành Harness Engineering trong Coding Agent
 
-Chương 1 dùng **Agent = Model + Harness** để mô tả cách hiện thực trong sản xuất, và giới thiệu năm chức năng của Harness: quản lý ngữ cảnh, giao diện công cụ, ràng buộc, xác minh và sửa lỗi. Coding Agent có thể tận dụng kiểm thử, kiểm tra tĩnh, tích hợp liên tục và quản lý phiên bản của kỹ thuật phần mềm để biến các chức năng này thành quy trình thực thi được.
+Chương 1 dùng **Agent = Model + Harness** để mô tả cách hiện thực trong môi trường sản xuất, và giới thiệu năm chức năng của Harness: quản lý ngữ cảnh, giao diện công cụ, ràng buộc, xác minh và sửa lỗi. Coding Agent có thể tận dụng kiểm thử, kiểm tra tĩnh, tích hợp liên tục và quản lý phiên bản của kỹ thuật phần mềm để biến các chức năng này thành quy trình thực thi được.
 
 Lấy lỗi sắp xếp vừa rồi làm ví dụ: để lại cho mô hình đầu vào gây lỗi, hàm liên quan và đầu ra thất bại là quản lý ngữ cảnh; cho phép mô hình đọc, sửa và chạy test phải nhờ giao diện công cụ và ràng buộc. Dùng cùng đầu vào để kiểm tra bản sửa thì mới bắt đầu xác minh; nếu số vẫn bị sắp như ký tự, gửi trả cả thứ tự thực tế lẫn thứ tự mong đợi thì mới có phản hồi sửa lỗi dùng được.
 
@@ -156,7 +156,7 @@ Phương án cho nhiệm vụ dài của Anthropic thì tách khởi tạo môi 
 3. **Phản hồi càng kịp thời, càng có cấu trúc thì càng dễ sửa.** Thông báo lỗi nên chứa vị trí liên quan, điều kiện thất bại và kết quả thực tế, giúp mô hình quyết định bước tiếp theo. Thanh trạng thái ở Chương 2 có thể tổng hợp chẩn đoán mới nhất, số lần gọi và tiến độ nhiệm vụ.
 4. **Thiết kế đường khôi phục cho mọi thay đổi.** Nhánh Git lưu thay đổi mã, sandbox giới hạn tác động của việc thử sai, ảnh chụp khôi phục các trạng thái được quản lý; thao tác qua API bên ngoài thì xử lý bằng các cơ chế idempotent (lũy đẳng), hủy và bù trừ ở Chương 4.
 
-**Kiểm tra cả kết quả lẫn quá trình.** Khi sửa sự cố cơ sở dữ liệu, xóa sạch dữ liệu rồi dựng lại có thể khôi phục dịch vụ nhưng phá vỡ yêu cầu lưu giữ dữ liệu; khi sửa lỗi biên dịch, xóa phần hiện thực liên quan có thể làm biên dịch qua nhưng mất chức năng. Những ví dụ này cho thấy nghiệm thu cần bao quát mục tiêu nghiệp vụ, và quá trình thực thi cũng cần ràng buộc. Harness có thể kiểm tra quyền và phạm vi ảnh hưởng đối với những thao tác như xóa dữ liệu sản xuất hay ghi đè tệp, và gọi cơ chế thẩm định độc lập đã giới thiệu ở Chương 4.
+**Kiểm tra cả kết quả lẫn quá trình.** Khi sửa sự cố cơ sở dữ liệu, xóa sạch dữ liệu rồi dựng lại có thể khôi phục dịch vụ nhưng phá vỡ yêu cầu lưu giữ dữ liệu; khi sửa lỗi biên dịch, xóa phần hiện thực liên quan có thể làm biên dịch qua nhưng mất chức năng. Những ví dụ này cho thấy nghiệm thu cần bao quát mục tiêu nghiệp vụ, và quá trình thực thi cũng cần ràng buộc. Harness có thể kiểm tra quyền và phạm vi ảnh hưởng đối với những thao tác như xóa dữ liệu trong môi trường sản xuất hay ghi đè tệp, và gọi cơ chế thẩm định độc lập đã giới thiệu ở Chương 4.
 
 Khi huấn luyện, còn có thể phạt những hành vi vi phạm đã được nhận diện. RLVP (phạt đường đi kiểm chứng được) bàn ở Chương 8 đưa ràng buộc quá trình vào phản hồi huấn luyện, hướng mô hình tuân thủ yêu cầu thực thi trong khi theo đuổi kết quả. Quyền hạn và thẩm định lúc chạy liên tục giới hạn những hành động được thực thi, còn phản hồi huấn luyện ảnh hưởng đến cách mô hình đề xuất hành động.
 
@@ -429,7 +429,7 @@ Bộ giải tìm phép gán thỏa mọi ràng buộc, rồi mô hình diễn gi
 
 Quy tắc nghiệp vụ có thể được đưa vào luồng thực thi bằng mã. Chẳng hạn, “được hoàn tiền trong vòng 7 ngày sau khi mua” cần xác định thêm: tính theo ngày lịch hay ngày làm việc, mốc bắt đầu là đặt hàng, thanh toán hay giao hàng, thời điểm biên có được tính vào hay không. Để bên nghiệp vụ xác nhận các ý nghĩa này trước, rồi viết thành điều kiện và test case, quy tắc mới có căn cứ thực thi ổn định.
 
-Chẳng hạn, người phụ trách quy tắc xác nhận “thời gian trôi qua kể từ khi thanh toán không quá 168 giờ”, có thể viết ba test case liền kề: sau khi thanh toán 167 giờ 59 phút, đúng 168 giờ, và 168 giờ 1 phút. Lấy thời điểm nộp yêu cầu phía máy chủ trừ thời điểm thanh toán, hai mốc thời gian phải được quy về cùng một chuẩn giờ trước. Theo quy tắc này, hai test case đầu được chấp nhận, test case thứ ba bị từ chối. Nếu người phụ trách đổi sang tính theo ngày lịch tại nơi thanh toán, các test case và mã hiện có đều phải đối chiếu lại.
+Chẳng hạn, người phụ trách quy tắc xác nhận “thời gian trôi qua kể từ khi thanh toán không quá 168 giờ”, có thể viết ba test case liền kề: sau khi thanh toán 167 giờ 59 phút, đúng 168 giờ, và 168 giờ 1 phút. Lấy thời điểm máy chủ ghi nhận yêu cầu trừ đi thời điểm thanh toán; hai mốc thời gian phải được quy về cùng một chuẩn giờ trước. Theo quy tắc này, hai test case đầu được chấp nhận, test case thứ ba bị từ chối. Nếu người phụ trách đổi sang tính theo ngày lịch tại nơi thanh toán, các test case và mã hiện có đều phải đối chiếu lại.
 
 Mô tả bằng ngôn ngữ tự nhiên giúp mô hình hiểu chính sách, giải thích lý do cho người dùng, và tìm phương án khác trong phạm vi được cấp quyền, chẳng hạn tra xem có được đổi vé hay không. Kiểm tra bằng mã lo việc kiểm tra điều kiện cụ thể trước các thao tác then chốt, phù hợp với tổ hợp nhiều điều kiện, tính toán thời gian và đối chiếu giữa nhiều nguồn dữ liệu. Mô hình có thể hỗ trợ sinh mã kiểm tra, người phụ trách quy tắc xác nhận ý nghĩa qua review và test case biên; khi quy tắc cập nhật, cập nhật đồng thời mô tả, cách hiện thực và test.
 
@@ -731,7 +731,7 @@ Agent còn có thể sinh sản phẩm trực quan hóa, chẳng hạn hiển th
 > 1. Trung bình mỗi nhân viên làm việc bao lâu?
 > 2. Mỗi phòng ban có bao nhiêu nhân viên đang làm việc?
 > 3. Phòng ban nào có cấp bậc trung bình của nhân viên cao nhất?
-> 4. Mỗi phòng ban năm nay và năm ngoái mỗi năm tuyển mới bao nhiêu người?
+> 4. Năm nay và năm ngoái, mỗi phòng ban tuyển mới bao nhiêu người?
 > 5. Lương trung bình của phòng A từ tháng 3 năm kia đến tháng 5 năm ngoái?
 > 6. Năm ngoái lương trung bình của phòng A và phòng B bên nào cao hơn?
 > 7. Lương trung bình của nhân viên mỗi cấp bậc trong năm nay?

@@ -55,7 +55,7 @@ Ngay cả khi dùng công cụ chuyên dụng, tác giả cũng khuyên ưu tiê
 
 Bốn trường hợp sau đặc biệt nên dùng giao diện chuyên dụng.
 
-1. **Cần cấp quyền và kiểm toán chi tiết.** Việc ghi vào cơ sở dữ liệu production có thể đóng gói thành thao tác với phạm vi rõ ràng: server kiểm tra quyền người dùng, bảng đích và các trường được phép thay đổi, đồng thời ghi lại căn cứ của thao tác.
+1. **Cần cấp quyền và kiểm toán chi tiết.** Việc ghi vào cơ sở dữ liệu của môi trường sản xuất có thể đóng gói thành thao tác với phạm vi rõ ràng: server kiểm tra quyền người dùng, bảng đích và các trường được phép thay đổi, đồng thời ghi lại căn cứ của thao tác.
 2. **Cần che khác biệt giữa các nền tảng.** grep, find có thể chạy qua shell, nhưng một công cụ tìm tệp chuyên dụng sẽ thống nhất tham số và phản hồi trên macOS, Windows và Linux, ví dụ luôn trả về tên tệp, số dòng và đoạn khớp.
 3. **Thao tác diễn ra rất thường xuyên.** Thao tác tần suất cao có thể có một lối vào ngắn và ổn định, bớt chi phí sinh lại script và giải thích quy trình.
 4. **Quan hệ giữa các tham số phức tạp.** Đối tượng lồng nhau, phụ thuộc giữa các trường và ràng buộc giá trị phức tạp nên được thể hiện bằng cả Schema lẫn kiểm tra nghiệp vụ.
@@ -198,7 +198,7 @@ Trong thực tế kỹ thuật, cũng có thể giữ lại các công cụ cơ 
 [^mcp-zero-2025]: Xiang Fei, Xiawu Zheng, Hao Feng, *MCP-Zero: Proactive Toolchain Construction for LLM Agents from Scratch*, 2025. Mức giảm chi phí khoảng 98% đến từ thiết lập toàn bộ tập công cụ APIBank, xem bảng 1 của bài báo.
 [^ch4-tool-search-eval]: Anthropic, *Introducing advanced tool use on the Claude Developer Platform*, ngày 24 tháng 11 năm 2025, phần Tool Search Tool.
 
-**Tìm server trước, rồi mới tìm công cụ.** Một máy chủ MCP thường cung cấp một nhóm công cụ quanh một nền tảng hoặc một mảng nghiệp vụ. Ví dụ trong Hình 4-2 trước hết chọn server GitHub theo mô tả năng lực, rồi chọn ra ba ứng viên trong số công cụ của nó. Các thao tác trùng tên có thể thuộc những nền tảng khác nhau, nên ngay bước đầu đã loại được một loạt ứng viên không liên quan. Nhưng nếu bước này bỏ sót đúng server cần tìm, bước sau so sánh công cụ kỹ đến đâu cũng không tìm lại được.
+**Tìm server trước, rồi mới tìm công cụ.** Một MCP server thường cung cấp một nhóm công cụ quanh một nền tảng hoặc một mảng nghiệp vụ. Ví dụ trong Hình 4-2 trước hết chọn server GitHub theo mô tả năng lực, rồi chọn ra ba ứng viên trong số công cụ của nó. Các thao tác trùng tên có thể thuộc những nền tảng khác nhau, nên ngay bước đầu đã loại được một loạt ứng viên không liên quan. Nhưng nếu bước này bỏ sót đúng server cần tìm, bước sau so sánh công cụ kỹ đến đâu cũng không tìm lại được.
 
 ![Hình 4-2 So khớp công cụ phân tầng (tìm kiếm ngữ nghĩa hai tầng: server → công cụ)](images/revised/fig4-2.svg)
 

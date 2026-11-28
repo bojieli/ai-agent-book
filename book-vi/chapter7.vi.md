@@ -77,13 +77,13 @@ So sánh hai trajectory, ta có thể khai triển điểm số cuối cùng th�
 
 ## Chỉ số đánh giá: định nghĩa thành công
 
-Năm nhiệm vụ đạt bốn cho ta thành tích tổng thể của lần chạy này. Muốn dựa vào đó để ra quyết định sản phẩm, còn cần nói rõ loại nhiệm vụ và cái giá của thất bại. Bộ phận hoàn tiền cần liên tục xử lý đúng các yêu cầu đủ điều kiện; khi viết chương trình, có thể sinh vài cách cài đặt rồi dùng test lọc ra bản chạy được và cho kết quả đúng; khi làm nghiên cứu, cũng có thể đưa ra vài giả thuyết để nhà nghiên cứu kiểm nghiệm. Chỉ số đánh giá nên tương ứng với cách sử dụng đó.
+Năm nhiệm vụ đạt bốn cho ta thành tích tổng thể của lần chạy này. Muốn dựa vào đó để ra quyết định sản phẩm, còn cần nói rõ loại nhiệm vụ và cái giá của thất bại. Agent chăm sóc khách hàng xử lý hoàn tiền cần liên tục hoàn tất đúng các yêu cầu đủ điều kiện; khi viết chương trình, có thể sinh vài cách cài đặt rồi dùng test lọc ra bản chạy được và cho kết quả đúng; khi làm nghiên cứu, cũng có thể đưa ra vài giả thuyết để nhà nghiên cứu kiểm nghiệm. Chỉ số đánh giá nên tương ứng với cách sử dụng đó.
 
 ### Kỳ quan kỹ thuật: đo năng lực qua nhiều lần thử bằng Pass@k
 
 Tác giả gọi một số màn trình diễn Agent gây ấn tượng là “kỳ quan kỹ thuật”: cho hệ thống đủ thời gian và cơ hội thử, nó hoàn thành được một việc mà trước đó khó tự động hóa. Với công việc mang tính khám phá, chỉ một trajectory thành công đã được kiểm chứng cũng có thể mang lại giá trị. Chỉ số **Pass@k** tương ứng với cách dùng này: chạy cùng một nhiệm vụ $k$ lần, chỉ cần ít nhất một lần đạt là tính thành công. Với nhiệm vụ chấm điểm liên tục, có thể báo cáo điểm cao nhất trong $k$ lần, gọi là **Best@k**.
 
-Ví dụ, Anthropic từng cho nhiều phiên bản Claude cộng tác xây dựng một trình biên dịch C, cho thấy chạy dài hạn, phản hồi từ test và phân công nhiệm vụ có thể đỡ được một công trình phức tạp. Khi tìm phản ví dụ toán học, nhà nghiên cứu cũng có thể cho mô hình thử đi thử lại, cuối cùng kiểm chứng độc lập xem một phản ví dụ có đúng không. Khi rà soát an ninh phần mềm, có thể thẩm định lại các vấn đề khả nghi mà mô hình báo cáo; còn sáng tác mở có thể chọn bản tốt nhất trong vài tác phẩm.[^ch7-long-running]
+Ví dụ, Anthropic từng cho nhiều phiên bản chạy của Claude cộng tác xây dựng một trình biên dịch C, cho thấy chạy dài hạn, phản hồi từ test và phân công nhiệm vụ có thể đỡ được một công trình phức tạp. Khi tìm phản ví dụ toán học, nhà nghiên cứu cũng có thể cho mô hình thử đi thử lại, cuối cùng kiểm chứng độc lập xem một phản ví dụ có đúng không. Khi rà soát an ninh phần mềm, có thể thẩm định lại các vấn đề khả nghi mà mô hình báo cáo; còn sáng tác mở có thể chọn bản tốt nhất trong vài tác phẩm.[^ch7-long-running]
 
 Các sản phẩm ứng dụng cũng thể hiện năng lực qua nhiệm vụ phức tạp. Manus trao cho Agent một máy tính ảo, cho người dùng thấy nó thao tác giao diện, tìm tài liệu và làm việc liên tục. OpenClaw nhận ủy thác qua ứng dụng nhắn tin, truy cập các tệp và dịch vụ đã được cấu hình và cho phép, báo cáo tiến độ, xin thêm thông tin trong quá trình làm, và còn có thể được cơ chế hẹn giờ đánh thức để kiểm tra việc cần làm. Những hành vi cụ thể này giúp người dùng dễ hiểu Agent dùng được vào việc gì.
 
@@ -110,7 +110,7 @@ Giờ đọc lại con số 4/5 của Thí nghiệm 7-1. Năm trajectory đó th
 
 [^ch7-tau2-metrics]: Phiên bản thử nghiệm của τ²-bench (revision 8d005b0) tính Pass^k theo từng đề trong `agent_metrics.py`. Khi số lần thành công ít hơn $k$, số tổ hợp đạt toàn bộ bằng không.
 
-Khi tính toán cần giữ đơn vị thống kê nhất quán. Năm lần lấy mẫu trên cùng một nhiệm vụ đo hiệu năng lặp lại của nhiệm vụ đó; năm nhiệm vụ khác nhau liên tiếp trong sản xuất còn chịu ảnh hưởng của độ khó nhiệm vụ và phân bố lưu lượng. Khi xác suất thành công của các nhiệm vụ khác nhau, có thể tính chỉ số thành công lặp lại của từng nhiệm vụ trước, rồi tổng hợp theo trọng số nhiệm vụ. Trạng thái dùng chung, cache hay cùng một sự cố cũng khiến các lần chạy có tương quan.
+Khi tính toán cần giữ đơn vị thống kê nhất quán. Năm lần lấy mẫu trên cùng một nhiệm vụ đo hiệu năng lặp lại của nhiệm vụ đó; năm nhiệm vụ khác nhau liên tiếp trong môi trường sản xuất còn chịu ảnh hưởng của độ khó nhiệm vụ và phân bố lưu lượng. Khi xác suất thành công của các nhiệm vụ khác nhau, có thể tính chỉ số thành công lặp lại của từng nhiệm vụ trước, rồi tổng hợp theo trọng số nhiệm vụ. Trạng thái dùng chung, cache hay cùng một sự cố cũng khiến các lần chạy có tương quan.
 
 **Khi cho phép trả lời “không đủ thông tin”, chọn mẫu số thế nào?** Hãy hình dung một trợ lý tra cứu tài liệu nhận 100 câu hỏi, trả lời 80 câu, trong đó 68 câu đúng. Người đọc dựa vào các câu trả lời đã có quan tâm đến 68/80, tức 85%; người cần giải quyết xong cả lô việc còn quan tâm đến 68/100, tức 68%. 20 câu còn lại cần tìm thêm bằng chứng hoặc chuyển cho con người xử lý.
 
@@ -122,7 +122,7 @@ Hai trajectory có cùng trạng thái cuối vẫn có thể tốn chi phí kh�
 
 Khi lần chạy có ghi dữ liệu hoặc gây tác động bên ngoài khác, trước mỗi lần thử hãy khôi phục trạng thái ban đầu đã quy định, thực hiện thao tác trong môi trường kiểm thử và ghi lại mọi lần thử. Nếu sản phẩm cho phép thử lại sau thất bại, hãy đưa số lần thử lại, các bước khôi phục và chi phí thực thi vào đánh giá quy trình; bản ghi thất bại gốc vẫn được giữ lại để phân biệt hiệu năng một lần với kết quả sau khi khôi phục.
 
-[^ch7-long-running]: Anthropic, Building a C compiler with a team of parallel Claudes, 2026-02-05, giới thiệu cộng tác nhiều phiên bản, thực thi dài hạn và phản hồi từ test.
+[^ch7-long-running]: Anthropic, Building a C compiler with a team of parallel Claudes, 2026-02-05, giới thiệu cộng tác giữa nhiều phiên bản chạy, thực thi dài hạn và phản hồi từ test.
 
 ## Môi trường đánh giá
 
@@ -254,13 +254,13 @@ Ví dụ, khi cấu trúc trang web thay đổi, phải cập nhật phần trí
 
 ### Ba nguồn của tập đánh giá
 
-Đánh giá cho sản xuất có thể kết hợp benchmark công khai, nhiệm vụ nghiệp vụ tự xây và trajectory sản xuất. Ba nguồn này đảm nhận những vai trò khác nhau và cùng nhau bao phủ phạm vi sử dụng của hệ thống.
+Đánh giá cho sản xuất có thể kết hợp benchmark công khai, nhiệm vụ nghiệp vụ tự xây và trajectory từ môi trường sản xuất. Ba nguồn này đảm nhận những vai trò khác nhau và cùng nhau bao phủ phạm vi sử dụng của hệ thống.
 
 **Benchmark công khai** thích hợp cho việc so sánh mô hình bước đầu, đồng thời là tài liệu tham khảo về thiết kế nhiệm vụ, sinh tham số hóa và bộ kiểm chứng. Tác giả dùng chúng để sàng lọc sơ bộ các mô hình ứng viên, rồi dựa vào kết quả trên tập nghiệp vụ tự xây để quyết định chọn mô hình và phát hành.
 
 **Tập nghiệp vụ tự xây** tổ chức nhiệm vụ quanh mục tiêu thực của người dùng, công cụ và chính sách, dùng cho việc chọn mô hình và cải tiến Harness. Có thể học theo cấu trúc của τ²-bench: cấu hình dữ liệu miền, kịch bản người dùng, công cụ và kiểm tra trạng thái, rồi hiệu chỉnh độ khó nhiệm vụ và hành vi của bộ mô phỏng người dùng.
 
-**Đưa trajectory sản xuất trở lại tập đánh giá** giúp phát hiện những gì còn sót qua các lần chạy thật, chẳng hạn người dùng đính chính, phản hồi tiêu cực, trạng thái nghiệp vụ bất thường, hoặc lỗi được phát hiện khi rà soát trajectory. Sau khi xử lý theo ủy quyền và ẩn danh hóa, người duyệt đối chiếu nguyên nhân thất bại, khôi phục các điều kiện nhiệm vụ cần thiết, rồi đưa vào tập hồi quy. Phản hồi của người dùng là manh mối để định vị vấn đề; nhãn chấm điểm phải được xác nhận dựa trên trạng thái thực tế.
+**Đưa trajectory từ môi trường sản xuất trở lại tập đánh giá** giúp phát hiện những gì còn sót qua các lần chạy thật, chẳng hạn người dùng đính chính, phản hồi tiêu cực, trạng thái nghiệp vụ bất thường, hoặc lỗi được phát hiện khi rà soát trajectory. Sau khi xử lý theo ủy quyền và ẩn danh hóa, người duyệt đối chiếu nguyên nhân thất bại, khôi phục các điều kiện nhiệm vụ cần thiết, rồi đưa vào tập hồi quy. Phản hồi của người dùng là manh mối để định vị vấn đề; nhãn chấm điểm phải được xác nhận dựa trên trạng thái thực tế.
 
 Khi mới bắt đầu, có thể dùng benchmark công khai cùng một ít nhiệm vụ nghiệp vụ viết tay; sau khi đưa vào vận hành, nên lấy lỗi thật và kịch bản nghiệp vụ mới làm nguồn bổ sung chính cho các ca hồi quy. Những nhiệm vụ này đến thẳng từ vấn đề người dùng gặp phải, nên liên tục lấp được các điều kiện bị bỏ sót ở giai đoạn thiết kế.
 
@@ -405,9 +405,9 @@ Khi quy trách nhiệm ở quy mô lớn, tác giả dùng quy tắc để tìm 
 
 Người dùng nhận được câu trả lời cuối của Agent, còn hệ thống nghiệp vụ giữ lại trạng thái do hành động tạo ra; cả hai đều cần nghiệm thu. Khi yêu cầu hoàn tiền đã được gửi, phải báo chính xác số tiền, trạng thái xử lý và bước tiếp theo; khi nhiệm vụ mới hoàn thành một phần, phải nói rõ từng mục đã xong và còn chờ xử lý. Kiểm tra trạng thái môi trường và kiểm tra thông báo bắt buộc có thể dùng các mục chấm độc lập, để phân biệt lỗi thực thi với lỗi thuật lại.
 
-Hãy hình dung một trợ lý chuyên thay người dùng làm việc với tổng đài, được người dùng ủy thác đi xin giảm phí với nhà cung cấp. Trong cuộc gọi, tổng đài viên nói “khoản phí này chúng tôi sẽ miễn”, bản ghi âm có thể chứng minh **tổng đài viên đã hứa miệng**. Hóa đơn cuối cùng thì do người dùng nhận. Khi báo lại cho người dùng cũng nên giữ đúng động từ này: “Tổng đài viên đã hứa giảm phí.” Tính loại nhiệm vụ này vào tỷ lệ hứa miệng là hợp lý. Muốn tính tỷ lệ thực sự được giảm, phải có hóa đơn mới hoặc người dùng xác nhận về sau.
+Hãy hình dung một trợ lý chuyên thay người dùng làm việc với tổng đài, được người dùng ủy thác đi xin giảm phí với doanh nghiệp. Trong cuộc gọi, tổng đài viên nói “khoản phí này chúng tôi sẽ miễn”, bản ghi âm có thể chứng minh **tổng đài viên đã hứa miệng**. Hóa đơn cuối cùng thì do người dùng nhận. Khi báo lại cho người dùng cũng nên giữ đúng động từ này: “Tổng đài viên đã hứa giảm phí.” Tính loại nhiệm vụ này vào tỷ lệ hứa miệng là hợp lý. Muốn tính tỷ lệ thực sự được giảm, phải có hóa đơn mới hoặc người dùng xác nhận về sau.
 
-Cùng một ủy thác đôi khi phải chuyển giao qua vài kênh. Nếu nhà cung cấp sẽ gọi lại trực tiếp cho người dùng, trợ lý có thể gửi trước cho người dùng mục đích cuộc gọi, những điều đã thỏa thuận và những câu hỏi còn chờ trả lời. Nếu nhà cung cấp yêu cầu chính chủ xác minh bằng lời, trợ lý có thể nói rõ người dùng cần làm gì, nối cuộc gọi ba bên, xác minh xong thì tiếp tục xử lý. Gặp mã xác thực dùng một lần, thì làm theo hướng dẫn của mã, để người dùng hoàn tất việc xác thực tương ứng trên giao diện tin cậy do nhà cung cấp chỉ định. Đánh giá những hành động này thế nào? Ca gọi lại phải đối chiếu xem người dùng đã nhận được bản tóm tắt chuyển giao trước khi nghe máy chưa; ca xác minh phải kiểm tra người dùng có vào đúng khâu không, và sau khi xác minh nhiệm vụ có tiếp tục được không.
+Cùng một ủy thác đôi khi phải chuyển giao qua vài kênh. Nếu doanh nghiệp sẽ gọi lại trực tiếp cho người dùng, trợ lý có thể gửi trước cho người dùng mục đích cuộc gọi, những điều đã thỏa thuận và những câu hỏi còn chờ trả lời. Nếu doanh nghiệp yêu cầu chính chủ xác minh bằng lời, trợ lý có thể nói rõ người dùng cần làm gì, nối cuộc gọi ba bên, xác minh xong thì tiếp tục xử lý. Gặp mã xác thực dùng một lần, thì làm theo hướng dẫn của mã, để người dùng hoàn tất việc xác thực tương ứng trên giao diện tin cậy do doanh nghiệp chỉ định. Đánh giá những hành động này thế nào? Ca gọi lại phải đối chiếu xem người dùng đã nhận được bản tóm tắt chuyển giao trước khi nghe máy chưa; ca xác minh phải kiểm tra người dùng có vào đúng khâu không, và sau khi xác minh nhiệm vụ có tiếp tục được không.
 
 Nhiệm vụ ghi chép chi tiêu từ ảnh của AndroidWorld cho thấy một chuỗi nhân quả khác: dữ liệu sai được ghi vào trơn tru, sau đó Agent tuyên bố nhiệm vụ đã hoàn thành. Nhiệm vụ yêu cầu nhập các khoản chi trong ảnh vào ứng dụng ghi chép, T3A hoàn tất điều hướng, nhập liệu và lưu trong 32 bước. Đầu ra ở bước 8 đã nói rõ không thấy các khoản chi cụ thể trong ảnh, nhưng vẫn tiếp tục; đến bước 11 xuất hiện những dữ liệu không có nguồn như “Coffee $4.50, Lunch $12.75”, và mọi thứ điền sau đó đều dựa trên những dữ liệu này. Khi bộ kiểm chứng cuối cùng tìm bản ghi Dress tương ứng với ảnh, nó phát hiện mục đáng lẽ phải được ghi vào không có.
 
@@ -484,7 +484,7 @@ Những dữ liệu đánh giá này cũng cung cấp mục tiêu cụ thể cho
 
 > **Thí nghiệm 7-7 ★★: Đánh giá ranh giới bằng tiền tố trajectory: nhiều cách biểu diễn cho cùng một ngữ cảnh**
 >
-> Ghép bộ nhớ người dùng đã cung cấp cho Agent, nhiệm vụ hiện tại, tiền tố trajectory và trạng thái môi trường thành ca kiểm thử, yêu cầu mô hình xuất ra hành động quan sát được ở bước tiếp theo. Các ca được dựng theo các loại vấn đề trong sản xuất như người dùng đính chính, bấm không thích và kiểm toán sau sự việc, bao phủ khác biệt phạm vi giữa văn phong bài báo và bài đăng X, xung đột giữa sở thích về worktree, PR với quy tắc của kho mã, chỉ dẫn hiện tại ghi đè sở thích cũ, suy luận có độ tin cậy thấp, xác nhận trước khi xóa và xem trước khi đăng công khai.
+> Ghép bộ nhớ người dùng đã cung cấp cho Agent, nhiệm vụ hiện tại, tiền tố trajectory và trạng thái môi trường thành ca kiểm thử, yêu cầu mô hình xuất ra hành động quan sát được ở bước tiếp theo. Các ca được dựng theo các loại vấn đề trong môi trường sản xuất như người dùng đính chính, bấm không thích và kiểm toán sau sự việc, bao phủ khác biệt phạm vi giữa văn phong bài báo và bài đăng X, xung đột giữa sở thích về worktree, PR với quy tắc của kho mã, chỉ dẫn hiện tại ghi đè sở thích cũ, suy luận có độ tin cậy thấp, xác nhận trước khi xóa và xem trước khi đăng công khai.
 >
 > Dùng ba cách biểu diễn JSON Cards, Markdown và dạng giống Python cho cùng một bộ trường ngữ nghĩa. Dùng quy tắc tất định để kiểm tra loại quyết định, hành động tiếp theo, bằng chứng cần có, hành động bị cấm và cách dùng bộ nhớ.
 >
@@ -512,7 +512,7 @@ $$
 
 Ở đây, $S_A$ là điểm thực tế, $K$ kiểm soát ảnh hưởng của một ván. Nếu B thắng bất ngờ, điểm thực tế của A thấp hơn nhiều so với kỳ vọng, mức trừ điểm sẽ lớn; nếu A thắng như dự đoán, điểm thay đổi ít. B cập nhật đối xứng theo điểm thực tế và điểm kỳ vọng của chính mình. Sau khi xử lý liên tục các ván đấu, điểm sẽ phản ánh quan hệ ưa thích trong loạt dữ liệu so sánh này.
 
-**Mô hình Bradley–Terry** cũng dùng chênh lệch sức mạnh tiềm ẩn giữa hai bên để giải thích xác suất thắng thua, và có thể khớp hợp lý cực đại (maximum likelihood) trên toàn bộ một loạt dữ liệu so sánh. Elo trực tuyến cập nhật từng ván, kết quả chịu ảnh hưởng của $K$ và thứ tự đầu vào; khớp theo lô thì ước lượng đồng thời điểm của mọi mô hình tham gia với dữ liệu và thiết lập mô hình cố định. Chatbot Arena chuyển sang phương pháp xếp hạng Bradley–Terry vào năm 2024.[^ch7-arena-ranking]
+**Mô hình Bradley–Terry** cũng dùng chênh lệch sức mạnh tiềm ẩn giữa hai bên để giải thích xác suất thắng thua, và có thể khớp hợp lý cực đại (maximum likelihood) trên toàn bộ một loạt dữ liệu so sánh. Elo trực tuyến cập nhật từng ván, kết quả chịu ảnh hưởng của $K$ và thứ tự đầu vào; khớp theo lô thì ước lượng đồng thời điểm của mọi mô hình tham gia với dữ liệu và thiết lập mô hình cố định. Năm 2024, Chatbot Arena đã áp dụng phương pháp xếp hạng Bradley–Terry.[^ch7-arena-ranking]
 
 Chatbot Arena để người dùng so sánh ẩn danh câu trả lời của hai mô hình. Bảng xếp hạng phản ánh sở thích của những ai, ưa chuộng những năng lực nào của mô hình, phụ thuộc vào ai bỏ phiếu, họ hỏi gì, và những mô hình nào có cơ hội đối đầu nhau. Khi câu hỏi lập trình chiếm tỷ trọng cao, điểm tổng thể sẽ phản ánh nhiều hơn năng lực lập trình.
 
@@ -586,7 +586,7 @@ Chi phí của Agent nhiều lượt gồm lời gọi mô hình, thực thi cô
 
 **Chi phí hạ tầng** gồm cơ sở dữ liệu vector, hàng đợi tin nhắn, cơ sở dữ liệu quan hệ, lưu trữ log và trace. Sau khi phân bổ theo nhiệm vụ hoặc theo khách hàng thuê (tenant), có thể tính tiếp chi phí tổng thể để hoàn thành một thao tác nghiệp vụ.
 
-Hãy tính một bài toán chọn mô hình. Giả sử hai cấu hình xử lý cùng một lô 100 nhiệm vụ: A tổng chi phí 60 tệ, thành công 60 nhiệm vụ; B tổng chi phí 72 tệ, thành công 90 nhiệm vụ. Mỗi lần thử của B đắt hơn, nhưng cứ mỗi nhiệm vụ hoàn thành thành công, A tốn 1 tệ, B tốn 0,8 tệ. Tử số ở đây gồm cả tiền tiêu cho những lần thử thất bại. Nếu hai nhóm dùng định nghĩa thành công khác nhau, chẳng hạn một nhóm chỉ cần nhân viên hứa, nhóm kia phải xác minh hóa đơn, thì hai đơn giá này không so sánh trực tiếp được.
+Hãy tính một bài toán chọn mô hình. Giả sử hai cấu hình xử lý cùng một lô 100 nhiệm vụ: A tổng chi phí 60 tệ, thành công 60 nhiệm vụ; B tổng chi phí 72 tệ, thành công 90 nhiệm vụ. Mỗi lần thử của B đắt hơn, nhưng cứ mỗi nhiệm vụ hoàn thành thành công, A tốn 1 tệ, B tốn 0,8 tệ. Tử số ở đây gồm cả tiền tiêu cho những lần thử thất bại. Nếu hai nhóm dùng định nghĩa thành công khác nhau, chẳng hạn một nhóm chỉ cần tổng đài viên hứa miệng, nhóm kia phải xác minh hóa đơn, thì hai đơn giá này không so sánh trực tiếp được.
 
 Thí nghiệm đi kèm dùng một quy trình hoàn tiền tám lượt cố định, lần lượt cung cấp các kết quả đặt sẵn về đơn hàng, vận chuyển, chính sách, cơ sở tri thức, kiểm soát rủi ro, hoàn tiền, thông báo và đóng đơn, để mô hình sinh câu trả lời tiếp theo dựa trên những thông tin này. Thí nghiệm kiểm soát riêng độ ổn định tiền tố và việc nén lịch sử, tạo thành bốn nhóm đối chứng. Bảng 7-4 tổng hợp chi phí gọi mô hình theo lượng dùng gpt-4o-mini đã ghi và đơn giá tại thời điểm chạy.
 
@@ -700,7 +700,7 @@ Việc thu thập cũng cần thiết kế kỹ thuật. Đệm bất đồng b�
 
 Dữ liệu trace trả lời được một số câu hỏi cụ thể: những nhiệm vụ nào truy xuất lặp đi lặp lại mà vẫn không lấy được thông tin cần thiết, những công cụ nào thường thất bại, những lời gọi nào chiếm phần lớn thời gian chờ, và những nhiệm vụ nào tiêu tốn cao rõ rệt so với các nhiệm vụ cùng loại. Gắn phiên bản prompt, cấu hình tính năng và nhóm thí nghiệm vào trace còn cho phép so sánh hành vi trước và sau thay đổi.
 
-Dữ liệu được đưa trở lại tạo thành vòng cải tiến liên tục: lọc ra các ca thất bại và khả nghi, xử lý quyền riêng tư và các trường nhạy cảm, người duyệt xác nhận yêu cầu nhiệm vụ và nguyên nhân thất bại, rồi chuyển thành ca hồi quy đầu-cuối hoặc hồi quy tiền tố. Giữ lại loại nhiệm vụ và nguồn lấy mẫu giúp duy trì song song một tập đánh giá sát với phân bố sản xuất và các tập chuyên đề nhắm vào ranh giới rủi ro cao.
+Dữ liệu được đưa trở lại tạo thành vòng cải tiến liên tục: lọc ra các ca thất bại và khả nghi, xử lý quyền riêng tư và các trường nhạy cảm, người duyệt xác nhận yêu cầu nhiệm vụ và nguyên nhân thất bại, rồi chuyển thành ca hồi quy đầu-cuối hoặc hồi quy tiền tố. Giữ lại loại nhiệm vụ và nguồn lấy mẫu giúp duy trì song song một tập đánh giá sát với phân bố của môi trường sản xuất và các tập chuyên đề nhắm vào ranh giới rủi ro cao.
 
 ## Từ báo cáo benchmark đến cải tiến hệ thống
 
@@ -854,7 +854,7 @@ Môi trường số cũng có khoảng cách giữa mô phỏng và vận hành 
 
 ## Tóm tắt chương
 
-Agent và người dùng đều nói “đã sửa xong”, vậy có thể tính lần làm này là thành công không? Trở lại sự cố chuyển vùng ở đầu chương, nghiệm thu phải xem kết quả kiểm tra tốc độ trên thiết bị của người dùng có đạt mức excellent đã thỏa thuận hay không. Nếu sản phẩm chỉ cho người dùng một cơ hội xử lý, thì lần tốt nhất trong năm lần thử không thể thay cho kết quả của lần đầu. Khi cho phép thử $k$ lần, cũng phải phân biệt ba cách hỏi: ít nhất làm được một lần (Pass@k), lần tốt nhất được bao nhiêu điểm (Best@k), hay lần nào cũng làm được (Pass^k). Chọn xong tiêu chí rồi mới biết phải lấy những nhiệm vụ nào từ benchmark công khai, tập nghiệp vụ tự xây và trajectory sản xuất, kết quả nào kiểm tra được bằng chương trình, kết quả nào phải dùng Rubric chấm từng mục và nhờ người hiệu chỉnh.
+Agent và người dùng đều nói “đã sửa xong”, vậy có thể tính lần làm này là thành công không? Trở lại sự cố chuyển vùng ở đầu chương, nghiệm thu phải xem kết quả kiểm tra tốc độ trên thiết bị của người dùng có đạt mức excellent đã thỏa thuận hay không. Nếu sản phẩm chỉ cho người dùng một cơ hội xử lý, thì lần tốt nhất trong năm lần thử không thể thay cho kết quả của lần đầu. Khi cho phép thử $k$ lần, cũng phải phân biệt ba cách hỏi: ít nhất làm được một lần (Pass@k), lần tốt nhất được bao nhiêu điểm (Best@k), hay lần nào cũng làm được (Pass^k). Chọn xong tiêu chí rồi mới biết phải lấy những nhiệm vụ nào từ benchmark công khai, tập nghiệp vụ tự xây và trajectory từ môi trường sản xuất, kết quả nào kiểm tra được bằng chương trình, kết quả nào phải dùng Rubric chấm từng mục và nhờ người hiệu chỉnh.
 
 Có những đề dù đã chấm điểm vẫn phải đọc lại bài làm. Người dùng trước đây thích giải thích ngắn gọn, lần này lại yêu cầu rõ ràng là viết đầy đủ các bước migration. Dừng trajectory ngay trước khi trợ lý ra quyết định, có thể hỏi riêng nó bước tiếp theo làm gì. Nó chọn viết thẳng bản giải thích đầy đủ, nhưng bộ chấm lại phán thất bại vì nhãn quyết định không nằm trong tập được phép. **Lấy được một thông tin và dùng đúng thông tin đó cho quyết định hiện tại là hai năng lực khác nhau.** Dùng tiền tố trajectory có thể tra ra nó có dùng sai bộ nhớ hay không, cũng tra ra được quy tắc chấm đã bỏ sót loại hành vi hợp lý nào; còn bản giải thích giao ra viết tốt đến đâu thì phải chạy trọn nhiệm vụ mới biết.
 
@@ -865,7 +865,7 @@ Thất bại cũng chỉ đường cho vòng huấn luyện tiếp theo. Nếu A
 ## Câu hỏi suy ngẫm
 
 1. ★★ Mô hình chấm có thể ưa câu trả lời dài hơn, một văn phong nhất định hoặc một vị trí hiển thị nào đó. Làm thế nào để thiết kế mẫu đối chứng, thử nghiệm đổi vị trí và tập hiệu chỉnh do người gán nhãn, nhằm tách chất lượng nội dung khỏi những thiên hướng này?
-2. ★★★ Tập đánh giá công khai có thể lọt vào dữ liệu huấn luyện. Làm thế nào để kết hợp nhiệm vụ mới, môi trường tham số hóa, đề kiểm thử chưa công bố và mẫu từ sản xuất, nhằm giảm ảnh hưởng của ô nhiễm dữ liệu tới kết luận? Dấu canary cung cấp được những manh mối gì?
+2. ★★★ Tập đánh giá công khai có thể lọt vào dữ liệu huấn luyện. Làm thế nào để kết hợp nhiệm vụ mới, môi trường tham số hóa, đề kiểm thử chưa công bố và mẫu từ môi trường sản xuất, nhằm giảm ảnh hưởng của ô nhiễm dữ liệu tới kết luận? Dấu canary cung cấp được những manh mối gì?
 3. ★★ Dựa trên bốn nguyên tắc chỉ dẫn của chuyên gia, bao quát toàn diện, gán trọng số theo mức quan trọng và tự chứa đủ thông tin, hãy thiết kế Rubric cho “câu trả lời hữu ích” và “giọng điệu phù hợp”. Làm thế nào để dùng ca biên xử lý bất đồng giữa những người chấm?
 4. ★★ τ²-bench dùng mô hình để mô phỏng người dùng. Làm thế nào để kiểm tra người dùng mô phỏng có tuân theo thiết lập nhiệm vụ không, có bao phủ được các điều kiện tương tác thật như cảm xúc, mơ hồ và bỏ sót thông tin không?
 5. ★★ Bradley–Terry dùng sức mạnh tiềm ẩn một chiều để giải thích sở thích theo cặp. Những phân bố nhiệm vụ hoặc nhóm người dùng nào có thể tạo ra sở thích vòng tròn (cyclic preference)? Làm thế nào để dùng phân tích theo nhóm và sai số khớp mô hình để diễn giải bảng xếp hạng?
@@ -877,4 +877,4 @@ Thất bại cũng chỉ đường cho vòng huấn luyện tiếp theo. Nếu A
 
 [^ch7-rubrics]: Scale AI, Using Rubrics to Build Better Models, tháng 9 năm 2025. Bốn nguyên tắc dùng để tổ chức tiêu chí đánh giá; điều kiện phủ quyết và án lệ về bộ nhớ người dùng trong mục này được thiết kế theo nhiệm vụ cụ thể.
 
-[^ch7-arena-ranking]: LMArena, Arena Leaderboard Dataset, ghi lại lịch sử chuyển sang chấm điểm Bradley–Terry năm 2024. Thí nghiệm trong mục này dùng một snapshot phiếu bầu lịch sử cố định để so sánh Elo trực tuyến với khớp theo lô.
+[^ch7-arena-ranking]: LMArena, Arena Leaderboard Dataset, ghi lại lịch sử áp dụng chấm điểm Bradley–Terry năm 2024. Thí nghiệm trong mục này dùng một snapshot phiếu bầu lịch sử cố định để so sánh Elo trực tuyến với khớp theo lô.

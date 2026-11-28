@@ -34,7 +34,7 @@ Bản dịch tiếng Việt ưu tiên **giữ thuật ngữ kỹ thuật chính 
 | Credit assignment | phân bổ tín dụng (credit assignment) | Xác định bước nào trong trajectory nhiều lượt góp phần vào kết quả cuối. |
 | Distillation | chưng cất (distillation) | Dùng mô hình thầy giám sát mô hình trò; on-policy distillation chấm trên chính rollout của mô hình trò. |
 | In-Context Learning | In-Context Learning (học trong ngữ cảnh) | Mô hình học tạm từ ví dụ/quy tắc nằm trong context mà không đổi trọng số. |
-| External Learning | External Learning (học bên ngoài tham số mô hình) | Lưu tri thức/quy trình vào file, knowledge base, memory hoặc tool thay vì ghi vào trọng số mô hình. |
+| External Learning | External Learning (học bên ngoài tham số mô hình) | Lưu tri thức/quy trình vào tệp, knowledge base, memory hoặc tool thay vì ghi vào trọng số mô hình. |
 | Continual evolution | tiến hóa liên tục | Agent rút kinh nghiệm từ trajectory thành tri thức, chỉ dẫn, chương trình hoặc tham số; “học trong khi ngủ” là bước tổng hợp ngoại tuyến. |
 | RAG | RAG / Retrieval-Augmented Generation | Truy xuất tài liệu liên quan rồi đưa vào context để mô hình trả lời. |
 | Agentic RAG | Agentic RAG | RAG do Agent chủ động quyết định khi nào truy xuất và truy xuất gì. |
@@ -47,7 +47,7 @@ Bản dịch tiếng Việt ưu tiên **giữ thuật ngữ kỹ thuật chính 
 | Pass@k / Pass^k | Pass@k / Pass^k | Pass@k: ít nhất một trong $k$ lần chạy thành công (trần năng lực); Pass^k: cả $k$ lần đều thành công (độ tin cậy). |
 | Verifier | bộ kiểm chứng (verifier) | Chương trình hoặc mô hình phán định kết quả có thật sự đạt yêu cầu hay không. |
 | LLM-as-a-Judge | LLM-as-a-Judge | Dùng LLM chấm điểm theo rubric khi thiếu tiêu chí tất định. |
-| Artifact | artifact | Sản phẩm trung gian/cuối cùng do Agent tạo ra: file, SQL, slide, video, report. |
+| Artifact | artifact | Sản phẩm trung gian/cuối cùng do Agent tạo ra: tá»p, SQL, slide, video, report. |
 | Vibe coding | vibe coding | Cách làm việc/lập trình với AI bằng mô tả ý định, thảo luận và để Agent triển khai; trong sách có nhấn mạnh dùng giọng nói. |
 | Event-driven | bất đồng bộ, hướng sự kiện | Agent được sự kiện bên ngoài (email, tin nhắn, hẹn giờ) đánh thức thay vì chỉ chờ người dùng hỏi. |
 | Full-duplex | full-duplex | Tương tác giọng nói nghe và nói cùng lúc, cho phép ngắt lời; đối lập với cascade và mô hình theo lượt. |

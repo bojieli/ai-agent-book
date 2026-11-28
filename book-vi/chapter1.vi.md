@@ -123,7 +123,7 @@ Khi thiết kế công cụ, có thể bắt đầu bằng năng lực vừa đ�
 
 Để ghi lại một quá trình thực thi, có thể dùng một công cụ ghi nhật ký duy nhất. Với nhiệm vụ kéo dài hàng giờ, thậm chí nhiều ngày, nên dùng một thư mục làm việc ảo có kiểm soát để lưu kế hoạch, kết quả trung gian, nhật ký chạy và sản phẩm cuối cùng, giúp Agent nối tiếp công việc qua nhiều lần chạy. Thư mục này cần giới hạn đường dẫn được đọc ghi, dung lượng và loại tệp, đồng thời kiểm tra xem đường dẫn có vượt ra ngoài ranh giới được cấp quyền hay không.
 
-Các thao tác như thanh toán, xóa dữ liệu, gửi email và triển khai lên môi trường production có rủi ro cao hoặc gắn với quy tắc nghiệp vụ rõ ràng; chúng nên được đóng gói thành công cụ chuyên dụng có tham số rõ ràng, quyền hạn giới hạn và kiểm toán được toàn bộ quá trình, khi cần thì thêm bước xem trước và xác nhận của con người. **Năng lực nền tảng đa dụng phục vụ kết hợp và khám phá, công cụ chuyên dụng hiện thực hóa ràng buộc và quy tắc nghiệp vụ cho các thao tác rủi ro cao.**
+Các thao tác như thanh toán, xóa dữ liệu, gửi email và triển khai lên môi trường sản xuất có rủi ro cao hoặc gắn với quy tắc nghiệp vụ rõ ràng; chúng nên được đóng gói thành công cụ chuyên dụng có tham số rõ ràng, quyền hạn giới hạn và kiểm toán được toàn bộ quá trình, khi cần thì thêm bước xem trước và xác nhận của con người. **Năng lực nền tảng đa dụng phục vụ kết hợp và khám phá, công cụ chuyên dụng hiện thực hóa ràng buộc và quy tắc nghiệp vụ cho các thao tác rủi ro cao.**
 
 ### LLM: bộ não của Agent
 
@@ -155,7 +155,7 @@ Sau khi công cụ báo lỗi, lần này Agent đã học được cách đổi
 
 **Thích ứng trong ngữ cảnh** diễn ra trong lúc thực thi nhiệm vụ. Đọc được ví dụ, trạng thái nhiệm vụ hay kết quả truy xuất, mô hình có thể điều chỉnh hành vi tiếp theo. Chẳng hạn, công cụ trả về thông báo tệp không tồn tại, mô hình có thể tìm lại đường dẫn rồi tiếp tục thao tác. Con đường này phản hồi nhanh, chi phí thấp; hiệu quả phụ thuộc vào dung lượng cửa sổ ngữ cảnh và cách tổ chức thông tin. Muốn kinh nghiệm dùng được cho các nhiệm vụ sau, còn phải lưu thông tin liên quan lại và cung cấp lại cho mô hình. Chương 2 sẽ giới thiệu các phương pháp tổ chức ngữ cảnh.
 
-**Sản phẩm bên ngoài** (artifact) có thể lưu giữ kinh nghiệm qua nhiều nhiệm vụ. Sự thật và kinh nghiệm được ghi vào tài liệu tri thức, chiến lược diễn đạt được bằng ngôn ngữ được ghi vào prompt hoặc Skill, còn quy trình và ràng buộc tất định được viết thành chương trình hoặc logic Harness. Những sản phẩm này dễ kiểm toán và sửa đổi, khi chạy thì tham gia ra quyết định và thực thi qua ngữ cảnh hoặc giao diện công cụ. Chương 3 đến Chương 5 giới thiệu nền tảng tri thức và chương trình tương ứng, Chương 9 bàn về cách sinh, xác minh và phát hành bản cập nhật từ các trajectory chạy đã qua đánh giá.
+**Sản phẩm bên ngoài** (artifact) có thể lưu giữ kinh nghiệm qua nhiều nhiệm vụ. Dữ kiện và kinh nghiệm được ghi vào tài liệu tri thức, chiến lược diễn đạt được bằng ngôn ngữ được ghi vào prompt hoặc Skill, còn quy trình và ràng buộc tất định được viết thành chương trình hoặc logic Harness. Những sản phẩm này dễ kiểm toán và sửa đổi, khi chạy thì tham gia ra quyết định và thực thi qua ngữ cảnh hoặc giao diện công cụ. Chương 3 đến Chương 5 giới thiệu nền tảng tri thức và chương trình tương ứng, Chương 9 bàn về cách sinh, xác minh và phát hành bản cập nhật từ các trajectory chạy đã qua đánh giá.
 
 **Tham số mô hình** thì được cập nhật qua huấn luyện. Những năng lực như hiểu ảnh y tế, văn phong ngôn ngữ và chiến lược ra quyết định ngầm liên quan đến rất nhiều khuôn mẫu khó viết thành từng quy tắc, có thể học từ dữ liệu và phản hồi qua hậu huấn luyện. Cập nhật tham số đòi hỏi đầu tư cho huấn luyện, đánh giá và triển khai, với mục tiêu để mô hình vận dụng được năng lực đã học ngay cả trong nhiệm vụ mới. Chương 8 sẽ trình bày các phương pháp liên quan.
 
@@ -207,7 +207,7 @@ Trong cách triển khai cơ bản ở mục này, **ngữ cảnh mỗi vòng = 
 
 ID của yêu cầu đổi euro là `convert_currency_0`. Harness kiểm tra tham số và thực thi công cụ, rồi ghi đúng ID đó vào trường `tool_call_id` của tin nhắn công cụ. Nhờ vậy ta tìm được khoản kết quả 2.282.608,70 USD, rồi xem ở vòng hai phép cộng có dùng đúng nó không. Con số này có thể tính lại: trong bảng tỷ giá cố định của thí nghiệm, 1 USD đổi được 0,92 euro; lấy 2.100.000 chia cho 0,92, giữ hai chữ số thập phân là ra con số này. Tỷ giá ngược 1,087 mà công cụ trả về đã được làm tròn; nếu lấy nó nhân thẳng với số euro sẽ lệch 91,30 USD.[^ch1-context-runs]
 
-Vòng lặp chạy có thể biểu diễn bằng mã giả kiểu Python dưới đây. Model quyết định bước tiếp theo, Harness lắp ráp ngữ cảnh, kiểm tra và điều phối lời gọi, công cụ thực thi trong môi trường và trả về quan sát. Ở đây điều kiện kết thúc là mô hình ngừng yêu cầu công cụ; cơ chế xác minh và thoát của hệ thống production sẽ được trình bày ở phần sau.
+Vòng lặp chạy có thể biểu diễn bằng mã giả kiểu Python dưới đây. Model quyết định bước tiếp theo, Harness lắp ráp ngữ cảnh, kiểm tra và điều phối lời gọi, công cụ thực thi trong môi trường và trả về quan sát. Ở đây điều kiện kết thúc là mô hình ngừng yêu cầu công cụ; cơ chế xác minh và thoát của hệ thống trong môi trường sản xuất sẽ được trình bày ở phần sau.
 
 ```python
 history = [user_request]
@@ -277,7 +277,7 @@ Nhiệm vụ đổi tiền chỉ dùng vài lời gọi công cụ. Nhiệm vụ
 
 > **Thí nghiệm 1-2 ★: Tìm kiếm nhiều vòng và điều chỉnh truy vấn của Kimi K3**
 >
-> Một nhiệm vụ nghiên cứu thường cần truy xuất nhiều lần: trước hết xác định dữ kiện cơ bản, sau đó truy tìm bằng chứng còn thiếu, cuối cùng tổng hợp kết quả. Thí nghiệm này để Kimi K3 kiểm chứng tư cách thành viên ASEAN và tình trạng thủ đô của Indonesia. Đề bài còn yêu cầu sau lần truy xuất đầu tiên, nó phải tiếp tục tìm những sự thật chưa được xác thực.
+> Một nhiệm vụ nghiên cứu thường cần truy xuất nhiều lần: trước hết xác định dữ kiện cơ bản, sau đó truy tìm bằng chứng còn thiếu, cuối cùng tổng hợp kết quả. Thí nghiệm này để Kimi K3 kiểm chứng tư cách thành viên ASEAN và tình trạng thủ đô của Indonesia. Đề bài còn yêu cầu sau lần truy xuất đầu tiên, nó phải tiếp tục tìm những dữ kiện chưa được xác thực.
 >
 > Kimi K3 dùng kiến trúc hỗn hợp chuyên gia (MoE, Mixture of Experts), có khoảng 2,8 nghìn tỷ tham số, hỗ trợ thị giác nguyên sinh và ngữ cảnh một triệu token. Có thể ví MoE như một đội chuyên gia: khi xử lý mỗi token, cơ chế định tuyến chỉ chọn một phần chuyên gia tham gia tính toán để kiểm soát chi phí. Quá trình hậu huấn luyện của nó có học tăng cường cho nhiệm vụ đa dụng, lập trình và nhiệm vụ Agent, tập trung nâng cao năng lực thực thi dài hơi[^ch1-k3].
 >
@@ -636,7 +636,7 @@ Trở lại cuộc gọi đặt vé. Khi nhân viên báo giá 1250 tệ, trợ 
 1. ★★ Nếu chỉ được ưu tiên cải tiến một trong ba thứ: mô hình, ngữ cảnh hoặc công cụ, bạn sẽ xác định chỗ đáng đầu tư nhất như thế nào? Những kết quả đánh giá nào sẽ khiến bạn đổi lựa chọn?
 2. ★★★ Giả sử lượng tin nhắn mới mỗi vòng gần như bằng nhau, và vòng nào cũng cung cấp toàn bộ lịch sử trước đó cho mô hình, vì sao tổng lượng đầu vào tích lũy tăng xấp xỉ theo bình phương số vòng? Bộ nhớ đệm, nén và cắt tỉa lịch sử lần lượt thay đổi những chi phí nào?
 3. ★★ Mô hình đảm nhận ngày càng nhiều quyết định gọi công cụ, Harness cũng phải hỗ trợ những nhiệm vụ dài hơn, phức tạp hơn. Trách nhiệm của hai bên sẽ thay đổi ra sao? Cơ chế nào có thể đơn giản hóa, cơ chế nào cần tăng cường?
-4. ★★ Trong thí nghiệm, thiếu kết quả công cụ dẫn đến gọi lặp lại. Trong hệ thống production, còn những nguyên nhân nào gây ra vòng lặp tương tự? Làm sao phát hiện, khôi phục và đặt điều kiện dừng?
+4. ★★ Trong thí nghiệm, thiếu kết quả công cụ dẫn đến gọi lặp lại. Trong môi trường sản xuất, còn những nguyên nhân nào gây ra vòng lặp tương tự? Làm sao phát hiện, khôi phục và đặt điều kiện dừng?
 5. ★ Chọn một sản phẩm AI bạn dùng hằng ngày, liệt kê lần lượt thông tin chính trong ngữ cảnh, các thao tác khả dụng và chiến lược thực thi của nó. Nó dễ thất bại nhất ở khâu nào? Bạn sẽ cải tiến ra sao?
 6. ★★ Thiết kế một quy trình cho dịch vụ khách hàng đặt vé máy bay: bước nào hợp với workflow, bước nào hợp với Agent tự chủ? Khi người dùng đột ngột đổi hành trình, hai phần phối hợp với nhau thế nào?
 7. ★★★ Cùng một công cụ `delete_file`, xóa tệp tạm và xóa tệp hệ thống quan trọng có rủi ro khác nhau. Bạn sẽ kết hợp tham số, phạm vi tài nguyên và khả năng khôi phục để đánh giá rủi ro động ra sao?
