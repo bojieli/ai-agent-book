@@ -149,7 +149,7 @@ Nguồn thường gặp có bốn loại. **Kênh hội thoại** gồm giao di�
 
 **Phong bì thống nhất.**
 
-Bộ điều hợp chuyển tin nhắn gốc thành một **phong bì** (envelope) theo định dạng thống nhất. Phong bì chỉ ghi những sự thật xác định được ngay lúc đến; độ ưu tiên và thời hạn xử lý do quy tắc định tuyến bổ sung, hạng khách hàng và trạng thái đơn hàng do hệ thống nghiệp vụ bổ sung, trạng thái xử lý được lưu riêng. Yêu cầu hoàn tiền của khách hàng có thể viết như sau:
+Bộ điều hợp chuyển tin nhắn gốc thành một **phong bì** (envelope) theo định dạng thống nhất. Phong bì chỉ ghi những dữ kiện xác định được ngay lúc đến; độ ưu tiên và thời hạn xử lý do quy tắc định tuyến bổ sung, hạng khách hàng và trạng thái đơn hàng do hệ thống nghiệp vụ bổ sung, trạng thái xử lý được lưu riêng. Yêu cầu hoàn tiền của khách hàng có thể viết như sau:
 
 ```json
 {
@@ -380,7 +380,7 @@ Cơ chế bất đồng bộ cho phép thay đổi bên ngoài đi vào hệ th�
 
 ## Giọng nói: giao diện người–máy tự nhiên nhất
 
-Giọng nói cho phép người dùng nói rõ nhu cầu, bổ sung điều kiện và xác nhận kết quả với Agent ngay cả khi tay hoặc mắt đang bận việc khác. Bộ gõ bằng giọng nói chuyển lời nói thành chữ, còn Agent giọng nói thì quản lý thêm hội thoại, tool calling và việc phát câu trả lời; cả hai đều có thể hỗ trợ whisper coding giới thiệu ở phần Lời nói đầu.
+Giọng nói cho phép người dùng nói rõ nhu cầu, bổ sung điều kiện và xác nhận kết quả với Agent ngay cả khi tay hoặc mắt đang bận việc khác. Bộ gõ bằng giọng nói chuyển lời nói thành chữ, còn Agent giọng nói thì quản lý thêm hội thoại, tool calling và việc phát câu trả lời; cả hai đều có thể hỗ trợ whisper coding giới thiệu ở phần Giới thiệu.
 
 Phần này bàn về hai cách dùng: người dùng trò chuyện trực tiếp với Agent, và Agent thay người dùng giao tiếp với người bên ngoài. Cách thứ nhất quan tâm đến nhận dạng, phản hồi và chen lời; cách thứ hai còn phải hoàn tất xác minh danh tính, tra cứu nghiệp vụ và ra quyết định ngay trong cuộc gọi.
 

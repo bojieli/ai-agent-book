@@ -183,7 +183,7 @@ Giới hạn tốc độ và quá tải tạm thời có thể chờ rồi thử
 
 Harness có thể tính dấu vân tay của lời gọi bằng “tên công cụ + tham số đã chuẩn hóa”, kết hợp với kết quả và trạng thái nhiệm vụ để phát hiện hành vi lặp. Lời gọi giống nhau có thể là thăm dò định kỳ hợp lý, cũng có thể là vòng lặp không tiến triển; khi phán đoán còn phải xem điều kiện chờ, trạng thái bên ngoài và thời gian đã kéo dài. Mỗi đường khôi phục giữ một bộ đếm thất bại riêng, rồi dùng ngân sách toàn cục để ràng buộc cả nhiệm vụ.
 
-Yêu cầu dạng streaming cần đặt riêng thời hạn kết nối, thời hạn rỗi khi đọc và tổng thời hạn. Thời hạn kết nối giới hạn thời gian chờ thiết lập kết nối, thời hạn rỗi khi đọc giới hạn khoảng chờ giữa hai lần nhận dữ liệu, còn tổng thời hạn ràng buộc cả yêu cầu. Khi kết nối vẫn còn mà lâu không có dữ liệu, bộ canh rỗi (idle watchdog) có thể đóng yêu cầu và chuyển sang quy trình khôi phục. **Mọi kết nối dài đều cần được giám sát xem còn hoạt động hay không (liveness); chỉ đặt thời hạn thiết lập kết nối là chưa đủ.** Ngưỡng thời hạn phải tính đến cách mô hình xuất kết quả: văn bản hiển thị, phần tăng của suy luận và tín hiệu nhịp tim đều cho biết yêu cầu còn đang chạy hay không, và suy luận nội bộ dài cũng làm tăng thời gian chờ.
+Yêu cầu dạng streaming cần đặt riêng thời hạn kết nối, thời hạn rỗi khi đọc và tổng thời hạn. Thời hạn kết nối giới hạn thời gian chờ thiết lập kết nối, thời hạn rỗi khi đọc giới hạn khoảng chờ giữa hai lần nhận dữ liệu, còn tổng thời hạn ràng buộc cả yêu cầu. Khi kết nối vẫn còn mà lâu không có dữ liệu, bộ canh rỗi (idle watchdog) có thể đóng yêu cầu và chuyển sang quy trình khôi phục. **Mọi kết nối dài đều cần được giám sát xem còn hoạt động hay không (liveness); chỉ đặt thời hạn thiết lập kết nối là chưa đủ.** Ngưỡng thời hạn phải tính đến cách mô hình xuất kết quả: văn bản hiển thị, các đoạn suy luận được trả về dần và tín hiệu nhịp tim đều cho biết yêu cầu còn đang chạy hay không, và suy luận nội bộ dài cũng làm tăng thời gian chờ.
 
 Kiểm tra tính toàn vẹn của ngữ cảnh xoay quanh việc ghép cặp ID lời gọi với kết quả. Khi thiếu kết quả, trước hết truy vấn bản ghi thực thi để khôi phục kết quả thật đã lưu; khi trạng thái thực thi chưa rõ, ghi rõ là chưa rõ, rồi xử lý theo cơ chế idempotent và truy vấn trạng thái ở Chương 4.
 
@@ -304,7 +304,7 @@ Hiệu quả của công cụ ký hiệu phụ thuộc vào mức hỗ trợ ng�
 
 ### Công cụ sửa tệp trong Coding Agent
 
-Hãy hình dung sau khi mô hình đọc xong một tệp, có người vừa hay thêm một dòng chú thích ở đầu tệp. Lúc này “sửa dòng 28” và “thay đoạn nguyên văn chỉ xuất hiện một lần này” có còn chỉ cùng một chỗ không? Nếu đoạn nguyên văn đó xuất hiện mỗi lần một trong hai hàm thì sao? Năm phương án sửa tệp trong Hình 5-4 định vị thay đổi theo những cách khác nhau: có cách dựa vào số dòng, có cách dựa vào nguyên văn, cũng có cách giao việc gộp cho một mô hình khác.
+Hãy hình dung sau khi mô hình đọc xong một tệp, có người vừa hay thêm một dòng chú thích ở đầu tệp. Lúc này “sửa dòng 28” và “thay đoạn nguyên văn chỉ xuất hiện một lần này” có còn chỉ cùng một chỗ không? Nếu đoạn nguyên văn đó xuất hiện ở cả hai hàm, mỗi hàm một lần, thì sao? Năm phương án sửa tệp trong Hình 5-4 định vị thay đổi theo những cách khác nhau: có cách dựa vào số dòng, có cách dựa vào nguyên văn, cũng có cách giao việc gộp cho một mô hình khác.
 
 ![Hình 5-4 So sánh năm phương án sửa tệp](images/revised/fig5-4.svg)
 
@@ -399,7 +399,7 @@ both = 40 * 25 // 100       # 10 em chọn cả hai
 only_phys = phys - both     # 8 em chỉ chọn Vật lý
 ```
 
-Tính toán ký hiệu mở rộng thêm kiểu phân công này. Nó có thể giữ dạng chính xác như $\sqrt{2}$ và biến đổi biểu thức theo quy tắc đại số. Bình phương trực tiếp, kết quả là số nguyên 2. Làm tròn thành 1,414 trước rồi mới bình phương, kết quả là 1,999396. Khi đề bài yêu cầu rút gọn chính xác thì nên giữ ký hiệu, còn khi yêu cầu báo giá trị đo thì có thể tính số ở bước cuối theo độ chính xác quy định. Khi bàn về việc kết hợp LLM với Wolfram|Alpha, Wolfram nhấn mạnh sự bổ sung lẫn nhau giữa hiểu ngôn ngữ và năng lực tính toán[^ch5-wolfram]. Agent có thể chuyển câu hỏi bằng ngôn ngữ tự nhiên thành biểu thức Wolfram Language hoặc Python trước, rồi gọi hệ thống tính toán, và dùng kết quả để tiếp tục suy luận.
+Tính toán ký hiệu mở rộng thêm kiểu phân công này. Nó có thể giữ dạng chính xác như $\sqrt{2}$ và biến đổi biểu thức theo quy tắc đại số. Bình phương trực tiếp, kết quả là số nguyên 2. Làm tròn thành 1,414 trước rồi mới bình phương, kết quả là 1,999396. Khi đề bài yêu cầu rút gọn chính xác thì nên giữ ký hiệu, còn khi yêu cầu nêu giá trị đo thì có thể tính ra số ở bước cuối theo độ chính xác quy định. Khi bàn về việc kết hợp LLM với Wolfram|Alpha, Wolfram nhấn mạnh sự bổ sung lẫn nhau giữa hiểu ngôn ngữ và năng lực tính toán[^ch5-wolfram]. Agent có thể chuyển câu hỏi bằng ngôn ngữ tự nhiên thành biểu thức Wolfram Language hoặc Python trước, rồi gọi hệ thống tính toán, và dùng kết quả để tiếp tục suy luận.
 
 Mỗi nhiệm vụ cần một công cụ khác nhau. SymPy hợp với biểu thức ký hiệu, phương trình và giải tích; NumPy cung cấp phép toán mảng và ma trận; SciPy cung cấp các thuật toán như tối ưu số.
 
