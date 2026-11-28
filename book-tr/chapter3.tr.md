@@ -50,7 +50,7 @@ Açık kıyaslama **LoCoMo** (Long-term Conversational Memory, uzun süreli konu
 
 [^ch3-locomo]: Maharana ve arkadaşlarının LoCoMo makalesi (arXiv:2402.17753) Kısım 4.1'de beş soru-cevap türünün tanımlarını verir. Yazarların proje sayfası veriyi ve konuşma örneklerini sunar.
 
-Bu tür kıyaslamaları ve bellek ürünlerindeki pratiği birlikte değerlendirerek dikkat edilmesi gereken yetenekleri yazar sekiz maddede topluyor:
+Bu tür kıyaslamaları ve bellek ürünlerindeki pratiği birlikte değerlendirerek dikkat edilmesi gereken yetenekleri sekiz maddede topluyorum:
 
 - **Kişisel bilginin korunması**: Kullanıcının kimliği gibi uzun süreli bilgileri doğru saklamak ve geri getirmek.
 - **Tercih takibi**: Kullanıcı tercihlerini kaydetmek ve yeni açık ifadelerle güncellemek.
@@ -105,7 +105,7 @@ Yalnızca bir e-posta adresini değiştirmek gerekiyorsa en iyisi o maddeyi doğ
 
 **Advanced JSON Cards** olgulara ek olarak kaynak arka planını `backstory`, kişiyi `person`, kullanıcıyla ilişkiyi `relationship` ve zaman damgasını ekler. Bu alanlar sistemin bilginin kime ait olduğunu, ne zaman öğrenildiğini ve hangi senaryoda geçerli olduğunu tanımasına yardım eder. Örneğin "Dr. Zhang" kullanıcının diş hekimi de olabilir, kullanıcının babasının kardiyoloğu da; adı hastayla, akrabalık ilişkisiyle ve uzmanlık alanıyla birlikte saklamak karışıklığı azaltır.
 
-Kullanıcı "ailem için yıllık sağlık kontrolü ayarla" dediğinde sistem `person` ve `relationship` üzerinden aile üyelerini bulabilir, ardından ilgili deneyimleri `backstory` içinden okuyabilir. Alanlar zenginleştikçe çıkarma ve güncelleme sırasında ele alınması gereken ilişkiler de artar. Yazarın önerisi, bilginin önemine ve ilişkilendirme ihtiyacına göre karışık saklamaktır: kilit kişiler, sözleşmeler ve uzun süreli tercihler kaynağı ve ilişkileri koruyan Advanced JSON Cards ile; sayıca çok, ilişkisi az basit olgular ise çıkarma ve bakım maliyetini düşüren Simple Notes ile saklanır. İki tür kayıt tanımlayıcılarla ya da başvurularla birbirine bağlanır ve gerektiğinde birlikte getirilir.
+Kullanıcı "ailem için yıllık sağlık kontrolü ayarla" dediğinde sistem `person` ve `relationship` üzerinden aile üyelerini bulabilir, ardından ilgili deneyimleri `backstory` içinden okuyabilir. Alanlar zenginleştikçe çıkarma ve güncelleme sırasında ele alınması gereken ilişkiler de artar. Önerim, bilginin önemine ve ilişkilendirme ihtiyacına göre karışık saklamaktır: kilit kişiler, sözleşmeler ve uzun süreli tercihler kaynağı ve ilişkileri koruyan Advanced JSON Cards ile; sayıca çok, ilişkisi az basit olgular ise çıkarma ve bakım maliyetini düşüren Simple Notes ile saklanır. İki tür kayıt tanımlayıcılarla ya da başvurularla birbirine bağlanır ve gerektiğinde birlikte getirilir.
 
 > **Deney 3-2 ★★: Dört bellek biçiminin karşılaştırılması**
 >
@@ -119,9 +119,9 @@ Kullanıcı "ailem için yıllık sağlık kontrolü ayarla" dediğinde sistem `
 
 ### İleri bilgi temsili biçimi: yürütülebilir kod
 
-Olgular saklandıktan sonra istatistik toplamak, çelişkileri kontrol etmek ve iş kurallarına göre bir sonraki adıma karar vermek de gerekir. Yazar **User as Code** (UaC) çalışmasında kullanıcı bilgilerini türlendirilmiş Python nesneleri olarak düzenlemeyi ve bu işlemleri fonksiyon olarak yazmayı denedi[^uac]. Model olguları konuşmadan çıkarır, program ise iyi tanımlanmış hesaplamaları yürütür.
+Olgular saklandıktan sonra istatistik toplamak, çelişkileri kontrol etmek ve iş kurallarına göre bir sonraki adıma karar vermek de gerekir. **User as Code** (UaC) çalışmasında kullanıcı bilgilerini türlendirilmiş Python nesneleri olarak düzenlemeyi ve bu işlemleri fonksiyon olarak yazmayı denedim[^uac]. Model olguları konuşmadan çıkarır, program ise iyi tanımlanmış hesaplamaları yürütür.
 
-Tarih karşılaştırması, tutar toplama ve açık iş kısıtları için yazar hesaplamayı fonksiyon olarak yazmayı tercih ediyor; böylece aynı olgu kümesi yeniden üretilebilir ve test edilebilir sonuçlar verir. Model anlamsal anlamaya odaklanabilir; uzun konuşmalarda tekrar tekrar zihinden hesap yapma ve kuralları kontrol etme yükü azalır. Belleğin temsili ve kullanımı da aynı kod içinde denetlenebilir.
+Tarih karşılaştırması, tutar toplama ve açık iş kısıtları için hesaplamayı fonksiyon olarak yazmayı tercih ediyorum; böylece aynı olgu kümesi yeniden üretilebilir ve test edilebilir sonuçlar verir. Model anlamsal anlamaya odaklanabilir; uzun konuşmalarda tekrar tekrar zihinden hesap yapma ve kuralları kontrol etme yükü azalır. Belleğin temsili ve kullanımı da aynı kod içinde denetlenebilir.
 
 UaC iki aşamalı bir akış kullanır: önce çıkarılan olgular bir günlüğe eklenir, sonra düzenli aralıklarla kontrol noktası üretilip türlendirilmiş durum günlükten yeniden kurulur. Günlük olguların kaynağını ve değişim sürecini korur; durum nesnesi ise o an sorgulanabilecek alanları sağlar.
 
@@ -234,7 +234,7 @@ Erken akışta LLM önce konuşmadan aday olguları çıkarır, sonra benzer mev
 
 v3 otomatik çıkarmayı tek bir LLM çağrısına indiriyor ve yalnızca **ADD** kaydı ekliyor. Pekin ve Şanghay bilgileri zaman bağlamıyla birlikte korunabilir; geçerli ikametgâha sorgu sırasında context'e bakılarak karar verilir. Getirme anlamsal benzerliği, BM25 anahtar sözcükleri ve varlık eşleşmesini birlikte kullanır; tamamlandığı doğrulanmış eylemler de olgu olarak çıkarılabilir. Geçiş kılavuzu LoCoMo puanının 71,4'ten 91,6'ya, LongMemEval'in 67,8'den 93,4'e çıktığını bildiriyor. Açık kaynak sürüm varlık ilişkilendirmesini iç getirmede kullanıyor; harici grafik depolama arayüzünü ve `relations` dönüş değerini kaldırmış durumda, grafik belleği yönetilen platformda sunuluyor[^ch3-mem0-migration].
 
-Bu gelişim, bellek sistemlerinin çelişki yargısını yazma aşamasından okuma aşamasına taşıyabileceğini gösteriyor. Yazma sırasında iki kişinin deneyimi yanlışlıkla birleştirilir ya da tamamlayıcı bilgi düzeltme sanılırsa, sonraki yanıtlar hatalı bir "geçerli durum"u sürdürebilir. Ekleme yoluyla saklama hem yeni hem eski kanıtı yargıya katar, yazma sırasında madde madde karar vermek için gereken model çağrılarını da azaltır. Sık değişen ve çelişkisi o anda güç belirlenen kullanıcı belleğinde yazar önce olguları zamanları ve kaynaklarıyla saklamayı, somut soru yanıtlanırken geçerli durumu düzenlemeyi tercih ediyor.
+Bu gelişim, bellek sistemlerinin çelişki yargısını yazma aşamasından okuma aşamasına taşıyabileceğini gösteriyor. Yazma sırasında iki kişinin deneyimi yanlışlıkla birleştirilir ya da tamamlayıcı bilgi düzeltme sanılırsa, sonraki yanıtlar hatalı bir "geçerli durum"u sürdürebilir. Ekleme yoluyla saklama hem yeni hem eski kanıtı yargıya katar, yazma sırasında madde madde karar vermek için gereken model çağrılarını da azaltır. Sık değişen ve çelişkisi o anda güç belirlenen kullanıcı belleğinde önce olguları zamanları ve kaynaklarıyla saklamayı, somut soru yanıtlanırken geçerli durumu düzenlemeyi tercih ediyorum.
 
 [^ch3-mem0-paper]: Chhikara ve arkadaşları, Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, 2025.
 
@@ -256,7 +256,7 @@ Epizodik bellek olay dizisini ve zaman damgası, duygu etiketi, görev tanımlay
 
 RAG'ı kullanıcı belleğini okumak için kullanırken önce geçerli isteğe göre olası ilgili bir bellek kümesi bulunur, sonra hangilerinin çalışma belleğine gireceğine karar verilir. Diyelim asistan bugün kullanıcıya koltuk seçmesine yardım edecek ve arama iki cümleyi birlikte buluyor: "iş seyahatlerinde pencere kenarını severim" ve "geçen sefer dizim ağrıyordu, dönüşte koridorda ayarla". İkisi de koltuk seçimiyle çok ilgilidir, ama ikincisi yalnızca o zamanki dönüş uçuşu için bir talepti. İlgiye göre yeniden sıralandığında bile ilk sıraya konsa, "bugün geçerli mi" sorusunu yanıtlamaz.
 
-Bu durumda yazar aday bellekleri Jev gibi bir karar modeliyle süzmeyi daha umut verici buluyor. Bu seyahat, kullanıcının geçerli talebi ve her belleğin özgün ifadesi, tarihi ve geçerlilik koşulu birlikte verilir; her bir kayıt için "bu kez geçerli", "yalnızca fikir verir" ya da "dayanak yetersiz" diye karar verdirilir. Bugün de bir iş seyahatiyse ilk kayıt koltuk seçimine dayanak olabilir; kullanıcı diz ağrısının geçmediğini az önce söylediyse ikincisini geri getirip sormaya değer.
+Bu durumda aday bellekleri Jev gibi bir karar modeliyle süzmeyi daha umut verici buluyorum. Bu seyahat, kullanıcının geçerli talebi ve her belleğin özgün ifadesi, tarihi ve geçerlilik koşulu birlikte verilir; her bir kayıt için "bu kez geçerli", "yalnızca fikir verir" ya da "dayanak yetersiz" diye karar verdirilir. Bugün de bir iş seyahatiyse ilk kayıt koltuk seçimine dayanak olabilir; kullanıcı diz ağrısının geçmediğini az önce söylediyse ikincisini geri getirip sormaya değer.
 
 ### Bellek sıkıştırma ve düzenleme mekanizması
 
@@ -311,13 +311,13 @@ Yaygın üç yöntem var.
 
 **Sabit boyutlu bölme** token sayısına göre böler; örneğin her parça 512 token ve komşu parçalar 50–100 token örtüşür. Örtüşme, sınır yakınındaki içeriğin başka bir parçada eksiksiz görünme şansını yaratır. Bu yöntem parça uzunluğunu denetlemeyi kolaylaştırır; ama kesim noktası paragrafın, kodun ya da tablonun içine düşebilir.
 
-**Özyinelemeli ya da yapı farkındalıklı bölme** önce bölüm ve paragraf gibi doğal sınırlar boyunca böler; aşırı uzun kalan kısımları cümle gibi daha küçük birimlere ayırır. Markdown başlıkları ve HTML öğeleri yapı ipucu sağlar. Kod blokları, tablolar ve başlıkla ilişkili gövde metni için özel işleme kuralları da kullanılabilir. Yapısı net teknik belgelerde yazar bu yöntemle başlamayı öneriyor: önce mevcut bölümleri ve paragrafları kullanmak, sonra aşırı uzun kısımları alt bölümlere ayırmak, doğrudan kesmekten genellikle bütün anlamı korumayı kolaylaştırır.
+**Özyinelemeli ya da yapı farkındalıklı bölme** önce bölüm ve paragraf gibi doğal sınırlar boyunca böler; aşırı uzun kalan kısımları cümle gibi daha küçük birimlere ayırır. Markdown başlıkları ve HTML öğeleri yapı ipucu sağlar. Kod blokları, tablolar ve başlıkla ilişkili gövde metni için özel işleme kuralları da kullanılabilir. Yapısı net teknik belgelerde bu yöntemle başlamayı öneriyorum: önce mevcut bölümleri ve paragrafları kullanmak, sonra aşırı uzun kısımları alt bölümlere ayırmak, doğrudan kesmekten genellikle bütün anlamı korumayı kolaylaştırır.
 
 **Anlamsal bölme** komşu cümlelerin ya da cümle gruplarının gömme benzerliğini hesaplar ve konunun belirgin biçimde değiştiği yerde böler. Gömme hesaplaması ekler, ama aynı konuyu tek parçada tutma şansı verir.
 
 Getirici yalnızca tek bir cümle döndürsün: "Şirketin geliri %3 arttı." Hangi şirket? Hangi çeyrek? Sayı doğru, ama yanıtın dayanağı önceki paragrafta kaldı. Bütün finansal raporu tek parçaya koyarsanız çeyrek ve şirket adı korunur, ama geliri sorguladığınızda işe alım ve donanım alımı paragrafları da birlikte gelir. Bu içerikler aynı vektörü paylaşmak zorunda kalır; gelir teması vektörde o kadar belirgin olmayabilir. Gerçekte parça boyutu seçerken her parça 256–1024 token ve komşu parçalarda %10–20 örtüşme değerleriyle denemeye başlanabilir.
 
-Başlık, kaynak ve zaman gibi meta veriler parçayla birlikte saklanabilir. İlerideki context farkındalıklı getirme, her parçaya özgün metindeki arka planını daha ileri düzeyde ekleyerek bağımsız getirme sırasında gönderimlerin ve kapsamın çözümlenmesine yardım edecek.
+Başlık, kaynak ve zaman gibi meta veriler parçayla birlikte saklanabilir. İlerideki context'e duyarlı getirme, her parçaya özgün metindeki arka planını daha ileri düzeyde ekleyerek bağımsız getirme sırasında gönderimlerin ve kapsamın çözümlenmesine yardım edecek.
 
 ### Yoğun gömmeler: metni vektörle temsil etmek
 
@@ -380,7 +380,7 @@ Gerçek modeller genellikle yüzlerden binlerceye uzanan boyutlar kullanır.
 
 [^ch3-ann]: Spotify'ın Annoy proje açıklaması salt okunur indeksin nasıl kurulacağını, bellek eşlemeyle nasıl yükleneceğini ve sorguda incelenen düğüm sayısının `search_k` ile nasıl ayarlanacağını anlatır. hnswlib proje açıklamasının Python arayüzü bölümü vektör eklemek için `add_items` yöntemini ve sorgu kapsamını ayarlamak için `set_ef` yöntemini verir.
 
-**İndeks, bilginin güncellenme biçimine göre seçilmelidir.** Derlem düzenli aralıklarla toplu yayımlanıyor ve birden çok süreç aynı salt okunur indeksi paylaşıyorsa yazar önce ANNOY'u düşünür; sürekli yeni belge alınıyor ve çevrimiçi ekleme gerekiyorsa HNSW'yi tercih eder. Gömme modeli anlamsal temsili belirler; indeks ise bu temsillerin uygun gecikme ve güncelleme maliyetiyle kullanılıp kullanılamayacağını belirler. İkisi birlikte getirme hizmetinin etkisini belirler.
+**İndeks, bilginin güncellenme biçimine göre seçilmelidir.** Derlem düzenli aralıklarla toplu yayımlanıyor ve birden çok süreç aynı salt okunur indeksi paylaşıyorsa önce ANNOY'u düşünürüm; sürekli yeni belge alınıyor ve çevrimiçi ekleme gerekiyorsa HNSW'yi tercih ederim. Gömme modeli anlamsal temsili belirler; indeks ise bu temsillerin uygun gecikme ve güncelleme maliyetiyle kullanılıp kullanılamayacağını belirler. İkisi birlikte getirme hizmetinin etkisini belirler.
 
 ANNOY'un ağaç sayısını ve arama bütçesini ya da HNSW'nin komşuluk ölçeğini ve arama kapsamını ayarlayarak hatırlama ile gecikmedeki değişimi gözlemleyebilirsiniz[^ch3-ann]. İndeks hatırlaması hedef komşuların bulunup bulunmadığını ölçer; bu komşuların kullanıcının sorusunu yanıtlayıp yanıtlayamayacağı ise gömme temsiline ve malzemenin içeriğine bağlıdır.
 
@@ -438,7 +438,7 @@ Pay sözcüğü içermeyen belgelerin sayısını, payda ise içeren belgelerin 
 
 Bazı sorular için eşanlamlıları önceden eksiksiz listelemek zordur. Deney 3-6'daki bir soru "kullanılmayan yığın belleği otomatik olarak nasıl geri kazanılır" diye soruyor, hedef kısa metin ise "otomatik bellek yönetimi geliştiriciyi nesneleri elle serbest bırakma işinden kurtarır" diye yazılmış. İngilizce sorgu ile kısa metnin ortak terimi yok; anahtar sözcük araması hiçbir şey bulamadı, vektör araması ise hedefi birinci sıraya koydu. Model numarası XR-7003 sorgusunda ise anahtar sözcük araması ilgili modeli doğrudan buldu, vektör araması ise birkaç benzer modeli de listeledi.
 
-**Karma getirme** önce anahtar sözcüklerle ve vektörlerle ayrı ayrı ilgili paragrafları arar, sonra hangi paragrafların modele verilmeye değer olduğuna karar verir. Bilgi tabanı hem kesin tanımlayıcılar hem de doğal dil betimlemeleri içeriyorsa yazar buradan başlamayı öneriyor. Şekil 3-9 boyunca XR-7003'ü izleyin: iki yol da onu birinci sıraya koyuyor, birleştirmede iki sıralama katkısı alıyor. Yeniden sıralama ikinci sırayı değiştiriyor, ama kullanıcının ilk gördüğü model yine doğru.
+**Karma getirme** önce anahtar sözcüklerle ve vektörlerle ayrı ayrı ilgili paragrafları arar, sonra hangi paragrafların modele verilmeye değer olduğuna karar verir. Bilgi tabanı hem kesin tanımlayıcılar hem de doğal dil betimlemeleri içeriyorsa buradan başlamayı öneriyorum. Şekil 3-9 boyunca XR-7003'ü izleyin: iki yol da onu birinci sıraya koyuyor, birleştirmede iki sıralama katkısı alıyor. Yeniden sıralama ikinci sırayı değiştiriyor, ama kullanıcının ilk gördüğü model yine doğru.
 
 ![Şekil 3-9 Karma getirme ve yeniden sıralama hattı](images/revised/fig3-9.svg)
 
@@ -458,7 +458,7 @@ Burada sık kullanılan model **çapraz kodlayıcıdır (cross-encoder)**: sorgu
 
 [^ch3-reranker]: BAAI, BGE Reranker v2 M3 model açıklaması; sorgu–belge girdisini ve ilgililik puanlamasını tanıtır.
 
-İlgili malzeme aday havuzuna zaten girdiği hâlde sık sık ilgisiz malzemenin arkasında kalıyorsa yazar önce çapraz kodlayıcıyla yeniden sıralamayı değerlendirir. Soru ile belgeyi birlikte okuduğu için belgedeki koşulların, sınırlayıcı ifadelerin ve ayrıntıların sorunun gereksinimlerine uyup uymadığını doğrudan karşılaştırabilir. Tablo 3-3 sık kullanılan üç ölçütü listeliyor.
+İlgili malzeme aday havuzuna zaten girdiği hâlde sık sık ilgisiz malzemenin arkasında kalıyorsa önce çapraz kodlayıcıyla yeniden sıralamayı değerlendiririm. Soru ile belgeyi birlikte okuduğu için belgedeki koşulların, sınırlayıcı ifadelerin ve ayrıntıların sorunun gereksinimlerine uyup uymadığını doğrudan karşılaştırabilir. Tablo 3-3 sık kullanılan üç ölçütü listeliyor.
 
 Tablo 3-3 Getirme kalitesinin üç ölçütü
 
@@ -484,7 +484,7 @@ Ayrıca **isabet oranı** da kaydedilebilir: kaç sorgu ilk k sonuçta en az bir
 
 Bilginin düzenlenme biçimi her kaydın ne içerdiğini, getirici ise bu kayıtlardan neyin geri getirileceğini belirler. Teknik el kitapları, hukuki belgeler ve makalelerdeki paragraflar bölüm hiyerarşisi, kavram bağımlılıkları ve belgeler arası atıflarla birbirine bağlıdır. Bu yapıları korumak sorgunun hem somut kanıtlara hem de üst düzey özetlere erişmesini sağlar.
 
-Bu kısımda sırasıyla birkaç düzenleme biçimini tartışıyoruz: RAPTOR ve GraphRAG hiyerarşik ya da ilişkisel indeksler kurar; OpenViking context kaynaklarını dizinlerle düzenler; artımlı güncelleme ve düzenli derleme bilginin güncelliğini korur; Agent'a dayalı RAG, Agent'ın mevcut sonuçlara göre getirmeyi sürdürmesini sağlar; context farkındalıklı getirme parçaların arka planını tamamlar; en sonunda veri kümelerinden yeniden kullanılabilir bilgi çıkarılır. Bunlar sırasıyla temsil, indeks, güncelleme ve sorgu süreçlerine etki eder ve kullanıcı belleği için birlikte de kullanılabilir.
+Bu kısımda sırasıyla birkaç düzenleme biçimini tartışıyoruz: RAPTOR ve GraphRAG hiyerarşik ya da ilişkisel indeksler kurar; OpenViking context kaynaklarını dizinlerle düzenler; artımlı güncelleme ve düzenli derleme bilginin güncelliğini korur; Agent'a dayalı RAG, Agent'ın mevcut sonuçlara göre getirmeyi sürdürmesini sağlar; context'e duyarlı getirme parçaların arka planını tamamlar; en sonunda veri kümelerinden yeniden kullanılabilir bilgi çıkarılır. Bunlar sırasıyla temsil, indeks, güncelleme ve sorgu süreçlerine etki eder ve kullanıcı belleği için birlikte de kullanılabilir.
 
 Önce sorgunun ihtiyaç duyduğu bilgi ile ham kayıtlar arasındaki açığı anlamak için iki örneğe bakalım.
 
@@ -500,7 +500,7 @@ Dükkânın genel oranı sık soruluyorsa bütün kafesler önceden sayılabilir
 
 İndeksleme sırasında aynı kampanyanın iş kayıtları birbirine bağlanabilir, ardından ilgili resmî koşullara bakılıp geçerli kişiler, istisnalar, yürürlük tarihi ve madde kaynağı bir kural kartı olarak derlenebilir. Örneğin bu öğretim senaryosundaki koşullar muvazzaf ve emekli askerleri ile lisanslı sağlık personelini açıkça kapsıyor, öğretmen kategorisini dışlıyorsa bu koşullar madde madde saklanır; hemşirenin sağlık personeli kapsamına girip girmediği de koşullarla teyit edilir. İş kayıtları gerçek işlem sürecini açıklamak ve uygulama farklarını bulmak için saklanmaya devam eder.
 
-Bu iki örnek farklı bilgi ihtiyaçlarını gösteriyor: kedi saymak dükkânın tüm kafeslerini toplamayı, kimin indirimden yararlanabileceğine karar vermek ise eksiksiz koşulları ve istisnaları bulmayı gerektirir. Bu tür sorgularda yazar istatistiklerin ve kuralların bilgi tabanını kurma aşamasına öne alınmasını savunuyor. Yalnızca dönen parçaları çoğaltmakla model eksiksiz istatistik kapsamını ya da bu başvurunun kabul edilmesini belirleyen koşulları göremeyebilir. Görev etrafında istatistik özetleri, kural kartları ve kaynak ilişkileri kurulduğunda getirme, kararı desteklemeye yetecek bilgiyi tek seferde getirebilir ve özgün malzemeye geri bakmayı sürdürebilir.
+Bu iki örnek farklı bilgi ihtiyaçlarını gösteriyor: kedi saymak dükkânın tüm kafeslerini toplamayı, kimin indirimden yararlanabileceğine karar vermek ise eksiksiz koşulları ve istisnaları bulmayı gerektirir. Bu tür sorgularda istatistiklerin ve kuralların bilgi tabanını kurma aşamasına öne alınmasını savunuyorum. Yalnızca dönen parçaları çoğaltmakla model eksiksiz istatistik kapsamını ya da bu başvurunun kabul edilmesini belirleyen koşulları göremeyebilir. Görev etrafında istatistik özetleri, kural kartları ve kaynak ilişkileri kurulduğunda getirme, kararı desteklemeye yetecek bilgiyi tek seferde getirebilir ve özgün malzemeye geri bakmayı sürdürebilir.
 
 ### Yapılandırılmış indeks: hiyerarşi ve ilişki kurmak
 
@@ -527,7 +527,7 @@ Microsoft GraphRAG'in indeksleme akışı önce metin birimlerinden varlıkları
 
 İlişki temsili koşulları ve zamanı da taşımalıdır. Örneğin "gelecek hafta hâlâ yağmur yağarsa deniz kenarı planını iptal edip müzeye giderim" cümlesi bir koşul, geçerlilik zamanı ve yedek eylem içerir. Yalnızca (kullanıcı, planı var, sahil gezisi) ve (kullanıcı, yedek planı var, müze gezisi) çıkarılırsa geçiş koşulu kaybolur. Özgün cümle korunabilir ve "gelecek hafta yağmur yağdığında" kısıtı koşul düğümü, olay düğümü ya da yapılandırılmış alanla ifade edilip ilişki özgün metne geri bağlanabilir.
 
-Kullanıcı belleği için yazar **doğal dil ile yapılandırılmış indeksin katmanlı birlikteliğini** daha çok öneriyor: eksiksiz ifadeler doğal dille saklanır, meta verilerle nesne, zaman ve kaynak kaydedilir, sık ilişkilendirilmesi gereken içerik için ayrıca grafik indeks kurulur.
+Kullanıcı belleği için **doğal dil ile yapılandırılmış indeksin katmanlı birlikteliğini** daha çok öneriyorum: eksiksiz ifadeler doğal dille saklanır, meta verilerle nesne, zaman ve kaynak kaydedilir, sık ilişkilendirilmesi gereken içerik için ayrıca grafik indeks kurulur.
 
 > **Deney 3-7 ★★★: Hiyerarşik özet ile ilişki indeksinin karşılaştırılması**
 >
@@ -539,7 +539,7 @@ Kullanıcı belleği için yazar **doğal dil ile yapılandırılmış indeksin 
 >
 > İki grup sekiz soruda ortalama kaynak sayfa kapsama oranı olarak yaklaşık %95,8 elde etti.
 
-Yazar önce parçalama ve karma getirmenin iyi kurulmasını, yapılandırılmış indeksin ancak tekrar tekrar ortaya çıkan belgeler arası sentez ve ilişki sorguları gerektiğinde kurulmasını öneriyor. Belirli bir iade politikası paragrafını bulmak genellikle parçalama ve karma getirmeyle çözülür; SSE ile AVX'i karşılaştırmak ya da genel mimariden somut komuta inmek ise parçalar arası özetlere ve ilişki indeksine daha çok ihtiyaç duyar.
+Önce parçalama ve karma getirmenin iyi kurulmasını, yapılandırılmış indeksin ancak tekrar tekrar ortaya çıkan belgeler arası sentez ve ilişki sorguları gerektiğinde kurulmasını öneriyorum. Belirli bir iade politikası paragrafını bulmak genellikle parçalama ve karma getirmeyle çözülür; SSE ile AVX'i karşılaştırmak ya da genel mimariden somut komuta inmek ise parçalar arası özetlere ve ilişki indeksine daha çok ihtiyaç duyar.
 
 ### Dosya sistemi yaklaşımı: bilgiyi dizin yapısıyla düzenlemek
 
@@ -561,7 +561,7 @@ Sorgu önce özeti okuyup konumu belirleyebilir, sonra genel bakışı okuyup do
 
 [^ch3-openviking-layers]: OpenViking, Context Layers (L0/L1/L2). L0 ve L1 dizin düzeyinde üretilmiş temsillerdir; L2 özgün dosya ya da ayrıştırılmış gövde olabilir.
 
-İnsanların ve Agent'ların birlikte bakımını yaptığı bilgi için yazar **Markdown düz metin ve sürüm denetimi** yönetimini tercih ediyor. İnsan bilgiyi doğrudan okuyabilir, düzenleyebilir ve düzeltebilir; Agent da aynı dosya arayüzünü kullanabilir, çalışma dalında güncelleme önerebilir ve incelemeden sonra yayımlayabilir. Sürüm denetimi her değişikliğin farkını saklar ve hatalı güncellemelerin geri alınmasını sağlar. Oturum sonunda kullanıcı tercihleri ilgili kullanıcının belleğine, işlem deneyimi ise görev kaydına girer. Görev kaydı, sonuç değerlendirmesi, izler arası genelleme ve sonraki doğrulamadan geçtikten sonra Bölüm 9'da tartışılan deneyime dönüşebilir.
+İnsanların ve Agent'ların birlikte bakımını yaptığı bilgi için **Markdown düz metin ve sürüm denetimi** yönetimini tercih ediyorum. İnsan bilgiyi doğrudan okuyabilir, düzenleyebilir ve düzeltebilir; Agent da aynı dosya arayüzünü kullanabilir, çalışma dalında güncelleme önerebilir ve incelemeden sonra yayımlayabilir. Sürüm denetimi her değişikliğin farkını saklar ve hatalı güncellemelerin geri alınmasını sağlar. Oturum sonunda kullanıcı tercihleri ilgili kullanıcının belleğine, işlem deneyimi ise görev kaydına girer. Görev kaydı, sonuç değerlendirmesi, izler arası genelleme ve sonraki doğrulamadan geçtikten sonra Bölüm 9'da tartışılan deneyime dönüşebilir.
 
 Bilgiyi dosya sistemiyle düzenlemek, **ilgili kayıtlar için bağlantı ve indeks kurmayı** da zorunlu kılar. Birbirine atıf yapmayan bir dosya yığınında ilişkiler yalnızca tam metin taramasıyla ya da anlamsal aramayla yeniden bulunabilir; dosya sayısı arttıkça Agent'ın bulduğu içerikten devam ederek izlemesi de zorlaşır. Bağlantılar net arama yolları sağlar; örneğin iade politikası istisna maddelerine, sözleşme özeti imza kaydına, kişi kaydı ilgili olaylara işaret edebilir. Giriş sayfası ana konuları açıklar, dizin sayfası gezinmeyi sağlar, kayıtlar arası çapraz atıflar yatay aramayı destekler. Bu, ansiklopedi maddelerinin düzenlenmesine benzer ve ilişkilerin bir kısmını daha hafif bir yolla saklar.
 
@@ -575,7 +575,7 @@ Bir politika bugün değişirse kullanıcı yarın "şimdi ne yapmalıyım" diye
 
 #### Kullanıcı belleği ve bilgi tabanında artımlı güncelleme
 
-Yazarın önerisi şudur: **bilgi tabanını bir kod deposu gibi, her bilgi değişikliğini de bir Pull Request (PR) gibi ele alın.** Bir güncellemenin net bir değişiklik kapsamı olmalı ve değişikliği destekleyen kanıtlar inceleyicinin denetimine sunulmalıdır. Markdown belgeleri, kural dosyaları ve User as Code'un yürütülebilir durumu bu akışa dahil edilebilir. Sürüm geçmişi bakımcının değişiklikleri görmesine, nedenini izlemesine ve hatalı yayımdan sonra geri dönmesine yardım eder.
+Önerim şudur: **bilgi tabanını bir kod deposu gibi, her bilgi değişikliğini de bir Pull Request (PR) gibi ele alın.** Bir güncellemenin net bir değişiklik kapsamı olmalı ve değişikliği destekleyen kanıtlar inceleyicinin denetimine sunulmalıdır. Markdown belgeleri, kural dosyaları ve User as Code'un yürütülebilir durumu bu akışa dahil edilebilir. Sürüm geçmişi bakımcının değişiklikleri görmesine, nedenini izlemesine ve hatalı yayımdan sonra geri dönmesine yardım eder.
 
 Bölüm 1'deki **öneren–denetleyen** kalıbını izleyerek bir güncelleme şöyle yürütülebilir:
 
@@ -590,7 +590,7 @@ Bu tasarımda **öneren de denetleyici de araç çağırabilen, sürekli sorgula
 
 İkisinin arama kapsamı geçerli değişikliğin ilgilendirdiği bilgiyi ve özgün kanıtları kapsamalı, kullanıcı, kiracı ve görev yetkileriyle sınırlanmalıdır. Denetim izi, başvurulan araç sonuçları ve geri bildirim birlikte arşivlenir; sonradan denetleyicinin gerçekte neyi doğruladığı kontrol edilebilir.
 
-Model seçiminde yazar yakın yetenekte, farklı ailelerden gelen bir bileşimi tercih ediyor; örneğin Claude ile GPT, DeepSeek ile Kimi. Farklı eğitim verileri ve akıl yürütme alışkanlıkları farklı yargılar getirebilir. Denetleyici kanıtları bağımsız olarak getirmeli, değişiklikteki iddiaları ve koşulları kontrol etmelidir. Yetkiler çalışma sistemi tarafından uygulanmalıdır: öneren çalışma dalına yazar, denetleyici kanıtları okur ve sonucu bildirir, birleştirme ve yayım hizmeti ise ana bilgi tabanını ve çevrimiçi indeksi güncelleme yetkisini elinde tutar.
+Model seçiminde yakın yetenekte, farklı ailelerden gelen bir bileşimi tercih ediyorum; örneğin Claude ile GPT, DeepSeek ile Kimi. Farklı eğitim verileri ve akıl yürütme alışkanlıkları farklı yargılar getirebilir. Denetleyici kanıtları bağımsız olarak getirmeli, değişiklikteki iddiaları ve koşulları kontrol etmelidir. Yetkiler çalışma sistemi tarafından uygulanmalıdır: öneren çalışma dalına yazar, denetleyici kanıtları okur ve sonucu bildirir, birleştirme ve yayım hizmeti ise ana bilgi tabanını ve çevrimiçi indeksi güncelleme yetkisini elinde tutar.
 
 #### Kullanıcı belleği ve bilgi tabanında düzenli derleme
 
@@ -610,7 +610,7 @@ Derleme sonucu da değişiklik olarak incelemeye gönderilir. Büyük yeniden d�
 
 ### Agent'a dayalı RAG: getirme sürecini Agent'ın yönetmesi
 
-Önce tek bir getirmenin yeterli olup olmadığını soralım. Örneğin "satış sonrası telefon numarası nedir" sorusunun yanıtı genellikle yürürlükteki bir hizmet el kitabından çıkar; yazar tek getirme ve ardından üretim yolunu sürdürmeyi öneriyor. Kullanıcı "aldığım bu modeli geçen ayın garanti koşullarına göre değiştirebilir miyim" diye sorarsa ilk aramada yalnızca ürün ailesi bulunur ve geçen ayın değişim koşullarına henüz karar verilemez. Getirmeyi bir araca dönüştürmek, Agent'ın bir önceki dönüşün ipuçlarıyla sonraki sorguyu kurmasını sağlar. Agent'ın ek arama gerekip gerekmediğine ve sırada neyi arayacağına karar verdiği bu yaklaşıma **Agent'a dayalı RAG (Agentic RAG)** denir. Şekil 3-12'de ilk dönüşte verilen ürün bilgisi iki tarafta da aynıdır. Sağdaki yol hangi ek ipuçlarını kullanarak o dönemde geçerli koşulları buluyor?
+Önce tek bir getirmenin yeterli olup olmadığını soralım. Örneğin "satış sonrası telefon numarası nedir" sorusunun yanıtı genellikle yürürlükteki bir hizmet el kitabından çıkar; bu durumda tek getirme ve ardından üretim yolunu sürdürmeyi öneriyorum. Kullanıcı "aldığım bu modeli geçen ayın garanti koşullarına göre değiştirebilir miyim" diye sorarsa ilk aramada yalnızca ürün ailesi bulunur ve geçen ayın değişim koşullarına henüz karar verilemez. Getirmeyi bir araca dönüştürmek, Agent'ın bir önceki dönüşün ipuçlarıyla sonraki sorguyu kurmasını sağlar. Agent'ın ek arama gerekip gerekmediğine ve sırada neyi arayacağına karar verdiği bu yaklaşıma **Agent'a dayalı RAG (Agentic RAG)** denir. Şekil 3-12'de ilk dönüşte verilen ürün bilgisi iki tarafta da aynıdır. Sağdaki yol hangi ek ipuçlarını kullanarak o dönemde geçerli koşulları buluyor?
 
 ![Şekil 3-12 Agent'a dayalı RAG ile geleneksel RAG'nin karşılaştırması](images/revised/fig3-12.svg)
 
@@ -646,15 +646,15 @@ Aynı getirme döngüsü kullanıcı geçmişi için de kullanılabilir. Aşağ�
 >
 > Bu 60 örneğin 18'inde yalnızca bir kez, 6'sında iki kez arama yapıldı, 36'sında üç hakkın tamamı kullanıldı. Sıradan parça getirme grubu 47'sini geçti: temel hatırlamada 19, çok oturumlu getirmede 15, proaktif hizmette 13. Sonraki kısım aynı örneklerde context önekini ve yapılandırılmış belleği karşılaştırarak bunların sırasıyla hangi bilgileri tamamladığını çözümlüyor.
 
-### Context farkındalıklı getirme: parçalara arka plan eklemek
+### Context'e duyarlı getirme: parçalara arka plan eklemek
 
-Finansal rapora dönelim. ACME şirketinin 2025 ikinci çeyrek performansını aramak istiyorsunuz; sorguda şirket adı ve yıl var, ama "şirketin geliri %3 arttı" yazan parçada tam da bu iki sözcük yok. Parçayı büyütmenin yanı sıra bu kısa metin korunabilir ve eksik arka plan önüne eklenebilir. **Context farkındalıklı getirme (Contextual Retrieval)** indeks kurulurken parçalar için kısa bir arka plan öneki üretir, sonra önek ile özgün metni birlikte getirmede kullanır[^ch3-1]. Şekil 3-14 bu işlemi gösteriyor.
+Finansal rapora dönelim. ACME şirketinin 2025 ikinci çeyrek performansını aramak istiyorsunuz; sorguda şirket adı ve yıl var, ama "şirketin geliri %3 arttı" yazan parçada tam da bu iki sözcük yok. Parçayı büyütmenin yanı sıra bu kısa metin korunabilir ve eksik arka plan önüne eklenebilir. **Context'e duyarlı getirme (Contextual Retrieval)** indeks kurulurken parçalar için kısa bir arka plan öneki üretir, sonra önek ile özgün metni birlikte getirmede kullanır[^ch3-1]. Şekil 3-14 bu işlemi gösteriyor.
 
-![Şekil 3-14 Context farkındalıklı getirme](images/revised/fig3-14.svg)
+![Şekil 3-14 Context'e duyarlı getirme](images/revised/fig3-14.svg)
 
 Örneğin önek "Bu paragraf ACME şirketinin 2025 ikinci çeyrek raporunun kilit performans göstergeleri bölümünden alınmıştır" diyebilir. Üretim sırasında hem özgün metin hem hedef parça verilir; model gerçekten dayanağı olan gönderim, zaman ve bölüm bilgilerini tamamlar. BM25 böylece şirket adı, çeyrek gibi eşleştirilebilir terimler kazanır; yoğun gömmeler de parçayı bu arka planla birlikte temsil edebilir.
 
-Bu yöntem Bölüm 2'deki context farkındalıklı sıkıştırmayla birlikte kullanılabilir: indeksleme sırasında bilgi parçalarına arka plan eklenerek ilgili bilgiyi bulma şansı artar; çalışma sırasında ise geçerli göreve göre getirilmiş geçmiş düzenlenerek girdi uzunluğu denetlenir. Birincisi parçanın bulunabilirliğine, ikincisi geçerli kararın gerektirdiği bilgiye ve bütçeye odaklanır.
+Bu yöntem Bölüm 2'deki context'e duyarlı sıkıştırmayla birlikte kullanılabilir: indeksleme sırasında bilgi parçalarına arka plan eklenerek ilgili bilgiyi bulma şansı artar; çalışma sırasında ise geçerli göreve göre getirilmiş geçmiş düzenlenerek girdi uzunluğu denetlenir. Birincisi parçanın bulunabilirliğine, ikincisi geçerli kararın gerektirdiği bilgiye ve bütçeye odaklanır.
 
 [^ch3-1]: Anthropic, Introducing Contextual Retrieval, Eylül 2024.
 
@@ -670,7 +670,7 @@ Bu yöntem Bölüm 2'deki context farkındalıklı sıkıştırmayla birlikte ku
 >
 > Aynı raporda context'li gömmeler BM25 ile birleştirildiğinde top-20 getirme başarısızlık oranı %5,7'den %2,9'a, yani göreli olarak yaklaşık %49 düştü; yeniden sıralama eklendiğinde %1,9'a, yani göreli olarak yaklaşık %67 düştü. Raporun kullandığı başarısızlık oranı $1-\mathrm{recall@20}$'dir.
 
-Tekrar tekrar sorgulanan ve içeriği görece kararlı bilgi tabanlarında yazar parça arka planını indeks kurulurken tamamlamayı öneriyor; tek seferlik işlem sonraki pek çok sorguya hizmet eder. Şirket adı, olayın öznesi ve zaman bölme sırasında kaybolduysa yalnızca getirme sayısını artırmak yine gönderimi belirsiz bir parça yığını getirebilir. Önek üretilirken bu ipuçlarının tamamlanması, sonraki getirmenin malzemeyi bunlarla bulmasını sağlar.
+Tekrar tekrar sorgulanan ve içeriği görece kararlı bilgi tabanlarında parça arka planını indeks kurulurken tamamlamayı öneriyorum; tek seferlik işlem sonraki pek çok sorguya hizmet eder. Şirket adı, olayın öznesi ve zaman bölme sırasında kaybolduysa yalnızca getirme sayısını artırmak yine gönderimi belirsiz bir parça yığını getirebilir. Önek üretilirken bu ipuçlarının tamamlanması, sonraki getirmenin malzemeyi bunlarla bulmasını sağlar.
 
 > **Deney 3-11 ★★★: Belleği context önekleri ve yapılandırılmış kartlarla güçlendirmek**
 >
@@ -684,11 +684,11 @@ Tekrar tekrar sorgulanan ve içeriği görece kararlı bilgi tabanlarında yazar
 >
 > 60 örneğin tamamında sıradan getirme, context öneki ve çift katmanlı bellek sırasıyla 47, 52 ve 57 örneği geçti. Önek grubunda proaktif hizmet örnekleri 13'ten 18'e çıktı; çift katmanlı grup çok oturumlu getirme düzeyindeki 20 örneğin hepsini geçti, proaktif hizmet düzeyinde de 18 örneği geçti. Araç örneğinde kartlar ikinci aracın bilgisini tamamlayarak yanıtın daha önce atlanan nesneyi de kapsamasına yardım etti. Bir gerilemeye de bakalım: kullanıcı konuttaki su hasarının teminat kapsamını soruyor; sıradan grup oturulan evden de kiraya verilen evden de söz etti, önek grubu ise kiralık evi atladı. Soru soru karşılaştırıldığında önek grubu sıradan gruptan 8 soruyu fazladan doğru yanıtladı, ama daha önce doğru yanıtlanan 3 soruyu da kaybetti.
 
-**Proaktif hizmet gerektiğinde yazar kilit olguların sürekli context'te tutulduğu, ayrıntılı kayıtların ise ihtiyaç anında getirildiği çift katmanlı mimariyi tercih ediyor.** Yalnızca getirmeye dayanıldığında model ilgili kayıtları bulabilmek için çoğu zaman önce neyi soracağını bilmek zorundadır; henüz görüş alanına girmemiş pasaport, araç ya da aile ilişkileri bu yüzden kolayca atlanır. Az sayıda kilit olguyu önceden context'e koymak, modelin ilişkileri fark etmesine, sorgu önermesine ve sonra özgün ayrıntıları getirmesine yardım eder. Sürekli tutulacak bilgi seçilirken kişi ilişkileri, geçerli kısıtlar ve tamamlanmamış işler göz önünde tutulmalıdır; getirme sonuçları ise kaynağı, zamanı ve değişiklik dayanağını korur.
+**Proaktif hizmet gerektiğinde kilit olguların sürekli context'te tutulduğu, ayrıntılı kayıtların ise ihtiyaç anında getirildiği çift katmanlı mimariyi tercih ediyorum.** Yalnızca getirmeye dayanıldığında model ilgili kayıtları bulabilmek için çoğu zaman önce neyi soracağını bilmek zorundadır; henüz görüş alanına girmemiş pasaport, araç ya da aile ilişkileri bu yüzden kolayca atlanır. Az sayıda kilit olguyu önceden context'e koymak, modelin ilişkileri fark etmesine, sorgu önermesine ve sonra özgün ayrıntıları getirmesine yardım eder. Sürekli tutulacak bilgi seçilirken kişi ilişkileri, geçerli kısıtlar ve tamamlanmamış işler göz önünde tutulmalıdır; getirme sonuçları ise kaynağı, zamanı ve değişiklik dayanağını korur.
 
 ### Veri kümelerinden bilgi çıkarmak: örneklerden yapılandırılmış temsile
 
-Bilgi çok sayıda örneğin derlenmesinden de gelebilir. Mahkeme kararlarında, müşteri hizmetleri iş kayıtlarında ve onarım kayıtlarında işe yarar bilgilerin çoğu somut anlatımlara dağılmıştır. Görev çok sayıda örnekten örüntü çıkarmayı, sonuçları karşılaştırmayı ya da neyin sorulacağına karar vermeyi gerektirdiğinde yazar önce birleşik alanların çıkarılmasını, sonra istatistik ve prototip derlemesi yapılmasını öneriyor. Yalnızca birkaç benzer örnek getirmek, veri kümesinin tamamındaki dağılımı görmeyi zorlaştırır; alanlar birleştirildikten sonra tüm kayıt kümesi üzerinde istatistik yapılabilir ve sonraki tekil sorgular için bir genel bakış sağlanabilir.
+Bilgi çok sayıda örneğin derlenmesinden de gelebilir. Mahkeme kararlarında, müşteri hizmetleri iş kayıtlarında ve onarım kayıtlarında işe yarar bilgilerin çoğu somut anlatımlara dağılmıştır. Görev çok sayıda örnekten örüntü çıkarmayı, sonuçları karşılaştırmayı ya da neyin sorulacağına karar vermeyi gerektirdiğinde önce birleşik alanların çıkarılmasını, sonra istatistik ve prototip derlemesi yapılmasını öneriyorum. Yalnızca birkaç benzer örnek getirmek, veri kümesinin tamamındaki dağılımı görmeyi zorlaştırır; alanlar birleştirildikten sonra tüm kayıt kümesi üzerinde istatistik yapılabilir ve sonraki tekil sorgular için bir genel bakış sağlanabilir.
 
 Bu süreç iki adıma ayrılabilir. **Bilgi çıkarma** ham betimlemeleri yapılandırılmış kayıtlara dönüştürür; alanların anlamını, değerlerini ve kaynağını netleştirir. **Örüntü analizi** ise istatistik ve kümeleme kullanarak benzer örnekleri ve ortak özelliklerini arar. Şekil 3-15 örnek çıkarmadan özellik kodlamaya ve prototip getirmeye uzanan akışı gösteriyor.
 
@@ -724,13 +724,13 @@ Kullanıcının daha önce yüklediği bir fotoğrafı göstererek "işte bu ren
 
 **İkinci yol: gömmeleri saklayıp ihtiyaç anında yüklemek.** Görsel ya da ses kodlayıcıları malzemeyi vektörlere çevirip benzerlik araması için indekse yazabilir. Örneğin görüntünün yerel bölgeleri ya da ses parçaları kodlandıktan sonra ilgili bellek kayıtlarına bağlanır. Model eğitilmiş bir izdüşüm katmanını ve bellek arayüzünü destekliyorsa context'te bir grup yuva ayrılıp bu sürekli vektörler yüklenebilir ve model onlara dikkat mekanizmasıyla erişebilir. Burada kodlayıcı temsili ile dil modelinin iç temsilinin hizalanması sorununun çözülmesi gerekir.
 
-Yazarın Noah Shi ile yaptığı bir ön çalışma bu sorunu iki adıma ayırıyor. Grup fotoğrafında iki kişi var; kullanıcı "pencerenin yanında duran, geçen sefer gördüğümüz kişi mi?" diye soruyor. Önce "pencerenin yanı" ifadesine göre kullanıcının kastettiği kişiyi bulmak, sonra bu kişinin görüntüsünü daha önce saklanmış örnekle karşılaştırmak gerekir. İlk adımda yanlış kişi seçilirse ikinci adım ne kadar iyi tanırsa tanısın başka bir soruyu yanıtlamış olur. Makale ayrıca ad gibi doğru kopyalanabilen olguları metin belleğinde tutarak iki tür bilginin her birine uygun bir kullanım yolu ayırıyor.[^ch3-perceptmem]
+Noah Shi ile yaptığım bir ön çalışma bu sorunu iki adıma ayırıyor. Grup fotoğrafında iki kişi var; kullanıcı "pencerenin yanında duran, geçen sefer gördüğümüz kişi mi?" diye soruyor. Önce "pencerenin yanı" ifadesine göre kullanıcının kastettiği kişiyi bulmak, sonra bu kişinin görüntüsünü daha önce saklanmış örnekle karşılaştırmak gerekir. İlk adımda yanlış kişi seçilirse ikinci adım ne kadar iyi tanırsa tanısın başka bir soruyu yanıtlamış olur. Makale ayrıca ad gibi doğru kopyalanabilen olguları metin belleğinde tutarak iki tür bilginin her birine uygun bir kullanım yolu ayırıyor.[^ch3-perceptmem]
 
 [^ch3-perceptmem]: Li Bojie ve Noah Shi, Parametric Multimodal User Memory; eşlik eden proje `19PINE-AI/multimodal-user-memory` uygulamayı ve PerceptMem deneyini içerir. Grup fotoğrafı sorusu öğretim amaçlı bir örnektir.
 
 **Üçüncü yol: modelin içindeki kalıcı bellek.** Her kullanıcı için bir LoRA eğitmek, kişiye özgü olguları modele yazmanın bir yoludur. "Kullanıcı nerede yaşıyor" diye doğrudan sormak ile adrese göre seyahat planlamak, belleğin kullanımından farklı şeyler bekler: birincisi olguyu okur, ikincisi olguyu sonraki akıl yürütmede de kullanmalıdır. Yalnızca olguların tekrarlanması etrafında eğitim yapılırsa model yanıtı hatırlayabilir ama karmaşık görevlerde onu kendiliğinden kullanmayabilir. Bu yüzden eğitim örnekleri hem doğrudan soruları hem de bu olgulara dayanan görevleri içermelidir.
 
-Yazarın **User as Engram** çalışması metin olgularını Engram modelinin yerel bellek tablosuna yazıyor; paylaşılan bir adaptör bu olgulardan akıl yürütmede nasıl yararlanılacağını öğreniyor[^engram]. Hash anahtarlı N-gram araması tablo kayıtlarını buluyor, kapı mekanizması getirilen içeriği modele veriyor; her kullanıcı kendi yerel tablo kayıtlarını saklıyor, akıl yürütme kısmı paylaşılabiliyor. Makale metin olgusu deneylerinde doğrudan hatırlama ile dolaylı akıl yürütmeyi karşılaştırarak her kullanıcının bellek içeriğinin ve paylaşılan akıl yürütme yeteneğinin ayrı ayrı nasıl yönetilebileceğini gösteriyor.
+**User as Engram** çalışmam metin olgularını Engram modelinin yerel bellek tablosuna yazıyor; paylaşılan bir adaptör bu olgulardan akıl yürütmede nasıl yararlanılacağını öğreniyor[^engram]. Hash anahtarlı N-gram araması tablo kayıtlarını buluyor, kapı mekanizması getirilen içeriği modele veriyor; her kullanıcı kendi yerel tablo kayıtlarını saklıyor, akıl yürütme kısmı paylaşılabiliyor. Makale metin olgusu deneylerinde doğrudan hatırlama ile dolaylı akıl yürütmeyi karşılaştırarak her kullanıcının bellek içeriğinin ve paylaşılan akıl yürütme yeteneğinin ayrı ayrı nasıl yönetilebileceğini gösteriyor.
 
 [^engram]: Li, Bojie, User as Engram: Internalizing Per-User Memory as Local Parametric Edits, 2026.
 

@@ -48,8 +48,8 @@ Pekiştirmeli öğrenmeye (Reinforcement Learning, RL) aşina okurlar bu iş bö
 
 ![Şekil 0-2 Kitabın yapısı: Agent inşa etmek ve Agent yeteneklerini geliştirmek](images/revised/fig0-2.svg)
 
-- **Bölüm 1 (AI Agent'a Giriş)**, ürün ve araç çağrısı örnekleri üzerinden temel bileşenleri, çalışma döngüsünü, Harness'ı ve orkestrasyon biçimlerini tanıtır; kitabın tamamını anlamak için kavramsal çerçeveyi kurar.
-- **Bölüm 2 (Context Engineering)**, kitabın en kritik bölümüdür; modelin o anda ihtiyaç duyduğu bilginin nasıl düzenleneceğini tartışır. Prompt tasarımından ihtiyaç anında yüklemeye ve geçmiş yönetimine kadar uzanır; KV Cache üzerinden bu yöntemlerin yanıt kalitesini ve çalışma maliyetini nasıl etkilediğini açıklar.
+- **Bölüm 1 (AI Agent'lara Giriş)**, ürün ve araç çağrısı örnekleri üzerinden temel bileşenleri, çalışma döngüsünü, Harness'ı ve orkestrasyon biçimlerini tanıtır; kitabın tamamını anlamak için kavramsal çerçeveyi kurar.
+- **Bölüm 2 (Context Mühendisliği)**, kitabın en kritik bölümüdür; modelin o anda ihtiyaç duyduğu bilginin nasıl düzenleneceğini tartışır. Prompt tasarımından ihtiyaç anında yüklemeye ve geçmiş yönetimine kadar uzanır; KV Cache üzerinden bu yöntemlerin yanıt kalitesini ve çalışma maliyetini nasıl etkilediğini açıklar.
 - **Bölüm 3 (Kullanıcı Belleği ve Bilgi Tabanı)**, oturumlar arası bilginin nasıl saklanıp kullanılacağını tartışır. Kullanıcı belleğinden RAG'e, yapılandırılmış indekslerden bilgi güncellemeye kadar ilerleyerek kalıcı bilginin erişim ve bakım yöntemlerini öğretir.
 - **Bölüm 4 (Araçlar)**, Agent'ın nasıl gözlem edindiğini, eylem yürüttüğünü ve iş birliği istediğini tartışır. Araç sınıflandırması, arayüz tasarımı, MCP ve yürütme yönetimi üzerinden dış yeteneklerin sisteme nasıl bağlanacağını açıklar.
 - **Bölüm 5 (Coding Agent ve Genel Amaçlı Agent)**, genel amaçlı Agent için temel bir mimari fikir ortaya koyar: yürütme çekirdeği olarak Coding Agent, çalışma alanı olarak dosya sistemi. Önce geliştirme sürecini anlatır, sonra çoklu ortam ve iş sistemleri gibi örneklerle Agent'ın sorunları program yazarak nasıl çözdüğünü, hatta araç yaratıp yeni Agent'lar kurduğunu gösterir.
@@ -102,7 +102,7 @@ Bölüm 8'deki sonradan eğitim dışında kalan bölümler çok az matematik ve
 
 ## Teşekkür {.unnumbered}
 
-Turing'den Meng Ge ve Liu Meiying hocalarıma bu kitabın editörlüğü ve "Agent Uygulama Kampı"nın düzenlenmesi için gösterdikleri emek için; Liu Junming hocama da Çin Bilimler Akademisi Üniversitesi'nde Agent uygulama dersini açtığı için teşekkür ederim. İki dersin katılımcılarına ve öğrencilerine de teşekkür ederim: sorularınız, deney geri bildirimleriniz ve önerileriniz anlatımımı sürekli iyileştirmeme yardımcı oldu ve bu kavramları daha derinden kavramamı sağladı.
+Turing'den editörler Meng Ge ve Liu Meiying'e bu kitabın editörlüğü ve "Agent Uygulama Kampı"nın düzenlenmesi için gösterdikleri emek için; Liu Junming Hoca'ya da Çin Bilimler Akademisi Üniversitesi'nde Agent uygulama dersini açtığı için teşekkür ederim. İki dersin katılımcılarına ve öğrencilerine de teşekkür ederim: sorularınız, deney geri bildirimleriniz ve önerileriniz anlatımımı sürekli iyileştirmeme yardımcı oldu ve bu kavramları daha derinden kavramamı sağladı.
 
 Pine AI'daki tüm çalışma arkadaşlarıma teşekkür ederim. Gerçek işte karşılaştığımız zorluklar ve ekip içi tartışmalar, bu kitaptaki pek çok yöntemin ve örneğin kaynağıdır. Pratiğiniz ve görüşleriniz bu kavrayışın olgunlaşmasını sağladı.
 

@@ -433,7 +433,7 @@ Sıkıştırma sırasında kararlar, kısıtlar, başarısızlıklar ve atıflar
 
 > **Deney 2-1 ★: Yerel LLM hizmeti kurulumu ve araç çağrısı**
 >
-> Bu deneyde yerelde Qwen3-0.6B çalıştırılıyor ve "Vancouver'da saat ve hava durumu" görevi izlenerek bir mesajın modelden, ayrıştırıcıdan ve araç yürütücüsünden nasıl geçtiği gözlemleniyor. Şekil 2-5 yerel hizmet ile istemci arasındaki iş bölümünü gösteriyor: sunucu modeli yükler, girdiyi işler ve yanıtı üretir; istemci mesaj geçmişini tutar, araçları zamanlar ve sonuçları geri verir.
+> Bu deneyde yerelde Qwen3-0.6B çalıştırılıyor ve "Vancouver'da saat ve hava durumu" görevi izlenerek bir mesajın modelden, ayrıştırıcıdan ve araç yürütücüsünden nasıl geçtiği gözlemleniyor. Şekil 2-5 yerel hizmet ile istemci arasındaki iş bölümünü gösteriyor: sunucu modeli yükler, girdiyi işler ve yanıtı üretir; istemci mesaj geçmişini tutar, araç çağrılarını yönetir ve sonuçları geri verir.
 >
 > ![Şekil 2-5 Yerel LLM araç çağrısı mimarisi](images/revised/fig2-5.svg)
 >
@@ -447,7 +447,7 @@ Sıkıştırma sırasında kararlar, kısıtlar, başarısızlıklar ve atıflar
 >
 > Önbellek karşılaştırmasında aynı uzun önek kullanıldı; öneki koruyan ve önekin başını değiştiren istekler ayrı ayrı sınandı. Bu çalıştırmada beş eşleşmiş çiftin dördünde öneki koruyan istek daha hızlıydı; iki grubun ortalama ilk token gecikmesi yaklaşık 1,30 saniye ile 1,51 saniye oldu. Bir sonraki kısım bu istekler arasındaki hesaplama farkını açıklayacak.
 >
-> Bu deney aynı zamanda yazarın uç cihazlarda çalışan Agent'ların geleceği konusunda daha da iyimser olmasını sağladı: küçük modeller artık kullanıcının kendi cihazında böyle araç çağrısı görevlerini tamamlayabiliyor. **Uç cihaz Agent'ları çağı, birçok kişinin beklediğinden daha yakın.**
+> Bu deney, uç cihazlarda çalışan Agent'ların geleceği konusunda beni daha da iyimser kıldı: küçük modeller artık kullanıcının kendi cihazında böyle araç çağrısı görevlerini tamamlayabiliyor. **Uç cihaz Agent'ları çağı, birçok kişinin beklediğinden daha yakın.**
 
 ## KV Cache dostu context tasarımı
 
@@ -469,12 +469,12 @@ Bu kısımda kullanılan nedensel dikkat modelinde, sonraki token'ların eklenme
 
 > **Deney 2-2 ★: Dikkat mekanizmasının görselleştirilmesi**
 >
-> Önce "Pekin'in havası nasıl" cümlesiyle tek bir dikkat hesabını anlayalım. Gösterimi kolaylaştırmak için Şekil 2-6 bu cümleyi dört anlamsal birime ayırıyor; gerçek modelde girdiyi tokenizer böler. "nasıl" konumunu işlerken dikkat katmanı mevcut bilgilerden o konumun temsilini bileştirmelidir. Query, Key ve Value sırasıyla sorgulama, eşleştirme ve bilgi toplama rollerini üstlenir.
+> Önce "Pekin'de bugün hava nasıl" cümlesiyle tek bir dikkat hesabını anlayalım. Gösterimi kolaylaştırmak için Şekil 2-6 bu cümleyi dört anlamsal birime ayırıyor (Pekin'de · bugün · hava · nasıl); gerçek modelde girdiyi tokenizer böler. "nasıl" konumunu işlerken dikkat katmanı mevcut bilgilerden o konumun temsilini bileştirmelidir. Query, Key ve Value sırasıyla sorgulama, eşleştirme ve bilgi toplama rollerini üstlenir.
 >
 > | Vektör | Rolü | Bu örnekteki sezgisel karşılığı |
 > | --- | --- | --- |
 > | **Query (sorgu)** | Geçerli konumun diğer konumlarla eşleştirmek için kullandığı vektör | "nasıl" mevcut içerikten ilgili bilgiyi bulmak ister |
-> | **Key (anahtar)** | Her konumun eşleştirmeye katılan vektörü | "Pekin", "hava" gibi konumlar eşleştirilebilir temsiller sunar |
+> | **Key (anahtar)** | Her konumun eşleştirmeye katılan vektörü | "Pekin'de", "hava" gibi konumlar eşleştirilebilir temsiller sunar |
 > | **Value (değer)** | Ağırlıklarla toplanan bilgi vektörü | Yer, hava gibi bilgiler uygun oranlarda geçerli temsile katılır |
 >
 > Key'i aramada kullanılan etiket, Value'yu ise geri getirilen içerik gibi düşünebilirsiniz. Modeldeki bu vektörler gizli temsillerden hesaplanan sayılardır ve eşleşme biçimleri eğitimle şekillenir.
@@ -611,7 +611,7 @@ Görev ortasında model değiştirildiğinde hizmet ayrıca hedef modelin özgü
 
 ### Araştırma uzantısı: düzenlenebilir ve birleştirilebilir KV Cache
 
-> Yukarıdaki tasarımların hepsi hesaplamayı önek eşleştirerek yeniden kullanıyor. Yazar bir adım daha ileri gitmek istiyor: KV içinde saklanan bilgiyi doğrudan düzenlemek ya da birleştirmek, önbelleği context'teki değişikliklere uyarlamak mümkün mü? *Models Take Notes at Prefill* yazısında bu bilgi modelin "notları"na benzetiliyor[^ch2-2]: prefill çok katmanlı dikkat hesaplarından geçtikten sonra bir alanın etkisi sonraki konumların temsillerine girmiş olur. Örneğin "kullanıcının şehri: Pekin" sonraki yer yargılarını etkileyebilir; yalnızca bu alanın kendi K, V'lerini değiştirmek yetmez, sonraki durumlar eski şehirden türetilmiş sonucu korumaya devam edebilir.
+> Yukarıdaki tasarımların hepsi hesaplamayı önek eşleştirerek yeniden kullanıyor. Ben bir adım daha ileri gitmek istiyorum: KV içinde saklanan bilgiyi doğrudan düzenlemek ya da birleştirmek, önbelleği context'teki değişikliklere uyarlamak mümkün mü? *Models Take Notes at Prefill* başlıklı yazımda bu bilgiyi modelin "notları"na benzettim[^ch2-2]: prefill çok katmanlı dikkat hesaplarından geçtikten sonra bir alanın etkisi sonraki konumların temsillerine girmiş olur. Örneğin "kullanıcının şehri: Pekin" sonraki yer yargılarını etkileyebilir; yalnızca bu alanın kendi K, V'lerini değiştirmek yetmez, sonraki durumlar eski şehirden türetilmiş sonucu korumaya devam edebilir.
 >
 > Makale müdahalelerle alanın kendi KV'sinin etkisini sonraki durumların etkisinden ayırdı. İncelenen kararlarda alanın kendi KV'sinin doğrudan katkısı %1'in altında kaldı; asıl etki aşağı akış temsillerinde saklanıyordu. Bu aşağı akışta kalan "notlar" etrafında önbellekten yararlanmanın iki yolu araştırılabilir.
 >
@@ -621,7 +621,7 @@ Görev ortasında model değiştirildiğinde hizmet ayrıca hedef modelin özgü
 >
 > Düzeltme bilgisini eklemek mevcut önek önbelleğiyle de birlikte kullanılabilir. Makalenin vLLM çevrimiçi kıyaslamasında bu bileşim önek önbelleği isabet oranının yaklaşık %98,5'ini korudu; p90 ilk token gecikmesi temel çizginin yaklaşık 1/398 ile 1/53'ü arasındaydı.
 >
-> **Yazar bu araştırma hattını umut verici buluyor, çünkü context güncellemelerinde daha fazla mevcut hesaplamanın korunmasını sağlayabilir.** Agent'lar sık sık bellek alanlarını günceller, durum ekler ya da araç tanımlarını değiştirir; ilgili durum notlar gibi düzeltilip birleştirilebilirse, uzun context'i bakımda tutmanın maliyeti belirgin biçimde düşebilir.
+> **Bu araştırma hattını umut verici buluyorum, çünkü context güncellemelerinde daha fazla mevcut hesaplamanın korunmasını sağlayabilir.** Agent'lar sık sık bellek alanlarını günceller, durum ekler ya da araç tanımlarını değiştirir; ilgili durum notlar gibi düzeltilip birleştirilebilirse, uzun context'i bakımda tutmanın maliyeti belirgin biçimde düşebilir.
 
 [^ch2-2]: Li, Bojie, Models Take Notes at Prefill: KV Cache Can Be Editable and Composable, 2026. Düzenleme, birleştirme ve çevrimiçi önbellek deneylerinde farklı görevler ve ölçütler kullanılmıştır; somut ayarlar makalede verilmiştir.
 
@@ -715,13 +715,13 @@ Ekip ayrıca bu işin ne kadar başarılma olasılığı olduğunu kestirmelidir
 
 Tutar hesabında birim, esas ve yuvarlama sırası net olmalıdır. Örneğin telefon ücreti dakika başına 0,05 dolar olarak birikir, toplandıktan sonra tam dolara yuvarlanır; tasarruf tutarı ise mevcut faturayı esas alır. Mevcut fatura 150 dolarsa ve işletme gelecek yıl 180 dolara çıkarabilecekse, mevcut fiyatı korumanın önlediği potansiyel artış önceden kararlaştırılan ölçüye göre işlenmelidir; faturayı düşürmenin tasarrufu olarak kendiliğinden sayılamaz.
 
-Yazarın önerisi şudur: **iş kurallarının tasarımına ürün sahibi öncülük etsin**, bu tanımları çevrimiçi veriler, kullanıcı geri bildirimleri ve operasyon deneyimiyle birlikte sürdürsün; mühendisler de bunları prompt'lara, araç parametrelerine, ücretlendirme mantığına ve doğrulama kurallarına uygulasın.
+Önerim şudur: **iş kurallarının tasarımına ürün sahibi öncülük etsin**, bu tanımları çevrimiçi veriler, kullanıcı geri bildirimleri ve operasyon deneyimiyle birlikte sürdürsün; mühendisler de bunları prompt'lara, araç parametrelerine, ücretlendirme mantığına ve doğrulama kurallarına uygulasın.
 
 ### Few-shot örnekler: beklenen davranışı örnekle anlatmak
 
 Çıktı gereksinimlerini birkaç kuralla ifade etmek zor olduğunda, **iki üç yüksek kaliteli örnek vermek soyut açıklamaları üst üste yığmaktan daha doğrudan sonuç verir.** Bu yaklaşıma **az örnekli öğrenme (few-shot examples)** denir. Belirli bir metin üslubu, yapılandırılmış rapor ve müşteri hizmetleri tonu, girdi ile beklenen çıktının çiftler hâlinde gösterilmesine uygundur. Model bu örnekleri geçerli context içinde kullanarak kalıpları tanır ve yeni isteklere uygular.
 
-Örnekler sistem prompt'unun içinde, birden çok isteğin paylaştığı içerik olarak durabilir; aynı zamanda gösterim amaçlı `user`／`assistant` mesajları biçiminde düzenlenip oturum başında yüklenebilir. **Aynı tür görevi tekrar tekrar işlerken yazar seçilmiş sabit bir örnek kümesini tercih eder.** Sabit örnekler öneki de kararlı tutar. Görevler birbirinden çok farklıysa ve sabit örnekler yetmiyorsa, göreve göre getirme düşünülebilir. Dinamik seçim kullanılırken önce ortak talimatlar korunur, seçilen örnekler sona eklenir.
+Örnekler sistem prompt'unun içinde, birden çok isteğin paylaştığı içerik olarak durabilir; aynı zamanda gösterim amaçlı `user`／`assistant` mesajları biçiminde düzenlenip oturum başında yüklenebilir. **Aynı tür görevi tekrar tekrar işlerken seçilmiş sabit bir örnek kümesini tercih ederim.** Sabit örnekler öneki de kararlı tutar. Görevler birbirinden çok farklıysa ve sabit örnekler yetmiyorsa, göreve göre getirme düşünülebilir. Dinamik seçim kullanılırken önce ortak talimatlar korunur, seçilen örnekler sona eklenir.
 
 Yukarıdaki ücretlendirme kurallarıyla iki örnek, karıştırılması kolay sınırı netleştirmeye yeter. Kullanıcı asistandan aylık ücreti 80 dolardan 60 dolara pazarlamasını isterse tasarruf tutarından pay alınır; kullanıcı asistandan ayda 80 dolarlık bir hizmeti durdurmasını isterse iptal hizmeti için sabit ücret alınır.
 
@@ -827,7 +827,7 @@ Bir yazı Skill'ini örnek alırsak, Baoyu'nun AI yazısını kişisel ifade al�
 
 Kurallar "kapsam, eylem, istisna, doğrulama yöntemi" kalıbıyla yazılabilir. Örneğin uzun cümleleri kısaltan bir kural hangi paragraflar için geçerli olduğunu, nasıl bölüneceğini ve bölündükten sonra koşul ile sonucun hâlâ eksiksiz olup olmadığının nasıl kontrol edileceğini belirtmelidir.
 
-Başlarken beğendiğiniz üç beş özgün yazıyı seçin ve Agent'tan sözcük seçimini, cümle yapısını, paragraf düzenini ve tonu özetleyip yirmi satır kadarlık bir ilk sürüm üretmesini isteyin. Ardından bunu yeni bir konuda kullanın ve yazar metni cümle cümle düzeltsin. Düzeltme öncesi ve sonrası arasındaki fark daha somut geri bildirim sağlar: hangi sözcükler fazladan, hangi cümleler bölünmeli, nerede olgu eksik, nereye teknik ayrıntı geri eklenmeli? Tekrar tekrar karşılaşılan düzeltmeleri kurallara dönüştürün ve ilgili örnekleri ile geçerlilik kapsamını koruyun.
+Başlarken beğendiğiniz üç beş özgün yazıyı seçin ve Agent'tan sözcük seçimini, cümle yapısını, paragraf düzenini ve tonu özetleyip yirmi satır kadarlık bir ilk sürüm üretmesini isteyin. Ardından bunu yeni bir konuda kullanın ve metni cümle cümle kendiniz düzeltin. Düzeltme öncesi ve sonrası arasındaki fark daha somut geri bildirim sağlar: hangi sözcükler fazladan, hangi cümleler bölünmeli, nerede olgu eksik, nereye teknik ayrıntı geri eklenmeli? Tekrar tekrar karşılaşılan düzeltmeleri kurallara dönüştürün ve ilgili örnekleri ile geçerlilik kapsamını koruyun.
 
 Skill'ler yürütme araçları ve şablonlarla da birlikte gelebilir. Örneğin PPTX Skill işlem açıklamalarını, ayrıştırma betiklerini, üretim betiklerini ve sayfa düzeni kaynaklarını bir arada tutar; böylece model açıklamayı izleyerek ilgili kaynakları çağırabilir. Her Skill bağımsız olarak test edilebilir, güncellenebilir ve sürümlenebilir; ekip üyeleri de aynı akış etrafında deneyim eklemeyi sürdürebilir. **Skills'in uzun vadeli değeri, alan deneyiminin dağıtık biçimde birikmesini, bağımsız yayımlanmasını ve yeniden kullanılmasını sağlamasıdır.** Ekip Agent yeteneklerini genişletirken herkes güçlü olduğu Skill'lerin bakımını yapabilir; zamanla pip ve npm benzeri bir paket ekosistemi oluşur. Bu Skill'ler ana sistemin sağladığı keşif, yükleme ve yürütme mekanizmalarını paylaşabilir.
 
@@ -869,7 +869,7 @@ Skill görev bilgisini ve işlem akışını sağlar; araçlar ise okuma, yürü
 >
 > Bu alıştırma kişisel yazı deneyimini yeniden kullanılabilir talimatlara dönüştürüyor. Üç beş özgün yazı hazırlayın; Agent'tan ifade alışkanlıklarını özetlemesini ve tetikleme koşullarını, üç beş ilkeyi ve ilgili örnekleri içeren ilk sürüm bir Skill üretmesini isteyin.
 >
-> Yeni bir konu seçip deneme yazısı yazdırın, ardından yazar metni cümle cümle düzeltsin. İki sürümü karşılaştırıp tekrar tekrar ortaya çıkan sorunları bulun; örneğin boş sözcük seçimi, aşırı uzun cümleler, atlanmış neden-sonuç ilişkileri ya da anlamayı destekleyen somut örneklerin silinmesi. Tekrar eden düzeltmeler Skill'e yazılabilir.
+> Yeni bir konu seçip deneme yazısı yazdırın, ardından metni cümle cümle kendiniz düzeltin. İki sürümü karşılaştırıp tekrar tekrar ortaya çıkan sorunları bulun; örneğin boş sözcük seçimi, aşırı uzun cümleler, atlanmış neden-sonuç ilişkileri ya da anlamayı destekleyen somut örneklerin silinmesi. Tekrar eden düzeltmeler Skill'e yazılabilir.
 
 ## Agent durum çubuğu: meta bilgilerle Agent izinin yönetimini güçlendirmek
 
@@ -887,7 +887,7 @@ Bir telefonla müşteri hizmetleri görevini düşünün: sistem, aynı görev i
 
 Buradaki mühendislik değeri, **sonraki kararların tekrar tekrar ihtiyaç duyduğu durumun önceden derlenmesidir.** Eksiksiz arama kayıtları görüşme içeriğini ve sürecini saklamaya devam eder; durum çubuğu ise karar için sık kullanılan istatistikleri ve ilerlemeyi sunar. **Tekrar tekrar kullanılan istatistikler öncelikle kod tarafından artımlı olarak tutulmalıdır.** Context'te bir kaydı bulmak ile bütün kayıtlardan toplamı hesaplamak iki ayrı iştir. Ham izi saklamak kendiliğinden doğru ve her an kullanılabilir bir istatistik tablosu üretmez. Her seferinde modele yeniden gezdirip saydırmak hem akıl yürütme token'ı tüketir hem de eksik ya da çift sayma olasılığını artırır.
 
-Yazar context'i, eşlik eden bir "damıtma katmanı" gerektiren bir arama motoruna benzetiyor: ham kayıtlar geriye dönük izlemeyi kolaylaştırır, damıtılmış durum ise doğrudan kullanılır. Sayaçlar, kotalar ve doğrulanmış görev tamamlanma durumu kodla tutulmaya uygundur; anlamsal yargı gerektiren bilgiler önce tek tek çıkarılıp sonra toplanarak doğrulanabilir. Böylece model her kararında hem geçerli durumu hem de gerekli kanıtları görebilir.
+Context'i, eşlik eden bir "damıtma katmanı" gerektiren bir arama motoruna benzetiyorum: ham kayıtlar geriye dönük izlemeyi kolaylaştırır, damıtılmış durum ise doğrudan kullanılır. Sayaçlar, kotalar ve doğrulanmış görev tamamlanma durumu kodla tutulmaya uygundur; anlamsal yargı gerektiren bilgiler önce tek tek çıkarılıp sonra toplanarak doğrulanabilir. Böylece model her kararında hem geçerli durumu hem de gerekli kanıtları görebilir.
 
 Uzun izler kilit bilgiyi bulmayı da zorlaştırır. En güncel hedefi, kısıtları ve ilerlemeyi bir arada sona koymak, modelin geçerli karar için gereken bilgiyi bulmasını kolaylaştırır.
 
@@ -909,7 +909,7 @@ Uzun izler kilit bilgiyi bulmayı da zorlaştırır. En güncel hedefi, kısıtl
 >
 > Dikkat şekli, üretim bölgesinin geçmiş aramalara, arama sonuçlarına, kullanıcı sorusuna ve durum çubuğuna verdiği ağırlıkların dağılımını gösteriyor.
 
-Yazarın Noah Shi ile yaptığı ContextDistill-Bench çalışması, durumu önceden damıtmanın kazancını daha ayrıntılı inceledi[^ch2-8]. Bu kıyaslamanın kapsadığı durum sorgularında küçük modeller de açık durum sayesinde yüksek doğruluk elde edebildi; öncü modellerin düşünme miktarı, gecikmesi ve sorgu maliyeti ise yaklaşık bir büyüklük mertebesi azaldı. Örneğin Claude 4 Sonnet'in bin sorgu başına maliyeti yaklaşık 35,46 dolardan 3,51 dolara düştü. **Bu tasarım durumu olay anında güncelleyerek her sorguda geçmişi baştan sona dolaşma maliyetini ortadan kaldırır.** Özet alanları sabitlendiğinde geçmiş büyümeye devam etse bile sorgu yalnızca bu birkaç alanı okur.
+Noah Shi ile yaptığım ContextDistill-Bench çalışması, durumu önceden damıtmanın kazancını daha ayrıntılı inceledi[^ch2-8]. Bu kıyaslamanın kapsadığı durum sorgularında küçük modeller de açık durum sayesinde yüksek doğruluk elde edebildi; öncü modellerin düşünme miktarı, gecikmesi ve sorgu maliyeti ise yaklaşık bir büyüklük mertebesi azaldı. Örneğin Claude 4 Sonnet'in bin sorgu başına maliyeti yaklaşık 35,46 dolardan 3,51 dolara düştü. **Bu tasarım durumu olay anında güncelleyerek her sorguda geçmişi baştan sona dolaşma maliyetini ortadan kaldırır.** Özet alanları sabitlendiğinde geçmiş büyümeye devam etse bile sorgu yalnızca bu birkaç alanı okur.
 
 [^ch2-8]: Li, Bojie and Noah Shi. *Distill, Don't Retrieve: Inference-Time Context Distillation for LLM Agent Reasoning.* 2026.
 
@@ -1035,7 +1035,7 @@ Sıkıştırma genellikle iki model çağrısı arasında yapılır. Harness kal
 
 **Geçmiş sıkıştırması mümkünse toplu yapılmalı, her turda aynı önek yeniden yazılmamalıdır.** Sıkıştırmadan sonra her turun girdisi kısalır, ama sıkıştırma çağrısı ve son ekin yeniden hesaplanması da kaynak tüketir. Tetikleme zamanı pencere doluluğuna, beklenen sonraki tur sayısına ve görev aşamasına göre belirlenebilir: uzun araç sonuçları biriktikten sonra toplu düzenlemek ya da bir aşama bittikten sonra devir özeti kaydetmek, geçmişi sık sık değiştirmenin maliyetini azaltır. Son birkaç tur korunurken araç çağrıları ile dönüş değerlerinin eşleşip eşleşmediği kontrol edilmeli, tamamlanmamış işlemlerin durumu özete yazılmalıdır.
 
-Sıkıştırma sırasında akıl yürütme bilgisinin geri verilmesi protokolü de kontrol edilmelidir. Bazı modellerde geçmiş thinking blokları, onları ürettiğimiz andaki öneke bağlıdır. Bu bloklardan önce geçmiş değiştirilirse korunan thinking yeni önekle uyuşmayabilir. Bu protokol kullanılıyorsa oturum bir özete dönüştürülüp etkilenen eski thinking blokları temizlenerek modelin özetten akıl yürütmeye devam etmesi sağlanabilir; hizmetin desteklediği sıkıştırma ya da context düzenleme mekanizmaları da kullanılabilir.
+Sıkıştırma sırasında akıl yürütme bilgisinin geri verilmesi protokolü de kontrol edilmelidir. Bazı modellerde geçmiş thinking blokları, üretildikleri andaki öneke bağlıdır. Bu bloklardan önce geçmiş değiştirilirse korunan thinking yeni önekle uyuşmayabilir. Bu protokol kullanılıyorsa oturum bir özete dönüştürülüp etkilenen eski thinking blokları temizlenerek modelin özetten akıl yürütmeye devam etmesi sağlanabilir; hizmetin desteklediği sıkıştırma ya da context düzenleme mekanizmaları da kullanılabilir.
 
 Önce Şekil 2-16'daki bireysel özete bakın: işlenmiş karakter sayısı özgün metnin yalnızca %10,9'u, ama ana Agent'ın toplam tükettiği token altı grubun en yükseği. Bu iki sayının nasıl aynı anda doğru olabildiğini anlamak için hangi malzemenin sıkıştırıldığını ve bu malzemenin kaç turda modele gönderildiğini izlemek gerekir.
 
@@ -1051,9 +1051,9 @@ Sıkıştırma sırasında akıl yürütme bilgisinin geri verilmesi protokolü 
 >
 > **Üçüncü strateji: birleşik özet.** Bir grup arama sonucu birleştirilip kapsamlı bir özet üretilir; yinelenen olguları ve farklı kaynaklar arasındaki ilişkileri düzenlemek kolaylaşır. Bu yapılandırma nihai yanıtı on turda üretti, ana Agent toplam 93.449 token kullandı ve karakter sıkıştırma oranı %4,3 oldu.
 >
-> **Dördüncü strateji: context farkındalıklı özet.** Sıkıştırma sırasında geçerli sorgu ve elde edilmiş bilgiler de verilir; örneğin prompt'a `Given the search query: {query}` ve `Current context: {context}` eklenir. Model buna göre geçerli soruyla ilgili olguları korur ve mevcut özetteki boşlukları öncelikli olarak tamamlar. Bu yapılandırma nihai yanıtı yedi turda üretti, ana Agent toplam 40.157 token kullandı ve karakter sıkıştırma oranı %3,0 oldu. Sıkıştırmalardan biri yaklaşık yüz elli bin karakteri yaklaşık iki bin karaktere indirdi; kişi adları ve görev değişiklikleri korundu.
+> **Dördüncü strateji: context'e duyarlı özet.** Sıkıştırma sırasında geçerli sorgu ve elde edilmiş bilgiler de verilir; örneğin prompt'a `Given the search query: {query}` ve `Current context: {context}` eklenir. Model buna göre geçerli soruyla ilgili olguları korur ve mevcut özetteki boşlukları öncelikli olarak tamamlar. Bu yapılandırma nihai yanıtı yedi turda üretti, ana Agent toplam 40.157 token kullandı ve karakter sıkıştırma oranı %3,0 oldu. Sıkıştırmalardan biri yaklaşık yüz elli bin karakteri yaklaşık iki bin karaktere indirdi; kişi adları ve görev değişiklikleri korundu.
 >
-> **Beşinci strateji: atıflı context farkındalıklı özet.** Göreve ilişkin özette olguların karşılık geldiği kaynak bağlantıları korunur. Bu yapılandırma nihai yanıtı on turda üretti ve ana Agent toplam 222.992 token kullandı. Araç kayıtlarına göre işlenmiş malzeme 52.891 karakter, özgün metin 1.295.044 karakterdi; oranları yaklaşık %4,1.
+> **Beşinci strateji: atıflı context'e duyarlı özet.** Göreve ilişkin özette olguların karşılık geldiği kaynak bağlantıları korunur. Bu yapılandırma nihai yanıtı on turda üretti ve ana Agent toplam 222.992 token kullandı. Araç kayıtlarına göre işlenmiş malzeme 52.891 karakter, özgün metin 1.295.044 karakterdi; oranları yaklaşık %4,1.
 >
 > **Altıncı strateji: uyarlanabilir pencerelere ayırma.** Başlangıçta ham malzeme korunur, girdi eşiğe ulaştıktan sonra toplu düzenleme yapılır. Deney üç mekanizma kullandı: bütçenin %80'ini aşınca sıkıştırmayı tetiklemek; henüz sıkıştırılmamış araç sonuçlarını toplu işlemek; işlenmiş sonuçlara `[COMPRESSED]` işareti koyarak tekrar özetlenmesini önlemek. Deneyin 128.000 token'lık bütçesinde tetikleme eşiği 102.400 token'dır. Bu yapılandırma nihai yanıtı yedi turda üretti ve ana Agent toplam 174.601 token kullandı. Kayıtlar eşiği kümülatif girdiye göre tetikliyordu; program sonradan en son isteğin girdi boyutunu kontrol edecek şekilde değiştirildi.
 >
@@ -1079,7 +1079,7 @@ Araç çıktılarının tam metni geçici olarak saklanabilir, tamamlanmış ad�
 
 Bu mekanizmalar katmanlı biçimde birlikte çalışabilir: giriş denetimi tek seferlik büyük çıktıları azaltır, yerel düzenleme günlük büyümeyi denetler, aşama özetleri ve bütün özet uzun görevler için devir bilgisini saklar.
 
-Yazar dsh-superagent'ı okurken bir ayrıntıya dikkat etti: olaylar ve araç sonuçları önce bir özetle ve nesne ID'siyle gönderilebilir, ayrıntı gerektiğinde ID ile okunur. Arka planda bir test grubunun bittiğini varsayalım; ön yüze yalnızca "iki test başarısız" dendiğinde ön yüz ilerlemeyi bildirebilir, ama kullanıcının ardından sorduğu "dünkü iki test mi?" sorusunu yanıtlayamaz. Özete bu test kaydının kimliği eklenmişse ön yüz başarısız testlerin adlarını getirip dünkü kayıtla karşılaştırabilir.
+dsh-superagent'ı okurken bir ayrıntı dikkatimi çekti: olaylar ve araç sonuçları önce bir özetle ve nesne ID'siyle gönderilebilir, ayrıntı gerektiğinde ID ile okunur. Arka planda bir test grubunun bittiğini varsayalım; ön yüze yalnızca "iki test başarısız" dendiğinde ön yüz ilerlemeyi bildirebilir, ama kullanıcının ardından sorduğu "dünkü iki test mi?" sorusunu yanıtlayamaz. Özete bu test kaydının kimliği eklenmişse ön yüz başarısız testlerin adlarını getirip dünkü kayıtla karşılaştırabilir.
 
 ### Sıkıştırma stratejisinin tasarım ilkeleri
 
@@ -1094,7 +1094,7 @@ Erken mimari kararlar, kısıtların arkasındaki gerekçeler ve başarısız yo
 
 ### Alt Agent'larda context yalıtımı
 
-**Teslim sınırı net olan ve çok miktarda ara ara malzeme üreten görevlerde yazar öncelikle alt Agent yalıtımını kullanır.** Geniş kapsamlı bir arama yalnızca keşif aşamasında işe yarayan pek çok malzemeyi okutur; önce yalıtmak bu içeriğin ana görevi sürekli rahatsız etmesini azaltır. Ana Agent görevi bağımsız context'e sahip bir alt Agent'a verir; alt Agent ara sonuçları okur, sonra sonucu, kanıtların yerini ve çözülmemiş sorunları döndürür. Böylece ana Agent'ın context'inde yalnızca sonraki kararlar için gereken bilgi kalır.
+**Teslim sınırı net olan ve çok miktarda ara malzeme üreten görevlerde öncelikle alt Agent yalıtımını kullanırım.** Geniş kapsamlı bir arama yalnızca keşif aşamasında işe yarayan pek çok malzemeyi okutur; önce yalıtmak bu içeriğin ana görevi sürekli rahatsız etmesini azaltır. Ana Agent görevi bağımsız context'e sahip bir alt Agent'a verir; alt Agent ara sonuçları okur, sonra sonucu, kanıtların yerini ve çözülmemiş sorunları döndürür. Böylece ana Agent'ın context'inde yalnızca sonraki kararlar için gereken bilgi kalır.
 
 Örneğin "ödeme geri çağrısını işleyen fonksiyonu bul" görevinde ana Agent doğrudan ararsa belki on küsur dosya okuması gerekebilir. Bunu bir arama alt Agent'ına verdiğinizde ondan fonksiyon adını, bulunduğu modülü, çağrı noktalarını ve yargısının dayanağını istemek yeterlidir. Yanıtı "ödemeler modülündeki `handle_callback` geri çağrıları işliyor, iki çağrı noktası daha var" biçiminde olabilir ve konumu belirlenebilir atıflar eşlik edebilir. Ana Agent bu sonuçlara göre ilgili kodu okuyup okumayacağına karar verir.
 
