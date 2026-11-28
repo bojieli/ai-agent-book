@@ -73,7 +73,7 @@ $$
 \operatorname{Pass@}k=1-(1-p)^k
 $$
 
-Pass@1 düşükken $k$ artırıldığında başarı oranı belirgin biçimde yükseliyorsa mevcut politika başarı yolları üretebiliyor demektir. RL, reddetme yoluyla örnekleme ya da damıtma bu yollardan yararlanıp ortaya çıkma olasılıklarını artırabilir. Makul bütçe ve görev kapsamıyla yine çok az başarı sağlanıyorsa önce modelin hangi adımlarda bilgi, biçim ya da yerel yetenekten yoksun olduğu çözümlenmelidir.
+Pass@1 düşükken $k$ artırıldığında başarı oranı belirgin biçimde yükseliyorsa mevcut politika başarı yolları üretebiliyor demektir. RL, ret örneklemesi ya da damıtma bu yollardan yararlanıp ortaya çıkma olasılıklarını artırabilir. Makul bütçe ve görev kapsamıyla yine çok az başarı sağlanıyorsa önce modelin hangi adımlarda bilgi, biçim ya da yerel yetenekten yoksun olduğu çözümlenmelidir.
 
 İkili uç ödülü örnek alırsak, bir rollout grubu tamamen 0 puan aldığında GRPO'nun grup içi göreli avantajı da 0 olur; yalnızca bu grubun ödülüne bakarak hangi denemenin daha iyi olduğu ayırt edilemez. PPO'daki değer tahmini, keşif ve diğer kısıtlar güncelleme üretmeyi sürdürebilir, ama başarılı örneklerin sürekli yokluğu görev öğrenmesini yine zorlaştırır. Başarı olasılığının sabit ve bağımsız olduğu yaklaşımında ilk başarıya kadar ortalama $1/p$ deneme gerekir; başarı olasılığı çok küçükse örnekleme maliyeti hızla artar. Bu yüzden önce gösterim, temel bilgi ya da erişilebilir ara geri bildirim ekleyerek örneklemenin geçerli sinyal üretme şansını yükseltmeyi, sonra rollout sayısını artırmayı öneriyorum.
 
@@ -351,7 +351,7 @@ Veri hazırlığında önce görev dağılımı, çıktı schema'sı ve kabul bi
 >
 > CoT damıtma, öğretmenin verdiği akıl yürütme metnini nihai yanıtla birlikte denetim sinyali yapar; öğrenci ayrıştırma, hesaplama, kontrol ve düzeltme sürecini öğrenir. DeepSeek-R1'in Qwen ve Llama serilerini damıtması bu yöntemin temsilcisidir. Kendi denetleyebileceği bir modeli olmasını isteyen ama eğitim yatırımını sınırlamak isteyen ekipler için önce bu yolu öneriyorum. Öğretmen hedef görevlerde öğrenciden belirgin biçimde güçlüyse değerli gösterim sağlayabilir; önce tam akıl yürütme çıktısı verebilen açık ağırlıklı modeller arasından seçim yapılabilir, sonra öğretmenle öğrenci arasındaki yetenek farkı ve veri kalitesi karşılaştırılır. Arayüz yalnızca akıl yürütme özeti veriyorsa süreç damıtması için kullanılabilir bilgi de azalır.
 >
-> Birinci adım: öğretmen aynı soruya birkaç çözüm versin. Matematik sorusunda önce yanıt doğrulanır, kod sorusunda testler çalıştırılır ve yalnızca kontrolden geçen çözümler tutulur; bu süzmeye **reddetme yoluyla örnekleme (Rejection Sampling)** denir. Süzülen çözümlerle denetimli ince ayar yapılması **reddetme yoluyla örnekleme ince ayarı (Rejection Sampling Fine-Tuning, RFT)** olarak adlandırılır. Öğrenci akıl yürütme sürecini de öğrenecekse ara adımlar da kontrol edilmeli, türetmesi hatalı olup tesadüfen doğru yanıta ulaşan gösterimler ayıklanmalıdır.
+> Birinci adım: öğretmen aynı soruya birkaç çözüm versin. Matematik sorusunda önce yanıt doğrulanır, kod sorusunda testler çalıştırılır ve yalnızca kontrolden geçen çözümler tutulur; bu süzmeye **ret örneklemesi (Rejection Sampling)** denir. Süzülen çözümlerle denetimli ince ayar yapılması **ret örneklemesiyle ince ayar (Rejection Sampling Fine-Tuning, RFT)** olarak adlandırılır. Öğrenci akıl yürütme sürecini de öğrenecekse ara adımlar da kontrol edilmeli, türetmesi hatalı olup tesadüfen doğru yanıta ulaşan gösterimler ayıklanmalıdır.
 >
 > Güvenilir doğrulayıcısı olan görevlerde önce bir RFT temel çizgisi kurmayı öneriyorum: üretim, süzme ve SFT ile eğitim akışı kurulur, çevrimiçi politika optimizasyonu ve değer kestirimi uygulama işi ortadan kalkar, sonra RL'in ek yatırımının değip değmeyeceğine karar verilir.
 >
@@ -802,7 +802,7 @@ Tablo 8-5 Bölüm 7'nin değerlendirme malzemeleri ve sonradan eğitimdeki kulla
 
 | Bölüm 7'deki malzeme | Bölüm 8'deki eğitim kullanımı |
 | --- | --- |
-| Uçtan uca görev ve doğrulayıcı | RL örnekleme görevleri, doğrulanabilir ödül, reddetme yoluyla örnekleme için görev havuzu |
+| Uçtan uca görev ve doğrulayıcı | RL örnekleme görevleri, doğrulanabilir ödül, ret örneklemesi için görev havuzu |
 | İz öneki ve sonraki davranış | DPO tercih çiftleri, SFT karar gösterimleri, politika içi damıtmada öğretmen girdisi |
 | Başarısızlık konumu ve hata türü | Süreç değerlendirme etiketleri, doğrulanabilir yol cezası kuralları |
 | Rubric kalemlerinin puanları ve insan etiketli standart yanıtlar | Çok boyutlu ödül, üretken ödül modelinin eğitimi ve kalibrasyonu |
