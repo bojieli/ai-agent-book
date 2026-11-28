@@ -100,7 +100,7 @@ $$
 \mathrm{Pass}^{k}=p^k.
 $$
 
-Ha például $p=0.6$ és $k=5$, a Pass@5 körülbelül 99,0%, a Pass^5 körülbelül 7,8%. Az előbbi azt jelenti, hogy öt próbálkozás közül rendszerint akad egy sikeres, az utóbbi azt, hogy annak esélye, hogy mind az öt sikerüljön, továbbra is igen kicsi.
+Ha például $p=0{,}6$ és $k=5$, a Pass@5 körülbelül 99,0%, a Pass^5 körülbelül 7,8%. Az előbbi azt jelenti, hogy öt próbálkozás közül rendszerint akad egy sikeres, az utóbbi azt, hogy annak esélye, hogy mind az öt sikerüljön, továbbra is igen kicsi.
 
 Egy valódi eredménysor olvasásakor eleinte nincs szükség a képletre. Tegyük fel, hogy ugyanaz a feladat öt futáson „siker, kudarc, siker, siker, kudarc” eredményt hozott. Erre a csoportra a Pass@5 értéke 1, a Pass^5 értéke 0, az egyszeri sikerarány becslése pedig 3/5. A fenti 99,0% és 7,8% más kérdésre felel: ha tudjuk, hogy egy-egy futás sikerének valószínűsége 0,6, és az öt futást csoportként sokszor megismételjük, a csoportok hányad része éri el az adott mércét?
 
@@ -290,7 +290,7 @@ A 7-5. ábrán az ügyintéző pontosan megadta a visszatérített összeget és
 
 A bíráló modellt előbb kalibrálni kell. Gyakori probléma a **hossztorzítás**: hasonló tartalom mellett a hosszabb válasz magasabb pontszámot kaphat. Készíthetünk olyan mintákat, amelyek tényei és következtetései azonosak, csak a megfogalmazás hossza tér el, és megnézhetjük, változik-e a pontszám a terjedelemmel; ha két választ együtt értékeltetünk, felcserélhetjük a sorrendjüket, és megnézhetjük, a bíráló modell ilyenkor a másikat választja-e. Ha a feladat maga is tömörséget kíván, ezt írjuk bele a Rubricba, és adjunk példát a megfelelő hosszra. A tömeges statisztikában megjelenő „a magas pontszám együtt jár a hosszú válasszal” összefüggés nyomként szolgálhat; ezután össze kell vetni az információtartalmat, a helyességet és a feladat nehézségét, hogy kiderüljön a konkrét ok.
 
-**A Rubric négy tervezési elve.** A Scale AI „Rubrics as Rewards” munkája négy elvet fogalmazott meg: szakértői iránymutatás, teljes lefedettség, fontosság szerinti súlyozás és önhordó megfogalmazás.[^ch7-rubrics] Az ügynökök kiértékelésében így ültethetők át a gyakorlatba:
+**A Rubric négy tervezési elve.** A Scale AI „Rubrics as Rewards” munkája négy elvet fogalmazott meg: szakértői iránymutatás, teljes lefedettség, fontosság szerinti súlyozás és önmagában is értelmezhető megfogalmazás.[^ch7-rubrics] Az ügynökök kiértékelésében így ültethetők át a gyakorlatba:
 
 (1) **Szakértői iránymutatás.** Először kérjük meg az üzleti területet jól ismerő embereket, hogy írják le a referenciaválaszt, a kulcsfontosságú tényeket és azokat az összefüggéseket, amelyeknél könnyű hibázni. Egy memóriafeladatnál például egyértelművé kell tenni, kié melyik biztosítási kötvény, és mikor lépett a régi cím helyébe az új.
 
@@ -298,7 +298,7 @@ A bíráló modellt előbb kalibrálni kell. Gyakori probléma a **hossztorzít�
 
 (3) **Fontosság szerinti súlyozás.** Különítsük el a kötelező (Essential), a fontos (Important) és a választható (Optional) tételeket, és a csapdákra határozzunk meg pontlevonási szabályokat. Azokra a hibákra, amelyek közvetlenül a feladat kudarcához vezetnek, bevezethetünk **vétót (Veto)**: ha egy memóriafeladatban a válasz kitalálja a felhasználó számlaszámát, akkor a feladat az adott futásban sikertelen, még ha a megfogalmazás gördülékeny és minden más információ hiánytalan is.
 
-(4) **Önhordó értékelési szempontok.** A pontozási tételben írjuk le az ítélethez szükséges tényeket, feltételeket és az elfogadható tartományt. „A válasz helyesen adja meg az ügyfél jelenlegi címét” például így pontosítható: „a válasz a frissített sanghaji címet adja meg; a pekingi cím egy későbbi beszélgetésben érvényét vesztette”.
+(4) **Önmagukban is értelmezhető értékelési szempontok.** A pontozási tételben írjuk le az ítélethez szükséges tényeket, feltételeket és az elfogadható tartományt. „A válasz helyesen adja meg az ügyfél jelenlegi címét” például így pontosítható: „a válasz a frissített sanghaji címet adja meg; a pekingi cím egy későbbi beszélgetésben érvényét vesztette”.
 
 Minden dimenzióhoz egyértelmű pontozási fokozatok és határesetek is kellenek. Először egy köteg válasszal végezzünk próbapontozást, gyűjtsük össze az ember és modell, illetve a különböző értékelők közötti eltéréseket, és egészítsük ki precedensekkel. Ha például egy válasz tartalmazza az előírt kulcsszavakat, de két ember élettörténetét összemossa, az összefüggések megítélésében pontlevonás jár. Az ilyen precedensek segítenek felismerni a **jutalomcsalást (Reward Hacking)**: a rendszer magas pontszámot ér el, a tényleges viselkedése viszont eltér a feladat céljától.
 
@@ -403,7 +403,7 @@ Nagy léptékű attribúciónál előbb szabályokkal keresem meg a valószínű
 
 #### A végállapot és a végső válasz külön elfogadása
 
-A felhasználó az ügynök végső válaszát kapja meg, az üzleti rendszerben pedig a műveletek által létrehozott állapot marad meg; mindkettőt el kell fogadtatni. Ha a visszatérítést benyújtották, pontosan közölni kell az összeget, a feldolgozás állapotát és a következő lépést; ha a feladat csak részben teljesült, tételesen el kell mondani, mi készült el és mi van még hátra. A környezet állapotának és a kötelező tájékoztatásnak az ellenőrzésére külön pontozási tételek használhatók, így elválasztható a végrehajtási hiba a beszámolási hibától.
+A felhasználó az ügynök végső válaszát kapja meg, az üzleti rendszerben pedig a műveletek által létrehozott állapot marad meg; mindkettőt külön kell ellenőrizni. Ha a visszatérítést benyújtották, pontosan közölni kell az összeget, a feldolgozás állapotát és a következő lépést; ha a feladat csak részben teljesült, tételesen el kell mondani, mi készült el és mi van még hátra. A környezet állapotának és a kötelező tájékoztatásnak az ellenőrzésére külön pontozási tételek használhatók, így elválasztható a végrehajtási hiba a beszámolási hibától.
 
 Képzeljünk el egy ügyintéző asszisztenst, amelyet a felhasználó azzal bíz meg, hogy kérjen díjelengedést egy kereskedőtől. A hívás során az ügyfélszolgálatos azt mondja: „ezt a díjat elengedjük”; a felvétel azt igazolhatja, hogy **az ügyfélszolgálat szóban beleegyezett**. A végső számlát a felhasználó kapja meg. A felhasználónak adott beszámolóban is meg kell tartani ezt az igét: „Az ügyfélszolgálat beleegyezett a díj elengedésébe.” Az ilyen feladatokat teljesen észszerű a szóbeli ígéretek arányába beszámítani. A tényleges jóváírási arány kiszámításához viszont már új számlára vagy a felhasználó későbbi megerősítésére van szükség.
 
@@ -520,7 +520,7 @@ A modellbírálat páronkénti összehasonlításra is használható. Ilyenkor f
 
 > **7-8. kísérlet ★★: Modellranglista építése páronkénti összehasonlítási adatokból**
 >
-> A Chatbot Arena nyilvános szavazási pillanatképén valósítsunk meg online Elót. A kísérő futtatás mintegy 1,8 millió nyers játszmából 1 670 250-et szűrt ki. Minden modell kezdeti pontszáma 1000; a játszmákat időrendben olvassuk be, kiszámoljuk a várható pontszámot, és rögzített $K=4$ lépésközzel frissítjük mindkét fél pontszámát. 281 121 játszmában döntetlenre szavaztak, további 295 254-ben pedig arra, hogy „mindkettő rossz”. Mindkét szavazattípus mindkét félnek fél pontot ad. Ha a termékcsapat tudni szeretné, hány összehasonlításban volt elégedetlen a felhasználó mindkét válasszal, meg kell őriznie az utóbbi szavazatok eredeti címkéjét.
+> A Chatbot Arena nyilvános szavazási pillanatképén valósítsunk meg online Elót. A kísérő futtatás mintegy 1,8 millió nyers játszmából szűréssel 1 670 250-et tartott meg. Minden modell kezdeti pontszáma 1000; a játszmákat időrendben olvassuk be, kiszámoljuk a várható pontszámot, és rögzített $K=4$ lépésközzel frissítjük mindkét fél pontszámát. 281 121 játszmában döntetlenre szavaztak, további 295 254-ben pedig arra, hogy „mindkettő rossz”. Mindkét szavazattípus mindkét félnek fél pontot ad. Ha a termékcsapat tudni szeretné, hány összehasonlításban volt elégedetlen a felhasználó mindkét válasszal, meg kell őriznie az utóbbi szavazatok eredeti címkéjét.
 >
 > Ugyanazokkal az adatszűrési szabályokkal illesszünk kötegelten Bradley–Terry-pontszámokat is, és vessük össze a két módszer rangsorainak korrelációját, az első néhány helyezett átfedését, valamint a nagy eltérést mutató modelleket. Változtassuk meg $K$ értékét és a játszmák sorrendjét, és vizsgáljuk meg, hogyan hat az online frissítés a rangsorra. Ezek a játszmák 129 modellt érintenek; a két ranglista első 20 helyezettje közül 12 közös.
 >
@@ -593,10 +593,10 @@ A kísérő kísérlet egy rögzített, nyolcfordulós ügyfélszolgálati vissz
 
 | Megoldás | Bemeneti token | Gyorsítótárazott token | Modellköltség | Megtakarítás az alapvonalhoz képest |
 | --- | ---: | ---: | ---: | ---: |
-| Instabil előtag, megőrzött előzmények | 20 700 | 0 | $0.003776 | — |
-| Csak stabil előtag | 20 386 | 13 568 | $0.002708 | 28,3% |
-| Csak tömörített előzmények | 16 177 | 0 | $0.003115 | 17,5% |
-| Stabil előtag és tömörítés együtt | 16 035 | 6 144 | $0.002643 | 30,0% |
+| Instabil előtag, megőrzött előzmények | 20 700 | 0 | 0,003776 $ | — |
+| Csak stabil előtag | 20 386 | 13 568 | 0,002708 $ | 28,3% |
+| Csak tömörített előzmények | 16 177 | 0 | 0,003115 $ | 17,5% |
+| Stabil előtag és tömörítés együtt | 16 035 | 6 144 | 0,002643 $ | 30,0% |
 
 A bemeneti tokenek oszlopa a gyorsítótárazott részt is tartalmazza; a díjszámításnál ezt fel kell bontani gyorsítótárazott és nem gyorsítótárazott bemenetre. Az alapvonali csoportban a fordulónkénti bemenet 1113-ról 3668 tokenre nő, és a nyolc forduló alatt az eszközök eredményei összesen 9544 bemeneti tokent tesznek ki; a két optimalizálás együttes alkalmazása után az eszközeredmények részesedése 5248 tokenre csökken.
 
@@ -841,11 +841,11 @@ A 7-10. ábrán a stratégia a kameraképek és a robot állapota alapján szám
 
 ![7-10. ábra: OpenVLA- és RoboTwin2-alapú megtestesült MI-környezet](images/revised/fig7-10.svg)
 
-### A hűség és a tartományvéletlenszerűsítés mérlegelése
+### A szimuláció valósághűsége és a tartományrandomizálás mérlegelése
 
 A szimuláció hűségét a célfeladat köré kell választani. A megfogási feladatokhoz valószerű ütközésekre, súrlódásra és megfogó-érintkezésre van szükség, a felületkezelési feladatokhoz a vezérlőelemek állapotának és a válaszfolyamatnak a hű visszaadására. A több részlet általában több erőforrást is igényel, ezért érdemes előbb azonosítani a stratégiát befolyásoló kulcstényezőket, és csak azután dönteni a szimuláció pontosságáról.
 
-A **tartományvéletlenszerűsítés (Domain Randomization)** a fizikai paraméterek, a vizuális megjelenés, a tárgyak helyzete és az érzékelőzaj változtatásával szélesebb körű feltételeknek teszi ki a stratégiát. A véletlenszerűsítés tartományának le kell fednie a telepítéskor várható változásokat, ugyanakkor meg kell őriznie a feladat megoldhatóságát. A megvilágítás és a háttér változtatása például segít ellenőrizni, hogy a modell nem véletlenszerű vizuális jegyekre támaszkodik-e; a súrlódás és a tárgyak tömegének változtatásával pedig ellenőrizhető, hogy a műveletek alkalmazkodnak-e a dinamika változásaihoz.
+A **tartományrandomizálás (Domain Randomization)** a fizikai paraméterek, a vizuális megjelenés, a tárgyak helyzete és az érzékelőzaj változtatásával szélesebb körű feltételeknek teszi ki a stratégiát. A véletlenszerűsítés tartományának le kell fednie a telepítéskor várható változásokat, ugyanakkor meg kell őriznie a feladat megoldhatóságát. A megvilágítás és a háttér változtatása például segít ellenőrizni, hogy a modell nem esetleges, a feladathoz nem tartozó vizuális jegyekre támaszkodik-e; a súrlódás és a tárgyak tömegének változtatásával pedig ellenőrizhető, hogy a cselekvések alkalmazkodnak-e a dinamika változásaihoz.
 
 A digitális környezetekben is van eltérés a szimuláció és a valódi működés között, például a felület megjelenítésében, a szolgáltatások késleltetésében és a hibamódokban. Az ellenőrzött környezetbe késleltetést, részleges hibákat és elrendezésváltozásokat vihetünk be, majd független célkörnyezeti kiértékeléssel mérhetjük az átvitel hatását. Így a környezet a kiértékeléshez megismételhető feltételeket, az utótanításhoz pedig változatos interakciókat biztosít.
 
@@ -859,18 +859,18 @@ Egyes feladatoknál a pontozás után is el kell olvasni a választ. A felhaszn�
 
 Két modell vagy két Harness összehasonlításakor azt is meg kell kérdezni: ugyanazon a feladatkötegen dolgoztak-e? Az AndroidWorld négy Wi-Fi-feladata a felületfa egyszerűsítése előtt és után is átment, az átlagos tokenhasználat pedig majdnem a felére csökkent. A teljes feladathalmazra kiterjesztve, ha csak az egyszerűsített fás csoportról vannak feljegyzéseink, a saját minőségét, késleltetését és költségét kiszámolhatjuk, azt viszont nem, hogy mennyit takarít meg a teljes fához képest.
 
-A kudarcok a következő tanítási kör irányát is kijelölik. Ha az ügyintéző mindig megtalálja a rendelést, de újra meg újra ugyanazt az eszközparamétert tölti ki hibásan, előbb a hiba előtti hívást őrizhetjük meg regressziós feladatként, majd hasonló helyzetekből gyűjthetünk helyes mintákat. A 8. fejezet azzal a kérdéssel folytatja, hogyan használhatók ezek az anyagok a modell fejlesztésére, és milyen független feladatokkal kell elfogadtatni az új verziót. A 9. fejezet pedig azt tárgyalja, hogyan válhat az ilyen módosítás és ellenőrzés mindennapi munkává.
+A kudarcok a következő tanítási kör irányát is kijelölik. Ha az ügyintéző mindig megtalálja a rendelést, de újra meg újra ugyanazt az eszközparamétert tölti ki hibásan, előbb a hiba előtti hívást őrizhetjük meg regressziós feladatként, majd hasonló helyzetekből gyűjthetünk helyes mintákat. A 8. fejezet azzal a kérdéssel folytatja, hogyan használhatók ezek az anyagok a modell fejlesztésére, és milyen független feladatokkal kell ellenőrizni (átvenni) az új verziót. A 9. fejezet pedig azt tárgyalja, hogyan válhat az ilyen módosítás és ellenőrzés mindennapi munkává.
 
 ## Gondolkodtató kérdések
 
 1. ★★ A bíráló modell előnyben részesítheti a hosszabb válaszokat, egy bizonyos stílust vagy egy adott megjelenítési helyet. Hogyan tervezhetők kontrollminták, felcseréléses tesztek és emberi kalibrációs halmaz, amelyekkel elkülöníthető a tartalmi minőség ezektől a preferenciáktól?
 2. ★★★ A nyilvános kiértékelő halmazok bekerülhetnek a tanítóadatok közé. Hogyan kombinálhatók az új feladatok, a paraméterezett környezetek, a nem nyilvános tesztkérdések és az éles minták úgy, hogy csökkenjen az adatszennyeződés hatása a következtetésekre? Milyen nyomokat adhatnak a canary jelölők?
-3. ★★ A szakértői iránymutatás, a teljes lefedettség, a fontosság szerinti súlyozás és az önhordó megfogalmazás négy elve alapján tervezz Rubricot a „hasznos a válasz” és a „megfelelő a hangnem” szempontra. Hogyan kezelhetők határesetekkel az értékelők közötti eltérések?
+3. ★★ A szakértői iránymutatás, a teljes lefedettség, a fontosság szerinti súlyozás és az önmagában is értelmezhető megfogalmazás négy elve alapján tervezz Rubricot a „hasznos a válasz” és a „megfelelő a hangnem” szempontra. Hogyan kezelhetők határesetekkel az értékelők közötti eltérések?
 4. ★★ A τ²-bench modellel szimulálja a felhasználót. Hogyan ellenőrizhető, hogy a szimulált felhasználó követi-e a feladat beállításait, és le tudja-e fedni a valódi interakciók olyan feltételeit, mint az érzelmek, a kétértelműség és az információk kihagyása?
 5. ★★ A Bradley–Terry-modell egydimenziós látens erősséggel magyarázza a páronkénti preferenciákat. Milyen feladateloszlások vagy felhasználói csoportok hozhatnak létre körkörös preferenciákat? Hogyan értelmezhető a ranglista csoportos elemzéssel és a modellillesztés hibájával?
 6. ★★ Egy ügynök egyszeri sikeraránya 60%. Független próbálkozásokat feltételezve hasonlítsd össze $k=5$ esetén a Pass@k és a Pass^k értékét; majd az újrapróbálkozás költségét, az eredmények kiválasztását és a műveletek mellékhatásait figyelembe véve fejtsd ki, hogyan tervezhető meg a gyakorlati kiértékelés.
 7. ★★ Korlátozott keret mellett hogyan ütemezhető a kis léptékű diagnózis, a páros összehasonlítás, az ismételt futtatás, valamint a modellválasztásban részt nem vett feladatokkal végzett utolsó ellenőrzés úgy, hogy minden kiértékelési kör a lehető legjobban segítse a döntést?
-8. ★ Az AndroidWorld négy Wi-Fi-feladatán a teljes elemfa 25%-ról 100%-ra emelte a sikerarányt, a tokenhasználat pedig az eredeti megoldás 2,498-szorosa lett; az egyszerűsítés után mind a négy feladat továbbra is sikerült, a tokenhasználat a teljes fa 0,506-szorosa volt. Hogyan tervezhetők meg a metszési szabályok és a regressziós feladatok úgy, hogy megmaradjanak a vezérlőelemek állapotai, az akadálymentességi kapcsolatok és a későbbi műveletek függőségei?
+8. ★ Az AndroidWorld négy Wi-Fi-feladatán a teljes elemfa 25%-ról 100%-ra emelte a sikerarányt, a tokenhasználat pedig az eredeti megoldás 2,498-szorosa lett; az egyszerűsítés után mind a négy feladat továbbra is sikerült, a tokenhasználat a teljes fa 0,506-szorosa volt. Hogyan tervezhetők meg a ritkítási szabályok és a regressziós feladatok úgy, hogy megmaradjanak a vezérlőelemek állapotai, az akadálymentességi kapcsolatok és a későbbi műveletek függőségei?
 9. ★★ A felhasználószimulátor az ügynök kérdései nyomán fokozatosan tárja fel az információkat. Hogyan hasonlíthatók össze a különböző feltárási stratégiák, és hogyan ítélhető meg, milyen hatással voltak az interakciós fordulók számára, a sikerarányra és a feladat nehézségére?
 10. ★★ A felhasználó három mérési értéket, 2-t, 5-öt és 8-at ad át egy kutatási asszisztensnek, és azt kéri, hogy készítsen ábrát és közölje az átlagot. A beolvasási napló szerint a fájl megnyitása sikertelen volt, az ábrázolóprogram ezután 4, 5 és 6 értékekkel készítette el az ábrát, a jelentés pedig 5-ös átlagot közöl. A meglévő ellenőrzés csak azt követeli meg, hogy „az ábra megnyitható legyen, és az átlag helyes”. Milyen eredményt ad ez az ellenőrzés? Hogyan kell módosítani az elfogadási és regressziós teszteseteket, hogy kiderüljön: az adatokat kicserélték?
 

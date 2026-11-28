@@ -296,7 +296,7 @@ Hogy a tagok eltérő megoldásokkal álljanak elő, megkérhetjük őket, hogy 
 
 #### Szakértőipanel-minta
 
-A szakértői panel a több szakterületet érintő kérdéseknél szakmai feladatköröket oszt ki. Egy új termék értékelésekor például a mérnök ügynök a megvalósítás nehézségét és a technológiai függőségeket elemzi, a termék ügynök a felhasználói igényeket és az élményt vizsgálja, az üzemeltetési ügynök pedig a költségeket, az erőforrásokat és a bevezetés feltételeit becsli meg.
+A szakértői panel a több szakterületet érintő kérdéseknél szakmai feladatköröket oszt ki. Egy új termék értékelésekor például a mérnök ügynök a megvalósítás nehézségét és a technológiai függőségeket elemzi, a termékügynök a felhasználói igényeket és az élményt vizsgálja, az üzemeltetési ügynök pedig a költségeket, az erőforrásokat és a bevezetés feltételeit becsli meg.
 
 A LobeHub csoportos csevegésében a moderátor ugyanazt a termékjavaslatot egyszerre elküldheti mindhárom szakértőnek. A rendszer először kiolvassa a csevegés aktuális előzményeit, majd a három tag a saját szerepkonfigurációjával párhuzamosan válaszol. Mindhárom válasz annak az üzenetnek a szálában jelenik meg, amely a szórást elindította, így később könnyen visszakereshető, ki melyik kérdésre felelt. Ha az üzemeltetésnek a mérnök által épp most becsült felhasználás alapján kell kiszámítania a költséget, akkor meg kell várni, amíg ennek a körnek a válaszai visszaíródnak, és csak utána kell az üzemeltetést szólásra kérni: ha a kettő egyszerre kezd írni, az üzemeltetésnek még nincs meg az a szám.[^ch10-lobehub]
 
@@ -432,7 +432,7 @@ Az ilyen aszinkron kommunikáció megszervezésére az üzenetbusz alkalmas: a t
 >
 > ![10-8. ábra: A párhuzamos keresés üzeneteinek időbeli sorrendje](images/revised/fig10-8.svg)
 >
-> A valódi futtatásban Andrew Ng volt a keresett személy. A tagok először azt nézték meg, szerepel-e a név az oldal szövegében, és csak találat esetén kérték meg a modellt az adatok kinyerésére. A Stanford HAI oldala került kiválasztásra, a visszaadott rövid idézet alapján ellenőrizhető volt a név és a vendégprofesszori státusz. A kutatási terület ellenőrzéséhez az oldal későbbi, mélytanulásról szóló bekezdését is el kellett olvasni. Ha több tag egyszerre küldött is vissza `target_found` üzenetet, csak az elsőként zárolást szerző tag rögzíthette az eredményt.
+> A valódi futtatásban Andrew Ng volt a keresett személy. A tagok először azt nézték meg, szerepel-e a név az oldal szövegében, és csak találat esetén kérték meg a modellt az adatok kinyerésére. A Stanford HAI oldala került kiválasztásra, a visszaadott rövid idézet alapján ellenőrizhető volt a név és az, hogy részmunkaidős (adjunct) professzorról van szó. A kutatási terület ellenőrzéséhez az oldal későbbi, mélytanulásról szóló bekezdését is el kellett olvasni. Ha több tag egyszerre küldött is vissza `target_found` üzenetet, csak az elsőként zárolást szerző tag rögzíthette az eredményt.
 >
 > A szekvenciális keresés csak a tíz URL közül az utolsónál talált, és 44,971 másodpercig tartott; a párhuzamos keresés ugyanezeken az oldalakon 24,022 másodperc alatt végzett, és mindkét futásban mind a tíz böngészőkontextus bezárult. A két szám hányadosa 1,872. Ha a HAI oldala kerülne az első helyre, a szekvenciális keresés az első találatnál leállhatna, így az időt újra kellene mérni. Egy másik, kifejezetten a megszakítást tesztelő futtatás négy ágat indított: az egyik ág elsőként rögzítette az eredményt, a másik három nyugtázta a megszakítási kérést, és végül mind a négy böngészőkontextus bezárult.
 >
@@ -617,11 +617,11 @@ A közös feladatokon túl több ügynököt hosszú ideig ugyanabban a környez
 
 A környezet szabályai is befolyásolják a csoportos viselkedést. Ha egy hír bejárja a kisvárost, az történhet azért, mert minden lakó olvashatja a nyilvános hirdetményt, de azért is, mert a lakók sok körön át négyszemközt beszélgettek egymással. Az utóbbi esetben a hír különböző emberi kapcsolatok egész során halad végig.
 
-### Stanford AI Town: generatív ügynökök társas szimulációja
+### A Stanford AI-kisváros: generatív ügynökök társas szimulációja
 
 2023-ban a Stanford Egyetem és a Google kutatói bemutatták a generatív ügynököket, amelyek emlékezettel, reflexióval és tervezéssel szervezik folyamatos mindennapi viselkedésüket. A 10-10. ábrán Isabella segítséget kér Mariától, az emlékfolyamba új bejegyzés kerül, és amikor legközelebb a bulit tervezi, eszébe juthat ez a segítő.[^generative-agents]
 
-![10-10. ábra: Az AI Town architektúrája](images/revised/fig10-10.svg)
+![10-10. ábra: Az AI-kisváros architektúrája](images/revised/fig10-10.svg)
 
 A Smallville egy *The Sims*-hez hasonló kétdimenziós virtuális kisváros kávézóval, parkkal, lakóházakkal és üzletekkel. 25 ügynöknek van saját háttere, személyisége és kapcsolatrendszere. John Lin például egy gyógyszertárban dolgozik, és fontos neki a család és a közösség; Isabella Rodriguez a Hobbs Cafét vezeti; Klaus Mueller egyetemista, aki éppen a dolgozatát írja. A szereplők a közös környezetben szervezik a programjaikat, találkoznak és beszélgetnek.
 
@@ -639,7 +639,7 @@ A kapcsolatokat és a koordinációt is megfigyelhetjük: a szereplők újbóli 
 
 [^generative-agents]: Park, J. S., et al. *Generative Agents: Interactive Simulacra of Human Behavior.* 2023.
 
-> **10-5. kísérlet ★: A Stanford AI Town futtatása**
+> **10-5. kísérlet ★: A Stanford AI-kisváros futtatása**
 >
 > A kísérlethez tartozó README-ben szereplő projekttel és környezeti konfigurációval futtassuk le a 25 ügynököt tartalmazó kétnapos alapforgatókönyvet.
 >

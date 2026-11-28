@@ -476,7 +476,7 @@ Ha az előny −1, az irány megfordul. Ha a valószínűségi arány már 0,6-r
 >
 > Chu és munkatársai a „24-es játékhoz” hasonló GeneralPoints kártyajátékkal vizsgálták a modell általánosító képességét[^ch8-3]. A négy lapon szereplő számokat egyszer-egyszer felhasználva, összeadással, kivonással, szorzással és osztással kell 24-et kihozni. Ha a modell megtanulta megoldani a feladatot, akkor is helyesen számol-e, ha megváltoznak a lapértékek szabályai vagy a színek? A 8-12. ábra kétféle feladatformát mutat: a GP-L közvetlenül szövegként adja meg a lapokat, a GP-VL-nél viszont a modellnek kell leolvasnia a lapokat.
 >
-> ![8-12. ábra: A GeneralPoints kísérleti architektúrája (a GP-L és a GP-VL változat tanítási és tesztelrendezése)](images/revised/fig8-12.svg)
+> ![8-12. ábra: A GeneralPoints kísérleti architektúrája (a GP-L és a GP-VL változat tanítási és tesztelési elrendezése)](images/revised/fig8-12.svg)
 >
 > **Szabályváltozat**: tanításkor a J/Q/K egyaránt 10-et ér, teszteléskor rendre 11-et, 12-t és 13-at. A tesztkészlet így a tanításban nem látott számkombinációkat is tartalmaz, és ellenőrizhető vele, hogy a modell az új szabály szerint tud-e 11-gyel, 12-vel és 13-mal számolni. **Vizuális változat**: tanításkor fekete színeket (♠♣), teszteléskor piros színeket (♥♦) használunk, így ellenőrizhető, alkalmazkodik-e a modell a lapok megjelenésének változásához.
 >
@@ -602,7 +602,7 @@ Az ellenőrzést is be kell számítani az áteresztőképességi költségveté
 
 ### A többfordulós feladatok alapvető kihívása
 
-A 8-14. ábra bal oldalán a 24-es játék látható. A modell a válaszában több lépést is végigszámolhat, de mindegyik lépés a feladatban megadott négy lapot használja, menet közben nem érkezik új megfigyelés a környezetből. A jobb oldalon utcaképes navigáció látható. Csak miután a kereszteződésben balra fordult, látja meg a modell azt az utcát, amelybe befordult. A következő lépésről a szeme előtt lévő útjelző táblák alapján kell újra döntenie. Az 1. és a 4. fejezetben tárgyalt ReAct éppen az ilyen interakciót szervezi meg: a modell cselekvést választ, az eszköz vagy a környezet végrehajtja, az új megfigyelés pedig bekerül a következő kör döntésébe.
+A 8-14. ábra bal oldalán a 24-es játék látható. A modell a válaszában több lépést is végigszámolhat, de mindegyik lépés a feladatban megadott négy lapot használja, menet közben nem érkezik új megfigyelés a környezetből. A jobb oldalon utcaképek alapján történő navigáció látható. Csak miután a kereszteződésben balra fordult, látja meg a modell azt az utcát, amelybe befordult. A következő lépésről a szeme előtt lévő útjelző táblák alapján kell újra döntenie. Az 1. és a 4. fejezetben tárgyalt ReAct éppen az ilyen interakciót szervezi meg: a modell cselekvést választ, az eszköz vagy a környezet végrehajtja, az új megfigyelés pedig bekerül a következő kör döntésébe.
 
 ![8-14. ábra: Egyfordulós és többfordulós RL összehasonlítása](images/revised/fig8-14.svg)
 
@@ -618,7 +618,7 @@ Ugyanez a probléma ügyfélszolgálati hívásokban is előfordul. Tegyük fel,
 
 > **8-13. kísérlet ★★★: SimpleVLA-RL – nyílt felfedezés eredményjutalommal `[Kiterjesztett kísérlet]`**
 >
-> A SimpleVLA-RL a LIBERO robotfeladatokban siker/kudarc eredményjutalmat alkalmaz. Minden feladathoz egyetlen bemutató trajektóriával végez SFT-hidegindítást, majd RL-lel 17,3%-ról 91,7%-ra emeli a sikerarányt, és a bemutatókban nem szereplő „toló vágás” mozdulat is megjelenik. Érdemes ezt az eredményt az utcaképes navigációval összevetni: ha megbízhatóan megállapítható, melyik közbenső lépés volt hibás, a visszajelzés azonnal megadható, ami gyorsítja a tanulást. Ha viszont még nem tudjuk, hányféleképpen lehet a feladatot teljesíteni, az eredmény alapján adott jutalom teret hagy a modellnek más utak kipróbálására. Ha túl korán írjuk elő jutalomkövetelményként az emberi bemutatók mozdulatsorát, a „toló vágáshoz” hasonló új stratégiák pontszámát lenyomhatjuk.
+> A SimpleVLA-RL a LIBERO robotfeladatokban siker/kudarc eredményjutalmat alkalmaz. Minden feladathoz egyetlen bemutató trajektóriával végez SFT-hidegindítást, majd RL-lel 17,3%-ról 91,7%-ra emeli a sikerarányt, és a bemutatókban nem szereplő „pushcut” mozdulat is megjelenik (a robot a tárgyat megfogás helyett a helyére tolja). Érdemes ezt az eredményt az utcakép alapú navigációval összevetni: ha megbízhatóan megállapítható, melyik közbenső lépés volt hibás, a visszajelzés azonnal megadható, ami gyorsítja a tanulást. Ha viszont még nem tudjuk, hányféleképpen lehet a feladatot teljesíteni, az eredmény alapján adott jutalom teret hagy a modellnek más utak kipróbálására. Ha túl korán írjuk elő jutalomkövetelményként az emberi bemutatók mozdulatsorát, a „pushcut”-hoz hasonló új stratégiák pontszámát lenyomhatjuk.
 
 ### Eszközhívás: a külső képességek használatának tanulása interakcióban
 
