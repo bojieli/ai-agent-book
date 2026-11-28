@@ -57,7 +57,7 @@ O OpenClaw se conecta aos canais de mensagens por meio do Gateway e encaminha os
 
 - **Hooks (ganchos de eventos)** respondem a eventos internos do framework, como criação ou redefinição de sessões e mudanças no ciclo de vida de uma execução.
 - **Cron (agendamento)** executa trabalhos em horários ou intervalos especificados. Por exemplo, `0 9 * * 5` significa toda sexta-feira às 9h, no fuso horário configurado.
-- **Heartbeat** desperta o agente periodicamente para verificar assuntos que exigem atenção.
+- **Heartbeat (batimento periódico)** desperta o agente periodicamente para verificar assuntos que exigem atenção.
 - **Webhook (callback externo)** recebe eventos enviados por serviços externos e, após autenticação e roteamento, aciona o processamento.
 
 Um relatório semanal se presta a rodar em horário fixo; pendências que exigem atenção contínua podem ser verificadas periodicamente; novos e-mails e callbacks de serviços podem chegar por push, o que reduz o tempo até serem percebidos.

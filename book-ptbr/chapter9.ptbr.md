@@ -129,7 +129,7 @@ Como saber se a nova instrução realmente corrigiu o erro anterior? Suponha que
 
 [^ch9-inboxzero]: O arquivo `test-rules-on-email-tool.ts` do projeto Inbox Zero implementa a ferramenta que testa regras com um e-mail específico.
 
-#### Exemplo 1: Definir os limites da transferência e do uso de ferramentas
+#### Exemplo 1: definir os limites da transferência e do uso de ferramentas
 
 A política de telecom do τ²-bench exige que, quando a solicitação ultrapassa o escopo de ações do agente, ele transfira para um atendente humano, mas que antes faça todo o possível para resolver. Nas 20 questões usadas para extrair as regras, o modelo mais fraco acertou apenas 1. Como as outras 19 falharam? Em 17, a ferramenta de transferência para humano foi chamada; nas outras 2, a execução seguiu até o limite de passos.
 
@@ -157,7 +157,7 @@ O atendimento de companhias aéreas também sofre com transferências prematuras
 >
 > Um dos pontos é discutível. O passageiro pedia isenção de uma taxa de remarcação de 200 yuans, mas a versão ajustada manualmente se pôs a explicar se a passagem promocional podia ser reembolsada. O avaliador aceitou a sugestão de “devolver as taxas e impostos” e deu aprovação; a taxa de remarcação sobre a qual o passageiro perguntou nunca foi explicada pelo atendente.
 
-#### Exemplo 2: Melhorar a Skill de esclarecimento de requisitos com base no feedback do usuário
+#### Exemplo 2: melhorar a Skill de esclarecimento de requisitos com base no feedback do usuário
 
 Uma Skill de esclarecimento de requisitos já existente pode definir quando perguntar, o que perguntar e quando começar a executar. À medida que o feedback dos usuários se acumula, o sistema precisa ajustar essas condições, para que o ganho do esclarecimento seja proporcional ao custo da interrupção.
 

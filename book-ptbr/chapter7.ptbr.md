@@ -582,7 +582,7 @@ O custo de um agente de vários turnos é formado conjuntamente pelas chamadas a
 
 O **custo de inferência do modelo** inclui itens de cobrança como entrada, entrada em cache e saída. Suponha que os turnos 1, 2 e 3 tenham entradas de 1000, 2000 e 3000 tokens; a entrada acumulada é de 6000 tokens. Se cada turno acrescentar o mesmo comprimento e todo o histórico for mantido, a entrada acumulada cresce de forma aproximadamente quadrática com o número de turnos. O cache de prefixo pode reaproveitar a computação já feita, e o desconto na API é calculado segundo as regras de cobrança correspondentes.
 
-O **custo das chamadas de ferramentas** inclui as tarifas de serviços externos, como busca e acesso a bancos de dados, e os recursos computacionais usados pelas sandboxes de código. Os resultados das ferramentas também se tornam entrada do modelo: uma busca que traz alguns milhares de tokens e permanece por alguns turnos aumenta várias vezes o custo de entrada.
+O **custo das chamadas de ferramentas** inclui as tarifas de serviços externos, como busca e acesso a bancos de dados, e os recursos computacionais usados pelas sandboxes de código. Os resultados das ferramentas também se tornam entrada do modelo: uma busca que traz alguns milhares de tokens e permanece por alguns turnos é cobrada como entrada a cada um desses turnos.
 
 O **custo de infraestrutura** inclui bancos de vetores, filas de mensagens, bancos de dados relacionais e o armazenamento de logs e rastreamentos. Rateando-o por tarefa ou por cliente, pode-se calcular o custo total de concluir uma operação de negócio.
 
