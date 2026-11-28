@@ -127,7 +127,7 @@ Pada Gambar 4-1, setelah memperoleh nama dan parameter alat cuaca, klien masih h
 
 ![Gambar 4-1 Urutan interaksi protokol MCP](images/revised/fig4-1.svg)
 
-Sama-sama gagal mendapatkan cuaca, Gambar 4-1 menunjukkan dua titik awal penelusuran yang berbeda. Jika *host* sudah tersambung ke server tetapi alat cuaca tidak ditemukan setelah memanggil `tools/list`, periksa alat apa saja yang diterbitkan server dan apakah klien sudah membaca seluruh halaman daftarnya. Jika model sudah memilih alat yang benar tetapi server melaporkan nama kota tidak ada, cari `arguments` di catatan pemanggilan dan periksa apakah nama field-nya sesuai dengan `location` yang diminta definisi alat.
+Kegagalan mendapatkan cuaca dapat ditelusuri dari dua titik awal yang berbeda pada Gambar 4-1. Jika *host* sudah tersambung ke server tetapi alat cuaca tidak ditemukan setelah memanggil `tools/list`, periksa alat apa saja yang diterbitkan server dan apakah klien sudah membaca seluruh halaman daftarnya. Jika model sudah memilih alat yang benar tetapi server melaporkan nama kota tidak ada, cari `arguments` di catatan pemanggilan dan periksa apakah nama field-nya sesuai dengan `location` yang diminta definisi alat.
 
 **Mekanisme transport.** stdio meneruskan pesan JSON-RPC melalui *standard input* dan *standard output* sebuah subproses lokal. Streamable HTTP mengirim permintaan melalui HTTP, dan responsnya dapat berupa JSON atau dikembalikan bertahap melalui aliran SSE. Streamable HTTP menggantikan skema transport HTTP+SSE yang lama, dan tetap memakai SSE sebagai cara mengalirkan respons[^ch4-mcp-transports].
 
@@ -254,7 +254,7 @@ Setelah alatnya ditemukan, apa yang perlu dikembalikan kepada model agar berguna
 
 Misalkan pengguna ingin menghitung ulang jumlah total dalam sebuah laporan. Alat pencarian mengembalikan satu ringkasan yang cocok; itu cukup untuk menemukan laporannya, tetapi belum tentu memperlihatkan satuan yang dipakai untuk jumlah tersebut. Baru setelah model mengikuti ringkasan itu sampai ke tabel aslinya dan melihat nama kolom, satuan, dan baris totalnya, ia mempunyai bekal untuk menghitung ulang. Dalam merancang alat persepsi, ada dua pertanyaan yang saling terkait: bahan apa yang dikembalikan kali ini, dan jika bahannya kurang, dari mana model dapat melanjutkan membaca?
 
-Satu kali pencarian dapat mengembalikan puluhan ribu karakter, dan satu PDF dapat mencapai ratusan halaman. **Kompresi sadar-konteks** dari Bab 2 dapat dipakai di sini: ketika keluaran melampaui ambang yang ditetapkan, ambil konten yang relevan dengan pertanyaan saat ini. Misalnya, dengan 10.000 karakter sebagai pemicu, kembalikan ringkasan sambil mempertahankan titik masuk untuk membaca hasil aslinya, agar model dapat terus memeriksa kutipan, tabel, atau detailnya.
+Satu kali pencarian dapat mengembalikan puluhan ribu karakter, dan satu PDF dapat mencapai ratusan halaman. **Kompresi sadar konteks** dari Bab 2 dapat dipakai di sini: ketika keluaran melampaui ambang yang ditetapkan, ambil konten yang relevan dengan pertanyaan saat ini. Misalnya, dengan 10.000 karakter sebagai pemicu, kembalikan ringkasan sambil mempertahankan titik masuk untuk membaca hasil aslinya, agar model dapat terus memeriksa kutipan, tabel, atau detailnya.
 
 **Tampilkan daftar hasil pencarian lebih dulu, lalu baca teks lengkap hanya untuk hasil yang dipilih model.** Daftar yang dikembalikan harus memuat judul, lokasi, dan potongan ringkasan, untuk membantu Agent menilai hasil mana yang layak dibaca. Jika hasilnya banyak, gunakan paginasi atau kursor (`cursor`): secara bawaan kembalikan beberapa hasil pertama dan jelaskan cara mengambil halaman berikutnya; jika jumlah totalnya dapat diketahui, kembalikan juga. Berdasarkan bukti yang sudah ada, model dapat memutuskan untuk membuka halaman berikutnya atau membuka salah satu hasil untuk membaca teks aslinya.
 
@@ -268,7 +268,7 @@ Alat persepsi juga dapat mengubah hal-hal yang dapat dikenali mata pembaca menja
 
 [^ch4-coscientist-colours]: Boiko dkk., *Autonomous chemical research with large language models*, Nature, 2023. Susunan eksperimennya lihat Gambar 4 serta implementasi sederhana yang dipublikasikan penulis.
 
-> **Eksperimen 4-2 ★★: server MCP alat persepsi**
+> **Eksperimen 4-2 ★★: Server MCP alat persepsi**
 >
 > Eksperimen ini menghubungkan kemampuan perolehan informasi yang umum ke satu server MCP yang sama, dengan antarmuka yang disusun menurut lima jenis skenario:
 >
@@ -440,7 +440,7 @@ Pembatalan juga memerlukan kesepakatan yang jelas. Jika tugas belum dimulai, tug
 
 [^ch4-idempotency]: Stripe, *Idempotent requests*, menjelaskan kunci idempotensi, pemakaian ulang hasil permintaan berulang, konsistensi parameter, dan masa penyimpanan.
 
-> **Eksperimen 4-4 ★★: server MCP alat eksekusi**
+> **Eksperimen 4-4 ★★: Server MCP alat eksekusi**
 >
 > Eksperimen ini menghubungkan operasi berkas, program, sistem eksternal, dan antarmuka grafis ke MCP, serta menyusun pemeriksaan dan umpan balik untuk setiap jenis pemanggilan:
 >
@@ -491,7 +491,7 @@ Tanggapan manusia bisa lambat, sehingga permintaan perlu diberi masa berlaku dan
 
 Persetujuan, penolakan, dan alasan perubahan dari manusia juga dapat menjadi data umpan balik. Simpan dulu tugas, bukti, dan keputusan pada saat itu, lalu nilai pengalaman mana yang dapat dipakai ulang: aturan bisnis yang jelas dapat masuk ke basis pengetahuan atau Skill, sedangkan penilaian preferensi dapat disusun menjadi sampel evaluasi atau pascapelatihan. Bab 9 akan membahas cara menyaring trajektori-trajektori ini dan memilih cara pembaruannya.
 
-> **Eksperimen 4-5 ★★: server MCP alat kolaborasi**
+> **Eksperimen 4-5 ★★: Server MCP alat kolaborasi**
 >
 > Eksperimen ini mengimplementasikan antarmuka pengelolaan sub-Agent, bantuan manusia, dan notifikasi, untuk melatih dua cara penyampaian konteks serta pemanggilan sinkron dan asinkron.
 >

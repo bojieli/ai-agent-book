@@ -208,7 +208,7 @@ Ilmu kognitif membedakan jenis-jenis memori berdasarkan isi dan cara penggunaann
 - **Memori semantik (*semantic memory*)** menyimpan fakta dan konsep. Contoh pada manusia: "ibu kota Italia adalah Roma"; pada Agent, padanannya adalah "pengguna seorang vegetarian" dan "pengguna lebih suka kursi dekat jendela". Informasi ini dapat berasal dari pernyataan tegas pengguna atau disimpulkan dari banyak pengalaman; mencatat sumbernya membantu membedakan keduanya.
 - **Memori prosedural (*procedural memory*)** berkaitan dengan keterampilan dan alur tindakan. Contoh pada manusia adalah bersepeda; dalam rekayasa Agent, analoginya adalah alur yang dapat dipakai ulang, misalnya "cari penerbangan langsung → pastikan preferensi kursi → gunakan nomor frequent flyer → pesan makanan".
 
-Kembali ke catatan belanja di Bab 1: "melihat sepuluh barang lalu membeli salah satunya" cukup untuk mencatat satu peristiwa pembelian, tetapi sulit dijadikan dasar untuk menilai apa yang akan disukai pengguna di kemudian hari. Bisa jadi ia menyukai modelnya, bisa jadi hanya karena barang itu dapat tiba hari itu juga. Jika kemudian ia berkata "untuk barang jenis ini, ke depannya cek dulu apakah bisa dikirim di hari yang sama", barulah ada satu preferensi jangka panjang dengan cakupan yang jelas. Saat merekomendasikan barang sejenis berikutnya, waktu pengiriman dapat diperiksa lebih dulu, dan asisten juga dapat menjelaskan kepadanya bahwa syarat penyaringan itu berasal dari umpan balik yang mana.
+Kembali ke catatan belanja di Bab 1: "melihat sepuluh barang lalu membeli salah satunya" cukup untuk mencatat satu peristiwa pembelian, tetapi sulit dijadikan dasar untuk menilai apa yang akan disukai pengguna di kemudian hari. Bisa jadi ia menyukai desainnya, bisa jadi hanya karena barang itu dapat tiba hari itu juga. Jika kemudian ia berkata "untuk barang jenis ini, ke depannya cek dulu apakah bisa dikirim di hari yang sama", barulah ada satu preferensi jangka panjang dengan cakupan yang jelas. Saat merekomendasikan barang sejenis berikutnya, waktu pengiriman dapat diperiksa lebih dulu, dan asisten juga dapat menjelaskan kepadanya bahwa syarat penyaringan itu berasal dari umpan balik yang mana.
 
 Tabel 3-1 menempatkan klasifikasi ini berdampingan dengan hierarki memori dan format penyimpanan yang telah dibahas, untuk menunjukkan pertanyaan yang dijawab oleh masing-masing.
 
@@ -274,9 +274,9 @@ Memori pengguna sering memuat identitas, kontak, dan informasi akun. Sistem perl
 >
 > Eksperimen ini memanggil Qwen3-0.6B secara lokal melalui Ollama untuk mengenali potongan sensitif dalam log di mesin sendiri. Model kecil cocok dijalankan di perangkat kelas konsumen, dan dapat juga diganti dengan ukuran 1.7B, 4B, dan sebagainya untuk membandingkan kualitas pengenalan dan waktu pemrosesan. Jika log mentah harus tetap berada di mesin lokal, pengenalan dan penggantian juga harus dilakukan di mesin itu, baru kemudian hasil yang sudah disamarkan diserahkan ke layanan berikutnya.
 >
-> Bahan uji mencakup nomor terstruktur seperti nomor KTP dan nomor kartu bank, konten semi-terstruktur seperti alamat, serta informasi sensitif seperti kata sandi yang terungkap dalam bahasa alami. Model mengembalikan jenis informasi, posisi teks, dan tingkat keyakinan sesuai JSON Schema, lalu program mengganti teks asli berdasarkan keluaran itu. Kelompok pembanding memakai ekspresi reguler; kelompok campuran menjalankan pencocokan reguler lebih dulu, lalu meminta model menangani teks sisanya.
+> Bahan uji mencakup nomor terstruktur seperti nomor kartu identitas dan nomor kartu bank, konten semi-terstruktur seperti alamat, serta informasi sensitif seperti kata sandi yang terungkap dalam bahasa alami. Model mengembalikan jenis informasi, posisi teks, dan tingkat keyakinan sesuai JSON Schema, lalu program mengganti teks asli berdasarkan keluaran itu. Kelompok pembanding memakai ekspresi reguler; kelompok campuran menjalankan pencocokan reguler lebih dulu, lalu meminta model menangani teks sisanya.
 >
-> Lihat dulu dua baris log. Baris pertama berisi nomor KTP dan nomor ponsel; ekspresi reguler hanya menutupi nomor ponsel, sehingga recall-nya $1/2$. Pada baris kedua, ekspresi reguler berhasil menemukan nomor jaminan sosial AS dan nomor kartu bank, tetapi ikut menutupi nomor tiket layanan yang formatnya mirip. Dari tiga bagian yang ditandainya, hanya dua yang perlu disamarkan, sehingga presisinya $2/3$. Jika yang diperiksa hanya apakah nilai sensitif masih tersisa di log, baris kedua akan lulus; baru ketika petugas layanan pelanggan memakai log ini untuk menelusuri tiket layanan tersebut, terlihat bahwa petunjuknya sudah hilang.
+> Lihat dulu dua baris log. Baris pertama berisi nomor kartu identitas dan nomor ponsel; ekspresi reguler hanya menutupi nomor ponsel, sehingga recall-nya $1/2$. Pada baris kedua, ekspresi reguler berhasil menemukan nomor jaminan sosial AS dan nomor kartu bank, tetapi ikut menutupi nomor tiket layanan yang formatnya mirip. Dari tiga bagian yang ditandainya, hanya dua yang perlu disamarkan, sehingga presisinya $2/3$. Jika yang diperiksa hanya apakah nilai sensitif masih tersisa di log, baris kedua akan lulus; baru ketika petugas layanan pelanggan memakai log ini untuk menelusuri tiket layanan tersebut, terlihat bahwa petunjuknya sudah hilang.
 >
 > Jika recall dihitung per baris untuk seluruh 12 contoh lalu dirata-ratakan, ekspresi reguler, model, dan skema campuran masing-masing mencapai sekitar 50%, 69%, dan 78%. Setelah penggantian dihitung satu per satu, ketiga skema itu masing-masing masih menyisakan 9, 3, dan 2 nilai sensitif. Pilihan akhirnya juga bergantung pada waktu pemrosesan: di mesin ini, ekspresi reguler rata-rata memerlukan sekitar 0,1 milidetik per baris, sedangkan model dan skema campuran sama-sama mendekati 3 detik. Jika volume log besar, field yang formatnya stabil dapat ditangani lebih dulu dengan ekspresi reguler, dan model hanya dipakai untuk memeriksa potongan yang perlu dinilai berdasarkan konteks.
 
@@ -333,11 +333,11 @@ Hasil kali titik $A\cdot B$ mengalikan dimensi yang bersesuaian lalu menjumlahka
 
 > **Hitung Manual: Kemiripan Kosinus Tiga Kalimat**
 >
-> Tiga vektor ilustratif mewakili "cara memelihara kucing" $A=(0.9,0.5,0.1)$, "panduan merawat kucing" $B=(0.8,0.6,0.1)$, dan "strategi investasi saham" $C=(0.1,0.1,0.9)$.
+> Tiga vektor ilustratif mewakili "cara memelihara kucing" $A=(0{,}9;0{,}5;0{,}1)$, "panduan merawat kucing" $B=(0{,}8;0{,}6;0{,}1)$, dan "strategi investasi saham" $C=(0{,}1;0{,}1;0{,}9)$.
 >
-> $A\cdot B=0.9\times0.8+0.5\times0.6+0.1\times0.1=1.03$. Panjang kedua vektor masing-masing $\sqrt{1.07}$ dan $\sqrt{1.01}$, sehingga kemiripannya sekitar **0,991**.
+> $A\cdot B=0{,}9\times0{,}8+0{,}5\times0{,}6+0{,}1\times0{,}1=1{,}03$. Panjang kedua vektor masing-masing $\sqrt{1{,}07}$ dan $\sqrt{1{,}01}$, sehingga kemiripannya sekitar **0,991**.
 >
-> $A\cdot C=0.9\times0.1+0.5\times0.1+0.1\times0.9=0.23$, dan panjang $C$ adalah $\sqrt{0.83}$, sehingga kemiripannya sekitar **0,244**. Dalam kumpulan vektor ini, kueri tentang memelihara kucing lebih dekat ke panduan merawat kucing.
+> $A\cdot C=0{,}9\times0{,}1+0{,}5\times0{,}1+0{,}1\times0{,}9=0{,}23$, dan panjang $C$ adalah $\sqrt{0{,}83}$, sehingga kemiripannya sekitar **0,244**. Dalam kumpulan vektor ini, kueri tentang memelihara kucing lebih dekat ke panduan merawat kucing.
 
 Model sesungguhnya biasanya memakai representasi dengan ratusan hingga ribuan dimensi.
 
@@ -418,17 +418,17 @@ Pembilang menyatakan jumlah dokumen yang tidak memuat kata itu, penyebut menyata
 
 > **Eksperimen 3-5 ★★: Membangun Mesin Pencari BM25 dari Nol**
 >
-> Eksperimen ini secara berurutan mengerjakan tokenisasi, penanganan *stop word*, indeks terbalik, dan penilaian. Penanganan *stop word* dapat menyaring kata berfrekuensi tinggi seperti "的" dan "了". **Indeks terbalik** mencatat di dokumen mana saja setiap kata muncul beserta frekuensinya; ia mirip indeks istilah di akhir buku: mencari "TCP" langsung menunjuk ke halaman 45, 112, dan 203, lalu isi di halaman-halaman itu dibaca.
+> Eksperimen ini secara berurutan mengerjakan tokenisasi, penanganan *stop word*, indeks terbalik, dan penilaian. Penanganan *stop word* dapat menyaring kata berfrekuensi tinggi seperti partikel Mandarin "的" dan "了". **Indeks terbalik** mencatat di dokumen mana saja setiap kata muncul beserta frekuensinya; ia mirip indeks istilah di akhir buku: mencari "TCP" langsung menunjuk ke halaman 45, 112, dan 203, lalu isi di halaman-halaman itu dibaca.
 >
-> Mari hitung secara manual satu kueri "模型蒸馏" (distilasi model). Misalkan korpus berisi 10 dokumen dengan panjang rata-rata 250 kata, $k_1=1.5$, dan $b=0.75$. "模型" (model) muncul di 3 dokumen dengan IDF sekitar 0,762; "蒸馏" (distilasi) muncul di 2 dokumen dengan IDF sekitar 1,224. Tabel berikut mencantumkan, per kata, dokumen yang cocok, frekuensi istilah, dan panjang dokumen. Dengan memasukkan nilai-nilai ini ke rumus, kontribusi setiap kata terhadap skor dokumen dapat dihitung.
+> Mari hitung secara manual satu kueri "模型蒸馏" (distilasi model). Misalkan korpus berisi 10 dokumen dengan panjang rata-rata 250 kata, $k_1=1{,}5$, dan $b=0{,}75$. "模型" (model) muncul di 3 dokumen dengan IDF sekitar 0,762; "蒸馏" (distilasi) muncul di 2 dokumen dengan IDF sekitar 1,224. Tabel berikut mencantumkan, per kata, dokumen yang cocok, frekuensi istilah, dan panjang dokumen. Dengan memasukkan nilai-nilai ini ke rumus, kontribusi setiap kata terhadap skor dokumen dapat dihitung.
 >
 > | Kata kueri | Dokumen | Frekuensi TF | Panjang dokumen | Kontribusi BM25 |
 > | --- | --- | ---: | ---: | ---: |
-> | 模型 | doc_1 | 5 | 200 | 1.52 |
-> | 模型 | doc_3 | 2 | 500 | 0.82 |
-> | 模型 | doc_7 | 8 | 150 | 1.68 |
-> | 蒸馏 | doc_1 | 3 | 200 | 2.15 |
-> | 蒸馏 | doc_5 | 1 | 250 | 1.22 |
+> | 模型 | doc_1 | 5 | 200 | 1,52 |
+> | 模型 | doc_3 | 2 | 500 | 0,82 |
+> | 模型 | doc_7 | 8 | 150 | 1,68 |
+> | 蒸馏 | doc_1 | 3 | 200 | 2,15 |
+> | 蒸馏 | doc_5 | 1 | 250 | 1,22 |
 >
 > Jumlah kontribusi kedua kata di doc_1 sekitar 3,67, sehingga urutannya **doc_1 (3,67) > doc_7 (1,68) > doc_5 (1,22) > doc_3 (0,82)**. Di doc_1, frekuensi "蒸馏" lebih rendah daripada "模型", tetapi kata itu lebih jarang sehingga kontribusi akhirnya lebih besar; kecocokan dengan kedua kata sekaligus juga makin menaikkan skor total.
 >

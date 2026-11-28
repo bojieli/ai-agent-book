@@ -169,7 +169,7 @@ Misalnya, ketika dua tugas mengubah basis data secara bersamaan, *runner* dapat 
 
 Sekarang kita perluas lima soal telekomunikasi tadi menjadi himpunan evaluasi yang dapat memandu keputusan rilis. Jika semua soal tambahan berbunyi "aktifkan roaming untuk nomor tertentu", sistem bisa memperoleh skor tinggi meskipun tidak pernah belajar membedakan dua jalur dalam satu akun. Jika skor akan dipakai untuk memutuskan apakah Agent layanan pelanggan boleh diluncurkan, pemilihan soal harus mengacu pada tiket nyata, mencakup urusan rutin sekaligus soal sulit yang mudah membuat jalur tertukar, dan penilaiannya juga harus memeriksa jalur mana yang akhirnya diubah petugas. Setelah peluncuran, soal-soal ini masih harus dipelihara agar terus mencerminkan pekerjaan yang benar-benar diserahkan pengguna.
 
-### Perbandingan Menyilang Desain Benchmark
+### Perbandingan Desain Antar-Benchmark
 
 Tabel 7-2 menyandingkan enam benchmark menurut kemampuan, asal tugas, lingkungan eksekusi, dan cara verifikasi.
 
@@ -510,7 +510,7 @@ $$
 R_A'=R_A+K(S_A-E_A)
 $$
 
-Di sini $S_A$ adalah skor nyata, dan $K$ mengendalikan pengaruh satu pertandingan. Jika B menang secara mengejutkan, skor nyata A jauh di bawah harapan, sehingga pengurangannya besar; jika A menang sesuai harapan, perubahan skornya kecil. B diperbarui secara simetris dengan skor nyata dan skor harapannya sendiri. Setelah pertandingan terus diproses, skor akan mencerminkan hubungan preferensi dalam kumpulan data perbandingan ini.
+Di sini $S_A$ adalah skor aktual, dan $K$ mengendalikan pengaruh satu pertandingan. Jika B menang secara mengejutkan, skor aktual A jauh di bawah harapan, sehingga pengurangannya besar; jika A menang sesuai harapan, perubahan skornya kecil. B diperbarui secara simetris dengan skor aktual dan skor harapannya sendiri. Setelah pertandingan terus diproses, skor akan mencerminkan hubungan preferensi dalam kumpulan data perbandingan ini.
 
 **Model Bradley–Terry** juga menjelaskan peluang menang-kalah dengan selisih kekuatan laten kedua peserta, dan parameternya dapat diestimasi dengan metode *maximum likelihood* atas seluruh kumpulan data perbandingan. Elo inkremental (*online*) diperbarui pertandingan demi pertandingan, sehingga hasilnya dipengaruhi $K$ dan urutan masukan; estimasi sekaligus (*batch fitting*) memperkirakan skor semua model peserta sekaligus di bawah data dan spesifikasi model yang tetap. Chatbot Arena mengadopsi metode peringkat Bradley–Terry pada 2024.[^ch7-arena-ranking]
 

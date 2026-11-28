@@ -50,7 +50,7 @@ Saat menonton video, masalah sebaliknya muncul: gambar selalu ada, tetapi peruba
 
 **OpenClaw: memperluas antarmuka ke kehidupan digital pengguna.** OpenClaw menerima tugas dan mengembalikan hasil melalui kanal pesan seperti WhatsApp, Telegram, Slack, Discord, dan iMessage, serta memakai Gateway yang berjalan di perangkat pengguna untuk menghubungkan kanal pesan, model, dan alat. Setelah alat yang sesuai dikonfigurasi dan izin diberikan, Agent dapat mengolah berkas lokal sekaligus terhubung ke layanan cloud seperti Google Drive dan Notion. Dengan begitu, bahan milik pengguna yang tersebar di berbagai akun dan perangkat dapat masuk ke dalam proses pengerjaan satu tugas yang sama. Manus pada awalnya terutama bekerja di sandbox cloud, dan pengguna harus mengunggah berkas; konektor Google Drive dan fitur desktop My Computer yang ditambahkan kemudian memperluas jangkauan akses ke berkas cloud dan sumber daya lokal. Evolusi ini menunjukkan bahwa pertumbuhan kemampuan produk sering kali berasal dari perluasan antarmuka observasi dan tindakan[^ch1-agent-products].
 
-[^ch1-agent-products]: Untuk struktur produk, lihat pengenalan resmi Manus tentang Sandbox, Google Drive Connector, dan My Computer, serta repositori resmi dan dokumentasi alat OpenClaw. Sumber daya yang benar-benar dapat diakses ditentukan oleh konektor, konfigurasi tool, dan izin pengguna.
+[^ch1-agent-products]: Untuk struktur produk, lihat pengenalan resmi Manus tentang Sandbox, Google Drive Connector, dan My Computer, serta repositori resmi dan dokumentasi alat OpenClaw. Sumber daya yang benar-benar dapat diakses ditentukan oleh konektor, konfigurasi alat, dan izin pengguna.
 
 Tugas setiap produk berbeda-beda, tetapi semuanya dapat dipahami dari tiga sisi: dasar keputusan, operasi yang tersedia, dan strategi eksekusi.
 
@@ -121,7 +121,7 @@ Di sini, `call_1` menghubungkan nilai kembalian alat dengan permintaan pemanggil
 
 Saat merancang alat, mulailah dengan kemampuan yang cukup. Untuk aritmetika dasar, kalkulator dengan parameter yang jelas sudah memadai; ketika tugas berkembang menjadi membaca tabel, membersihkan nilai yang hilang, menghitung statistik, dan membuat grafik, interpreter kode Python yang dibatasi lebih memudahkan penggabungan langkah-langkah tersebut. Setelah kemampuan umum diperluas, isolasi dan pengelolaan sumber daya juga harus menyusul: kode dijalankan di sandbox, akses jaringan dimatikan secara default, akses berkas dibatasi pada direktori kerja yang diizinkan, dan batas atas ditetapkan untuk waktu eksekusi, CPU, memori, serta ukuran output.
 
-Untuk mencatat satu kali eksekusi, satu alat log sudah cukup. Untuk tugas yang berlangsung berjam-jam atau bahkan berhari-hari, direktori kerja virtual yang terkontrol lebih cocok untuk menyimpan rencana, hasil antara, log eksekusi, dan produk akhir, sehingga Agent dapat melanjutkan pekerjaan di antara beberapa kali eksekusi. Direktori ini harus membatasi jalur yang boleh dibaca dan ditulis, kapasitas, serta jenis berkas, dan memeriksa apakah suatu jalur melewati batas yang diizinkan.
+Untuk mencatat satu kali eksekusi, satu alat log sudah cukup. Untuk tugas yang berlangsung berjam-jam atau bahkan berhari-hari, direktori kerja virtual yang terkontrol lebih cocok untuk menyimpan rencana, hasil antara, log eksekusi, dan artefak akhir, sehingga Agent dapat melanjutkan pekerjaan di antara beberapa kali eksekusi. Direktori ini harus membatasi jalur yang boleh dibaca dan ditulis, kapasitas, serta jenis berkas, dan memeriksa apakah suatu jalur melewati batas yang diizinkan.
 
 Operasi seperti pembayaran, penghapusan data, pengiriman email, dan deployment produksi memiliki risiko tinggi atau aturan bisnis yang tegas, sehingga lebih cocok dikemas sebagai alat khusus dengan parameter yang jelas, izin terbatas, dan dapat diaudit sepanjang proses, ditambah pratinjau dan konfirmasi manusia bila perlu. **Kemampuan dasar yang umum mendukung kombinasi dan eksplorasi; alat khusus menegakkan batasan atas operasi berisiko tinggi dan aturan bisnis.**
 
@@ -287,9 +287,9 @@ Tugas konversi mata uang hanya memakai beberapa pemanggilan alat. Tugas pencaria
 >
 > Pelatihan dapat menginternalisasi strategi pemanggilan alat ke dalam parameter model, sedangkan implementasi pencarian dan pengiriman kembali hasilnya ditangani oleh sistem runtime. Pembagian kerja ini juga berlaku untuk alat seperti eksekusi kode: model memutuskan apa yang akan dijalankan, layanan alat menyediakan lingkungan eksekusi, dan Harness mengorganisasi pemanggilan serta umpan baliknya.
 
-[^ch1-k3]: Kimi Team. Kimi K3: Open Frontier Intelligence, 2026. Struktur model, panjang konteks, dan metode pascapelatihan dijelaskan dalam laporan teknisnya; cara integrasi layanan dijelaskan dalam dokumentasi tool resmi Kimi.
+[^ch1-k3]: Kimi Team. Kimi K3: Open Frontier Intelligence, 2026. Struktur model, panjang konteks, dan metode pascapelatihan dijelaskan dalam laporan teknisnya; cara integrasi layanan dijelaskan dalam dokumentasi alat resmi Kimi.
 
-[^ch1-2]: Terima kasih kepada pembaca asdlem yang, dalam issue nomor 30 di repositori pendamping, menunjukkan bahwa keputusan pemanggilan alat dan mekanisme eksekusi tool perlu dijelaskan secara terpisah.
+[^ch1-2]: Terima kasih kepada pembaca asdlem yang, dalam issue nomor 30 di repositori pendamping, menunjukkan bahwa keputusan pemanggilan alat dan mekanisme eksekusi alat perlu dijelaskan secara terpisah.
 
 > **Eksperimen 1-3 ★: Loop Riset Terkelola pada Responses API**
 >
@@ -337,8 +337,8 @@ Pembagian kerja ini juga membantu kita menentukan batas sistem. Definisi alat, a
 
 | Fungsi | Tanggung Jawab dan Pokok Desain | Contoh Nyata | Lihat |
 | --- | --- | --- | --- |
-| **Konteks (manajemen konteks)** | Memilih dan menyusun informasi yang diperlukan keputusan saat ini, serta menyimpan kemajuan tugas dan dasar-dasar kunci | System prompt, basis pengetahuan, status bar Agent, kueri samping Sidecar | Bab 2 dan 3 |
-| **Alat (antarmuka alat)** | Menyediakan antarmuka observasi dan tindakan; nama intuitif, parameter disertai contoh, nilai kembalian dan galat jelas | Alat MCP, interpreter kode, alat pencarian | Bab 4 |
+| **Context (manajemen konteks)** | Memilih dan menyusun informasi yang diperlukan keputusan saat ini, serta menyimpan kemajuan tugas dan dasar-dasar kunci | System prompt, basis pengetahuan, status bar Agent, kueri samping Sidecar | Bab 2 dan 3 |
+| **Tools (antarmuka alat)** | Menyediakan antarmuka observasi dan tindakan; nama intuitif, parameter disertai contoh, nilai kembalian dan galat jelas | Alat MCP, interpreter kode, alat pencarian | Bab 4 |
 | **Constrain (pembatasan)** | Membuka kemampuan berdasarkan hak akses minimum, serta memeriksa operasi, parameter, dan cakupan izin sebelum eksekusi | Cakupan akses berkas, batas atas jumlah pengembalian dana, persetujuan pemanggilan alat | Bab 4 |
 | **Verify (verifikasi)** | Memeriksa operasi dengan aturan yang dapat diperiksa, hasil alat, dan status lingkungan; sekaligus memeriksa sumber dan keabsahan data | Linter, pemeriksaan tipe, pengujian, pencocokan status transaksi | Bab 5 dan 6 |
 | **Correct (koreksi)** | Memilih coba ulang, melanjutkan, kompensasi, rollback, atau pengambilalihan manusia sesuai jenis galat, serta membatasi jumlah upaya pemulihan | Coba ulang diam-diam, melanjutkan generasi, beralih ke manusia setelah circuit breaker terpicu | Bab 2 dan 5 |
@@ -526,7 +526,7 @@ Cara lain adalah **membiarkan Agent otonom menghasilkan workflow terlebih dahulu
 > | --- | --- | --- | --- | --- |
 > | **Codex Harness** | Runtime Agent yang dapat diintegrasikan | Loop otonom | Integrasi kode dan antarmuka | Coding Agent, Agent yang ditanam dalam produk |
 > | **Claude Agent SDK** | Memakai ulang alat dan loop eksekusi Claude Code | Loop otonom | Python, TypeScript | Tugas kode, tugas alat yang kompleks |
-> | **LangChain / LangGraph** | Integrasi model dan alat, orkestrasi graf status (*state graph*) | Workflow dan loop otonom | Kode | Tugas multilangkah, status persisten dan pemulihan |
+> | **LangChain / LangGraph** | Integrasi model dan alat, orkestrasi *state graph* | Workflow dan loop otonom | Kode | Tugas multilangkah, status persisten dan pemulihan |
 > | **n8n** | Platform otomasi visual | Workflow dan node Agent | Visual, node kode | Otomasi bisnis, penghubungan layanan |
 > | **Dify** | Platform pengembangan aplikasi LLM | Workflow, percakapan, dan node Agent | Visual dan API | RAG, basis pengetahuan, dan aplikasi bisnis |
 > | **CrewAI** | Orkestrasi tim multi-Agent dan alur | Crews dan Flows | Kode | Pembagian peran, kolaborasi, dan alur bisnis |
@@ -590,14 +590,14 @@ Tabel berikut mencantumkan fungsi Harness yang dibahas di setiap bab beserta ris
 | Manajemen konteks | Bab 2 | Prompt engineering, status bar, kompresi konteks, Agent Skills | Prompt injection, pencemaran konteks, hilangnya kemajuan |
 | Manajemen konteks (lintas sesi) | Bab 3 | Memori pengguna, RAG, pengindeksan terstruktur, Agentic RAG | Paparan informasi sensitif, sumber dan privasi |
 | Antarmuka alat dan pembatasan | Bab 4 | Klasifikasi alat, kontrol izin, MCP, penemuan alat proaktif | Salah operasi, akses melampaui wewenang, operasi yang tidak dapat dibalik |
-| Verifikasi | Bab 5 dan 7 | Pengembangan berbasis pengujian, aturan sebagai kode, evaluasi produk kerja | Batas identitas dan tanggung jawab, salah menilai hasil |
+| Verifikasi | Bab 5 dan 7 | Pengembangan berbasis pengujian, aturan sebagai kode, evaluasi artefak | Batas identitas dan tanggung jawab, salah menilai hasil |
 | Koreksi | Bab 2 dan 5 | Rekonstruksi konteks, coba ulang yang aman, pemeriksaan status, rollback dan pengambilalihan manusia | Eksekusi ganda, pemulihan gagal, perambatan galat |
 
 Bab 6 memperluas modalitas dan waktu interaksi, misalnya gambar, suara, operasi antarmuka, dan peristiwa asinkron; kemampuan ini memerlukan konteks dan antarmuka alat yang sesuai untuk menampungnya. Bab 7 mengukur kinerja Agent secara keseluruhan, Bab 8 dan Bab 9 masing-masing memperbaiki kemampuan melalui pembaruan parameter dan pembaruan artefak eksternal, sedangkan Bab 10 mempelajari bagaimana beberapa Agent membagi kerja, berkomunikasi, dan berkoordinasi.
 
 Keamanan membentang di seluruh bab tersebut. Kontrol pada lapis konteks dan lapis eksekusi terutama diorganisasi oleh Harness, sedangkan kontrol akses pada lapis data berlaku di sisi lingkungan. Setiap bab akan menjelaskan, bersama teknik-teknik konkretnya, di mana kontrol ini harus ditempatkan dan bagaimana semuanya bekerja sama.
 
-Kasus Agent jangka panjang dari Anthropic memperlihatkan kerja sama kelima fungsi ini: **Agent inisialisasi** menyiapkan lingkungan dan memecah daftar tugas, lalu **Agent eksekusi** berikutnya mengerjakannya butir demi butir, dan setiap sesi diakhiri dengan catatan kemajuan serta produk yang dapat dilanjutkan. Sesi baru membaca catatan tersebut lalu melanjutkan pekerjaan, sementara pengujian dan daftar tugas membantu sistem menilai fitur mana yang belum selesai. Pengaturan ini meringankan masalah sulitnya serah terima lintas konteks dan klaim selesai yang terlalu dini[^ch1-long-running]. Bab 2 akan dimulai dari pengorganisasian konteks, dan Bab 5 akan membahas lebih jauh Harness lengkap untuk Coding Agent.
+Kasus Agent jangka panjang dari Anthropic memperlihatkan kerja sama kelima fungsi ini: **Agent inisialisasi** menyiapkan lingkungan dan memecah daftar tugas, lalu **Agent eksekusi** berikutnya mengerjakannya butir demi butir, dan setiap sesi diakhiri dengan catatan kemajuan serta artefak yang dapat dilanjutkan. Sesi baru membaca catatan tersebut lalu melanjutkan pekerjaan, sementara pengujian dan daftar tugas membantu sistem menilai fitur mana yang belum selesai. Pengaturan ini meringankan masalah sulitnya serah terima lintas konteks dan klaim selesai yang terlalu dini[^ch1-long-running]. Bab 2 akan dimulai dari pengorganisasian konteks, dan Bab 5 akan membahas lebih jauh Harness lengkap untuk Coding Agent.
 
 [^ch1-long-running]: Anthropic, Effective harnesses for long-running agents, 26 November 2025.
 

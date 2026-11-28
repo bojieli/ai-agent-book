@@ -109,7 +109,7 @@ Reflexion[^reflexion-2023] memakai refleksi dalam bahasa alami untuk membantu pe
 
 [^aworld-2025]: Yu, C., et al. *AWorld: Orchestrating the Training Recipe for Agentic AI.* arXiv:2508.20404, 2025.
 
-Kembali ke skenario pemesanan tiket pada Bab 6. Pengguna ingin harga tiket tidak lebih dari 1200 yuan karena harus berangkat hari itu juga untuk menghadiri rapat, dan akhirnya menerima penawaran 1250 yuan. Asisten dapat mencatat anggaran awal, harga transaksi, tujuan perjalanan, dan ucapan asli pengguna. Pada tiga pemesanan berikutnya, harga termurah kebetulan selalu 1250 yuan. Bagaimana memori ini seharusnya dipakai?
+Kembali ke skenario pemesanan tiket pada Bab 6. Pengguna ingin harga tiket tidak lebih dari 1200 yuan, tetapi harus berangkat hari itu juga untuk menghadiri rapat, sehingga akhirnya menerima penawaran 1250 yuan. Asisten dapat mencatat anggaran awal, harga transaksi, tujuan perjalanan, dan ucapan asli pengguna. Pada tiga pemesanan berikutnya, harga termurah kebetulan selalu 1250 yuan. Bagaimana memori ini seharusnya dipakai?
 
 - Minggu depan pengguna kembali harus mengejar rapat bisnis yang sama. Beberapa kali sebelumnya ia bersedia membayar beberapa puluh yuan lebih agar tidak terlambat rapat, dan kali ini ia juga meminta asisten memesan seperti biasa. Asisten dapat memesan penerbangan itu dan memberi tahu harga sebenarnya.
 - Pengguna berlibur bersama anaknya dan secara khusus berpesan, "Perjalanan keluarga harus hemat; kalau lebih dari 1200 yuan, tanya saya dulu." Asisten dapat mengirimkan pilihan 1250 yuan kepada pengguna sambil mencari penerbangan dalam anggaran sehari sebelum atau sesudahnya.
@@ -129,7 +129,7 @@ Bagaimana kita tahu bahwa instruksi baru benar-benar memperbaiki kesalahan sebel
 
 [^ch9-inboxzero]: `test-rules-on-email-tool.ts` dalam proyek Inbox Zero mengimplementasikan alat untuk menguji coba aturan pada email tertentu.
 
-#### Contoh 1: Memperjelas batas eskalasi dan penggunaan alat
+#### Contoh 1: Memperjelas batas pengalihan ke petugas manusia dan penggunaan alat
 
 Kebijakan telecom pada τ²-bench mensyaratkan: ketika permintaan berada di luar cakupan tindakan Agent, alihkan ke petugas manusia, tetapi upayakan penyelesaian sebelum mengalihkan. Dari 20 soal yang dipakai untuk menyaring aturan, model yang lebih lemah hanya lulus 1 soal. Bagaimana 19 soal lainnya gagal? Pada 17 soal, alat pengalihan ke manusia dipanggil, dan 2 soal lainnya terus berjalan hingga batas jumlah langkah.
 
@@ -137,11 +137,11 @@ Ke-19 trajektori gagal ini diserahkan kepada model, yang diminta merangkum atura
 
 **Materi masukan menentukan isi aturan.** Ketika hanya diberi teks kesalahan dan ringkasan kegagalan, model merumuskan aturan "berhenti memanggil alat yang sama setelah berulang kali galat". Pada penyaringan kedua, model juga melihat daftar alat milik petugas dan milik pengguna, dan Prompt memintanya mempertimbangkan "siapa yang seharusnya mengerjakan langkah ini". Aturan yang dihasilkan kali ini memperjelas pembagian tugas: operasi perangkat seperti status jaringan, kartu SIM, dan APN perlu dikerjakan oleh pengguna dengan bimbingan. Pada titik ini, pengalaman berubah dari pengingat umum tentang percobaan ulang menjadi aturan pembagian tugas untuk operasi yang spesifik.
 
-**Generalisasi masih memerlukan pengecekan terhadap kebijakan dan hasil.** Aturan yang ditambahkan pada versi pertama memuat dua butir, yaitu "alihkan setelah tiga kali pemanggilan berturut-turut gagal" dan "alihkan jika pengguna dua kali tidak memberikan nomor". Ketika dijalankan dengan versi ini, seluruh 114 soal uji baru pernah dialihkan ke petugas manusia, dan hanya 20 di antaranya yang lulus. Kedua aturan itu ikut mempelajari pengalihan yang terlalu dini.
+**Generalisasi masih memerlukan pengecekan terhadap kebijakan dan hasil.** Aturan yang ditambahkan pada versi pertama memuat dua butir, yaitu "alihkan setelah tiga kali pemanggilan berturut-turut gagal" dan "alihkan jika pengguna dua kali tidak memberikan nomor". Ketika dijalankan dengan versi ini, seluruh 114 soal uji baru pernah dialihkan ke petugas manusia, dan hanya 20 di antaranya yang lulus. Kedua aturan itu justru ikut menanamkan kebiasaan mengalihkan terlalu dini.
 
 Satu trajektori memperlihatkan dengan jelas perbedaan sebelum dan sesudah perbaikan. Pengguna mengatakan ponselnya tidak mendapat sinyal. Petugas versi baseline mengisi kolom nomor dengan kalimat seperti "Mohon berikan nomor telepon Anda yang benar", lima kali kueri berturut-turut berakhir dengan galat, lalu ia mengalihkan ke petugas manusia. Dengan aturan versi kedua, kueri pertama petugas masih tidak menyertakan nomor, tetapi kali ini ia beralih menanyakannya kepada pengguna dalam percakapan, dan setelah mendapat nomornya ia menemukan akun tersebut. Berikutnya ia mencoba memeriksa kartu SIM; alat melaporkan bahwa operasi itu tidak ditemukan, sehingga petugas meminta pengguna mencabut lalu memasang kembali kartu SIM. Pengguna melakukannya, lalu mematikan mode pesawat di ponselnya, dan barulah soal ini lulus. Sekarang lihat tujuh soal lain yang dijawab benar oleh versi kedua tetapi tidak oleh baseline: hanya satu yang sama sekali tidak dialihkan ke manusia, dan enam lainnya pernah memanggil alat pengalihan. Artinya, jika "tidak mengalihkan ke manusia" dijadikan kriteria lulus, keenam soal itu justru akan terlewat. Apakah perlu mengalihkan atau tidak bergantung pada apa yang masih dapat dikerjakan petugas dan sejauh mana tugas menuntutnya.
 
-> **Eksperimen 9-2 ★★: Menyaring Aturan Eskalasi dan Penggunaan Alat dari Trajektori Gagal τ²-bench**
+> **Eksperimen 9-2 ★★: Menyaring Aturan Pengalihan dan Penggunaan Alat dari Trajektori Gagal τ²-bench**
 >
 > Gunakan lingkungan telecom dari Bab 7, dan pisahkan set penyaringan dari set uji generalisasi. Jalankan dulu model yang lebih lemah untuk mengumpulkan trajektori gagal, lalu minta model membuat aturan yang ditambahkan ke kebijakan asli. Bandingkan versi asli dengan dua versi hasil evolusi pada set uji generalisasi; ketiga kelompok hanya berbeda pada berkas kebijakan, sedangkan simulator pengguna tetap sama.
 >
@@ -314,7 +314,7 @@ Sebuah pekerjaan yang didelegasikan belum selesai, sementara di latar belakang k
 
 Andaikan pengguna meminta Agent memantau sebuah permohonan. Pada kueri pertama, jawabannya "sedang diproses". Dua panah di sisi kiri Gambar 9-5 menunjukkan sampai kapan pekerjaan harus menunggu sebelum dilanjutkan. Jika layanan menyediakan langganan perubahan status, Agent dapat mendaftarkan langganan dan melanjutkan tugas ketika tanda terima tiba. Jika tidak ada langganan dan hanya bisa dilakukan kueri secara aktif, model dapat membuat tugas terjadwal bagi dirinya sendiri berdasarkan batas waktu layanan, lalu ketika waktunya tiba melakukan kueri lagi dengan membawa nomor permohonan dan status terakhir. Jika masih diproses, jadwalkan kueri berikutnya; jika sudah ada hasil, sampaikan kepada pengguna lalu hentikan pemantauan.
 
-Bagaimana masa tunggu ini dimanfaatkan untuk pembelajaran offline? Catat dalam trajektori syarat bangun yang disepakati saat itu, lalu bandingkan dengan apa yang benar-benar terjadi. Jika langganan tetap aktif dan permohonan belum berubah, menunggu dengan tenang memang sesuai rencana. Baru jika tugas terjadwal sudah jatuh tempo tetapi kueri tidak dilakukan, atau hasil sudah tiba tetapi kueri terus diulang, ada penyimpangan konkret yang dapat diatribusikan. Bahkan jika pengingat dan notifikasi langganan kebetulan tiba bersamaan, periksa dulu apakah tugas sudah ditutup, agar hasil yang sama tidak dilaporkan dua kali kepada pengguna.
+Bagaimana masa tunggu ini dimanfaatkan untuk pembelajaran offline? Catat dalam trajektori kondisi pemicu untuk melanjutkan tugas yang disepakati saat itu, lalu bandingkan dengan apa yang benar-benar terjadi. Jika langganan tetap aktif dan permohonan belum berubah, menunggu dengan tenang memang sesuai rencana. Baru jika tugas terjadwal sudah jatuh tempo tetapi kueri tidak dilakukan, atau hasil sudah tiba tetapi kueri terus diulang, ada penyimpangan konkret yang dapat diatribusikan. Bahkan jika pengingat dan notifikasi langganan kebetulan tiba bersamaan, periksa dulu apakah tugas sudah ditutup, agar hasil yang sama tidak dilaporkan dua kali kepada pengguna.
 
 Voyager[^voyager-2023] memperlihatkan kerja sama antara pemilihan tujuan, akumulasi keterampilan, dan umpan balik lingkungan di Minecraft. **Generator kurikulum otomatis** mengusulkan tujuan berikutnya berdasarkan barang, lingkungan, dan kemampuan yang sudah dimiliki; **pustaka keterampilan** menyimpan program yang sudah terverifikasi berhasil untuk diambil dan dikombinasikan, misalnya tugas mengumpulkan bahan memanggil keterampilan bergerak dan membuat barang; **mekanisme prompting iteratif** membawa observasi lingkungan, galat eksekusi, dan hasil verifikasi diri ke dalam putaran pembuatan kode berikutnya. Tujuan baru mendorong eksplorasi, verifikasi menentukan program mana yang dipertahankan, dan pemakaian ulang keterampilan menjadi titik awal bagi tugas-tugas berikutnya yang lebih sulit.
 
@@ -405,7 +405,7 @@ Seiring bertambahnya pengalaman, pekerjaan pemeliharaan perlahan meluas dari "me
 - Rapikan struktur Prompt dan Skill agar syarat pemicu, langkah, dan kriteria penyelesaian mudah ditemukan.
 - Verifikasi ulang alat yang lama tidak dipakai, dan perbarui informasi antarmuka serta dependensinya.
 - Keluarkan pengetahuan yang sudah dibantah oleh bukti baru dari cakupan retrieval bawaan, dengan tetap menyimpan catatan historis yang diperlukan.
-- Pelihara versi parameter berdasarkan hasil regresi; ketika pengaruh yang terakumulasi perlu dibersihkan, latih ulang LoRA dari base model asli dan bandingkan dengan versi yang ada.
+- Pelihara versi parameter berdasarkan hasil regresi; ketika pengaruh yang terakumulasi perlu dibersihkan, latih ulang LoRA dari model dasar asli dan bandingkan dengan versi yang ada.
 
 [^claude-code-memory]: Anthropic, “How Claude remembers your project”, 2026.
 
