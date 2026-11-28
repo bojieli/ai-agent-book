@@ -24,7 +24,7 @@
 
 [^ch2-linux]: Linux カーネル公式ドキュメント、How the development process works。
 
-[^ch2-weng]: WhynotTV、「翁家翌：OpenAI，GPT，强化学习，Infra，后训练，天授，tuixue，开源，CMU，清华」、Podcast #4。
+[^ch2-weng]: WhynotTV、「翁家翌：OpenAI，GPT，强化学习，Infra，后训练，天授，tuixue，开源，CMU，清华」（中国語。翁家翌氏が OpenAI、GPT、強化学習、インフラ、ポストトレーニングなどについて語る回）、Podcast #4。
 
 ReAct 論文は、相互作用の履歴が意思決定にどう関わるかを形式的に表しています[^ch2-react]。時刻 $t$ において、Agent は環境から観測 $o_t\in\mathcal{O}$ を受け取り、方策 $\pi(a_t\mid c_t)$ に従って行動 $a_t\in\mathcal{A}$ を選びます。ここでコンテキストは次のとおりです。
 
@@ -836,7 +836,7 @@ Skill には実行用のツールやテンプレートを同梱することも�
 
 **相互作用の方式を設計するときは、モデルがすでに学習・適応しているパターンを踏襲することを優先します。** ロールの分け方、ツール結果の形式、Skill の読み込み方は、いずれもモデルがどうタスクを引き継ぐかに影響します。ベンダーが提供する標準の流れを出発点にすれば、なじみのない形式から意味を推し量り直すモデルの負担を減らせます。
 
-[^ch2-baoyu-remove-ai-writing-flavor]: 宝玉、「别再用提示词去 AI 味了，方向就是错的」、2026-02-14。
+[^ch2-baoyu-remove-ai-writing-flavor]: 宝玉、「别再用提示词去 AI 味了，方向就是错的」（中国語。「プロンプトで AI っぽさを消すのはやめよう、方向がそもそも間違っている」の意）、2026-02-14。
 
 ### コンテキスト内での Skills の位置
 
