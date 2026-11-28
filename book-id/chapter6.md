@@ -90,7 +90,7 @@ Ketiga jenis alat ini memerlukan kondisi pemicu, aturan penyaringan, dan muatan 
 
 ### Alat Komunikasi Pengguna
 
-Kembali ke tugas mengubah jadwal tiket. Bertanya kepada layanan pelanggan, mengirim pesan konfirmasi yang bisa langsung dijawab pengguna, dan mencatat "sedang menunggu balasan" di catatan tugas akan ditulis ke tiga tempat yang berbeda. Pengguna boleh pergi sejenak, lalu kembali ketika perlu menambahkan syarat, mengonfirmasi keputusan, atau menerima hasil.
+Kembali ke tugas mengubah jadwal tiket. Bertanya kepada layanan pelanggan, mengirim pesan konfirmasi yang bisa langsung dijawab pengguna, dan mencatat "sedang menunggu balasan" di catatan tugas adalah tiga tindakan yang masing-masing ditulis ke tempat yang berbeda. Pengguna boleh pergi sejenak, lalu kembali ketika perlu menambahkan syarat, mengonfirmasi keputusan, atau menerima hasil.
 
 Antarmuka sesi dapat menampilkan jawaban akhir, kemajuan alat, dan hasil eksekusi; alat komunikasi secara tegas menentukan penerima, kanal, isi pesan, dan lampiran. Model memutuskan apa yang perlu disampaikan, Harness memeriksa tujuan dan izinnya, dan layanan pesan menyelesaikan pengirimannya. *Runtime* juga dapat merutekan jawaban akhir secara otomatis ke sesi asal. Kedua cara ini dapat dipakai bersama.
 
@@ -409,7 +409,7 @@ VAD akustik menemukan bagian ketika ada orang berbicara, sehingga pengenalan ber
 | Modul | Fungsi | Sumber tunggu atau kesalahan yang umum |
 |---|---|---|
 | VAD dan logika titik akhir | Mendeteksi ucapan, menentukan waktu penyerahan | Ambang hening, derau, dan jeda di tengah ucapan |
-| ASR | Mengubah audio menjadi teks | Waktu dekode, pengenalan nama orang dan nama diri |
+| ASR | Mengubah audio menjadi teks | Waktu dekode, pengenalan nama orang dan istilah khusus |
 | LLM | Memahami, menalar, dan menghasilkan jawaban | Antrean permintaan, pembuatan potongan jawaban pertama |
 | TTS dan pemutaran | Menyintesis audio dan mengirimkannya ke pengeras suara | Sintesis paket pertama, transmisi jaringan, dan *buffer* pemutaran |
 
@@ -431,7 +431,7 @@ Beban layanan juga menimbulkan waktu antre. Gambar 6-9 memakai model M/M/1 denga
 
 #### Dari Serial ke Persepsi *Streaming*
 
-Skema serial memudahkan pemeriksaan per tahap, tetapi juga memperlihatkan tiga masalah. Menunggu hening menambah latensi titik akhir; teks transkripsi dapat kehilangan nada, emosi, dan suara lingkungan; dan ketika audio dipotong berdasarkan jeda, alamat email, nama orang, atau nama diri dapat kehilangan konteks utuhnya. Untuk sistem yang sudah memakai arsitektur *cascade*, penulis menyarankan perombakan *streaming* lebih dulu: biarkan setiap tahap memberikan hasil inkremental sedini mungkin, tumpang-tindihkan pengenalan, penalaran, dan pemutaran, sambil memelihara bagian yang sudah dipastikan dan bagian yang masih mungkin berubah. Dengan cara ini modul yang ada dapat dipakai ulang, dan sumber waktu tunggu dapat ditemukan secara bertahap.
+Skema serial memudahkan pemeriksaan per tahap, tetapi juga memperlihatkan tiga masalah. Menunggu hening menambah latensi titik akhir; teks transkripsi dapat kehilangan nada, emosi, dan suara lingkungan; dan ketika audio dipotong berdasarkan jeda, alamat email, nama orang, atau istilah khusus dapat kehilangan konteks utuhnya. Untuk sistem yang sudah memakai arsitektur *cascade*, penulis menyarankan perombakan *streaming* lebih dulu: biarkan setiap tahap memberikan hasil inkremental sedini mungkin, tumpang-tindihkan pengenalan, penalaran, dan pemutaran, sambil memelihara bagian yang sudah dipastikan dan bagian yang masih mungkin berubah. Dengan cara ini modul yang ada dapat dipakai ulang, dan sumber waktu tunggu dapat ditemukan secara bertahap.
 
 - **ASR mentranskripsi sambil mendengar.** Audio diterima terus-menerus dan transkrip sementara dikeluarkan; setelah audio berikutnya tiba, bagian yang belum stabil direvisi, dan teks final diberikan ketika titik akhir dipastikan.
 - **Eksekusi spekulatif LLM.** Transkrip sementara dipakai untuk menyiapkan jawaban lebih awal. Setelah teks final dipastikan, periksa apakah masukannya sama dan apakah pekerjaan yang sudah ada masih berlaku, lalu putuskan untuk mempertahankan, menyesuaikan, atau menghasilkan ulang. Operasi seperti pengiriman keluar dan penulisan bisnis menunggu sampai syarat yang diperlukan dipastikan.
@@ -440,7 +440,7 @@ Skema serial memudahkan pemeriksaan per tahap, tetapi juga memperlihatkan tiga m
 
 Implementasi transkripsi standar Whisper mengodekan dan mendekode audio per jendela[^ch6-whisper]. Dengan memotong audio dari luar atau berulang kali mengirim prefiks yang terus bertambah, alur transkripsi inkremental dapat dibangun; pemakaian ulang status yang berkesinambungan, biaya pengodean berulang, dan revisi teks sebelumnya harus dikelola oleh implementasi itu sendiri. Model pengenalan *streaming* native menangani masukan kontinu langsung di dalam arsitektur dan pelatihannya.
 
-Sistem persepsi berbasis model bahasa audio juga dapat mengeluarkan teks dan peristiwa akustik secara bersamaan. Audio sebelumnya, transkrip, dan petunjuk kosakata membantu mengenali nama orang, merek, dan nama diri, sedangkan seberapa banyak riwayat yang disimpan bergantung pada desain konteks dan *cache*. Untuk menilai "apakah pengguna sudah selesai berbicara", model dapat memadukan kelengkapan semantik dengan hening. Pada jeda setelah "Saya mau pesan...", sistem waktu nyata baru mendengar tiga kata itu dan belum mungkin tahu bahwa sesudahnya akan menyusul tanggal.
+Sistem persepsi berbasis model bahasa audio juga dapat mengeluarkan teks dan peristiwa akustik secara bersamaan. Audio sebelumnya, transkrip, dan petunjuk kosakata membantu mengenali nama orang, merek, dan istilah khusus, sedangkan seberapa banyak riwayat yang disimpan bergantung pada desain konteks dan *cache*. Untuk menilai "apakah pengguna sudah selesai berbicara", model dapat memadukan kelengkapan semantik dengan hening. Pada jeda setelah "Saya mau pesan...", sistem waktu nyata baru mendengar tiga kata itu dan belum mungkin tahu bahwa sesudahnya akan menyusul tanggal.
 
 Selain transkripsi, antarmuka juga dapat menyepakati peristiwa berikut: `speak_start` dan `speak_end` menandai awal dan akhir ucapan, `interrupt` menandai sela, `emotion` menggambarkan keadaan emosi, sedangkan `laugh`, `sigh`, dan `noise` mencatat tawa, helaan napas, dan suara lingkungan. Peristiwa-peristiwa ini dapat dikirim kepada Agent bersama teks dan cap waktunya.
 

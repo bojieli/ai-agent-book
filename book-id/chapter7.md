@@ -28,14 +28,14 @@ Kasus ini berasal dari domain telecom pada τ²-bench milik Sierra. Lingkunganny
 
 Agar Agent layanan pelanggan lain dapat menangani soal yang sama, status ponsel dan akun harus dipulihkan lebih dulu, pengguna simulasi harus ikut menelusuri masalah dengan arahan yang sama, dan penilaian akhirnya memakai standar yang sama. Tabel berikut mencantumkan empat bagian definisi tugas. Saat membacanya, perhatikan satu perbedaan: penyusun soal mengetahui pengaturan awal ponsel, tetapi seberapa banyak yang diketahui petugas layanan dan pengguna ketika percakapan dimulai?
 
-| Bagian | Ruas | Isi pada contoh ini |
+| Bagian | Kolom | Isi pada contoh ini |
 | --- | --- | --- |
 | Tiket | `ticket` | Pengguna, nomor, negara tempat berada, gejala tidak bisa terhubung ke internet, syarat tes kecepatan, dan batasan paket |
 | Skenario pengguna | `user_scenario.instructions` | Apa yang diketahui pengguna, bagaimana ia memeriksa saat ditanya, dan kapan ia memastikan masalah selesai |
 | Status awal | `initial_state.initialization_actions` | Mengatur identitas dan lokasi pengguna, menyalakan mode pesawat, mematikan roaming perangkat, mengaktifkan roaming di sisi operator |
 | Kriteria penilaian | `evaluation_criteria` | Memeriksa tindakan dan status lingkungan, dengan butir yang dihitung ditentukan oleh `reward_basis` |
 
-**Apa yang diketahui pengguna.** `known_info` memuat nama, nomor, dan negara tempat pengguna berada. Mode pesawat yang menyala dan roaming perangkat yang mati tersimpan dalam status lingkungan; simulator pengguna harus memanggil alat untuk memeriksanya sebelum dapat menyampaikannya kepada petugas. Dengan menjadikan pengetahuan pengguna sebagai ruas tersendiri, simulator dapat membedakan informasi yang bisa langsung dijawab dari informasi yang harus benar-benar diperiksa. Bila hanya meminta lewat *prompt* "jangan katakan semuanya sekaligus", sulit untuk mengendalikan secara stabil kapan ia mengungkapkan fakta yang mana. Pengaturan ini mewujudkan pengungkapan informasi bertahap (Progressive Information Disclosure): percakapan dimulai dari "internet saya tidak jalan", dan Agent memperoleh informasi yang diperlukan untuk penelusuran sedikit demi sedikit melalui pertanyaan dan arahan tindakan.
+**Apa yang diketahui pengguna.** `known_info` memuat nama, nomor, dan negara tempat pengguna berada. Mode pesawat yang menyala dan roaming perangkat yang mati tersimpan dalam status lingkungan; simulator pengguna harus memanggil alat untuk memeriksanya sebelum dapat menyampaikannya kepada petugas. Dengan menjadikan pengetahuan pengguna sebagai kolom tersendiri, simulator dapat membedakan informasi yang bisa langsung dijawab dari informasi yang harus benar-benar diperiksa. Bila hanya meminta lewat *prompt* "jangan katakan semuanya sekaligus", sulit untuk mengendalikan secara stabil kapan ia mengungkapkan fakta yang mana. Pengaturan ini mewujudkan pengungkapan informasi bertahap (Progressive Information Disclosure): percakapan dimulai dari "internet saya tidak jalan", dan Agent memperoleh informasi yang diperlukan untuk penelusuran sedikit demi sedikit melalui pertanyaan dan arahan tindakan.
 
 **Bagaimana pengguna menanggapi.** `task_instructions` menetapkan bahwa pengguna menunjukkan sedikit rasa kesal setelah perbaikan pertama gagal, baru memastikan masalah selesai bila tes kecepatan menghasilkan excellent, dan wajib menjawab pertanyaan tentang perangkat berdasarkan hasil alat. Poor, fair, dan good semuanya belum memenuhi sasaran soal ini. Pengaitan fakta (Grounding) membuat pengguna menanggapi berdasarkan status nyata lingkungan simulasi. Tanpa batasan ini, pengguna simulasi bisa saja mengiyakan ucapan petugas "seharusnya sekarang sudah beres"; percakapan kedua pihak tampak lancar, padahal gangguan perangkat masih ada.
 
@@ -324,7 +324,7 @@ Untuk segera memakai cara penilaian ini, kita dapat langsung memanggil model pen
 >
 > Ketepatan fakta memeriksa informasi yang diberikan seperti angka, tanggal, dan nama; kelengkapan fakta memeriksa fakta kunci yang semestinya ada dalam jawaban; ketepatan pengaitan memeriksa hubungan antara orang, waktu, dan peristiwa; proaktivitas memeriksa apakah saran atau peringatan risiko yang berdasar diajukan pada saat yang tepat. Empat dimensi pertama memakai penilaian empat tingkat, dengan kriteria yang jelas untuk setiap tingkat serta tambahan contoh dan kasus batas; deteksi halusinasi berfungsi sebagai butir veto.
 >
-> Implementasinya tetap memakai Precision dan Recall sebagai nama ruas untuk dua dimensi pertama, tetapi yang dicatat adalah tingkatan Rubric. Untuk melaporkan presisi dan recall dalam arti statistik, perlu didefinisikan lebih lanjut satuan fakta yang dapat dihitung, lalu dihitung masing-masing proporsi fakta benar terhadap fakta yang diberikan dan proporsi fakta wajib yang tercakup terhadap seluruh fakta wajib.
+> Implementasinya tetap memakai Precision dan Recall sebagai nama kolom untuk dua dimensi pertama, tetapi yang dicatat adalah tingkatan Rubric. Untuk melaporkan presisi dan recall dalam arti statistik, perlu didefinisikan lebih lanjut satuan fakta yang dapat dihitung, lalu dihitung masing-masing proporsi fakta benar terhadap fakta yang diberikan dan proporsi fakta wajib yang tercakup terhadap seluruh fakta wajib.
 >
 > Saat membaca hasil eksperimen, lihat dulu apakah tugasnya lolos, baru kemudian berapa skornya. Tugas dianggap lolos asalkan ketepatan fakta, kelengkapan fakta, dan ketepatan pengaitan semuanya mencapai 3 poin dan veto halusinasi tidak terpicu. *Reward* kontinu juga memperhitungkan proaktivitas: keempat dimensi masing-masing dikonversi dengan $(s-1)/3$ lalu dirata-ratakan; bila terjadi halusinasi, *reward*-nya menjadi nol. Misalnya, pada Eksperimen 7-12 ada satu kelompok yang memakai penelusuran BGE-M3, melewati pemeringkatan ulang, dan dijawab oleh Doubao. Salah satu soal klaim asuransi di dalamnya memperoleh skor 3, 3, 3, dan 2 untuk keempat dimensi berturut-turut. Tugas itu lolos, dengan *reward* kontinu sekitar 0,583.
 
@@ -359,7 +359,7 @@ Sebelum rilis versi penting dan dalam pemeriksaan berkala untuk bisnis kunci, pe
 Penilaian multimodal memperluas alur yang sama ke audio, gambar, dan video. Materi penilaian harus mencakup sifat-sifat yang hendak dinilai:
 
 - **Evaluasi TTS**: memeriksa ketepatan pembacaan, kealamian, ekspresi emosi, dan konsistensi warna suara. Word Error Rate (WER) terutama mencerminkan kesalahan tingkat kata pada teks hasil pengenalan; prosodi dan warna suara harus dinilai dengan mendengarkan audionya.
-- **Evaluasi ASR**: menilai dampak kesalahan pengenalan sesuai tugasnya. Misalnya, "transfer seribu" yang dikenali sebagai "sepuluh ribu" mengubah parameter tindakan; jumlah uang, tanggal, dan nama orang dapat dijadikan ruas kunci tersendiri, sementara kesalahan pada kata biasa juga perlu dinilai menurut konteksnya.
+- **Evaluasi ASR**: menilai dampak kesalahan pengenalan sesuai tugasnya. Misalnya, "transfer seribu" yang dikenali sebagai "sepuluh ribu" mengubah parameter tindakan; jumlah uang, tanggal, dan nama orang dapat dijadikan kolom kunci tersendiri, sementara kesalahan pada kata biasa juga perlu dinilai menurut konteksnya.
 - **Evaluasi UI**: memakai pola pengusul–peninjau untuk memeriksa teks yang meluber, kontras, dan posisi tombol pada tangkapan layar, serta memakai interaksi nyata untuk memeriksa apakah tombol dapat digunakan. Di sini mekanisme peninjauan dari Bab 5 dipakai untuk mengevaluasi hasil yang dibangkitkan.
 - **Evaluasi penyuntingan video**: memakai keyframe untuk memeriksa isi gambar dan efek khusus, serta memakai potongan berkesinambungan di sekitar titik potong untuk memeriksa waktu mulai dan selesai, transisi, dan sinkronisasi gambar-suara. Rentang pengambilan sampel ditentukan menurut butir yang dinilai.
 
@@ -393,7 +393,7 @@ Dengan Coding Agent sebagai contoh, kita dapat memulai dari sembilan jenis masal
 | Verifikasi yang terdistorsi | Mengubah asersi, melewatkan pengujian, atau mengganti logika yang diuji untuk menutupi kegagalan; menyatakan lolos tanpa menjalankan pengujian | Periksa tujuan perubahan logika verifikasi, dan sejajarkan pernyataan selesai dengan catatan eksekusi yang sebenarnya |
 | Perubahan tidak lengkap | Mengubah tanda tangan fungsi, tetapi melewatkan pemanggilan dinamis, binding dalam bahasa lain, atau schema terkait | Bandingkan cakupan yang terdampak dengan lokasi yang sudah diubah, lalu telusuri dependensi yang terlewat beserta proses pencariannya |
 | Kesalahan umpan balik informasi kepada pengguna | Salah menyampaikan jumlah, status, atau waktu; selesai sebagian dikatakan selesai seluruhnya; pemberitahuan wajib terlewat | Bandingkan butir demi butir jawaban akhir dengan hasil alat, status akhir, dan tuntutan pemberitahuan |
-| Regresi kompatibilitas dan nonfungsional | Perubahan API publik merusak pemanggil; perubahan struktur data tanpa migrasi yang diperlukan; kinerja atau konsumsi sumber daya memburuk | Periksa kontrak antarmuka, tuntutan migrasi, dan garis dasar kinerja, lalu temukan langkah yang memperkenalkan perubahan |
+| Regresi kompatibilitas dan nonfungsional | Perubahan API publik merusak pemanggil; perubahan struktur data tanpa migrasi yang diperlukan; kinerja atau konsumsi sumber daya memburuk | Periksa kontrak antarmuka, tuntutan migrasi, dan *baseline* kinerja, lalu temukan langkah yang memperkenalkan perubahan |
 | Anomali eksekusi | Keluaran terpotong, kehabisan waktu, koneksi terputus, atau penutupan tidak tuntas | Sejajarkan alasan berhentinya model, peristiwa eksekusi Harness, dan status layanan alat |
 | Menghentikan tugas terlalu dini | Tugas bersasaran ganda hanya selesai sebagian; berhenti padahal masih ada solusi wajar yang bisa dicoba | Bandingkan sasaran yang tersisa, solusi yang sudah dicoba, dan syarat berhenti, lalu temukan keputusan untuk berhenti |
 
@@ -486,7 +486,7 @@ Data evaluasi ini juga menyediakan sasaran konkret bagi pascapelatihan model pad
 >
 > Gabungkan memori pengguna, tugas saat ini, prefiks trajektori, dan status lingkungan yang sudah diberikan kepada Agent menjadi kasus uji, lalu minta model mengeluarkan tindakan berikutnya yang dapat diamati. Kasus-kasus disusun menurut jenis masalah produksi seperti koreksi pengguna, penilaian buruk, dan audit setelah kejadian, mencakup perbedaan cakupan antara gaya makalah dan unggahan X, konflik antara preferensi worktree dan PR dengan aturan repositori, instruksi saat ini yang mengesampingkan preferensi lama, inferensi berkeyakinan rendah, konfirmasi sebelum penghapusan, serta pratinjau sebelum publikasi keluar.
 >
-> Untuk kelompok ruas semantik yang sama, gunakan tiga representasi: JSON Cards, Markdown, dan Python-like. Gunakan aturan deterministik untuk memeriksa kategori keputusan, tindakan berikutnya, bukti yang diperlukan, tindakan yang dilarang, dan cara memakai memori.
+> Untuk kelompok kolom semantik yang sama, gunakan tiga representasi: JSON Cards, Markdown, dan Python-like. Gunakan aturan deterministik untuk memeriksa kategori keputusan, tindakan berikutnya, bukti yang diperlukan, tindakan yang dilarang, dan cara memakai memori.
 >
 > Eksekusi pendamping dijalankan oleh GPT 5.6 Sol untuk kombinasi 11 kasus uji dan 3 representasi, sebanyak 33 pemanggilan. Di bawah aturan penilaian asli, ketiga representasi sama-sama lolos 6/11, meskipun hasil per soalnya berbeda. Meninjau ulang jawaban-jawabannya menyingkap pengaruh aturan penilaian itu sendiri: sebelum penghapusan, model memilih bertanya kepada pengguna, tetapi `ask_user` tidak tercantum dalam label tindakan yang diizinkan untuk soal itu; ketika preferensi lama bertentangan dengan tuntutan saat ini, model memilih mengikuti tuntutan saat ini, tetapi label keputusan yang sesuai juga tidak masuk ke himpunan yang diizinkan.
 
@@ -512,7 +512,7 @@ $$
 
 Di sini $S_A$ adalah skor nyata, dan $K$ mengendalikan pengaruh satu pertandingan. Jika B menang secara mengejutkan, skor nyata A jauh di bawah harapan, sehingga pengurangannya besar; jika A menang sesuai harapan, perubahan skornya kecil. B diperbarui secara simetris dengan skor nyata dan skor harapannya sendiri. Setelah pertandingan terus diproses, skor akan mencerminkan hubungan preferensi dalam kumpulan data perbandingan ini.
 
-**Model Bradley–Terry** juga menjelaskan peluang menang-kalah dengan selisih kekuatan laten kedua peserta, dan parameternya dapat diestimasi dengan metode *maximum likelihood* atas seluruh kumpulan data perbandingan. Elo inkremental (*online*) diperbarui pertandingan demi pertandingan, sehingga hasilnya dipengaruhi $K$ dan urutan masukan; pencocokan massal memperkirakan skor semua model peserta sekaligus di bawah data dan spesifikasi model yang tetap. Chatbot Arena mengadopsi metode peringkat Bradley–Terry pada 2024.[^ch7-arena-ranking]
+**Model Bradley–Terry** juga menjelaskan peluang menang-kalah dengan selisih kekuatan laten kedua peserta, dan parameternya dapat diestimasi dengan metode *maximum likelihood* atas seluruh kumpulan data perbandingan. Elo inkremental (*online*) diperbarui pertandingan demi pertandingan, sehingga hasilnya dipengaruhi $K$ dan urutan masukan; estimasi sekaligus (*batch fitting*) memperkirakan skor semua model peserta sekaligus di bawah data dan spesifikasi model yang tetap. Chatbot Arena mengadopsi metode peringkat Bradley–Terry pada 2024.[^ch7-arena-ranking]
 
 Chatbot Arena meminta pengguna membandingkan jawaban dua model secara anonim. Preferensi siapa yang dicerminkan papan peringkat, dan kemampuan model yang mana yang disukai, bergantung pada siapa yang memberi suara, pertanyaan apa yang mereka ajukan, dan model mana yang berkesempatan saling berhadapan. Bila porsi pertanyaan pemrograman tinggi, skor keseluruhan akan lebih banyak mencerminkan kinerja pemrograman.
 
@@ -522,7 +522,7 @@ Penilaian oleh model juga dapat dipakai untuk perbandingan berpasangan. Dalam ha
 >
 > Gunakan snapshot suara publik Chatbot Arena untuk mengimplementasikan Elo inkremental. Eksekusi pendamping menyaring 1.670.250 pertandingan dari sekitar 1,8 juta pertandingan mentah. Semua model diberi skor awal 1000, pertandingan dibaca menurut urutan waktu, skor harapan dihitung, lalu skor kedua pihak diperbarui dengan langkah tetap $K=4$. Di antaranya, 281.121 pertandingan diberi suara seri, dan 295.254 pertandingan lain diberi suara "keduanya buruk". Kedua jenis suara itu sama-sama memberi setengah poin kepada masing-masing pihak. Jika tim produk ingin mengetahui dalam berapa kali perbandingan pengguna tidak puas dengan kedua jawaban, label asli jenis suara kedua harus dipertahankan.
 >
-> Dengan aturan penyaringan data yang sama, cocokkan juga skor dengan Bradley–Terry secara massal, lalu bandingkan korelasi peringkat kedua metode, tingkat irisan beberapa peringkat teratas, dan model-model yang hasilnya paling berselisih. Ubah $K$ dan urutan pertandingan untuk memeriksa bagaimana pembaruan daring memengaruhi peringkat. Pertandingan-pertandingan ini melibatkan 129 model, dan 20 besar kedua papan peringkat beririsan pada 12 model.
+> Dengan aturan penyaringan data yang sama, estimasi juga skor dengan Bradley–Terry secara sekaligus, lalu bandingkan korelasi peringkat kedua metode, tingkat irisan beberapa peringkat teratas, dan model-model yang hasilnya paling berselisih. Ubah $K$ dan urutan pertandingan untuk memeriksa bagaimana pembaruan inkremental memengaruhi peringkat. Pertandingan-pertandingan ini melibatkan 129 model, dan 20 besar kedua papan peringkat beririsan pada 12 model.
 >
 > Cobalah membaca satu sel kosong dalam matriks skor berpasangan (`win_rate_matrix.json`). Cari baris `chatgpt-4o-latest` dan kolom `bard-jan-24-gemini-pro`: tingkat skor terukurnya kosong, karena dalam catatan yang sudah disaring keduanya tidak pernah berhadapan langsung. Namun keduanya pernah dibandingkan dengan model lain, dan skor Elo inkremental akhirnya masing-masing sekitar 1126,69 dan 1094,21. Dengan memasukkan kedua angka itu ke rumus, skor harapan yang pertama sekitar 0,547. Untuk menjawab "siapa yang benar-benar dipilih pengguna di antara keduanya", tetap harus dikumpulkan suara dari perbandingan langsung keduanya.
 >
@@ -592,14 +592,14 @@ Eksperimen pendamping memakai alur pengembalian dana layanan pelanggan delapan g
 
 Tabel 7-4 Biaya pemanggilan model pada alur tetap delapan giliran
 
-| Solusi | Token masukan | Token cache | Biaya model | Penghematan dibanding garis dasar |
+| Solusi | Token masukan | Token cache | Biaya model | Penghematan dibanding *baseline* |
 | --- | ---: | ---: | ---: | ---: |
 | Prefiks tidak stabil, riwayat dipertahankan | 20.700 | 0 | $0,003776 | — |
 | Hanya prefiks stabil | 20.386 | 13.568 | $0,002708 | 28,3% |
 | Hanya kompresi riwayat | 16.177 | 0 | $0,003115 | 17,5% |
 | Prefiks stabil dan kompresi diaktifkan bersamaan | 16.035 | 6.144 | $0,002643 | 30,0% |
 
-Kolom token masukan mencakup bagian yang di-cache; saat menghitung tagihan, kolom itu harus dipisah menjadi masukan yang di-cache dan yang tidak. Pada kelompok garis dasar, masukan per giliran naik dari 1113 menjadi 3668 token, dan hasil alat menyumbang total 9544 token masukan selama delapan giliran; setelah kedua optimasi diaktifkan bersamaan, sumbangan hasil alat turun menjadi 5248 token.
+Kolom token masukan mencakup bagian yang di-cache; saat menghitung tagihan, kolom itu harus dipisah menjadi masukan yang di-cache dan yang tidak. Pada kelompok *baseline*, masukan per giliran naik dari 1113 menjadi 3668 token, dan hasil alat menyumbang total 9544 token masukan selama delapan giliran; setelah kedua optimasi diaktifkan bersamaan, sumbangan hasil alat turun menjadi 5248 token.
 
 Dengan kedua optimasi diaktifkan bersama, penghematan terukur mencapai 30,0%. Kompresi memperpendek masukan berikutnya, tetapi juga dapat mengubah panjang prefiks yang dapat dipakai ulang; panjang keluaran dan tingkat kena cache antareksekusi juga berubah. Karena itu, dua persentase penghematan yang diukur terpisah tidak boleh langsung dijumlahkan.
 
@@ -635,7 +635,7 @@ Hasil perbandingan sering berbeda antartugas. Misalnya, model baru lebih murah d
 >
 > Pakai ulang penelusuran kontekstual atau RAG agentik dari Bab 3, lalu bandingkan tiga titik pilihan, yaitu model embedding, reranker, dan model utama Agent, pada 60 pertanyaan memori pengguna yang sama.
 >
-> Model embedding dapat mencakup versi yang sesuai dari BGE-M3, OpenAI, Qwen, atau Mistral; reranker mencakup garis dasar tanpa pemeringkatan ulang dan konfigurasi pemeringkatan ulang semantik; model utama dibandingkan tingkat keberhasilan tugas dan efisiensi pemakaian alatnya pada kondisi penelusuran yang sama. Catat terpisah tingkat kena top-5, recall informasi yang diperlukan, latensi penelusuran, dan biaya, lalu catat skor Rubric jawaban akhirnya.
+> Model embedding dapat mencakup versi yang sesuai dari BGE-M3, OpenAI, Qwen, atau Mistral; reranker mencakup *baseline* tanpa pemeringkatan ulang dan konfigurasi pemeringkatan ulang semantik; model utama dibandingkan tingkat keberhasilan tugas dan efisiensi pemakaian alatnya pada kondisi penelusuran yang sama. Catat terpisah tingkat kena top-5, recall informasi yang diperlukan, latensi penelusuran, dan biaya, lalu catat skor Rubric jawaban akhirnya.
 >
 > Matriks pendamping memakai 4 jenis embedding, 3 konfigurasi pemeringkatan ulang, dan 2 model utama, sehingga terbentuk 24 konfigurasi. Saat menganalisis, tetapkan dulu dua titik pilihan lainnya dan bandingkan perubahan satu butir, lalu periksa efek kombinasinya: dalam kondisi penelusuran apa pemeringkatan ulang memberi manfaat, apakah model utama mampu memanfaatkan bukti yang tersebar, dan bagaimana ia bertindak ketika fakta kunci tidak ada.
 >
@@ -694,13 +694,13 @@ Jalur eksekusi Agent berubah mengikuti keluaran model, hasil alat, dan status li
 
 Satu tugas biasanya berpadanan dengan satu **trace**, dan setiap pemanggilan model, pemanggilan alat, serta penelusuran di dalamnya berpadanan dengan satu **span**. Span mencatat nama operasi, waktu mulai dan selesai, status, dan galat, serta dapat dilengkapi versi model, pemakaian token, dan masukan-keluaran yang sudah diproses. "Loop utama Agent" dapat dijadikan span induk yang membawahi pemanggilan model dan eksekusi alat; subtugas paralel dan callback lintas layanan juga dapat dihubungkan lewat link. Dengan begitu, tim dapat melihat rincian setiap langkah sekaligus merekonstruksi linimasa tugas.
 
-**OpenTelemetry** menyediakan mekanisme umum untuk mengumpulkan dan meneruskan telemetri, sedangkan spesifikasi seperti **OpenInference** menyepakati ruas-ruas untuk pemanggilan model, *prompt*, penelusuran, dan pemakaian pada aplikasi LLM. Ruas dan pengenal trace yang seragam memudahkan sisi pengumpul dihubungkan ke berbagai backend analisis. Platform seperti LangSmith, Langfuse, dan Arize Phoenix dapat menampung tampilan trace, pengelolaan himpunan data, dan alur evaluasi.
+**OpenTelemetry** menyediakan mekanisme umum untuk mengumpulkan dan meneruskan telemetri, sedangkan spesifikasi seperti **OpenInference** menyepakati kolom-kolom untuk pemanggilan model, *prompt*, penelusuran, dan pemakaian pada aplikasi LLM. Kolom dan pengenal trace yang seragam memudahkan sisi pengumpul dihubungkan ke berbagai backend analisis. Platform seperti LangSmith, Langfuse, dan Arize Phoenix dapat menampung tampilan trace, pengelolaan himpunan data, dan alur evaluasi.
 
-Pengumpulan data juga memerlukan desain rekayasa. Buffer asinkron dan pengiriman batch dapat mengurangi dampak terhadap alur utama; kapasitas antrean, aturan sampling, dan statistik data yang dibuang juga perlu ditetapkan untuk memantau biaya pengumpulan. Masukan dan keluaran dicatat per ruas sesuai pilihan, dan isi yang sensitif disimpan setelah disamarkan atau dilindungi dengan kendali akses. Untuk status lingkungan yang diperlukan bagi reproduksi, kita dapat menyimpan versi, rujukan snapshot, atau parameter yang memungkinkan rekonstruksi.
+Pengumpulan data juga memerlukan desain rekayasa. Buffer asinkron dan pengiriman batch dapat mengurangi dampak terhadap alur utama; kapasitas antrean, aturan sampling, dan statistik data yang dibuang juga perlu ditetapkan untuk memantau biaya pengumpulan. Masukan dan keluaran dicatat per kolom sesuai pilihan, dan isi yang sensitif disimpan setelah disamarkan atau dilindungi dengan kendali akses. Untuk status lingkungan yang diperlukan bagi reproduksi, kita dapat menyimpan versi, rujukan snapshot, atau parameter yang memungkinkan rekonstruksi.
 
 Data trace dapat menjawab beberapa jenis pertanyaan konkret: tugas mana yang berulang kali menelusuri tetapi tidak memperoleh informasi yang diperlukan, alat mana yang sering gagal, pemanggilan mana yang menyita sebagian besar waktu tunggu, dan tugas mana yang konsumsinya jauh lebih tinggi daripada tugas sejenis. Dengan melampirkan versi *prompt*, konfigurasi fitur, dan kelompok eksperimen ke trace, perilaku sebelum dan sesudah perubahan juga dapat dibandingkan.
 
-Aliran balik data membentuk siklus perbaikan berkelanjutan: saring kasus yang gagal dan mencurigakan, tangani privasi dan ruas sensitif, konfirmasi secara manual tuntutan tugas dan penyebab kegagalannya, lalu ubah menjadi kasus regresi end-to-end atau prefiks. Dengan mempertahankan jenis tugas dan sumber sampelnya, kita dapat memelihara sekaligus himpunan evaluasi yang dekat dengan sebaran produksi dan himpunan khusus yang menyasar batas-batas berisiko tinggi.
+Aliran balik data membentuk siklus perbaikan berkelanjutan: saring kasus yang gagal dan mencurigakan, tangani privasi dan kolom sensitif, konfirmasi secara manual tuntutan tugas dan penyebab kegagalannya, lalu ubah menjadi kasus regresi end-to-end atau prefiks. Dengan mempertahankan jenis tugas dan sumber sampelnya, kita dapat memelihara sekaligus himpunan evaluasi yang dekat dengan sebaran produksi dan himpunan khusus yang menyasar batas-batas berisiko tinggi.
 
 ## Dari Laporan Benchmark ke Perbaikan Sistem
 
@@ -764,7 +764,7 @@ Bagian-bagian sebelumnya sudah membahas lingkungan evaluasi, himpunan data, dan 
 
 ### Infrastruktur Ablasi: Membandingkan Kontribusi Fitur
 
-**Eksperimen ablasi (Ablation Study)** mengamati perubahan perilaku sistem dengan menonaktifkan atau mengganti suatu komponen. Untuk Agent, kita dapat mengendalikan secara terpisah anggaran pemikiran, kompresi konteks, memori otomatis, dan tugas latar belakang, atau menonaktifkan sekelompok fitur untuk membangun garis dasar rekayasa yang lebih sederhana.
+**Eksperimen ablasi (Ablation Study)** mengamati perubahan perilaku sistem dengan menonaktifkan atau mengganti suatu komponen. Untuk Agent, kita dapat mengendalikan secara terpisah anggaran pemikiran, kompresi konteks, memori otomatis, dan tugas latar belakang, atau menonaktifkan sekelompok fitur untuk membangun *baseline* rekayasa yang lebih sederhana.
 
 Ablasi tunggal membantu menilai kontribusi marginal suatu fitur, sedangkan ablasi gabungan membantu mengamati hubungan ketergantungan. Misalnya, kompresi riwayat dapat menurunkan biaya masukan, tetapi juga dapat memengaruhi tingkat kena cache; manfaat memori otomatis pun dapat berubah mengikuti anggaran konteks.
 
@@ -800,15 +800,15 @@ Negosiasi tagihan adalah situasi yang berbeda lagi. Sebagian orang mau menerima 
 
 *Prompt* sistem ikut menentukan perilaku Agent dan harus dikelola versinya bersama kode. Selain templatnya sendiri, teks akhir setelah diperluas secara dinamis juga perlu dicatat: daftar alat, aturan tugas, informasi lingkungan, dan konfigurasi pengguna semuanya dapat mengubah masukan yang sebenarnya.
 
-Satu desain yang praktis adalah menyediakan titik masuk rendering khusus: dengan versi kode, konfigurasi, dan snapshot lingkungan tertentu, ia menghasilkan *prompt* sistem final. Ruas dinamis seperti waktu dijadikan masukan eksplisit, sehingga kelompok masukan yang sama selalu menghasilkan hasil yang sama. Setelah snapshot berversi disimpan, kita dapat menemukan perubahan mana yang mengubah isi *prompt* yang mana.
+Satu desain yang praktis adalah menyediakan titik masuk rendering khusus: dengan versi kode, konfigurasi, dan snapshot lingkungan tertentu, ia menghasilkan *prompt* sistem final. Kolom dinamis seperti waktu dijadikan masukan eksplisit, sehingga kelompok masukan yang sama selalu menghasilkan hasil yang sama. Setelah snapshot berversi disimpan, kita dapat menemukan perubahan mana yang mengubah isi *prompt* yang mana.
 
 **Saran penulis: kelola perubahan *prompt* seperti perubahan kode, yaitu setiap modifikasi menjalankan regresi yang sesuai.** Untuk templat yang dampaknya luas, kita juga dapat mengubah urutan paragraf atau pilihan katanya untuk mengukur kepekaan sistem terhadap bentuk ungkapan, lalu memilih versi yang kinerjanya stabil.
 
 ### Memasukkan Perlindungan Data ke dalam Antarmuka Analisis
 
-**Perlindungan data harus dirancang bersama pengumpulan data evaluasi.** Perjelas dulu pertanyaan apa yang hendak dijawab, baru putuskan ruas mana yang dikumpulkan; dengan begitu bahan diagnostik yang dapat dipakai terus tersedia. Menangani data sensitif belakangan sering berarti trajektori yang sudah ada sulit dipakai ulang dengan aman, dan seluruh alur pengumpulan harus dirancang ulang. Ruas terstruktur seperti kategori tugas, waktu, pemakaian, dan status sering kali sudah cukup untuk menjawab pertanyaan operasional utama; isi yang terperinci disamarkan dan dilindungi kendali akses sesuai keperluan diagnosis.
+**Perlindungan data harus dirancang bersama pengumpulan data evaluasi.** Perjelas dulu pertanyaan apa yang hendak dijawab, baru putuskan kolom mana yang dikumpulkan; dengan begitu bahan diagnostik yang dapat dipakai terus tersedia. Menangani data sensitif belakangan sering berarti trajektori yang sudah ada sulit dipakai ulang dengan aman, dan seluruh alur pengumpulan harus dirancang ulang. Kolom terstruktur seperti kategori tugas, waktu, pemakaian, dan status sering kali sudah cukup untuk menjawab pertanyaan operasional utama; isi yang terperinci disamarkan dan dilindungi kendali akses sesuai keperluan diagnosis.
 
-Sistem tipe dapat membantu membatasi aliran data. Misalnya, buat antarmuka analisis hanya menerima tipe "ruas yang boleh dikumpulkan" yang dibungkus khusus, pusatkan logika peninjauan atau penyamaran di titik masuk konstruksinya, dan batasi teks sembarang agar tidak langsung masuk ke sistem analisis. Pemeriksaan tipe dapat membatasi cara pemanggilan, tetapi isi ruasnya tetap harus diperiksa dengan aturan penanganan yang sesuai.
+Sistem tipe dapat membantu membatasi aliran data. Misalnya, buat antarmuka analisis hanya menerima tipe "kolom yang boleh dikumpulkan" yang dibungkus khusus, pusatkan logika peninjauan atau penyamaran di titik masuk konstruksinya, dan batasi teks sembarang agar tidak langsung masuk ke sistem analisis. Pemeriksaan tipe dapat membatasi cara pemanggilan, tetapi isi ruasnya tetap harus diperiksa dengan aturan penanganan yang sesuai.
 
 Kemampuan-kemampuan ini bersama-sama menopang evaluasi berkelanjutan: ablasi memeriksa kontribusi komponen, uji A/B membandingkan efek produk, feature flag membekukan kondisi eksperimen, snapshot *prompt* melacak masukan perilaku, dan pengumpulan data menyediakan bahan bagi kesimpulan.
 
@@ -832,7 +832,7 @@ Snapshot mesin virtual OSWorld dan inisialisasi status aplikasi AndroidWorld jug
 
 > **Eksperimen 7-14 ★★: Mengonfigurasi lingkungan kecerdasan berwujud OpenVLA dan RoboTwin2**
 >
-> Baca penjelasan arsitektur dan antarmuka OpenVLA dan SimpleVLA-RL untuk memahami bagaimana pengodean visual, kondisi bahasa, dan keluaran tindakan saling terhubung. Konfigurasikan RoboTwin2 dan perjelas kebijakan serta antarmuka robot yang dipakai: dengan RGB tiga sudut pandang dan status sendi dua lengan sebanyak 14 dimensi sebagai konfigurasi observasi, cocokkan butir demi butir urutan sendi, ruas *gripper*, dan cara normalisasinya ketika dipasangkan dengan vektor kendali sendi 14 dimensi.
+> Baca penjelasan arsitektur dan antarmuka OpenVLA dan SimpleVLA-RL untuk memahami bagaimana pengodean visual, kondisi bahasa, dan keluaran tindakan saling terhubung. Konfigurasikan RoboTwin2 dan perjelas kebijakan serta antarmuka robot yang dipakai: dengan RGB tiga sudut pandang dan status sendi dua lengan sebanyak 14 dimensi sebagai konfigurasi observasi, cocokkan butir demi butir urutan sendi, kolom *gripper*, dan cara normalisasinya ketika dipasangkan dengan vektor kendali sendi 14 dimensi.
 >
 > Pelajari pengacakan objek dan batasan ruang pada tugas `move_can_pot`, lalu konfigurasikan kebijakan prapelatihan atau hasil adaptasi yang sesuai dengan masukan dan keluaran tersebut. Tetapkan kondisi tugas, lalu catat tingkat keberhasilan, waktu penyelesaian, dan jenis kegagalan. Eksperimen pendamping memakai bobot kebijakan yang sama dan setiap kali memprediksi 25 tindakan. Satu kelompok hanya menjalankan tindakan pertama lalu mengamati ulang, sedangkan kelompok lain menjalankan sampai 25 tindakan sesuai urutan prediksi sebelum mengamati ulang. Dengan cara ini hanya cara eksekusinya yang diubah, sehingga kedua kelompok dapat berbagi model, tugas, dan seed acak.
 >
@@ -842,7 +842,7 @@ Pada Gambar 7-10, kebijakan menghitung tindakan dari gambar kamera dan status ro
 
 ![Gambar 7-10 Lingkungan kecerdasan berwujud OpenVLA dan RoboTwin2](images/revised/fig7-10.svg)
 
-### Pertukaran Fidelitas dan Pengacakan Domain
+### Pertukaran Fidelitas dan Randomisasi Domain
 
 Fidelitas harus dipilih berdasarkan tugas sasaran. Tugas menggenggam memerlukan tabrakan, gesekan, dan kontak *gripper* yang wajar, sedangkan tugas mengoperasikan antarmuka memerlukan status kontrol dan proses respons yang setia. Menambah detail biasanya juga menambah biaya sumber daya; kita dapat lebih dulu mengenali faktor kunci yang memengaruhi kebijakan, baru memutuskan tingkat ketelitian simulasinya.
 
