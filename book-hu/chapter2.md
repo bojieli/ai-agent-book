@@ -404,7 +404,7 @@ messages = [
 
 ### A kontextus felépítése API-szemléletből
 
-A 2-4. ábra egy kérést két részre bont: előtagra és üzenetelőzményre. Az előbb említett vancouveri lekérdezés pillanatában az előzmény csak a felhasználó kérdését és a korábbi beszélgetést tartalmazta. Amikor a két lekérdezés befejeződik, az előzmény kiegészül a modell által kért eszközhívásokkal és a két eszközeredményvel.
+A 2-4. ábra egy kérést két részre bont: előtagra és üzenetelőzményre. Az előbb említett vancouveri lekérdezés pillanatában az előzmény csak a felhasználó kérdését és a korábbi beszélgetést tartalmazta. Amikor a két lekérdezés befejeződik, az előzmény kiegészül a modell által kért eszközhívásokkal és a két eszközeredménnyel.
 
 ![2-4. ábra: A kontextus összetétele, amikor az ügynök modellt hív](images/revised/fig2-4.svg)
 
@@ -865,7 +865,7 @@ A célzott eszközök is együttműködhetnek a Skillekkel. A korábban tárgyal
 >
 > A generálás utáni ellenőrzés is a Skill munkafolyamatának része. Ebben a futásban hiányzó alsó index, hibás felsorolásjel, rossz ábrahivatkozási útvonal és pontatlan számfelirat is előfordult, az ügynök pedig a renderelés eredménye és a szerkezeti ellenőrzés alapján tételesen javította őket. A végleges fájl átment a szerkezeti ellenőrzésen, és a LibreOffice-ban újra megnyitva, újrarenderelve is helyesnek bizonyult.
 
-> **2-7. kísérlet ★★: „MI-szagmentesítő” írási Skill készítése saját szövegekből**
+> **2-7. kísérlet ★★: „MI-ízt eltüntető” írási Skill készítése saját szövegekből**
 >
 > Ez a gyakorlat a személyes írásmódbeli tapasztalatot alakítja újrahasznosítható utasításokká. Készítsünk elő három-öt saját írást, és kérjük meg az ügynököt, hogy foglalja össze a kifejezésmód jellemzőit, majd készítsen egy első változatot, amely tartalmazza a kiváltási feltételeket, három-öt alapelvet és a hozzájuk tartozó példákat.
 >
@@ -986,7 +986,7 @@ Például injektáljunk körönként 100 tokennyi állapotot, összesen tízszer
 >
 > **Rendszerállapot-érzékelés** megadja az aktuális időt, a munkakönyvtárat, az operációs rendszert, a shellt és a Python verzióját. A kísérlet parancseszköze felismeri az önálló könyvtárváltást, frissíti a futtatókörnyezet által nyilvántartott munkakönyvtárat, és a későbbi hívásoknál azt használja; összetett parancsokban az alprocesszek könyvtárváltozása a megfelelő folyamat érvényességi körét követi. A környezeti mezők abban is segítenek, hogy a modell a megfelelő eszközt válassza, például a tényleges rendszer és a telepített szoftverek alapján az `apt` vagy a `brew` parancsot.
 >
-> Ebben a Kimi K3-mal végzett összehasonlításban feladattípusonként öt-öt eset volt. Az időbélyeg és a kombinált beállítás öt tételt teljesített, a kontrollcsoport hármat; az eszközhívás-számlálónak és a rendszerállapotnak a be- és kikapcsolt változata egyaránt ötöt. A TODO-beállítás nulla tételt teljesített, a kontrollcsoport egyet; a részletes hibaüzenetek beállítása négyet, a kontrollcsoport ötöt.
+> Ebben a Kimi K3-mal végzett összehasonlításban feladattípusonként öt-öt eset volt. Az időbélyeg és a kombinált beállítás öt tételt teljesített, a kontrollcsoportjaik egyaránt hármat; az eszközhívás-számlálónak és a rendszerállapotnak a be- és kikapcsolt változata egyaránt ötöt. A TODO-beállítás nulla tételt teljesített, a kontrollcsoport egyet; a részletes hibaüzenetek beállítása négyet, a kontrollcsoport ötöt.
 
 **Az állapotsávot lehetőleg kóddal kell karbantartani.** A modell közvetlenül felhasználja benne a statisztikákat és korlátokat, és egyetlen hibás „már háromszor hívtunk” bejegyzés is megváltoztathatja a további műveleteket. A számlálást, az időt és az állapotátmeneteket bízzuk a programra; ahol szemantikai megértés kell, előbb a modell gyűjtse ki tételesen az adatokat, majd a kód összesítse és ellenőrizze őket, így elkerülhető, hogy a modell egy hosszú előzmény egészéről egyszerre számoljon. Az eredeti események, a kinyert adatok és a végleges állapot között tartsuk meg a megfelelési viszonyt, hogy a kétszeres számolás, a kihagyás és a források összekeveredése felismerhető legyen.
 
