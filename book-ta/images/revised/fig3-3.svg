@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="106.000mm" height="103.880mm" viewBox="0 0 900 882" role="img" aria-labelledby="title desc">
-<title id="title">Mem0 நினைவக மேலாண்மைக் கட்டமைப்பு</title><desc id="desc">v2 எழுதும்போதே உண்மைகளை ஒப்பிட்டுப் புதுப்பிக்கிறது; v3 உண்மைகளைச் சேர்த்து, மீட்டெடுக்கும்போது பொருள், முக்கியச்சொல், உட்பொருள், நேரப் பின்னணியை இணைக்கிறது.</desc>
+<title id="title">Mem0 நினைவக மேலாண்மைக் கட்டமைப்பு</title><desc id="desc">v2 எழுதும்போதே உண்மைகளை ஒப்பிட்டுப் புதுப்பிக்கிறது; v3 உண்மைகளைச் சேர்த்து, மீட்டெடுக்கும்போது சொற்பொருள், முக்கியச்சொல், உருப்பொருள், நேரப் பின்னணியை இணைக்கிறது.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#333333" /></marker></defs>
 <rect width="900" height="882" fill="#ffffff" y="0" />
 <rect x="20" y="20" width="410" height="65" rx="6" fill="#dedede" stroke="#333333" stroke-width="1.8" />
