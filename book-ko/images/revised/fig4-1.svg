@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="106.000mm" height="103.998mm" viewBox="0 0 900 883" role="img" aria-labelledby="title desc">
-<title id="title">MCP 프로토콜 상호작용 순서</title><desc id="desc">MCP 2026-07-28: 클라이언트는 먼저 서버 능력을 발견한 뒤 날씨 도구를 나열하고 호출할 수 있다. 각 요청에는 필요한 프로토콜 메타데이터가 담기며, 그림에서는 비즈니스 메서드와 파라미터를 펼쳐 보인다.</desc>
+<title id="title">MCP 프로토콜 상호작용 시퀀스</title><desc id="desc">MCP 2026-07-28: 클라이언트는 먼저 서버 능력을 발견한 뒤 날씨 도구를 나열하고 호출할 수 있다. 각 요청에는 필요한 프로토콜 메타데이터가 담기며, 그림에서는 비즈니스 메서드와 파라미터를 펼쳐 보인다.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#333333" /></marker></defs>
 <rect width="900" height="883" fill="#ffffff" y="0" />
 <rect x="20" y="20" width="280" height="90" rx="6" fill="#dedede" stroke="#333333" stroke-width="1.8" />
