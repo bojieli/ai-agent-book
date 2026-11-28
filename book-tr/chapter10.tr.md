@@ -91,26 +91,26 @@ Arama rolünün görevi yazma rolüne devretmesini örnek alalım: devirden sonr
 
 | Devirde ele alınacak sorun | Rol değiştirme (`transfer_to_agent`) | Skill yükleme |
 |---|---|---|
-| Yazma kuralları nasıl verilir? | Yazma rolünün sistem istemine geçilir | Sistem istemindeki Skill dizini korunur, yazma kuralları mesaj geçmişinin sonuna eklenir |
+| Yazma kuralları nasıl verilir? | Yazma rolünün sistem prompt'una geçilir | Sistem prompt'undaki Skill dizini korunur, yazma kuralları mesaj geçmişinin sonuna eklenir |
 | Model hangi araçları görebilir? | Yalnızca yazma rolünün araçları gösterilebilir | Mevcut araç kümesi ya da araç arama girişi kullanılmaya devam edilebilir |
-| KV Cache'in hangi kısmı hâlâ kullanılabilir? | Sistem istemi değiştiği için önekin değiştiği yerden itibaren genellikle yeniden hesaplama gerekir | Mevcut istek öneki yeniden kullanılmayı sürdürebilir |
+| KV Cache'in hangi kısmı hâlâ kullanılabilir? | Sistem prompt'u değiştiği için önekin değiştiği yerden itibaren genellikle yeniden hesaplama gerekir | Mevcut istek öneki yeniden kullanılmayı sürdürebilir |
 | Çağrı yetkisini kim kontrol eder? | Harness isteği geçerli role göre doğrular, sonra aracı zamanlar | Harness her çağrının yetkisini bağımsız olarak kontrol eder |
 
 Roller arasındaki fark ağırlıklı olarak bilgi, süreç ve yazım üslubunda olduğunda Skill'i tercih ederim: aynı çalışma çerçevesini yeniden kullanmayı kolaylaştırır ve kararlı istek önekinin önbelleğini de korur. Roller arasındaki fark yetkileri, araç yalıtımını ya da onay sorumluluklarını ilgilendiriyorsa bağımsız Agent'lar ya da rol değiştirme ile örgütlenebilir, erişim denetimi de Harness ve yürütme ortamı tarafından uygulanır. Bir aracın model girdisinde görünüp görünmemesi çağrı seçimini etkiler; gerçek yetkiye ise çalışma zamanının doğrulaması karar verir.
 
-> **Deney 10-1 ★★: Paylaşılan context'te çok rollü geçiş — sistem istemi ile Skill karşılaştırması**
+> **Deney 10-1 ★★: Paylaşılan context'te çok rollü geçiş — sistem prompt'u ile Skill karşılaştırması**
 >
 > İki yol aynı modeli, kullanıcı görevini, araç uygulamasını, rol kurallarını ve paylaşılan geçmişi kullanır. Giriş gösterimi Çin'in 2021–2023 yeni enerji aracı satışlarını bulmayı, yıllık bileşik büyüme oranını (CAGR) hesaplamayı ve yatırımcılar için 120 karakteri aşmayan bir özet yazmayı istiyor.
 >
-> **Birinci yol: sistem istemi değiştirme.** triage (gereksinim toplama), research (arama), coding (programlama), data_analysis (analiz) ve writing (yazma) olmak üzere beş rol tanımlanır. triage giriş noktasıdır; her rol kendine özgü araçları ve `transfer_to_agent`'ı görür. Devirde geçmiş korunur, hedef rolün istemi ve araç kümesi yüklenir ve çalışma sürer.
+> **Birinci yol: sistem prompt'unu değiştirme.** triage (gereksinim toplama), research (arama), coding (programlama), data_analysis (analiz) ve writing (yazma) olmak üzere beş rol tanımlanır. triage giriş noktasıdır; her rol kendine özgü araçları ve `transfer_to_agent`'ı görür. Devirde geçmiş korunur, hedef rolün prompt'u ve araç kümesi yüklenir ve çalışma sürer.
 >
-> **İkinci yol: Skill yükleme.** Sistem istemi ve tüm araç kümesi oturum boyunca sabit kalır. Model rol kurallarını almak için `load_skill(name)` çağırır, içerik araç sonucu olarak paylaşılan geçmişe eklenir, mevcut önek korunur. Harness her araç çağrısını yetki kurallarına göre kontrol eder.
+> **İkinci yol: Skill yükleme.** Sistem prompt'u ve tüm araç kümesi oturum boyunca sabit kalır. Model rol kurallarını almak için `load_skill(name)` çağırır, içerik araç sonucu olarak paylaşılan geçmişe eklenir, mevcut önek korunur. Harness her araç çağrısını yetki kurallarına göre kontrol eder.
 >
 > İki uygulama da aynı `SKILL.md` dosyasını okur. Bir rol devrinden önce ve sonra modele gönderilen birer istek alın; kuralların hangi mesajda göründüğüne ve önekin hangi kısmının yeniden kullanılabildiğine bakın. Sonra iki özeti karşılaştırın: satış kaynağı güvenilir mi? 2021 sonundan 2023 sonuna iki büyüme dönemi var; yıllık bileşik büyüme oranı doğru hesaplandı mı?
 >
 > Resmî karşılaştırmada daha sıkı bir brifing sorusu var: 160 karakter sınırı ve iki kaynak URL'sinin korunması. Aynı sekiz adımlık fırsat verildiğinde rol değiştiren grup üç çağrıyı karakter saymaya harcadı, taslak yine 206 karakterdi ve sorunun belirttiği hesaplama aracını da kullanmadı. Skill yükleyen grup ilk ve son yılın satışlarıyla büyüme oranını hesapladı ve yazma kurallarını ancak sekizinci adımda yükledi. O noktada geçilmesi gereken roller tamamlanmıştı, ama kullanıcı henüz özeti almamıştı. İki iz de sonunda adım sınırına ulaşıldığı için bitti.
 >
-> Aynı 30 görev her iki uygulamayla çalıştırıldı ve teslimatlar programla kontrol edildi: Skill yükleyen grup 15 görevi, sistem istemi değiştiren grup 2 görevi geçti. Ancak soru soru karşılaştırıldığında ilk grubun önbellekte bulunmayan girdisi 6.855 token, süresi yaklaşık 4,4 saniye fazlaydı (ikisi de eşleştirilmiş farkların medyanı). Bu çalıştırmada hizmet sağlayıcı her iki grubun isteklerinde önbelleğe alınmış girdi token sayısını sıfır bildirdi. Talimata uymayla ilgili 6 sınır testinde iki grup da hepsini geçti, ama tam görevlerdeki geçme oranları çok farklıydı.
+> Aynı 30 görev her iki uygulamayla çalıştırıldı ve teslimatlar programla kontrol edildi: Skill yükleyen grup 15 görevi, sistem prompt'unu değiştiren grup 2 görevi geçti. Ancak soru soru karşılaştırıldığında ilk grubun önbellekte bulunmayan girdisi 6.855 token, süresi yaklaşık 4,4 saniye fazlaydı (ikisi de eşleştirilmiş farkların medyanı). Bu çalıştırmada hizmet sağlayıcı her iki grubun isteklerinde önbelleğe alınmış girdi token sayısını sıfır bildirdi. Talimata uymayla ilgili 6 sınır testinde iki grup da hepsini geçti, ama tam görevlerdeki geçme oranları çok farklıydı.
 
 ## Paylaşılmayan context ile çoklu Agent iş birliği
 
@@ -122,7 +122,7 @@ Tablo 10-2 Çoklu Agent sistemleri ile işletim sistemi arasındaki tasarım ben
 
 | İşletim sistemi | Çoklu Agent sistemindeki benzer sorumluluk |
 |---|---|
-| Program ve yapılandırma | Sistem istemi, araç tanımları ve rol yapılandırması |
+| Program ve yapılandırma | Sistem prompt'u, araç tanımları ve rol yapılandırması |
 | Süreç belleği | Geçerli context, görev durumu ve geçmiş kayıtlar |
 | CPU'nun hesaplama yürütmesi | LLM karar üretir, çalışma zamanı ve araçlar ilgili işlemleri yürütür |
 | Çekirdeğin çalışmayı yönetmesi | Agent çalışma zamanı durumu, zamanlamayı ve kaynakları yönetir |
@@ -220,11 +220,11 @@ Eşler arası iş birliği yaygın bir sorunun ele alınmasına yardım edebilir
 - **Bir yol başarısız olunca erkenden vazgeçmek.** Satıcı malzemenin form ile gönderilmesini ya da eklerin belirli bir e-posta adresine yollanmasını isteyebilir. Böyle bir yanıt alındığında iş satıcının kabul ettiği yolla sürdürülebilir. Başarısızlığın nedeni kaydedilmeli ve hangi yolların daha denemeye değer olduğuna karar verilmelidir.
 - **Yerel başarıdan sonra sonraki adımları atlamak.** Satıcı iadeyi kabul ettikten sonra kullanıcının ayrıca uygulamada onay vermesini istiyorsa asistanın bu adımı ve işlem koşullarını açıklaması gerekir. Fatura indirimini örnek alalım: temsilci telefonda sözlü olarak söz verirse asistan kullanıcıya bu görüşmede bir taahhüt alındığını onaylayabilir. Görüşme kaydı temsilcinin ne söylediğini kanıtlayabilir; sonraki faturanın bunu yerine getirip getirmediği ise yeni kanıt gerektirir. Denetleyici elde edilen sonuçları, kimin daha ne yapması gerektiğini ve hangi sonuçların şimdilik görülemediğini ayrı ayrı açıklamalıdır.
 
-Bu üç sorunun hepsi tamamlanma koşulunun kontrol edilebilir sonuçlara dönüştürülmesini gerektirir. **Loop mühendisliği**, Agent'ın "bir sonraki işi belirle—yürüt—doğrula—ilerlemeyi kaydet" döngüsünden sürekli geçmesini ve sonuca göre devam etmeye, beklemeye, devretmeye ya da bitirmeye karar vermesini sağlamakla ilgilenir. Mühendislerin görev kaynaklarını, doğrulama yöntemlerini, kalıcı durumu ve durma koşullarını tasarlaması gerekir. İnsanın işi de buna göre genişler: tek bir çağrı için istem yazmaktan görevleri sürekli ilerletebilen döngüler tasarlamaya geçer. Addy Osmani Haziran 2026'da bu uygulamalar grubunu bu adla tartıştı ve Boris Cherny'nin deneyimini aktardı: işin ağırlık merkezi yavaş yavaş Agent'ı yürütebilen döngüleri tasarlamaya kayıyor.[^loop-engineering-2026]
+Bu üç sorunun hepsi tamamlanma koşulunun kontrol edilebilir sonuçlara dönüştürülmesini gerektirir. **Loop mühendisliği**, Agent'ın "bir sonraki işi belirle—yürüt—doğrula—ilerlemeyi kaydet" döngüsünden sürekli geçmesini ve sonuca göre devam etmeye, beklemeye, devretmeye ya da bitirmeye karar vermesini sağlamakla ilgilenir. Mühendislerin görev kaynaklarını, doğrulama yöntemlerini, kalıcı durumu ve durma koşullarını tasarlaması gerekir. İnsanın işi de buna göre genişler: tek bir çağrı için prompt yazmaktan görevleri sürekli ilerletebilen döngüler tasarlamaya geçer. Addy Osmani Haziran 2026'da bu uygulamalar grubunu bu adla tartıştı ve Boris Cherny'nin deneyimini aktardı: işin ağırlık merkezi yavaş yavaş Agent'ı yürütebilen döngüleri tasarlamaya kayıyor.[^loop-engineering-2026]
 
 **Bence bu tür döngülerde doğrulayıcı çoğu zaman temel darboğazdır.** Doğrulama güvenilir değilse tur sayısını artırmak sistemin aynı tür hataları tekrarlamasına ya da tamamlandığını erken ilan etmesine yol açabilir. Test sonuçları, iş durumu ve kullanıcı onayı kendi kapsamlarında tamamlanma dayanağı sağlar; doğrulama başarısızlığı da bir sonraki düzeltme turunun girdisi olur.
 
-Uygulama adlandırmadan önce gelir. Loop mühendisliği adı yaygınlaşmadan önce yazar ve ekibi Pine AI'da erken sonlandırmayı döngüler ve doğrulamayla zaten ele alıyordu. Öneren–denetleyen düzeni bu tür döngüleri örgütlemenin yaygın bir yoludur; aşağıda ayrıntılı olarak ele alınacak.
+Uygulama adlandırmadan önce gelir. Loop mühendisliği adı yaygınlaşmadan önce ekibimle birlikte Pine AI'da erken sonlandırmayı döngüler ve doğrulamayla zaten ele alıyorduk. Öneren–denetleyen düzeni bu tür döngüleri örgütlemenin yaygın bir yoludur; aşağıda ayrıntılı olarak ele alınacak.
 
 [^loop-engineering-2026]: Osmani, Addy. “Loop Engineering”, 2026.
 
@@ -252,7 +252,7 @@ Aynı WebRTC çok katmanlı akış denetimi görevinde temel yürütücü Wiresh
 
 Kontrol edilen nesne değiştiğinde denetimde bakılacak kanıt da değişmelidir. Müşteri hizmetleri yanıtı denetlenirken iş kuralları ve olgu kaynaklarıyla karşılaştırılır; kod değişikliği denetlenirken testlere ve gerçek yürütme sonuçlarına bakılır; işlem planı denetlenirken geçerli standartlar ve ön koşullar kontrol edilir.
 
-Huang ve arkadaşlarının ICLR 2024 makalesi *Large Language Models Cannot Self-Correct Reasoning Yet*, incelenen akıl yürütme görevlerinde ve istem ayarlarında GPT-4'ün dış geri bildirim olmadan kendini düzeltirken doğru yanıtları yanlışa çevirdiğini ve genel doğruluğun düştüğünü buldu. TACL'deki öz düzeltme derlemesi görev koşullarının ve geri bildirim güvenilirliğinin düzeltme etkisini nasıl etkilediğini ayrıca tartışıyor.[^self-correction-survey] Bu yüzden bağımsız kanıtı ve konumlandırılabilir onarım koşullarını denetim döngüsünün temel gereksinimleri sayarım. Denetleyici gerçek testleri, ortam durumunu ya da işlenmiş sonucu okuyabilmeli ve hangi gereksinimin henüz karşılanmadığını ve onarımın nasıl doğrulanacağını söyleyebilmelidir.
+Huang ve arkadaşlarının ICLR 2024 makalesi *Large Language Models Cannot Self-Correct Reasoning Yet*, incelenen akıl yürütme görevlerinde ve prompt ayarlarında GPT-4'ün dış geri bildirim olmadan kendini düzeltirken doğru yanıtları yanlışa çevirdiğini ve genel doğruluğun düştüğünü buldu. TACL'deki öz düzeltme derlemesi görev koşullarının ve geri bildirim güvenilirliğinin düzeltme etkisini nasıl etkilediğini ayrıca tartışıyor.[^self-correction-survey] Bu yüzden bağımsız kanıtı ve konumlandırılabilir onarım koşullarını denetim döngüsünün temel gereksinimleri sayarım. Denetleyici gerçek testleri, ortam durumunu ya da işlenmiş sonucu okuyabilmeli ve hangi gereksinimin henüz karşılanmadığını ve onarımın nasıl doğrulanacağını söyleyebilmelidir.
 
 [^self-correction-survey]: Kamoi, R., et al. *When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs.* TACL, 2024.
 
@@ -292,7 +292,7 @@ Makale veri işleme eşitsizliği yardımıyla ara bilgi aktarımının sınırl
 
 Beyin fırtınası iki tura bölünebilir: önce her üye kendi başına çözüm düşünür, sonra hangi fikirlerin birleştirilebileceği birlikte tartışılır. Örneğin Agent 1 sosyal paylaşım özelliği eklemeyi önerir; Agent 2 bunun üzerine kişiselleştirilmiş paylaşım posterlerinin otomatik üretilmesini önerir; Agent 3 de kullanıcı tanımlı şablonları ve bir şablon pazarını önerir.
 
-Üyelerin farklı çözümler düşünmesi için onlardan sırasıyla kullanıcının ve işletmecinin bakış açısından yola çıkmaları istenebilir ya da farklı istemler veya modeller verilebilir. Fikirler paylaşıldıktan sonra çözümler kullanıcı ihtiyacına, uygulama maliyetine ve doğrulama sonuçlarına göre süzülür.
+Üyelerin farklı çözümler düşünmesi için onlardan sırasıyla kullanıcının ve işletmecinin bakış açısından yola çıkmaları istenebilir ya da farklı prompt'lar veya modeller verilebilir. Fikirler paylaşıldıktan sonra çözümler kullanıcı ihtiyacına, uygulama maliyetine ve doğrulama sonuçlarına göre süzülür.
 
 #### Uzman paneli kalıbı
 
@@ -308,7 +308,7 @@ Toplarken yargılar arasındaki bağlantılar bulunmalıdır: bir deneyim hedefi
 
 Görev çok sayıda alt görev, karmaşık bağımlılıklar ya da dinamik zamanlama içerdiğinde planlamayı bir Manager Agent merkezî olarak yapabilir. Önce genel hedefi anlar, sonra işi böler, üyeleri seçer, ilerlemeyi izler; anormallikle karşılaştığında yeniden denemeye, kişiyi değiştirmeye ya da planı ayarlamaya karar verir ve sonunda sonuçları birleştirir.
 
-Yaygın bir uygulama özel Agent'ları araç olarak kaydetmektir. Manager araç arayüzü üzerinden görevi, kısıtları ve gerekli malzemeyi iletir, sonra yapılandırılmış sonucu ya da görev tanımlayıcısını alır. Böylece arama, dosya işlemleri ve alt görev devri benzer çağrı biçimlerini kullanabilir; uzun süren alt görevlerin ilerlemesi, iptali ve yeniden denenmesi ayrıca yönetilir. Farklı üyeler farklı modeller, istemler, araçlar ve çalışma ortamları kullanabilir. Yeni bir üye eklenirken arayüzü kaydetmenin yanı sıra Manager'ın onun sorumluluklarını, girdi gereksinimlerini ve uygun olduğu senaryoları anlaması da sağlanmalıdır.
+Yaygın bir uygulama özel Agent'ları araç olarak kaydetmektir. Manager araç arayüzü üzerinden görevi, kısıtları ve gerekli malzemeyi iletir, sonra yapılandırılmış sonucu ya da görev tanımlayıcısını alır. Böylece arama, dosya işlemleri ve alt görev devri benzer çağrı biçimlerini kullanabilir; uzun süren alt görevlerin ilerlemesi, iptali ve yeniden denenmesi ayrıca yönetilir. Farklı üyeler farklı modeller, prompt'lar, araçlar ve çalışma ortamları kullanabilir. Yeni bir üye eklenirken arayüzü kaydetmenin yanı sıra Manager'ın onun sorumluluklarını, girdi gereksinimlerini ve uygun olduğu senaryoları anlaması da sağlanmalıdır.
 
 Claude Code ve Codex'te uzun görevler yaparken bir zamanlar tartışmayı, komut yürütmeyi ve testleri hep ana oturumda tutuyordum. Yarı yolda bir tasarım seçimini sormak istediğimde çoğu zaman eldeki adımın bitmesini beklemem gerekiyordu; birkaç saat sonra ilk kararlaştırılanı ararken de uzun bir komut çıktısı dizisini geçmem gerekiyordu. Sonra değişiklikleri ve testleri alt Agent'lara verdim, ana oturumu tartışmaya ayırdım. Kitap metninin düzeltisini örnek alırsak yürütücü şekil numaralarını kontrol etmeyi sürdürebilir, ben de aynı anda okurlarla bir paragrafın yeniden yazılıp yazılmaması gerektiğini tartışabilir. Tartışma görev kapsamını değiştirirse yeni kararın yürütücüye gönderilmesi ve teslim ettiğinde buna göre kontrol edilmesi de gerekir.
 
@@ -355,7 +355,7 @@ Görev bütün sonuçların toplanmasını istiyorsa gerekli bütün dalların b
 
 > **Deney 10-2 ★★: Kitap çevirisi Agent'ı**
 >
-> Teknik kitap çevirisi terimleri, bağlamı ve üslubu aynı anda ele almayı gerektirir. Örneğin İngilizce agent farklı biçimlerde çevrilebilir; çeviride bir karşılık üzerinde anlaşıldıysa sonraki bölümler de aynı karşılığı kullanmalıdır. Terim sözlüğü, bölüm özgün metinleri, çeviriler ve redaksiyon kayıtları açık bir biçimde düzenlenmelidir. Uzun bir kitap, ara çeviriler, araç sonuçları ve redaksiyon geçmişiyle birlikte context'te giderek daha fazla yer kaplar; model 9. bölüme geldiğinde 2. bölümdeki karşılığı unutmuş olabilir ya da aynı paragrafı tekrar tekrar kontrol edebilir. Görevi sorumluluklara ve bölümlere göre ayırmak her örneğin geçerli sorumluluğu için gereken malzemeye odaklanmasını sağlar.
+> Teknik kitap çevirisi terimleri, bağlamı ve üslubu aynı anda ele almayı gerektirir. Örneğin İngilizce agent farklı biçimlerde çevrilebilir; çeviride "ajan" karşılığı kararlaştırıldıysa sonraki bölümler de aynı karşılığı kullanmalıdır. Terim sözlüğü, bölüm özgün metinleri, çeviriler ve redaksiyon kayıtları açık bir biçimde düzenlenmelidir. Uzun bir kitap, ara çeviriler, araç sonuçları ve redaksiyon geçmişiyle birlikte context'te giderek daha fazla yer kaplar; model 9. bölüme geldiğinde 2. bölümdeki karşılığı unutmuş olabilir ya da aynı paragrafı tekrar tekrar kontrol edebilir. Görevi sorumluluklara ve bölümlere göre ayırmak her örneğin geçerli sorumluluğu için gereken malzemeye odaklanmasını sağlar.
 >
 > İş dört tür Agent'a dağıtılabilir:
 >
@@ -368,7 +368,7 @@ Görev bütün sonuçların toplanmasını istiyorsa gerekli bütün dalların b
 >
 > ![Şekil 10-5 Kitap çevirisi Agent mimarisi](images/revised/fig10-5.svg)
 >
-> Çeviri dosyaya yazıldıktan sonra hangi çağrının hâlâ uzun metin okuması gerekir? Eşlik eden deney İngilizce sürümün ilk iki bölümünü 26 çeviri birimine ayırdı. Tek Agent önceki özgün metinleri ve çevirileri baştan sona yanında taşıdı ve en büyük isteğinin girdisi 94.355 token oldu. İş bölümünden sonra çevirmenin en büyük girdisi yalnızca 2.857 token'dı, Manager düzeltme kararı verirken 2.153 token kullandı. Yönetici grubunda en çok girdiyi aslında terim düzenleyici kullandı: iki bölümü bir kerede okudu ve 49.807 token harcadı.
+> Çeviri dosyaya yazıldıktan sonra hangi çağrının hâlâ uzun metin okuması gerekir? Eşlik eden deney İngilizce sürümün ilk iki bölümünü 26 çeviri birimine ayırdı. Tek Agent önceki özgün metinleri ve çevirileri baştan sona yanında taşıdı ve en büyük isteğinin girdisi 94.355 token oldu. İş bölümünden sonra çevirmenin en büyük girdisi yalnızca 2.857 token'dı, Manager düzeltme kararı verirken 2.153 token kullandı. Dört rollü grupta en çok girdiyi aslında terim düzenleyici kullandı: iki bölümü bir kerede okudu ve 49.807 token harcadı.
 >
 > Bu iki bölüm çevrildiğinde dört rol toplam 203.277 token, tek Agent ise 1.317.808 token kullandı. Hangi grup önce teslim etti? Dört rollü grup yaklaşık 271 saniye harcadı, tek Agent'tan yaklaşık 17 saniye fazla.
 >
@@ -454,11 +454,11 @@ Claude Code'un dinamik Workflow aracı böyle bir uygulama sunuyor. `agent()` ba
 
 ### Merkeziyetsiz kalıp
 
-Manager varken üyelerin kime başvuracaklarına neden kendilerinin karar vermesi gereksin? Test uzmanının yeni yazılmış bir modülü aldığını ve ürün gereksinimleri ile arayüz anlaşmasının aynı alan için iki farklı yorum içerdiğini fark ettiğini düşünün. Test uzmanı çelişkiyi doğrudan ürün ve mimari rollerine götürebilir, iki tarafın da dayanaklarını açıklamasını sağlayabilir ve anlaşma düzeltildikten sonra teste devam edebilir. Bu hem iş bölümü hem de bir tür denge-denetim mekanizmasıdır. Mühendisin modülü teslim etmesi, mimarın ürün rolünün görüşünü alması, test uzmanının itiraz etmesi; her biri bir sonraki adımı başlatabilir. Sık sık müzakere gerektiğinde her kalem için Manager'ın aktarmasını beklemek işi geciktirir.
+Manager varken üyelerin kime başvuracaklarına neden kendilerinin karar vermesi gereksin? Test uzmanının yeni yazılmış bir modülü aldığını ve ürün gereksinimleri ile arayüz kurallarının aynı alan için iki farklı yorum içerdiğini fark ettiğini düşünün. Test uzmanı çelişkiyi doğrudan ürün ve mimari rollerine götürebilir, iki tarafın da dayanaklarını açıklamasını sağlayabilir ve kurallar düzeltildikten sonra teste devam edebilir. Bu hem iş bölümü hem de bir tür denge-denetim mekanizmasıdır. Mühendisin modülü teslim etmesi, mimarın ürün rolünün görüşünü alması, test uzmanının itiraz etmesi; her biri bir sonraki adımı başlatabilir. Sık sık müzakere gerektiğinde her kalem için Manager'ın aktarmasını beklemek işi geciktirir.
 
 Mikro hizmet terminolojisini ödünç alırsak adımları bir merkezin düzenlemesine **orkestrasyon** (orchestration), tarafların kararlaştırılmış olaylara göre işi kendiliğinden devralmasına **koreografi** (choreography) denir. Bir pratik fark daha vardır: her devir Manager'ı beklemek zorundaysa onun model hizmeti yanıt vermeyi bıraktığı anda diğer üyeler hâlâ çalışabilir durumda olsa bile bir sonraki görevi alamaz. Dağıtık koordinasyon bu bağımlılığı azaltır; ama işi devralacak üyenin kendisi bir araç çağrısında takılırsa başka bir üyenin nereden devam edeceğini bilmesi için yine kalıcı olarak saklanan görev durumuna, zaman aşımına, yeniden denemeye ve devralma mekanizmalarına ihtiyaç vardır.
 
-Aşağıdaki üç tasarımın her biri bir devir biçimi kullanıyor: çıktılara göre mesajlara abone olmak, grup sohbetinde bir sonraki konuşmacıyı seçmek ya da geçerli üyenin adıyla devretmesi.
+Aşağıdaki üç tasarımın her biri bir devir biçimi kullanıyor: çıktılara göre mesajlara abone olmak, grup sohbetinde bir sonraki konuşmacıyı seçmek ya da geçerli üyenin işi devralacak üyeyi adıyla anarak devretmesi.
 
 **MetaGPT: çıktı devrini SOP ile düzenlemek.** MetaGPT işi yazılım ekiplerinin standart çalışma prosedürüne (SOP) göre böler. Ürün yöneticisi gereksinim belgesini (PRD), mimar tasarım belgesini, mühendis kodu, test uzmanı da test raporunu teslim eder. Bir sonraki üye kararlaştırılan malzemeyi alır almaz işe başlayabilir, önceki üye de görevi tekrar tekrar açıklama zahmetinden kurtulur. Şekil 10-9'daki bağlantılar bu çıktıların devir ilişkilerini gösteriyor.[^metagpt-design]
 
@@ -512,11 +512,11 @@ Claude Code'un Agent Teams özelliği ekip üyelerinin keşfini, mesajlaşmayı 
 
 - **Yetenek keşfi.** Agent Card kimliği, hizmet uç noktasını, becerileri, girdi-çıktı kiplerini ve kimlik doğrulama gereksinimlerini tanımlayan bir üst veri belgesidir. Çağıran taraf buna göre karşı tarafın görevi işleyip işleyemeyeceğine ve bağlantının nasıl kurulacağına karar verir.
 - **Görevler ve mesajlar.** Task, tanımlayıcısı ve yaşam döngüsü olan bir işi temsil eder; çağıran taraf gönderildi, işleniyor, girdi gerekiyor, tamamlandı ya da başarısız gibi durumları izleyebilir. Message görev gereksinimlerini, ek bilgileri ve yanıtları taşır; Artifact belgeleri, görüntüleri ya da yapılandırılmış sonuçları teslim eder. Mesajlardaki ve çıktılardaki Part metin, dosya referansı ya da veri içerebilir.
-- **Arayüze göre iş birliği.** Çağıran taraf uzak tarafla bu açık nesneler üzerinden iletişim kurar; uzak taraf iç istemlerini, belleğini ve araçlarını bağımsız yönetir. İki taraf kimlik doğrulamayı, yetkilendirmeyi ve veri erişim kapsamını ayrı ayrı uygular.
+- **Arayüze göre iş birliği.** Çağıran taraf uzak tarafla bu açık nesneler üzerinden iletişim kurar; uzak taraf iç prompt'larını, belleğini ve araçlarını bağımsız yönetir. İki taraf kimlik doğrulamayı, yetkilendirmeyi ve veri erişim kapsamını ayrı ayrı uygular.
 
 Uzun görevler durumu yoklamayla alabilir, SSE ile akış güncellemeleri alabilir ya da destekleniyorsa anlık bildirimler kullanabilir. Kullanıcı bilgi ekledikten sonra istemci aynı görevi ilerletmeyi sürdürür ve son çıktıyı görev durumuna göre alır.
 
-Bölüm 4'teki MCP, model uygulamalarına araç, kaynak ve istem arayüzleri sağlamaya odaklanır; A2A ise Agent hizmetleri arasındaki görev iş birliğine odaklanır. İkisi birleştirilebilir: bir Agent araçları MCP üzerinden kullanırken uzak görevleri A2A ile devredebilir. Aynı ekip içinde zaten kararlı arayüzler varsa önce araç çağrısını, paylaşılan dosyaları ve mesaj veriyolunu kullanmayı sürdürürüm. Bağımsız olarak bakılan Agent hizmetlerine bağlanmak, yetenek keşfini ve görev yaşam döngüsünü birleştirmek gerektiğinde A2A'yı getirir; kurumlar arası durumda ayrıca kimlik, yetki ve veri yönetişimi kurallarını yapılandırır.
+Bölüm 4'teki MCP, model uygulamalarına araç, kaynak ve prompt arayüzleri sağlamaya odaklanır; A2A ise Agent hizmetleri arasındaki görev iş birliğine odaklanır. İkisi birleştirilebilir: bir Agent araçları MCP üzerinden kullanırken uzak görevleri A2A ile devredebilir. Aynı ekip içinde zaten kararlı arayüzler varsa önce araç çağrısını, paylaşılan dosyaları ve mesaj veriyolunu kullanmayı sürdürürüm. Bağımsız olarak bakılan Agent hizmetlerine bağlanmak, yetenek keşfini ve görev yaşam döngüsünü birleştirmek gerektiğinde A2A'yı getirir; kurumlar arası durumda ayrıca kimlik, yetki ve veri yönetişimi kurallarını yapılandırır.
 
 [^a2a-concepts]: A2A Project, *Core Concepts and Components in A2A.*
 
@@ -527,7 +527,7 @@ CalBench'in açık sorularından birinde beş kişinin, her birine üçer kişin
 | Düzenleme | 1.–5. toplantıların zaman dilimleri | Her toplantı için ödenen erteleme bedeli | Toplam bedel |
 |---|---|---|---:|
 | Her toplantıya açılabilen en erken dilim seçilir, ayarlanmış toplantılar korunur | 0, 2, 1, 3, 6 | 1, 20, 20, 12, 300 | 353 |
-| Başvuru çözücüsü beş toplantıyı birlikte planlar | 13, 3, 10, 9, 12 | 0, 1, 0, 1, 1 | 3 |
+| Referans çözücü beş toplantıyı birlikte planlar | 13, 3, 10, 9, 12 | 0, 1, 0, 1, 1 | 3 |
 
 İki program da üç katılımcının son takvimlerinde toplantı toplantı hizalanabiliyor. En büyük fark son toplantıda: birinci yönteme göre 6. dilim açılabiliyor, ama üç kişinin her birinin bedeli 100 olan bir işini kaydırması gerekiyor. 12. dilime konduğunda yalnızca bir kişinin bedeli 1 olan bir işini kaydırması yetiyor. Bütünsel sonuç değerlendiriciye karşılaştırma için bir dayanak sağlar; müzakereye gerçekten katılan asistanların her biri ise yalnızca kendi sahibinin takvimini görebilir.
 

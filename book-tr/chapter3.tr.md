@@ -75,7 +75,7 @@ Agent'ın gerçek görevleri etrafında bu kitap ayrıca üç düzeyli bir değe
 >
 > Her örnek iki adımda yürütülür. Önce oturumlar parça parça verilir: model ilk parçaya göre bellek üretir, sonraki her seferde yalnızca mevcut belleği ve yeni oturumu alır ve güncellenmiş belleği üretir. Bundan sonra model önceki oturumların özgün metnini artık okuyamaz; o zaman konuşulan bir soruyu yanıtlamak için yalnızca belleğe yazılan bilgilere dayanabilir. Tüm oturumlar işlendikten sonra yeni bir soru verilir ve Agent'tan belleğe dayanarak yanıtlaması istenir.
 >
-> Değerlendirmede LLM-as-a-judge kullanılır: bağımsız bir değerlendirici model, yanıtın kapsadığı olguları ve hataları başvuru yanıtı ve puanlama ölçütleriyle karşılaştırır. Bu çalıştırmada bellek ve yanıt üretimi için Doubao Seed 1.6, puanlama için Moonshot modeli kullanıldı. Değerlendirici özgün konuşmaları görebiliyor; yanıt veren model ise yalnızca en sonunda kalan belleği görebiliyor.
+> Değerlendirmede LLM-as-a-judge kullanılır: bağımsız bir değerlendirici model, yanıtın kapsadığı olguları ve hataları referans yanıt ve puanlama ölçütleriyle karşılaştırır. Bu çalıştırmada bellek ve yanıt üretimi için Doubao Seed 1.6, puanlama için Moonshot modeli kullanıldı. Değerlendirici özgün konuşmaları görebiliyor; yanıt veren model ise yalnızca en sonunda kalan belleği görebiliyor.
 >
 > Not çizelgesini nasıl okumalı? Örneğin kullanıcı yalnızca geniş bant hizmetinin hesap numarasını öğrenmek istiyor. Geliştirilmiş notlar grubunda asistan doğru numarayı verdi. Değerlendirici doğruluk, hatırlama ve akıl yürütme için 4'er puan, proaktiflik için yalnızca 1 puan verdi; bu soru yine de geçti. Programın geçme koşulu ilk üç ölçütün her birinden en az 3 puan almak (en yüksek 4) ve değerlendiricinin dayanaksız ya da özgün sözlerle çelişen önemli bir olgu bulmamasıdır. Proaktiflik bileşik puana katılır; yalnızca geçen sayıya bakarak asistanın ne ölçüde proaktif yardım sunduğunu bilemeyiz.
 
@@ -276,7 +276,7 @@ Kullanıcı belleği çoğu zaman kimlik, iletişim ve hesap bilgilerini içerir
 >
 > Test malzemeleri kimlik numarası, banka kartı numarası gibi yapılandırılmış numaraları, adres gibi yarı yapılandırılmış içerikleri ve doğal dilde açığa çıkan şifre gibi hassas bilgileri içerir. Model JSON Schema'ya göre bilgi türünü, metindeki konumu ve güveni döndürür, program da buna göre özgün metni değiştirir. Kontrol grubu düzenli ifadeleri kullanır; karma grup ise önce düzenli ifadeyle eşleştirir, sonra kalan metni modele işletir.
 >
-> Önce iki günlüğe bakalım. Birincisinde kimlik numarası ve cep telefonu var; düzenli ifade yalnızca telefonu maskeledi, hatırlama oranı $1/2$. İkincisinde düzenli ifade Amerikan sosyal güvenlik numarasını ve banka kartı numarasını buldu, ama biçimi benzeyen iş emri numarasını da maskeledi. İşaretlediği üç yerden yalnızca ikisinin maskelenmesi gerekiyordu; kesinlik oranı $2/3$. Yalnızca hassas değerlerin günlükte kalıp kalmadığına bakılırsa ikinci günlük geçer; ama müşteri hizmetleri bu günlükle iş emrini sorgulamaya kalktığında izin kaybolduğu anlaşılır.
+> Önce iki günlüğe bakalım. Birincisinde kimlik numarası ve cep telefonu var; düzenli ifade yalnızca telefonu maskeledi, hatırlama oranı $1/2$. İkincisinde düzenli ifade Amerikan sosyal güvenlik numarasını ve banka kartı numarasını buldu, ama biçimi benzeyen iş kaydı numarasını da maskeledi. İşaretlediği üç yerden yalnızca ikisinin maskelenmesi gerekiyordu; kesinlik oranı $2/3$. Yalnızca hassas değerlerin günlükte kalıp kalmadığına bakılırsa ikinci günlük geçer; ama müşteri hizmetleri bu günlükle iş kaydını sorgulamaya kalktığında ipucunun kaybolduğu anlaşılır.
 >
 > On iki örneğin hepsi için hatırlama oranı tek tek hesaplanıp ortalandığında düzenli ifade, model ve karma çözüm sırasıyla yaklaşık %50, %69 ve %78 çıktı. Değiştirme sonrası tek tek sayıldığında üç çözüm sırasıyla 9, 3 ve 2 hassas değer bıraktı. Tercih ayrıca işlem süresine bağlı: bu makinede düzenli ifade örnek başına ortalama 0,1 milisaniye sürerken model ve karma çözüm yaklaşık 3 saniye sürdü. Günlük hacmi büyüdükçe önce biçimi kararlı alanlar düzenli ifadeyle işlenebilir, modele yalnızca context gerektiren kesitler bırakılabilir.
 
@@ -311,7 +311,7 @@ Yaygın üç yöntem var.
 
 **Sabit boyutlu bölme** token sayısına göre böler; örneğin her parça 512 token ve komşu parçalar 50–100 token örtüşür. Örtüşme, sınır yakınındaki içeriğin başka bir parçada eksiksiz görünme şansını yaratır. Bu yöntem parça uzunluğunu denetlemeyi kolaylaştırır; ama kesim noktası paragrafın, kodun ya da tablonun içine düşebilir.
 
-**Özyinelemeli ya da yapı farkındalıklı bölme** önce bölüm ve paragraf gibi doğal sınırlar boyunca böler; aşırı uzun kalan kısımları cümle gibi daha küçük birimlere ayırır. Markdown başlıkları ve HTML öğeleri yapı ipucu sağlar. Kod blokları, tablolar ve başlıkla ilişkili gövde metni için özel işleme kuralları da kullanılabilir. Yapısı net teknik belgelerde bu yöntemle başlamayı öneriyorum: önce mevcut bölümleri ve paragrafları kullanmak, sonra aşırı uzun kısımları alt bölümlere ayırmak, doğrudan kesmekten genellikle bütün anlamı korumayı kolaylaştırır.
+**Özyinelemeli ya da yapı farkındalıklı bölme** önce bölüm ve paragraf gibi doğal sınırlar boyunca böler; aşırı uzun kalan kısımları cümle gibi daha küçük birimlere ayırır. Markdown başlıkları ve HTML öğeleri yapı ipucu sağlar. Kod blokları, tablolar ve başlıkla ilişkili gövde metni için özel işleme kuralları da kullanılabilir. Yapısı net teknik belgelerde bu yöntemle başlamayı öneriyorum: önce mevcut bölümleri ve paragrafları kullanıp sonra aşırı uzun kısımları alt bölümlere ayırmak, anlamı bütün hâlde korumayı doğrudan kesmeye göre genellikle daha kolay hâle getirir.
 
 **Anlamsal bölme** komşu cümlelerin ya da cümle gruplarının gömme benzerliğini hesaplar ve konunun belirgin biçimde değiştiği yerde böler. Gömme hesaplaması ekler, ama aynı konuyu tek parçada tutma şansı verir.
 
@@ -386,7 +386,7 @@ ANNOY'un ağaç sayısını ve arama bütçesini ya da HNSW'nin komşuluk ölçe
 
 ### Seyrek temsil: anahtar sözcüklerden ilgililik puanına
 
-**Seyrek temsil**, yalnızca az sayıda boyutu sıfırdan farklı olan yüksek boyutlu vektörler kullanır. Geleneksel anahtar sözcük araması terimleri boyut olarak alır ve belgede geçen sözcüklere ağırlık verir. Temeli **sözcük torbası modelidir** (Bag of Words, BoW): sözcükleri ve geçiş sayılarını saklar, sırayı yok sayar. Bu yüzden "kedi köpeği kovaladı" ile "köpek kediyi kovaladı" aynı sözcük torbası temsiline sahiptir (sözcük biçimleri aynı sayılırsa).
+**Seyrek temsil**, yalnızca az sayıda boyutu sıfırdan farklı olan yüksek boyutlu vektörler kullanır. Geleneksel anahtar sözcük araması terimleri boyut olarak alır ve belgede geçen sözcüklere ağırlık verir. Temeli **sözcük torbası modelidir** (Bag of Words, BoW): sözcükleri ve geçiş sayılarını saklar, sırayı yok sayar. Bu yüzden İngilizcedeki "dog bites man" ile "man bites dog" aynı sözcük torbası temsiline sahiptir.
 
 Bu temsil adları, numaraları ve teknik terimleri eşleştirmeye uygundur. Aşağıda TF-IDF'ten başlayarak terim sıklığı ile belge sıklığının bir sıralama puanına nasıl dönüştüğünü açıklıyoruz.
 
@@ -394,7 +394,7 @@ Bu temsil adları, numaraları ve teknik terimleri eşleştirmeye uygundur. Aşa
 
 **TF-IDF** (Term Frequency–Inverse Document Frequency, terim sıklığı – ters belge sıklığı) iki sinyali birleştirir: bir sözcüğün geçerli belgede kaç kez geçtiği ve tüm derlemde ne kadar yaygın olduğu. 100 makaleden 60'ında "model", yalnızca 3'ünde "damıtma" geçiyorsa, "model damıtma" sorgusunda "damıtma" daha ayırt edicidir.
 
-Temel bir yazımı şöyledir:
+Temel yazımlardan biri şöyledir:
 
 $$\operatorname{TF\!\text{-}\!IDF}(t,d)=\operatorname{TF}(t,d)\times\operatorname{IDF}(t),\qquad \operatorname{IDF}(t)=\ln\frac{N}{\operatorname{DF}(t)}$$
 
@@ -674,7 +674,7 @@ Tekrar tekrar sorgulanan ve içeriği görece kararlı bilgi tabanlarında parç
 
 > **Deney 3-11 ★★★: Belleği context önekleri ve yapılandırılmış kartlarla güçlendirmek**
 >
-> Konuşmadaki "tamam, bunu ayırt" ifadesi önceki ürüne ya da seyahate bağlanmalıdır. Özgün metin Şanghay'dan Seattle'a 500 dolarlık tek yön bir uçak biletini konuşuyorsa önek bu arka planı tamamlayabilir ve teyidin hangi oturumda ve ne zaman olduğunu koruyabilir.
+> Konuşmadaki "tamam, bunu ayırtalım" ifadesi önceki ürüne ya da seyahate bağlanmalıdır. Özgün metin Şanghay'dan Seattle'a 500 dolarlık tek yön bir uçak biletini konuşuyorsa önek bu arka planı tamamlayabilir ve teyidin hangi oturumda ve ne zaman olduğunu koruyabilir.
 >
 > Bu deney sıradan parçalara iki yapılandırma ekliyor: context öneki grubu ve buna ek olarak Advanced JSON Cards yükleyen çift katmanlı bellek grubu. Model önce sıradan indekse göre arama dizisi üretiyor, sonra aynı sorgular iki indekse uygulanıyor; çift katmanlı grup aynı zenginleştirilmiş getirme sonuçlarını kullanıp yapılandırılmış kartlar ekliyor.
 >

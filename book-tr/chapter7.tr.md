@@ -125,7 +125,7 @@ Nihai durumu aynı olan iki izin maliyeti farklı olabilir. Fatura sorgusunu ör
 
 ## Değerlendirme ortamı
 
-Önceki bölümde yanlış hattı seçen çalıştırmayı yeniden incelemek istediğinizi varsayalım. İnceleyicinin aynı kullanıcıyı, aynı iki hattı ve aynı başlangıç paketini görmesi gerekir. İlk çalıştırma hatlardan birini zaten değiştirdiyse doğrudan bir kez daha çalıştırmak, sonuçtaki değişikliğin modelden mi yoksa veritabanından mı geldiğini anlamayı olanaksız kılar. Değerlendirme ortamı görevin başlangıç noktasını kurar, etkileşim arayüzlerini sağlar, süreci kaydeder ve bitiş noktasını kontrol eder.
+Yukarıda anlatılan, yanlış hattı seçen çalıştırmayı yeniden incelemek istediğinizi varsayalım. İnceleyicinin aynı kullanıcıyı, aynı iki hattı ve aynı başlangıç paketini görmesi gerekir. İlk çalıştırma hatlardan birini zaten değiştirdiyse doğrudan bir kez daha çalıştırmak, sonuçtaki değişikliğin modelden mi yoksa veritabanından mı geldiğini anlamayı olanaksız kılar. Değerlendirme ortamı görevin başlangıç noktasını kurar, etkileşim arayüzlerini sağlar, süreci kaydeder ve bitiş noktasını kontrol eder.
 
 ### Beş bileşen
 
@@ -166,7 +166,7 @@ Tablo 7-1 Verifiers ortam türlerinin karşılaştırması
 
 ## Değerlendirme veri kümesinin tasarımı
 
-Şimdi beş telekom sorusunu yayın kararlarına yön verebilecek bir değerlendirme kümesine genişletelim. Eklenen soruların hepsi "belirtilen numaraya dolaşım aç" türündense sistem aynı hesaptaki iki hattı ayırt etmeyi hiç öğrenmemiş olsa bile yüksek puan alabilir. Müşteri hizmetlerinin canlıya alınıp alınamayacağına puanla karar verilecekse sorular gerçek iş kayıtlarına göre seçilmeli; hem rutin işleri hem de hatların kolayca karıştırıldığı zor soruları içermeli, puanlamada temsilcinin sonunda hangi hattı değiştirdiği de kontrol edilmelidir. Canlıya alındıktan sonra da bu sorular bakımda tutulmalı ve kullanıcıların gerçekte teslim ettiği işi yansıtmayı sürdürmelidir.
+Şimdi beş telecom sorusunu yayın kararlarına yön verebilecek bir değerlendirme kümesine genişletelim. Eklenen soruların hepsi "belirtilen numaraya dolaşım aç" türündense sistem aynı hesaptaki iki hattı ayırt etmeyi hiç öğrenmemiş olsa bile yüksek puan alabilir. Müşteri hizmetlerinin canlıya alınıp alınamayacağına puanla karar verilecekse sorular gerçek iş kayıtlarına göre seçilmeli; hem rutin işleri hem de hatların kolayca karıştırıldığı zor soruları içermeli, puanlamada temsilcinin sonunda hangi hattı değiştirdiği de kontrol edilmelidir. Canlıya alındıktan sonra da bu sorular bakımda tutulmalı ve kullanıcıların gerçekte teslim ettiği işi yansıtmayı sürdürmelidir.
 
 ### Kıyaslama tasarımlarının yan yana karşılaştırması
 
@@ -205,7 +205,7 @@ Yalnızca listeyi indirip bu sonucu bağımsız olarak kontrol edebilirsiniz. Ö
 
 Bölüm 5 satış tutarını siparişlerden kontrol etmeyi anlatmıştı. Asistan yirmi kanallı bir çeyreklik rapor teslim ederse nereden kontrol etmeye başlarsınız? Tencent WorkBuddy Bench'te herkese açık bir mutabakat sorusu var. İki çalışma sayfası da kanal verisi içeriyor; hesap kesim tutarı bir önceki çeyrekle karşılaştırılan çeyreklik değişime, tahsilat tutarı ise geçen yılın aynı çeyreğiyle karşılaştırılan yıllık değişime bakılarak ölçülüyor. İki baz dönem de bir önceki çeyrek olarak doldurulsa bile başlıklar ve kanal sayısı tamamen doğru olabilir. Hesap kesim tablosundaki "Jinxiu Yaşam Mağazası"nı örnek alırsak, ayrıntılardan yinelenen satırlar ve çeyreği eksik kayıtlar çıkarılıp kanala ve çeyreğe göre toplandığında toplam işlem tutarının 1.569.231,00'den 1.787.311,03'e çıktığı, farkın 218.080,03 olduğu hesaplanabilir. Puanlama programı iki tablonun kanal kapsamını kontrol eder, sonra belirtilen iki kanalın değerlerini örnekleyerek kontrol eder. Bu soruda kanal kapsamı kontrolü yirmi kanalın hepsini kapsar; değer kontrolü ise yalnızca örneklenen iki kanalı.[^ch7-workbuddy-office]
 
-[^ch7-workbuddy-office]: Tencent WorkBuddy Bench ofis görevi `channel-period-compare-L4-017`. Kullanılan veri paketi (revizyon 3e8ad83) özgün çalışma kitabını, başvuru yanıtını ve puanlama programını içerir.
+[^ch7-workbuddy-office]: Tencent WorkBuddy Bench ofis görevi `channel-period-compare-L4-017`. Kullanılan veri paketi (revizyon 3e8ad83) özgün çalışma kitabını, referans yanıtı ve puanlama programını içerir.
 
 Zamana duyarlı bir görevle doğrulayıcı sınanabilir. Kullanıcının bir otelin oda fiyatı 950 yuanın altına düştüğünde uyarılmak istediğini varsayalım. Fiyat 10:00'da 1000 yuan, 10:10'da 900 yuana düşüyor, 10:15'te yeniden 1000 yuana çıkıyor. 10:12'de oda tipini ve rezervasyon girişini içeren bir fiyat düşüşü uyarısı gönderilirse kullanıcının hâlâ sipariş verme şansı vardır. Her gün bir "henüz düşmedi" mesajı gönderip tam bu beş dakikayı kaçırmak, bir hafta boyunca kesintisiz çalışsa bile talebi yerine getirmemek demektir. Puanlamada koşulu karşılayan pencere sayısı, pencere içindeki zamanında uyarı sayısı ve değişiklik yokken kullanıcıyı rahatsız etme sayısı ayrı ayrı kaydedilir. Değerlendiren de yalnızca günde bir kez fiyat kaydettiyse kaçırılan pencereler hiç sayılamaz. Kaçırılan uyarıları ölçmek için önce zaman damgalı eksiksiz bir fiyat yeniden oynatması hazırlanmalı, sonra test edilen sistemin kendi sıklığıyla sorgulaması sağlanmalıdır.
 
@@ -221,7 +221,7 @@ Terminal-Bench'in görev yelpazesi de çok geniştir: model kaydı MLflow kullan
 
 ### Veri sızıntısını önleme
 
-**Çok kaynaklı bileşim ve özel ekler.** Model arama sonuçlarında sorunun kendisini ve hazır yanıtını bulabiliyorsa bir kez doğru yanıtlamak ne kadar arama ve akıl yürütme yeteneğini kanıtlar? GAIA bu olasılığı çok adımlı arama ve özel eklerle azaltır. Örneğin önce belirli bir günün astronomi görüntüsünden bir astronotu tanımlar, sonra bağlı olduğu astronot grubunu sorgular, üyelerin uzayda kalma sürelerini karşılaştırır, en sonunda istenen biçimde soyadını ve dakika sayısını verir. Noktalı virgül, sayı yuvarlaması ve binlik ayırıcı da yanıt anlaşmasının parçasıdır. Özel hazırlanmış PDF, ses ve görüntüler girdi bileşimlerini çeşitlendirir. Herkese açık sorular eğitim malzemesine girebilir. Bu yüzden yalnızca değerlendirmeye ayrılmış bir soru kümesi de tutulmalı ve hangi soruların eğitimde kullanıldığı kaydedilmelidir.[^ch7-gaia-design]
+**Çok kaynaklı bileşim ve özel ekler.** Model arama sonuçlarında sorunun kendisini ve hazır yanıtını bulabiliyorsa bir kez doğru yanıtlamak ne kadar arama ve akıl yürütme yeteneğini kanıtlar? GAIA bu olasılığı çok adımlı arama ve özel eklerle azaltır. Örneğin önce belirli bir günün astronomi görüntüsünden bir astronotu tanımlar, sonra bağlı olduğu astronot grubunu sorgular, üyelerin uzayda kalma sürelerini karşılaştırır, en sonunda istenen biçimde soyadını ve dakika sayısını verir. Noktalı virgül, sayı yuvarlaması ve binlik ayırıcı da yanıt biçimi kurallarının parçasıdır. Özel hazırlanmış PDF, ses ve görüntüler girdi bileşimlerini çeşitlendirir. Herkese açık sorular eğitim malzemesine girebilir. Bu yüzden yalnızca değerlendirmeye ayrılmış bir soru kümesi de tutulmalı ve hangi soruların eğitimde kullanıldığı kaydedilmelidir.[^ch7-gaia-design]
 
 **Parametreli örnekler.** AndroidWorld görevler için başlatma, yürütme kontrolü ve temizlik mantığı sağlar ve parametrelerle farklı örnekler üretir.[^ch7-androidworld-design] Örneğin "`[CONTACT_NAME]` kişisinin telefonunu `[NEW_PHONE]` olarak değiştir" kişiyi ve numarayı değiştirirken işlem hedefini aynı tutar. Parametre değişimi modelin geçerli göreve göre davranıp davranmadığını kontrol eder; parametrelerin bir kısmını sabitleyip geri kalanını değiştirmek belirli bir faktörün etkisini incelemeyi de kolaylaştırır.
 
@@ -273,7 +273,7 @@ Başlarken açık kıyaslamalar ve az sayıda elle yazılmış iş görevi kulla
 
 Otomatik değerlendirme neyin kontrol edileceğini netleştirmekle başlar. SWE-bench kod davranışını test paketiyle, AndroidWorld uygulama durumunu sorgulayarak, GAIA ise yanıtı türüne göre normalize edip karşılaştırarak kontrol eder. Bu kontroller programla yürütülebilir ve tekrar tekrar çalıştırmaya uygundur. τ²-bench ise birkaç ölçütü birleştirir: araç çağrıları ve ortam durumu doğrudan kontrol edilebilir, doğal dil gereksinimleri bir modele de değerlendirtilebilir. Aynı görev çoğu zaman bu iki yöntemin ikisini de gerektirir.
 
-Programatik kontroller tanı bilgisi de sağlar. Bölümün başındaki telekom görevini örnek alırsak dolaşım ayarını, veri bakiyesini ve yükleme eylemini ayrı ayrı kontrol etmek hangi koşulların henüz karşılanmadığını gösterir. Hattın yanlış seçildiği anı bulmak için ise kontrol sonuçlarını çağrı iziyle birleştirmek gerekir.
+Programatik kontroller tanı bilgisi de sağlar. Bölümün başındaki telecom görevini örnek alırsak dolaşım ayarını, veri bakiyesini ve yükleme eylemini ayrı ayrı kontrol etmek hangi koşulların henüz karşılanmadığını gösterir. Hattın yanlış seçildiği anı bulmak için ise kontrol sonuçlarını çağrı iziyle birleştirmek gerekir.
 
 Açık uçlu çıktılarda kalite gereksinimlerinin daha somut yazılması gerekir. Şikâyet yanıtı bir çözüm planı sunmalı ve müşterinin duygusuna ve sorununa uygun düşmelidir; araştırma raporu kilit olguları kapsamalı ve vargılarını kaynakla desteklemelidir; bellek yanıtı kişileri, zamanı ve olayları doğru ilişkilendirmelidir. Bu gereksinimler için **Rubric (puanlama ölçütü)** ile madde madde yargılar listelenebilir, sonra **LLM-as-a-Judge (model değerlendirmesi)** malzemeye bakarak puan verebilir.
 
@@ -291,7 +291,7 @@ Değerlendirme modelinin önce kalibre edilmesi gerekir. Yaygın bir sorun **uzu
 
 **Rubric'in dört tasarım ilkesi.** Scale AI'ın "Rubrics as Rewards" yazısı uzman rehberliği, kapsamlı kapsama, öneme göre ağırlıklandırma ve kendi kendine yeterlilik olmak üzere dört ilke önerir.[^ch7-rubrics] Agent değerlendirmesinde bunlar şöyle uygulanabilir:
 
-(1) **Uzman rehberliğine dayanmak.** Önce işi tanıyan kişilerden başvuru yanıtını, kilit olguları ve kolayca yanlış yapılan ilişkileri yazmalarını isteyin. Örneğin bellek görevinde hangi poliçenin kime ait olduğu ve eski adresin ne zaman yeni adresle değiştirildiği netleşmelidir.
+(1) **Uzman rehberliğine dayanmak.** Önce işi tanıyan kişilerden referans yanıtı, kilit olguları ve kolayca yanlış yapılan ilişkileri yazmalarını isteyin. Örneğin bellek görevinde hangi poliçenin kime ait olduğu ve eski adresin ne zaman yeni adresle değiştirildiği netleşmelidir.
 
 (2) **Kapsamlı kapsama.** Gerekli bilgileri, ilişki yargılarını ve ifade gereksinimlerini, ayrıca yüksek riskli hataları, yani **tuzakları (Pitfall)** birlikte listeleyin. Müşteri hizmetleri yanıtında talebe karşılık verilip verilmediği, bir sonraki adımın verilip verilmediği ve uydurma bir iade sözü verilip verilmediği kontrol edilebilir.
 
@@ -372,7 +372,7 @@ Agent ile değerlendirme modeli aynı şeyi bilmeyebilir ya da aynı ifadeyi kay
 
 Eşlik eden deney iki TTS yapılandırmasından sayı, çok okunuşlu karakter, uzun cümle ve heyecanlı ton olmak üzere dörder örnek aldı; Voxtral doğrudan dinleyip puanladı ve toplamda sekiz puanlama kaydı elde edildi. Beşli ölçekte iki yapılandırmanın doğruluğu 5,00, doğallığı 4,00 çıktı; Fish Audio'nun duygu ifadesi ve tını tutarlılığı ortalaması 4,00 ve 3,00 iken OpenAI'ınki 3,75 ve 2,75'ti. Bu 0,25 puanlık farkların ikisi de sayı sorusundan geldi: diğer üç sorunun dört boyutu madde madde aynıydı. Çok okunuşlu karakter sorusunu örnek alırsak metnin sonu "还得还清所有欠款" ("bir de bütün borçları kapatmak gerekiyor") biçimindeydi; iki "还" sırasıyla hái ve huán diye okunmalıdır. Değerlendirici iki kaydın doğruluğuna da tam puan verdi, gerekçeleri de tıpatıp aynıydı; ama ne duyduğunu harf harf belirtmedi.
 
-Bu deney kümesi referans sesin değerlendirme hedefini nasıl etkilediğini de gösterir. Kayıttaki referans ses Fish S1'den geliyordu; tını puanı sentezlenmiş sesin bu referans kayda ne kadar benzediğini ölçüyordu. Genel amaçlı TTS karşılaştırılırken okuma, doğallık ve üslup ayrı ayrı bildirilebilir; ses klonlama karşılaştırılırken her çözümün aynı hedef konuşmacıyı taklit etmesi ve benzerlik puanının insan kör dinlemesiyle kalibre edilmesi gerekir. Referans malzeme "neyin iyi sayılacağını" da tanımlar: başvuru yanıtı yanıtlanması gereken içeriği, referans görüntü ya da ses ise karşılaştırılacak görsel ya da işitsel özellikleri verir.
+Bu deney kümesi referans sesin değerlendirme hedefini nasıl etkilediğini de gösterir. Kayıttaki referans ses Fish S1'den geliyordu; tını puanı sentezlenmiş sesin bu referans kayda ne kadar benzediğini ölçüyordu. Genel amaçlı TTS karşılaştırılırken okuma, doğallık ve üslup ayrı ayrı bildirilebilir; ses klonlama karşılaştırılırken her çözümün aynı hedef konuşmacıyı taklit etmesi ve benzerlik puanının insan kör dinlemesiyle kalibre edilmesi gerekir. Referans malzeme "neyin iyi sayılacağını" da tanımlar: referans yanıt yanıtlanması gereken içeriği, referans görüntü ya da ses ise karşılaştırılacak görsel ya da işitsel özellikleri verir.
 
 Elle Rubric yazmak tanı boyutlarını hızla kurmayı sağlar. Değerlendirme ölçeği büyüdükçe puanlamayı yürütmek için özel bir **üretken ödül modeli** eğitilebilir; Bölüm 8 ilgili eğitim yöntemlerini tartışacak. Sırada madde madde puanlamayı çalışma iziyle birleştirip düzeltilebilecek somut adımları bulmak var.
 
@@ -380,15 +380,15 @@ Elle Rubric yazmak tanı boyutlarını hızla kurmayı sağlar. Değerlendirme �
 
 Görev başarısız olduğunda önce kabul koşulları çalışma iziyle hizalanır, sonra görevi hedeften ilk saptıran karar aranır. Bu işe **başarısızlık atfı (failure attribution)** denir. Yararlı bir atıf kaydı hata kategorisini, ilgili adımları, araç çağrısını ya da model çıktısını, yargıyı destekleyen kanıtı ve sonraki etkiyi içermelidir. Sonda görünen hata mesajı çoğu zaman önceki hatanın yalnızca sonucudur; bilgi kaynağını ve durum değişimini geriye doğru izlemek düzeltilmeye değer yeri bulur.
 
-Üretim sorunlarını bulmak ağırlıklı olarak üç sinyale dayanır: kullanıcının açık düzeltmesi, kullanıcının olumsuz oyu ya da geri bildirimi ve sonradan yapılan durum kontrolü, kural doğrulaması ya da model incelemesinde bulunan anormallikler. Geliştiricilerin bir grup sorunlu izi bizzat ayrıntılı okumasını, sonra toplu atıf akışı kurmasını öneriyorum. Başarısızlık sınıflandırması ürün yargısı içerir: hangi davranışların teyit gerektirdiği, hangi proaktif önerilerin sınırı aştığı önce açık gereksinimlere dönüştürülmelidir; ancak o zaman etiketleme modeli buna göre çalışabilir. Örneğin "kullanıcı adına kendiliğinden tamamlama" ile "önce kullanıcıya teyit ettirme" arasındaki sınır mevcut yetkiye, eylemin etkisine ve ürün anlaşmasına bağlıdır. Model toplu etiketlemeye yardım edebilir; bu sınırları kalibre etmek ürün ve mühendislik sorumlularının işidir.
+Üretim sorunlarını bulmak ağırlıklı olarak üç sinyale dayanır: kullanıcının açık düzeltmesi, kullanıcının olumsuz oyu ya da geri bildirimi ve sonradan yapılan durum kontrolü, kural doğrulaması ya da model incelemesinde bulunan anormallikler. Geliştiricilerin bir grup sorunlu izi bizzat ayrıntılı okumasını, sonra toplu atıf akışı kurmasını öneriyorum. Başarısızlık sınıflandırması ürün yargısı içerir: hangi davranışların teyit gerektirdiği, hangi proaktif önerilerin sınırı aştığı önce açık gereksinimlere dönüştürülmelidir; ancak o zaman etiketleme modeli buna göre çalışabilir. Örneğin "kullanıcı adına kendiliğinden tamamlama" ile "önce kullanıcıya teyit ettirme" arasındaki sınır mevcut yetkiye, eylemin etkisine ve ürün kurallarına bağlıdır. Model toplu etiketlemeye yardım edebilir; bu sınırları kalibre etmek ürün ve mühendislik sorumlularının işidir.
 
 Coding Agent örneğinde aşağıdaki dokuz sorun türüyle başlanabilir. Vaka sayısı arttıkça alt sınıflar ayrılır; sınıflandırma yargıları, olumlu ve olumsuz örnekler ile atıf akışı etiketleme Agent'ının prompt'una ya da Skill'ine yazılır.
 
 | Hata kategorisi | Tipik görünüm | Konumlandırma yöntemi |
 | --- | --- | --- |
 | Gereksinim anlama ve belirsizlik yönetimi | Gereksinim koşulunun atlanması; değişiklik kapsamının kayması; aynı adlı iki yapılandırma dosyası arasında dayanaksız seçim | Kullanıcı gereksinimi ile gerçek eylemleri karşılaştırıp ilk sapmayı ve o sırada erişilebilir bilgiyi kontrol etme |
-| Süreç ve standart eksikliği | Deponun istediği testlerin ya da planın atlanması; mevcut iç uygulama varken dış bağımlılık eklenmesi; mimari anlaşmasının çiğnenmesi | Açık anlaşmayı ilk çiğneyen eylemi bulma, sonra kuralın sağlanıp sağlanmadığını ya da okunabilir olup olmadığını kontrol etme |
-| Araç çağrısı hatası | Düzenlemenin tekrar tekrar eşleşmemesi; parametre ya da schema hatası; özel karakter kaçış hatası | Özgün istek, araç dönüşü ve çağrı öncesi durumu karşılaştırıp arayüz anlaşmasına uymayan ilk girdiyi bulma |
+| Süreç ve standart eksikliği | Deponun istediği testlerin ya da planın atlanması; mevcut iç uygulama varken dış bağımlılık eklenmesi; mimari kuralların çiğnenmesi | Açık bir kuralı ilk çiğneyen eylemi bulma, sonra kuralın sağlanıp sağlanmadığını ya da okunabilir olup olmadığını kontrol etme |
+| Araç çağrısı hatası | Düzenlemenin tekrar tekrar eşleşmemesi; parametre ya da schema hatası; özel karakter kaçış hatası | Özgün istek, araç dönüşü ve çağrı öncesi durumu karşılaştırıp arayüz kurallarına uymayan ilk girdiyi bulma |
 | Doğrulamanın bozulması | Başarısızlığı örtmek için doğrulama koşulunun değiştirilmesi, testin atlanması ya da test edilen mantığın değiştirilmesi; test çalıştırmadan geçtiğinin bildirilmesi | Doğrulama mantığındaki değişikliğin amacını kontrol etme, tamamlandı bildirimini gerçek yürütme kaydıyla eşleştirme |
 | Eksik değişiklik | Fonksiyon imzası değişmiş, dinamik çağrılar, başka dildeki bağlar ya da ilgili schema atlanmış | Etkilenen kapsamı değiştirilmiş yerlerle karşılaştırma, atlanan bağımlılıkları ve arama sürecini izleme |
 | Kullanıcıya bilgi aktarımı hatası | Tutarın, durumun ya da zamanın yanlış aktarılması; kısmi tamamlanmanın tamamlanmış sayılması; gerekli bildirimin atlanması | Son yanıtı araç sonuçları, nihai durum ve bildirim gereksinimleriyle madde madde karşılaştırma |
@@ -440,7 +440,7 @@ Belge, kapsam etiketli parçalara ayrılabilir: Çince gövde (`ZH_PROSE`), İng
 | --- | --- |
 | Çince açıklama "`reset()` yöntemini çağır" | Gövde noktalama işaretleri düzenlenirken satır içi kod ve ters tırnakları korunur |
 | İngilizce özgün metin "Please restart the service." | Dış noktalama alıntı kuralına göre işlenir, alıntı içeriği korunur |
-| Çince kod yorumundaki tırnaklar | Anlaşmaya göre yorum metni ayrıca işlenir, yorum sınırı korunur |
+| Çince kod yorumundaki tırnaklar | Yorum metni belirlenen kurala göre ayrıca işlenir, yorum sınırı korunur |
 | `name = "status"` | Dizenin söz dizimi sınırı korunur, kodun ayrıştırılabilirliği kontrol edilir |
 
 Önek regresyonu hedef bölgenin üslubunu, alıntıların korunma oranını, kodun ve JSON'un söz dizimini, ayrıca hedef dışı metnin düzenleme uzaklığını birlikte kontrol eder. Kapsam henüz net değilse kabul edilebilir sonraki adımlar biçim belirtimini okumak, belge yapısını kontrol etmek ya da gerekli netleştirmeyi istemektir. Böylece en küçük değişikliğin yürütülebilir kabul koşulları olur.
@@ -602,7 +602,7 @@ Girdi token sütunu önbellekli bölümü içerir; ücretlendirmede önbellekli 
 
 İki iyileştirme birlikte etkinleştirildiğinde ölçülen tasarruf %30,0 oldu. Sıkıştırma hem sonraki girdiyi kısaltır hem de yeniden kullanılabilir önek uzunluğunu değiştirebilir; farklı çalıştırmaların çıktı uzunlukları ve önbellek isabeti de değişir. Bu yüzden iki ayrı ölçümde bulunan tasarruf oranları doğrudan toplanamaz.
 
-**Maliyet iyileştirme ve çalışma denetimi.** Girdi tarafında önce Bölüm 2'de tanıtılan kararlı önek ve geçmiş sıkıştırma karşılaştırılabilir; model tarafında bu bölümün başında tanıtılan katmanlı yönlendirme.
+**Maliyet iyileştirme ve çalışma denetimi.** Girdi tarafında önce Bölüm 2'de tanıtılan kararlı önek ve geçmiş sıkıştırma karşılaştırılabilir; model tarafında ise bu bölümde daha önce tanıtılan katmanlı yönlendirme karşılaştırılabilir.
 
 Gerçek zamanlı olmayan görevlerde **asenkron toplu işleme** kullanılabilir: izin verilen tamamlanma penceresi içinde çalıştırmalar birleştirilip zamanlanır ve hizmetin toplu fiyatından yararlanılır. Yerel dağıtımda ise bekleyen görevler kaynakların daha boş olduğu saatlere kaydırılarak cihaz kullanımı artırılabilir.
 
@@ -632,7 +632,7 @@ Karşılaştırma sonuçları çoğu zaman göreve göre değişir. Örneğin ye
 
 > **Deney 7-12 ★★: Kullanıcı belleği sisteminin uçtan uca seçim değerlendirmesi**
 >
-> Bölüm 3'teki context getirmeyi ya da Agent'a dayalı RAG'i yeniden kullanarak aynı 60 kullanıcı belleği soru kümesinde gömme modeli, yeniden sıralayıcı ve Agent ana modeli olmak üzere üç seçim noktasını karşılaştırın.
+> Bölüm 3'teki context'e duyarlı getirmeyi (Contextual Retrieval) ya da Agent'a dayalı RAG'i yeniden kullanarak aynı 60 kullanıcı belleği soru kümesinde gömme modeli, yeniden sıralayıcı ve Agent ana modeli olmak üzere üç seçim noktasını karşılaştırın.
 >
 > Gömme modelleri BGE-M3, OpenAI, Qwen ya da Mistral'ın ilgili sürümlerini içerebilir; yeniden sıralayıcı grubu yeniden sıralamasız temel çizgiyi ve anlamsal yeniden sıralama yapılandırmasını kapsar; ana modeller aynı getirme koşullarında görev başarı oranı ve araç kullanım verimliliğiyle karşılaştırılır. Top-5 isabet oranını, gerekli bilgi hatırlamasını, getirme gecikmesini ve maliyeti ayrı ayrı kaydedin, sonra nihai yanıtların Rubric puanlarını yazın.
 >
@@ -781,7 +781,7 @@ A/B testi koşulları sağlayan kullanıcıları, oturumları ya da görevleri f
 
 **Koruma ölçütleri koymak.** Maliyet iyileşirken görev başarı oranı, kullanıcı memnuniyeti ve kritik hata oranı yine kararlaştırılan sınırları karşılamalıdır. Kabul edilebilir değişim ve durdurma koşulları önceden yazılır; deney sınıra değdiğinde hacim artırımı durdurulur ya da geri dönülür.
 
-**Kullanıcı zaten ne yapacaktı?** Bölüm 1'deki alışveriş deneyini hatırlayın. Önerilen on üründen hiçbirini beğenmemişti. Kendisi Taobao'da bir tur gezdikten sonra sonunda aldığı şey tam da o on üründen biriydi. Yalnızca siparişe bakılsa önerinin isabetli olduğu, yalnızca ilk tepkisine bakılsa on ürünün de yanlış seçildiği düşünülür. Bu önerinin neye yardım ettiğini anlamak için kullanıcıya şunu sorabilirsiniz: "Sonradan ne gördün de fikrini değiştirdin?"
+**Kullanıcı zaten ne yapacaktı?** Bölüm 1'deki alışveriş deneyini hatırlayın. Alıcı, önerilen on üründen başta hiçbirini beğenmemişti. Kendisi Taobao'da bir tur gezdikten sonra sonunda aldığı şey tam da o on üründen biriydi. Yalnızca siparişe bakılsa önerinin isabetli olduğu, yalnızca ilk tepkisine bakılsa on ürünün de yanlış seçildiği düşünülür. Bu önerinin neye yardım ettiğini anlamak için kullanıcıya şunu sorabilirsiniz: "Sonradan ne gördün de fikrini değiştirdin?"
 
 Fatura pazarlığı ise başka bir durumdur. Bazıları indirimi kabul etmeye razıdır, ama bunun için bir saat telefonla görüşmek istemez. Yalnızca zaten aramış olanlardan örneklem alınırsa, bir vekil olduğu için başvurmaya razı olanlar görülmez. Kullanıcı başvurup başvurmayacağına karar vermeden önce gruplama yapılabilir: bir grup vekili kullanabilir, diğeri eskisi gibi işlem yapar. İki grupta da koşulları sağlayan toplam kullanıcı sayısı payda alınarak kaç kişinin başvurduğu, kaç kişinin ücretin gerçekten düştüğünü doğruladığı ayrı ayrı sayılır. Başvuru oranlarındaki fark vekilin kaç kişiyi ilk adımı atmaya teşvik ettiğini kestirmeye yardım eder; gerçek indirim oranları ise bu adımın kaç kişiye indirim kazandırdığını gösterir. Sunum üretmeye gelince, kimi başkasına anlatmak için bir tane hazırlar, kimi bir konuyu anlamak için malzemeyi düzenler. Değerlendirme tasarlamadan önce amacı netleştirin; ikinci gruptakine sunumu kapatıp daha önce anlamadığı şeyi kendi sözcükleriyle anlatmasını isteyebilirsiniz.[^ch7-porto]
 
@@ -823,7 +823,7 @@ Değerlendirme ortamı seçerken önce hangi hatanın açığa çıkmasını ist
 
 ![Şekil 7-9 Dijital iş ve robot işlemleri için değerlendirme ortamları](images/revised/fig7-9.svg)
 
-**Dijital ortamlar** araç hizmetlerini, dosya sistemini ve uygulama durumunu denetimli yürütme ortamına alabilir. AWorld'ün GAIA araç ortamı örneği 26 MCP sunucusu ve 126 araç fonksiyonu sağlıyor ve dağıtık zamanlama kullanıyor; örnekte yürütme süresi sıralı 7695 saniyeden 525 saniyeye, yaklaşık 14,6 kat hızlanmaya indi.
+**Dijital ortamlar** araç hizmetlerini, dosya sistemini ve uygulama durumunu denetimli yürütme ortamına alabilir. AWorld'ün GAIA araç ortamı örneği 26 MCP sunucusu ve 126 araç fonksiyonu sağlıyor ve dağıtık zamanlama kullanıyor; örnekte yürütme süresi sıralı çalıştırmadaki 7695 saniyeden 525 saniyeye indi; bu yaklaşık 14,6 katlık bir hızlanmadır.
 
 **Bedenlenmiş ortamlar** ayrıca fiziksel durumu ve denetim sürecini taklit etmelidir. RoboTwin2 bir fizik motoru üzerinde iki kollu işlem görevleri sunar ve nesne konumunu, yönünü, görünüşünü ve diğer ortam parametrelerini rastgeleleştirebilir. Model kamera görüntüsünden ve robot durumundan eylem üretir, ortam yürüttükten sonra yeni gözlem döndürür. **Eylem parçalama (Action Chunking)** kullanan politikalar bir seferde birkaç sonraki eylemi üretir, sonra denetim protokolüne göre yürütülüp gözlem güncellenir; ilgili mekanizmalar Bölüm 6'da.
 

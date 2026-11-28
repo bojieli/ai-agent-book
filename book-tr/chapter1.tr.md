@@ -135,9 +135,9 @@ Eylemden önce planlamak ve olası sonuçları zihinde canlandırmak, Agent'ın 
 
 Sektör bir gelişim eğilimini "Model as Agent" (model Agent olarak) diye özetliyor: planlama ve araç çağrısı kararlarının giderek daha büyük bir kısmını model üstleniyor. Model, sonradan eğitim ve özellikle pekiştirmeli öğrenme yoluyla ne zaman araç çağıracağını, hangi aracı çağıracağını, hangi parametreleri geçireceğini ve sonucu aldıktan sonra nasıl devam edeceğini öğrenebilir. Geliştirici hedefi, arayüzleri ve kısıtları sağlar; model de somut adımları görevin ilerleyişine göre düzenler.
 
-Modelin özerk kararları Harness'ın desteğine ihtiyaç duyar. Harness sözcüğü aslında koşum takımı demektir: atın gücünü arabaya aktarmak ve yönünü denetlemek için kullanılan dizgin ve kayışlar. Agent'ta Harness, modelin yeteneğini sürdürülebilir biçimde çalışan bir görev sürecine dönüştürür; context yönetimi, araç arayüzleri, kısıtlama, doğrulama ve düzeltme görevlerini üstlenir. Bu bölümün ikinci yarısı bu beş işlevi tek tek tanıtacak.
+Modelin otonom kararları Harness'ın desteğine ihtiyaç duyar. Harness sözcüğü aslında koşum takımı demektir: atın gücünü arabaya aktarmak ve yönünü denetlemek için kullanılan dizgin ve kayışlar. Agent'ta Harness, modelin yeteneğini sürdürülebilir biçimde çalışan bir görev sürecine dönüştürür; context yönetimi, araç arayüzleri, kısıtlama, doğrulama ve düzeltme görevlerini üstlenir. Bu bölümün ikinci yarısı bu beş işlevi tek tek tanıtacak.
 
-Modelin özerk biçimde düzenleyebildiği işlemler arttıkça hataların etki alanı da büyür. Bu yüzden model ile Harness'ın birlikte optimize edilmesi gerekir: model planlama ve araç seçimi kalitesini yükseltir, Harness yetkileri yönetir, sonuçları kontrol eder ve başarısızlıkları ele alır. Model üreticileri bu iki parçayı aynı anda iyileştirebilir; bu ortak yineleme önemli bir mühendislik avantajı oluşturur.
+Modelin otonom biçimde düzenleyebildiği işlemler arttıkça hataların etki alanı da büyür. Bu yüzden model ile Harness'ın birlikte optimize edilmesi gerekir: model planlama ve araç seçimi kalitesini yükseltir, Harness yetkileri yönetir, sonuçları kontrol eder ve başarısızlıkları ele alır. Model üreticileri bu iki parçayı aynı anda iyileştirebilir; bu ortak yineleme önemli bir mühendislik avantajı oluşturur.
 
 > **Model yeteneği ile Harness'ın evrimi**
 >
@@ -155,7 +155,7 @@ Bir araç hata döndürdükten sonra Agent bu sefer dosyayı başka bir yoldan b
 
 **Context uyarlaması** görev yürütülürken gerçekleşir. Model örnekleri, görev durumunu ya da getirme sonuçlarını okuduktan sonra davranışını ayarlayabilir. Örneğin araç dosyanın bulunmadığını döndürürse model yolu yeniden arayıp işleme devam edebilir. Bu yol hızlı tepki verir ve ucuzdur; etkisi context penceresinin kapasitesine ve bilginin düzenlenme biçimine bağlıdır. Deneyimin sonraki görevlerde de kullanılabilmesi için ilgili bilginin saklanıp modele yeniden sunulması gerekir. Bölüm 2, context'i düzenleme yöntemlerini tanıtacak.
 
-**Harici çıktılar** (artifact) deneyimi görevler arasında saklayabilir. Olgular ve deneyimler bilgi belgelerine, dille ifade edilebilen stratejiler prompt'lara ya da Skill'lere, deterministik süreçler ve kısıtlar ise programlara ya da Harness mantığına yazılır. Bu çıktılar denetlenmesi ve gözden geçirilmesi kolay şeylerdir; çalışma anında context ya da araç arayüzleri üzerinden karara ve yürütmeye katılırlar. Bölüm 3–5 bunlara karşılık gelen bilgi ve program temellerini tanıtır; Bölüm 9 ise değerlendirilmiş çalışma izlerinden güncellemelerin nasıl üretileceğini, doğrulanacağını ve yayımlanacağını tartışır.
+**Harici çıktılar** (artifact) deneyimi görevler arasında saklayabilir. Olgular ve deneyimler bilgi belgelerine, dille ifade edilebilen stratejiler prompt'lara ya da Skill'lere, deterministik süreçler ve kısıtlar ise programlara ya da Harness mantığına yazılır. Bu çıktılar kolayca denetlenip gözden geçirilebilir; çalışma anında context ya da araç arayüzleri üzerinden karara ve yürütmeye katılırlar. Bölüm 3–5 bunlara karşılık gelen bilgi ve program temellerini tanıtır; Bölüm 9 ise değerlendirilmiş çalışma izlerinden güncellemelerin nasıl üretileceğini, doğrulanacağını ve yayımlanacağını tartışır.
 
 **Model parametreleri** ise eğitimle güncellenir. Tıbbi görüntü yorumlama, dil üslubu ve örtük karar stratejileri gibi yetenekler, tek tek kural olarak yazılması zor olan çok sayıda kalıp içerir; bunlar sonradan eğitim yoluyla veriden ve geri bildirimden öğrenilebilir. Parametre güncellemesi eğitim, değerlendirme ve dağıtım yatırımı gerektirir; amacı, modelin öğrendiği yeteneği yeni görevlerde de kullanabilmesidir. Bölüm 8 ilgili yöntemleri ayrıntılı olarak ele alacak.
 
@@ -205,7 +205,7 @@ Bu bölümdeki temel uygulamada **her turun context'i = görece sabit önek + bi
 
 ![Şekil 1-4 Agent izi: çok para birimli toplama görevinin ReAct döngüsü](images/revised/fig1-4.svg)
 
-Avro isteğinin ID'si `convert_currency_0`'dır. Harness parametreleri doğrulayıp aracı yürütür, sonra aynı ID'yi araç mesajının `tool_call_id` alanına yazar. Böylece 2.282.608,70 dolarlık sonucu bulabilir, ardından ikinci turdaki toplamada doğru kullanılıp kullanılmadığına bakabiliriz. Bu tutarı yeniden hesaplayabilirsiniz: deneyin sabit kur tablosunda 1 dolar 0,92 avroya eşittir; 2.100.000'i 0,92'ye bölüp iki ondalık basamağa yuvarlarsanız bu sayıyı elde edersiniz. Aracın döndürdüğü ters kur 1,087 ise zaten yuvarlanmıştır; doğrudan avro tutarıyla çarparsanız 91,30 dolar sapma olur.[^ch1-context-runs]
+Avro isteğinin ID'si `convert_currency_0`'dır. Harness parametreleri doğrulayıp aracı yürütür, sonra aynı ID'yi araç mesajının `tool_call_id` alanına yazar. Böylece 2.282.608,70 dolarlık sonucu bulabiliriz; ardından ikinci turdaki toplamada doğru kullanılıp kullanılmadığına bakabiliriz. Bu tutarı yeniden hesaplayabilirsiniz: deneyin sabit kur tablosunda 1 dolar 0,92 avroya eşittir; 2.100.000'i 0,92'ye bölüp iki ondalık basamağa yuvarlarsanız bu sayıyı elde edersiniz. Aracın döndürdüğü ters kur 1,087 ise zaten yuvarlanmıştır; doğrudan avro tutarıyla çarparsanız 91,30 dolar sapma olur.[^ch1-context-runs]
 
 Çalışma döngüsü aşağıdaki Python tarzı sözde kodla gösterilebilir. Model bir sonraki adıma karar verir; Harness context'i derler, çağrıları doğrular ve zamanlar; araçlar ortamda yürür ve gözlem döndürür. Burada bitiş koşulu, modelin araç istemeyi bırakmasıdır; üretim sistemlerindeki doğrulama ve çıkış mekanizmaları ileride ele alınacak.
 
@@ -269,7 +269,7 @@ mesaj_geçmişi = [
 ]
 ```
 
-İlk çeyreğin 2,5 milyon doları zaten kullanıcı mesajındaydı ve doğrudan toplama girebilir. Diğer üç tutar araçtan dönen değerlerden alınır; dördü toplanıp 4'e bölünerek sondaki çeyreklik ortalama doğrulanabilir. Burada model toplam üç kez, araç ise dört kez çağrıldı: birinci turda model birbirine bağımlı olmayan üç döviz çevirme işlemini tek seferde istedi, ikinci turda özet kodu çalıştırmayı istedi, üçüncü turda doğrudan kullanıcıyı yanıtladı.
+İlk çeyreğin 2,5 milyon doları zaten kullanıcı mesajında yer aldığı için doğrudan toplama katılabilir. Diğer üç tutar araçtan dönen değerlerden alınır; dördü toplanıp 4'e bölünerek sondaki çeyreklik ortalama doğrulanabilir. Burada model toplam üç kez, araç ise dört kez çağrıldı: birinci turda model birbirine bağımlı olmayan üç döviz çevirme işlemini tek seferde istedi, ikinci turda özet kodu çalıştırmayı istedi, üçüncü turda doğrudan kullanıcıyı yanıtladı.
 
 Yürütme sürecini yapılandırılmış bir iz olarak kaydetmek geliştiricinin sistemi iyileştirmesine de yardım eder. Geliştirici kullanıcı talebini, model kararlarını, çağrı parametrelerini ve araç sonuçlarını izleyerek başarısızlığın hangi halkada olduğunu bulabilir; çok sayıda izi bir araya getirince yinelenen işlemleri fark edebilir, araç arayüzlerini iyileştirebilir ya da karar yolunu optimize edebilir. Değerlendirilip seçilmiş deneyimler bilgi tabanına yazılabilir, sonradan eğitim verisi olarak da modeli iyileştirmek için kullanılabilir. Bölüm 7–9 sırasıyla değerlendirmeyi, sonradan eğitimi ve sürekli evrimi tanıtacak.
 
@@ -400,7 +400,7 @@ Başarısız bir görev için prompt'u değiştirmeden önce başarısızlığı
 
 **Harness mühendisliği**, modelin çalışmasına ve ortamla etkileşimine odaklanır. Context oluşturmayı, araç çağrılarının yönetimini, yetkileri, doğrulamayı ve hata kurtarmayı yürütülebilir bir sistem olarak düzenler; böylece model görevleri kesintisiz tamamlayabilir.
 
-**Loop mühendisliği** (Loop Engineering) sürekli özerk işleyişe odaklanır: bir tur bittiğinde yapılacak bir sonraki işi kim fark eder, ne zaman yeniden başlatılır, sonuç ne zaman doğrulanır ve görevin gerçekten bittiğine hangi koşulla karar verilir? Bölüm 10 bu bakış açısını çoklu Agent iş birliği sistemleriyle birlikte açacak.
+**Loop mühendisliği** (Loop Engineering) sürekli otonom işleyişe odaklanır: bir tur bittiğinde yapılacak bir sonraki işi kim fark eder, ne zaman yeniden başlatılır, sonuç ne zaman doğrulanır ve görevin gerçekten bittiğine hangi koşulla karar verilir? Bölüm 10 bu bakış açısını çoklu Agent iş birliği sistemleriyle birlikte açacak.
 
 **Graph mühendisliği** (Graph Engineering) birden çok yürütme biriminin bileşimine odaklanır. Agent döngüleri, deterministik programlar ve insan onayları düğüm olabilir; kenarlar yönlendirmeyi ve bağımlılıkları belirler, yapılandırılmış durum düğümler arasında aktarılır ve kritik sınırlarda kontrol noktaları kaydedilir. 2026'da ortaya çıkan ilgili tartışmalar bu orkestrasyon sorunlarını bu adla özetledi[^ch1-graph-engineering].
 
@@ -450,7 +450,7 @@ Bu satırları yazarken edindiğim deneyime göre, açık ağırlıklı modeller
 
 **Çok kipli yeteneği girdi biçimine göre kontrol edin.** Görsel, ses ya da video anlamak gerektiğinde ilgili yetenekler görevin gerçek malzemesiyle değerlendirilmelidir; örneğin arayüz ekran görüntülerindeki küçük yazılar, sesteki söz kesmeler ya da videodaki ardışık hareketler.
 
-### Orkestrasyon kalıpları: workflow ve özerklik
+### Orkestrasyon kalıpları: workflow ve otonomi
 
 Kullanıcının isteğini aldıktan sonra bir sonraki adıma kim karar verir? Tek bir model çağrısı, eldeki bilginin yeterli ve teslim edilecek şeyin net olduğu görevlere uygundur; sabit adımlar tekrar tekrar ortaya çıkıyorsa program bunları bir workflow olarak düzenleyebilir; yolun ortam geri bildirimine göre değişmesi gerekiyorsa seçim modele bırakılabilir. Bu iş bölümü, context'in çağrılar arasında nasıl aktarılacağını ve araçların ne zaman yürütüleceğini belirler.
 
@@ -496,17 +496,17 @@ Görüntü üretim hizmeti doğal dildeki isteği doğrudan anlayabiliyorsa, **�
 
 Model yetenekleri arttıkça uyarlama işlerinin bir kısmı modele ya da hizmet arayüzüne bırakılabilir. Talimat ince ayarı ve akıl yürütme modelleri bazı few-shot örneklere ve "adım adım düşün" türü prompt'lara bağımlılığı azalttı; yapılandırılmış çıktı ve yerleşik araç çağrısı biçim onarımı ve JSON ayrıştırma toleransı için gereken işi azalttı; görüntü modellerinin dil anlama yeteneği de prompt yeniden yazımını sadeleştirdi. **Model yükseltildikten sonra işlevini yitirmiş uyarlama kodunu proaktif olarak temizleyin.** Bir zamanlar gerekli olan biçim çevirisi ve yama adımları ek çağrılara, gecikmeye ve hata noktalarına dönüşebilir.
 
-#### Otonom Agent: dinamik özerk karar
+#### Otonom Agent: dinamik bağımsız karar
 
 **Otonom Agent** (Autonomous Agent), bir sonraki adımı görevin ilerleyişine ve ortam geri bildirimine göre seçer; yürütme yolunun önceden eksiksiz listelenmesi zor olan sorunlara uygundur. Kullanıcı "Gelecek çarşamba için Şanghay'a bir uçak bileti al" dediğinde Agent önce uçuşları sorgulayabilir, giriş yapma talebiyle karşılaşınca kimliği doğrulayıp aramaya devam edebilir; en ucuz seçeneğin aktarmalı olduğunu görünce kullanıcıya bunu kabul edip etmeyeceğini sorabilir, "yalnızca direkt uçuş" yanıtını aldıktan sonra da koşulları ayarlayabilir. Somut adımlara yetki kapsamı içinde kendisi karar verir; ödeme gibi kritik işlemler ise yine iş kurallarıyla kısıtlanır.
 
 Bir sorgu başarısız olduğunda model parametreleri değiştirip yeniden deneyebilir, başka bir sorgu yöntemine geçebilir ya da kullanıcıdan ek bilgi isteyebilir. Harness her denemeyi kaydeder ve bu görevin kullanabileceği süreyi ya da kaynakları sınırlar.
 
-Şekil 1-6'daki iki döngünün ikisi de bütçe denetiminden geçer. Soldaki döngüde araç bir sonuç döndürmüştür; sağdakinde ise model bitirmeye hazırlanır, ama kabul denetiminde bir şeyin eksik olduğu anlaşılır. Model `final_answer` gibi bir nihai çıktı aracını çağırdığında ya da araç çağrısı içermeyen bir yanıt döndürdüğünde Harness, gereken sonuçların eksiksiz olup olmadığını kontrol eder. Doğrulama geçerse teslim edilir; gerekli bir çıktı eksikse Harness modele neyin eksik olduğunu söyleyip yürütmeye devam ettirir. Kurtarılamaz bir hatayla karşılaşıldığında, hata sayısı sınırı aştığında ya da en fazla tur sayısına ulaşıldığında ise ilerleme kaydedilir, tamamlanmamış kısım bildirilir ya da iş insana devredilir.
+Şekil 1-6'daki iki döngünün ikisi de bütçe denetiminden geçer. Soldaki döngüde araç bir sonuç döndürmüştür; sağdakinde ise model bitirmeye hazırlanır, ama kabul denetiminde bir şeyin eksik olduğu anlaşılır. Model `final_answer` gibi bir nihai yanıt aracını çağırdığında ya da araç çağrısı içermeyen bir yanıt döndürdüğünde Harness, gereken sonuçların eksiksiz olup olmadığını kontrol eder. Doğrulama geçerse teslim edilir; gerekli bir çıktı (artifact) eksikse Harness modele neyin eksik olduğunu söyleyip yürütmeye devam ettirir. Kurtarılamaz bir hatayla karşılaşıldığında, hata sayısı sınırı aştığında ya da en fazla tur sayısına ulaşıldığında ise ilerleme kaydedilir, tamamlanmamış kısım bildirilir ya da iş insana devredilir.
 
 ![Şekil 1-6 Otonom Agent'ın yürütme döngüsü](images/revised/fig1-6.svg)
 
-Özerk döngü, adım sayısının göreve göre değiştiği senaryolara uygundur; örneğin gerçek kod sorunlarını düzelten Coding Agent'lar, arayüz kullanan Computer Use Agent'ları ve tekrar tekrar arama ve analiz yapan araştırma görevleri. SWE-bench de kod düzeltme yeteneğini gerçek yazılım depolarındaki sorunlarla ölçer. Bu tür görevlerde bir sonraki adım çoğu zaman az önce elde edilen test çıktısına, arayüz durumuna ya da arama sonucuna bağlıdır.
+Otonom döngü, adım sayısının göreve göre değiştiği senaryolara uygundur; örneğin gerçek kod sorunlarını düzelten Coding Agent'lar, arayüz kullanan Computer Use Agent'ları ve tekrar tekrar arama ve analiz yapan araştırma görevleri. SWE-bench de kod düzeltme yeteneğini gerçek yazılım depolarındaki sorunlarla ölçer. Bu tür görevlerde bir sonraki adım çoğu zaman az önce elde edilen test çıktısına, arayüz durumuna ya da arama sonucuna bağlıdır.
 
 #### İki kalıbı seçmek ve karıştırmak
 
@@ -524,15 +524,15 @@ Başka bir yol da **önce otonom Agent'a bir workflow ürettirmek, sonra denetle
 >
 > | Çerçeve / platform | Temel konumlanma | Orkestrasyon biçimi | Geliştirme biçimi | Tipik kullanım |
 > | --- | --- | --- | --- | --- |
-> | **Codex Harness** | Entegre edilebilir Agent çalışma zamanı | Özerk döngü | Kod ve arayüz entegrasyonu | Coding Agent, ürüne gömülü Agent |
-> | **Claude Agent SDK** | Claude Code'un araçlarını ve çalışma döngüsünü yeniden kullanır | Özerk döngü | Python, TypeScript | Kod görevleri, karmaşık araç görevleri |
-> | **LangChain / LangGraph** | Model ve araç entegrasyonu, durum grafiği orkestrasyonu | Workflow ve özerk döngü | Kod | Çok adımlı görevler, kalıcı durum ve kurtarma |
+> | **Codex Harness** | Entegre edilebilir Agent çalışma zamanı | Otonom döngü | Kod ve arayüz entegrasyonu | Coding Agent, ürüne gömülü Agent |
+> | **Claude Agent SDK** | Claude Code'un araçlarını ve çalışma döngüsünü yeniden kullanır | Otonom döngü | Python, TypeScript | Kod görevleri, karmaşık araç görevleri |
+> | **LangChain / LangGraph** | Model ve araç entegrasyonu, durum grafiği orkestrasyonu | Workflow ve otonom döngü | Kod | Çok adımlı görevler, kalıcı durum ve kurtarma |
 > | **n8n** | Görsel otomasyon platformu | Workflow ve Agent düğümleri | Görsel, kod düğümleri | İş otomasyonu, hizmet bağlantısı |
 > | **Dify** | LLM uygulama geliştirme platformu | Workflow, sohbet ve Agent düğümleri | Görsel ve API | RAG, bilgi tabanı ve iş uygulamaları |
 > | **CrewAI** | Çoklu Agent ekipleri ve süreç orkestrasyonu | Crews ve Flows | Kod | Rol dağılımı, iş birliği ve iş süreçleri |
-> | **OpenClaw** | Kendi sunucunuzda barındırılabilen kişisel asistan | Özerk döngü ve olay güdümlü | Yapılandırma ve eklenti | Çok platformlu mesajlaşma, kişisel görevler ve araç entegrasyonu |
+> | **OpenClaw** | Kendi sunucunuzda barındırılabilen kişisel asistan | Otonom döngü ve olay güdümlü | Yapılandırma ve eklenti | Çok platformlu mesajlaşma, kişisel görevler ve araç entegrasyonu |
 > | **DeepSeek Harness** | Eklenti tabanlı Agent çalışma zamanı | Birleştirilebilir döngüler ve eklentiler | Kod ve yapılandırma | Çalışma mekanizmasını özelleştirme, Agent geliştirme ve araştırma |
-> | **Pi** | Yalın Agent ve Coding Agent araç takımı | Özerk döngü ve eklentiler | Kod | Özel araçlar, çalışma döngüsü ve programlama asistanı |
+> | **Pi** | Yalın Agent ve Coding Agent araç takımı | Otonom döngü ve eklentiler | Kod | Özel araçlar, çalışma döngüsü ve programlama asistanı |
 >
 > Codex'i örnek alırsak, geliştirici görevi doğrudan masaüstü uygulamasında, komut satırında ya da düzenleyicide verebilir. Bu yeteneği kendi ürününüze gömmek istediğinizde ise çalışma zamanının nasıl başlatılacağını, olayların nasıl alınacağını ve onayların nasıl ele alınacağını düşünmeniz gerekir. Yaygın üç bağlantı yolu vardır: `codex exec` betiklerdeki ve CI'daki etkileşimsiz görevlere uygundur; Codex SDK uygulama kodunda görevleri başlatmayı, sürdürmeyi ve görev olaylarını işlemeyi kolaylaştırır; app-server ise iki yönlü JSON-RPC iletişimiyle oturumları, olay akışlarını ve onay etkileşimlerini destekler, özel istemciler kurmaya uygundur[^ch1-codex-harness]. Claude Agent SDK ise Claude Code'un araçlarını, döngüsünü ve context yönetimini uygulamalara açar; geliştirici SDK üzerinden yetkileri, oturumları ve kancaları (hook) yapılandırabilir.
 

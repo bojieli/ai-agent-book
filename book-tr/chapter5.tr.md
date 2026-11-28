@@ -28,7 +28,7 @@ Bu yedi araç ağırlıklı olarak Bölüm 4'teki algılama ve yürütme yetenek
 
 Önce görevi "Python dosyalarındaki TODO listesini derlemek" düzeyine indirip araçların nasıl birlikte çalıştığına bakalım:
 
-| Adım | İşlem | Dönen değer ya da artifact |
+| Adım | İşlem | Dönen değer ya da çıktı (artifact) |
 | --- | --- | --- |
 | Yorumları ara | Grep ile `TODO` ara, kapsamı `**/*.py` ile sınırla | `api.py` 42. satır: add rate limiting; `db.py` 15. satır: migrate to PostgreSQL; `test_api.py` 8. satır: add edge case tests |
 | Listeyi düzenle | Write ile `TODO_LIST.md` yaz | Üç yapılacak iş ve her birinin dosyası, satır numarası ve açıklaması |
@@ -51,14 +51,14 @@ Manus, OpenClaw gibi genel amaçlı Agent'lar tek bir görevde kaynak araştıra
 1. **Belleği okumak**: Kullanıcının tercih ettiği PDF rapor biçimini ve satış verisinin Google Sheets'te durduğu bilgisini almak.
 2. **Veriyi elde etmek**: Google Sheets API'sinin kullanımına bakmak, yetkilendirilmiş arayüz üzerinden gereken tabloları indirmek.
 3. **Analiz kodunu yazmak**: pandas ile satış verisini toplamak, matplotlib ile grafik üretmek, istatistik ölçütlerini ve sonucu kontrol etmek.
-4. **Artifact'i oluşturmak**: Analizi ve grafikleri PDF olarak düzenlemek, kaynak veriyi, ara sonuçları ve üretim betiğini geri bakılabilir ya da güncellenebilir biçimde saklamak.
+4. **Çıktıyı oluşturmak**: Analizi ve grafikleri PDF olarak düzenlemek, kaynak veriyi, ara sonuçları ve üretim betiğini geri bakılabilir ya da güncellenebilir biçimde saklamak.
 5. **Belleği güncellemek**: Teyit edilmiş veri kaynağını ve tablo tanımlayıcısını, sonraki görevlerde aranmak üzere kaydetmek.
 
 Aynı görev Qwen Office'e verilirse kullanıcı satış ayrıntılarını doğrudan yükleyip veriyi analiz ettirebilir ve görselleştirilmiş rapor ürettirebilir.[^ch5-qwenwork] Diyelim bir siparişten 100 yuan tahsil edilmiş, ardından 20 yuan iade edilmiş; çeyreklik net satışa yalnızca 80 yuan girmelidir. Rapor grafiğinde 100 yuan hesaplandıysa grafikten özet tabloya ve özgün ayrıntılara inerek hangi iadenin atlandığı görülebilir.
 
 [^ch5-qwenwork]: Qwen Office yardım merkezi, Qwen Office tanıtımı; veri dosyası yükleme, veri analizi ve görselleştirilmiş rapor üretme işlevlerini tanıtır.
 
-Dosya sistemi bu adımları birbirine bağlar: bir önceki adımın sakladığı sonuç bir sonrakinin girdisi olabilir, program aynı veriyi tekrar tekrar okuyabilir. Görev kesintiye uğradığında Agent saklanmış artifact'lere bakarak ilerlemeyi doğrulayabilir ve tamamlanmamış kısımdan devam edebilir.
+Dosya sistemi bu adımları birbirine bağlar: bir önceki adımın sakladığı sonuç bir sonrakinin girdisi olabilir, program aynı veriyi tekrar tekrar okuyabilir. Görev kesintiye uğradığında Agent saklanmış çıktılara bakarak ilerlemeyi doğrulayabilir ve tamamlanmamış kısımdan devam edebilir.
 
 Ara sonuçların bir işlevi daha var: kullanıcı ilgili bir soru sorduğunda uygun bir adımdan devam edilebilir. Microsoft Research'ün Data Formulator'ı bunu ülke bazında elektrik üretim verisiyle gösterir. Özgün tablo her enerji türünün üretimini kaydeder; analist önce ülkelerin yıllara göre yenilenebilir enerji payını elde eder, sonra buna göre sıralama grafiği çizer. Bir ülkenin payının ne kadar arttığını görmek istendiğinde, yalnızca grafikteki sıraya bakarak iki yıl arasındaki yüzde puan farkı görülemez. Arayüzde saklanan türetme adımları boyunca pay tablosuna dönüp iki yılın değerleri çıkarılabilir.[^ch5-data-formulator]
 
@@ -70,7 +70,7 @@ Agent'ın dosya yazma yeteneği görev deneyimini biriktirmeyi de destekler. Ör
 
 [^ch5-openclaw-files]: OpenClaw, *Agent workspace* ve *Memory overview*; çalışma alanını, dosya belleğini ve arama mekanizmasını tanıtır.
 
-**Hangi görevlerde Agent'ın kendi programını yazması uygundur?** Açık uçlu araştırma, içerik üretimi ve veri işleme sık sık yeni girdi biçimleri, arayüzler ve çıktı (artifact) gereksinimleriyle karşılaşır; kod üretimi burada yürütme çekirdeği olmaya uygundur. Dikey müşteri hizmetleri gibi süreçleri görece kararlı sistemler ise iş durumu, alan araçları ve diyalog stratejisi etrafında düzenlenebilir, hesaplama, dönüşüm ve kural doğrulaması yine kodla yapılır. İki tür sistem de Coding yeteneğinden yararlanabilir; üstlendikleri sorumluluk göreve göre değişir.
+**Hangi görevlerde Agent'ın kendi programını yazması uygundur?** Açık uçlu araştırma, içerik üretimi ve veri işleme sık sık yeni girdi biçimleri, arayüzler ve çıktı gereksinimleriyle karşılaşır; kod üretimi burada yürütme çekirdeği olmaya uygundur. Dikey müşteri hizmetleri gibi süreçleri görece kararlı sistemler ise iş durumu, alan araçları ve diyalog stratejisi etrafında düzenlenebilir, hesaplama, dönüşüm ve kural doğrulaması yine kodla yapılır. İki tür sistem de Coding yeteneğinden yararlanabilir; üstlendikleri sorumluluk göreve göre değişir.
 
 ### Coding Agent'ın genel akışı
 
@@ -82,9 +82,9 @@ Küçük bir hata üzerinden Şekil 5-2'yi baştan sona izleyelim. Kullanıcı "
 
 Görevi aldıktan sonra Agent önce proje açıklamasını okur, sonra uygulamaya, çağıran taraflara ve testlere bakarak değişikliğin hangi yerleri etkileyeceğini bulur. Belgeler ilgili modülün neyden sorumlu olduğunu, hangi temel soyutlamaları kullandığını, modüllerin nasıl birlikte çalıştığını ya da nasıl test edileceğini açıkça yazmıyorsa koddan doğrulanan bilgiler eklenir; işi devralan kişinin başvurması kolaylaşır.
 
-**Proje talimat dosyası** sık kullanılan anlaşmaları Agent'ın kolayca erişebileceği bir yere koyar. `CLAUDE.md`, `AGENTS.md` ve Cursor proje kuralları derleme komutlarını, kod üslubunu ve değişiklik sınırlarını kaydedebilir; örneğin "testleri `pnpm test` ile çalıştır", "değişkenler için somut tür yaz, `any` kullanma", "veritabanı geçiş değişiklikleri ayrıca incelenmeli". Ana sistemler bu içerikleri dizin, yapılandırma ya da geçerlilik koşullarına göre yükler; Cursor'ın erken dönem `.cursorrules` dosyası da bu fikrin bir uygulamasıydı[^ch5-project-rules].
+**Proje talimat dosyası** sık kullanılan kuralları Agent'ın kolayca erişebileceği bir yere koyar. `CLAUDE.md`, `AGENTS.md` ve Cursor proje kuralları derleme komutlarını, kod üslubunu ve değişiklik sınırlarını kaydedebilir; örneğin "testleri `pnpm test` ile çalıştır", "değişkenler için somut tür yaz, `any` kullanma", "veritabanı geçiş değişiklikleri ayrıca incelenmeli". Ana sistemler bu içerikleri dizin, yapılandırma ya da geçerlilik koşullarına göre yükler; Cursor'ın erken dönem `.cursorrules` dosyası da bu fikrin bir uygulamasıydı[^ch5-project-rules].
 
-Talimat dosyası ile OpenClaw'ın `SOUL.md` ve `MEMORY.md` dosyaları farklı şeylere odaklanır: birincisi proje içindeki çalışma anlaşmalarını açıklar, `SOUL.md` Agent'ın kimliğini ve davranışını betimler, bellek dosyaları ise sonraki görevlerde kullanılabilecek bilgiyi saklar. Kararlı ve sade talimatlar context önekinin tutarlı kalmasına yardım eder; dizin kurallarının ihtiyaç anında yüklenmesi geçerli görevin girdi miktarını denetler. Yürütme yetkilerini ise Harness ve çalışma ortamı uygular.
+Talimat dosyası ile OpenClaw'ın `SOUL.md` ve `MEMORY.md` dosyaları farklı şeylere odaklanır: birincisi proje içindeki çalışma kurallarını açıklar, `SOUL.md` Agent'ın kimliğini ve davranışını betimler, bellek dosyaları ise sonraki görevlerde kullanılabilecek bilgiyi saklar. Kararlı ve sade talimatlar context önekinin tutarlı kalmasına yardım eder; dizin kurallarının ihtiyaç anında yüklenmesi geçerli görevin girdi miktarını denetler. Yürütme yetkilerini ise Harness ve çalışma ortamı uygular.
 
 Bölüm 2, uzaktan iş birliğine uygun ekiplerin Agent'ın katılımını da kolaylaştırdığını söylemişti. Kod deposu özelinde bunun karşılığı, kararların tasarım belgelerine, görev arka planının issue ve PR'lara, kurum içi deneyimin geliştirici kılavuzlarına yazılmasıdır. İşe yarar bir kontrol sorusu şudur: **uzaktan gelen yeni bir kişi yalnızca depoya ve belgelere bakarak göreve giriş noktasını bulabilir, testleri çalıştırabilir ve değişiklik gereksinimlerini anlayabilir mi?**
 
@@ -100,7 +100,7 @@ Tasarım açıklaması şu soruları yanıtlamalıdır: hangi modüller değişe
 
 **Uygulamak, test etmek ve incelemek.**
 
-Uygulama sırasında proje anlaşmalarına uyulur, mevcut soyutlamalar ve araçlar yeniden kullanılır ve değişiklik görevle ilgili kapsamda tutulur. Testler beklenen davranış etrafında tasarlanır; normal yolu, sınır koşullarını ve istisnai durumları kapsar. Hata düzeltirken regresyon örneği özgün sorunu ortaya çıkarabilmeli ve düzeltmeyi doğrulayabilmelidir.
+Uygulama sırasında proje kurallarına uyulur, mevcut soyutlamalar ve araçlar yeniden kullanılır ve değişiklik görevle ilgili kapsamda tutulur. Testler beklenen davranış etrafında tasarlanır; normal yolu, sınır koşullarını ve istisnai durumları kapsar. Hata düzeltirken regresyon örneği özgün sorunu ortaya çıkarabilmeli ve düzeltmeyi doğrulayabilmelidir.
 
 Test başarısız olduğunda Agent tanıyı okur, nedeni bulur, kodu değiştirir ve ilgili kontrolleri yeniden yürütür. **Kodlama görevinin tamamlanma ölçütü kabulden geçmek olmalıdır.** Bir yama yazmak bunun yalnızca bir adımıdır; ilgili testler, kullanıcı istekleri ve teslim edilecekler de kontrol edilmelidir. "Test—düzelt—doğrula" döngüsü Agent'ın sorunları düzeltmeye devam etmesini sağlar ve Loop mühendisliğine net bir durma dayanağı verir.
 
@@ -144,7 +144,7 @@ Büyük ölçekli kod geçişleri bu bileşenlerin nasıl birlikte çalıştığ
 
 LangChain'in pratiği, başarısızlık izlerine göre Harness'ın nasıl iyileştirileceğini gösterir: model sabit tutulur, görevin hangi adımda takıldığı ya da hatayla bittiği çözümlenir, sonra sistem prompt'u, araç ara katmanı, öz denetim döngüsü ve akıl yürütme bütçesi ayarlanır. Bölüm 1 Terminal Bench 2.0 örneğini tanıtmıştı; burada odak "başarısızlığı kaydet—değişiklik öner—yeniden değerlendir" yineleme yöntemindedir[^ch5-langchain-harness].
 
-Anthropic'in uzun görev çözümü ise ortamın başlatılmasını sürekli yürütmeden ayırır. Başlatıcı Agent görev listesini ve çalışma ortamını kurar, sonraki Coding Agent'lar maddeleri tek tek ilerletip kodu, test sonuçlarını ve ilerlemeyi saklar. Yeni oturumlar bu artifact'leri okuyup işe devam eder; context'ler arası devirde bilgi kaybı azalır[^ch5-long-harness].
+Anthropic'in uzun görev çözümü ise ortamın başlatılmasını sürekli yürütmeden ayırır. Başlatıcı Agent görev listesini ve çalışma ortamını kurar, sonraki Coding Agent'lar maddeleri tek tek ilerletip kodu, test sonuçlarını ve ilerlemeyi saklar. Yeni oturumlar bu çıktıları okuyup işe devam eder; context'ler arası devirde bilgi kaybı azalır[^ch5-long-harness].
 
 [^ch5-langchain-harness]: LangChain, *Improving Deep Agents with harness engineering*, 17 Şubat 2026.
 [^ch5-long-harness]: Anthropic, *Effective harnesses for long-running agents*, 26 Kasım 2025.
@@ -195,7 +195,7 @@ Context bütünlüğü denetimi çağrı ID'si ile sonuç eşleşmesi etrafında
 
 **Kurtarma stratejisi bütün görevin ilerlemesine yardım etmelidir.** Kurtarılabilir ara hatalar çalışma kaydında kalır, arayüz kurtarma ilerlemesini gösterir; kurtarma araçları tükendikten sonra kullanıcıya ve aşağı akış sistemlerine nihai başarısızlık bildirilir. Böylece aşağı akış "yeniden deneniyor" ile "görev başarısız oldu"yu ayırt edebilir; telafi işlemleri ya da yinelenen gönderimler erkenden tetiklenmez.
 
-Araç hataları yapılandırılmış sonuç olarak context'e girebilir. Örneğin eksik araç adı, hatalı alan ve izin verilen değerler döndürülür; model bunlara göre düzeltir. Arayüz anlaşmasının izin verdiği ve anlamı belirli biçim dönüşümleri programda yapılıp kaydedilebilir; parametrenin anlamı belirsizse model yeniden üretmelidir; onarım süreci işlemin hedefini değiştirmemelidir.
+Araç hataları yapılandırılmış sonuç olarak context'e girebilir. Örneğin eksik araç adı, hatalı alan ve izin verilen değerler döndürülür; model bunlara göre düzeltir. Arayüz kurallarının izin verdiği ve anlamı belirli biçim dönüşümleri programda yapılıp kaydedilebilir; parametrenin anlamı belirsizse model yeniden üretmelidir; onarım süreci işlemin hedefini değiştirmemelidir.
 
 **Tamamlanmamış izi devralmak.**
 
@@ -264,7 +264,7 @@ Harness bu durumları değiştiren işlemlerden sonra özeti yenileyebilir ve bi
 
 Dizin değiştirmek, sanal ortamı etkinleştirmek, ortam değişkenleri tanımlamak ve arka plan hizmeti başlatmak sonraki komutları etkiler. Agent bir shell'de `cd` çalıştırdıktan sonra yalnızca sonraki komutlar aynı oturumu kullanırsa dizin değişikliği doğal olarak korunur; ayrı bir süreçte çalıştırıldığında çalışma dizinini yeni sürecin yapılandırması belirler. Sanal ortamın etkinleşmesiyle oluşan ortam değişkenleri de aynı oturum sınırına tabidir.
 
-**Etkileşimli hata ayıklama ve sürekli hizmet gerektiren görevlerde varsayılan olarak kalıcı terminal kullanmayı öneriyorum.** Böylece çalışma dizini, ortam değişkenleri ve oturum durumu korunur; bu da geliştiricinin aynı terminalde kesintisiz çalışma alışkanlığına uyar. Harness oturuma bir tanımlayıcı verir, çalışma dizinini, çalışan süreçleri ve çıkış durumunu izler; model sonraki komutun hangi ortamda yürütüleceğini bilir. Başka bir uygulama, her komutun çalışma dizinini ve ortam yapılandırmasını açıkça taşımasını ve yeniden kurulabilir bir yapılandırmayla tutarlılığı sağlamasını sağlar.
+**Etkileşimli hata ayıklama ve sürekli hizmet gerektiren görevlerde varsayılan olarak kalıcı terminal kullanmayı öneriyorum.** Böylece çalışma dizini, ortam değişkenleri ve oturum durumu korunur; bu da geliştiricinin aynı terminalde kesintisiz çalışma alışkanlığına uyar. Harness oturuma bir tanımlayıcı verir, çalışma dizinini, çalışan süreçleri ve çıkış durumunu izler; model sonraki komutun hangi ortamda yürütüleceğini bilir. Başka bir uygulama yolu, her komutun çalışma dizinini ve ortam yapılandırmasını açıkça taşıması ve tutarlılığın yeniden kurulabilir bir yapılandırmayla korunmasıdır.
 
 Paralel görevler ayrı oturumlar ya da açık ortam anlık görüntüleri kullanmalıdır; bir dizin değişikliği diğer görevi etkilememelidir. Görev bittiğinde arka plan süreçleri topluca temizlenir; görev kurtarıldığında oturumun hâlâ canlı olup olmadığı yeniden kontrol edilir. Örneğin ertesi gün dönüp testleri çalıştırmaya devam ederken kod ve bağımlılık listesi çalışma alanından okunabilir; dün terminalde başlatılan hizmet sürecinin hâlâ çalışıp çalışmadığı ise önce kontrol edilmelidir. Bölüm 4'te sandbox maliyeti hesaplanırken ayrılması gereken iki durum tam olarak bunlardır.
 
@@ -293,7 +293,7 @@ Metin eşleştirme doğrudan dosya içeriğine karşılık gelir; sonuçları ko
 
 "Veritabanıyla etkileşim", "kullanıcı girdisi doğrulamasını işleme" gibi keşif niteliğindeki sorularda önce anlamsal aramayla modül bulunup sonra uygulama okunabilir.
 
-**Coding Agent'ın arama yeteneğini kurarken önce Grep, Glob ve kapsamlı okumayı iyi kurmayı öneriyorum.** Model arama sonuçlarına göre sorguyu yeniden yazmayı, çağıranları ve testleri açmayı sürdürerek kapsamı adım adım daraltabilir. Bu araçlar geçerli çalışma alanını doğrudan okur; gömme indeksi kurup kodla eşitleme işini ortadan kaldırır. Büyük kod tabanlarında tekrar tekrar keşif yapılıyor, yalnızca işlev betimlemesi verilip giriş noktası zor bulunuyorsa anlamsal indeks eklenerek hatırlama iyileştirilebilir. Cursor bir dönem gömmeye dayalı kod tabanı indeksini tanıtmış, sonraki arama belgelerinde ise yerel Instant Grep indeksini ve keşif yapan alt Agent'ları anlatmıştır[^ch5-search]. Bu gelişim de "grep benzeri arayüz kullanmak" ile "indeks kurup kurmamak"ın iki ayrı tasarım boyutu olduğunu gösterir: aynı arama arayüzü altta tarama ya da indeks kullanabilir.
+**Coding Agent'ın arama yeteneğini kurarken önce Grep, Glob ve aralığa göre okumayı iyi kurmayı öneriyorum.** Model arama sonuçlarına göre sorguyu yeniden yazmayı, çağıranları ve testleri açmayı sürdürerek kapsamı adım adım daraltabilir. Bu araçlar geçerli çalışma alanını doğrudan okur; gömme indeksi kurup kodla eşitleme işini ortadan kaldırır. Büyük kod tabanlarında tekrar tekrar keşif yapılıyor, yalnızca işlev betimlemesi verilip giriş noktası zor bulunuyorsa anlamsal indeks eklenerek hatırlama iyileştirilebilir. Cursor bir dönem gömmeye dayalı kod tabanı indeksini tanıtmış, sonraki arama belgelerinde ise yerel Instant Grep indeksini ve keşif yapan alt Agent'ları anlatmıştır[^ch5-search]. Bu gelişim de "grep benzeri arayüz kullanmak" ile "indeks kurup kurmamak"ın iki ayrı tasarım boyutu olduğunu gösterir: aynı arama arayüzü altta tarama ya da indeks kullanabilir.
 
 **Sembol düzeyinde tanım ve referans arama.** Dil sunucuları söz dizimi, kapsam ve tür bilgisinden yararlanarak "tanıma git" ve "referansları bul" hizmeti verebilir. Örneğin `authenticate` 42. satırda tanımlanmış ve 189. satırda çağrılmışsa araç iki konumun ilişkisini döndürebilir ve başka kapsamlardaki aynı adlı sembolleri ayırt edebilir. Claude Code'un kod zekâsı eklentisi böyle bir bağlantı biçimidir: dil sunucusu protokolü (LSP) üzerinden sembol gezinmesi ve düzenleme sonrası tanı sağlar[^ch5-lsp].
 
@@ -328,7 +328,7 @@ Bu nedenle toplu düzenlemeler aynı ilk anlık görüntüye birlikte başvurup 
 
 **Dize başlangıç–bitiş eşleştirmesi (Old String Start + End → New String).** Model yalnızca değiştirilecek bölgenin başındaki ve sonundaki birkaç satırı verir; araç iki sınırı ve aralarındaki içeriği bulur. Yüzlerce satırı silerken bu yöntem tekrar yazılması gereken özgün metni azaltırken içerikle konumlandırma dayanağını korur.
 
-Araç iki özgün metin parçasının hangisinin önce geldiğini kontrol etmeli ve arayüz anlaşmasına göre baş ve son parçaların değiştirilip değiştirilmeyeceğine karar vermelidir. Yalnızca koşula uyan tek bir aralık varsa işlem yapılır; birden çok yer eşleşiyorsa bu konumlar modele bildirilip context'i tamamlaması istenir. İç içe yapılarda ya da yinelenen kodda komşu fonksiyon adları, imzalar gibi ek çapalar aralığı netleştirmeye yardım eder.
+Araç iki özgün metin parçasının hangisinin önce geldiğini kontrol etmeli ve arayüz kurallarına göre baş ve son parçaların değiştirilip değiştirilmeyeceğine karar vermelidir. Yalnızca koşula uyan tek bir aralık varsa işlem yapılır; birden çok yer eşleşiyorsa bu konumlar modele bildirilip context'i tamamlaması istenir. İç içe yapılarda ya da yinelenen kodda komşu fonksiyon adları, imzalar gibi ek çapalar aralığı netleştirmeye yardım eder.
 
 **Yeni bir Coding Agent kurarken eski dizeden yeni dizeye gibi basit ve deterministik bir düzenleme arayüzüyle başlamayı öneriyorum.** Özgün metne dayalı konumlandırma nettir, başarısızlık nedeni kolay açıklanır, fark da kolay denetlenir. Model kısmi değişiklikleri güvenilir biçimde üretebildiğinde Harness daha fazla işi deterministik programa bırakabilir ve ek uygulama modelinden kurtulabilir. Büyük silmelerde parametre hacmini sıkıştırmak gerektiğinde baş-son çapaları ya da anlık görüntüye dayalı satır numarası düzenlemesi devreye alınır. Codex'in `apply_patch` aracı ise kısıtlı yamalarla çok yerli değişikliği ifade eden başka bir doğrudan düzenleme yolunu göstermektedir.
 
@@ -364,13 +364,13 @@ Değişken açılımı, dinamik betikler ve ancak çalışma sırasında oluşan
 
 **Çok taraflı temsilde hizmet verilen tarafı netleştirmek.**
 
-Asil sadakati (principal loyalty), bir Agent bir taraf adına iş görürken diğer katılımcılarla iletişim kurduğunda asilin hedeflerine ve yetkisine nasıl sürekli uyacağını tartışır. Örneğin kullanıcı Agent'tan bir tedarikçiyle pazarlık yapmasını ister ve özel olarak 12.000 yuanlık bütçe üst sınırını verir. Agent tedarikçinin teklifini anlamalı, kendi tarafının taleplerini açıklamalı ve aynı zamanda bu özel kısıtı korumalıdır.
+Müvekkile sadakat (principal loyalty), bir Agent bir taraf adına iş görürken diğer katılımcılarla iletişim kurduğunda müvekkilin hedeflerine ve yetkisine nasıl sürekli uyacağını tartışır. Örneğin kullanıcı Agent'tan bir tedarikçiyle pazarlık yapmasını ister ve özel olarak 12.000 yuanlık bütçe üst sınırını verir. Agent tedarikçinin teklifini anlamalı, kendi tarafının taleplerini açıklamalı ve aynı zamanda bu özel kısıtı korumalıdır.
 
-Meslektaşlarımla yaptığımız çok taraflı etkileşim değerlendirmesinde iki tür başarısızlık gözledik: bir grup asilin özel bilgisini sızdırdı ya da karşı tarafın uygunsuz taleplerini kabul etti; diğer grup aşırı reddetti ve asilin olağan isteklerini bile tamamlayamadı. Değerlendirmedeki prompt stratejileri ve eğitim yöntemleri bilgi koruma ile normal iş birliği arasında bir ödünleşim gösterdi[^ch5-1]. **Sadakat bilgi korumayı ve görevin tamamlanmasını birlikte ölçmelidir.** Yalnızca daha çok isteği reddetmeye çalışmak normal iş birliğini de tıkar; yalnızca görüşmeyi sorunsuz bitirmeye çalışmak ise karşı tarafın asilin çıkarını etkilemesine izin verebilir.
+Meslektaşlarımla yaptığımız çok taraflı etkileşim değerlendirmesinde iki tür başarısızlık gözledik: birinde Agent müvekkilin özel bilgisini sızdırdı ya da karşı tarafın uygunsuz taleplerini kabul etti; diğerinde aşırı reddederek müvekkilin olağan isteklerini bile yerine getiremedi. Değerlendirmedeki prompt stratejileri ve eğitim yöntemleri bilgi koruma ile normal iş birliği arasında bir ödünleşim gösterdi[^ch5-1]. **Sadakat bilgi korumayı ve görevin tamamlanmasını birlikte ölçmelidir.** Yalnızca daha çok isteği reddetmeye çalışmak normal iş birliğini de tıkar; yalnızca görüşmeyi sorunsuz bitirmeye çalışmak ise karşı tarafın müvekkilin çıkarını etkilemesine izin verebilir.
 
-Coding Agent açısından depo dosyaları, araç çıktıları ve üçüncü taraf MCP yanıtları görev bilgisini içerebildiği gibi davranışı değiştirmeyi isteyen metinler de taşıyabilir. Harness gerçek kaynağa göre asilin (müvekkilin) talimatlarını dış malzemeden ayırmalı, mesajlara kaynak ve rol eklemeli, verilen yetki kapsamını yürütülebilir yetkilere eşlemelidir. Dış malzemede kendini "kullanıcı isteği" diye tanıtan metin güvenilir bir kanaldan teyit edilmelidir.
+Coding Agent açısından depo dosyaları, araç çıktıları ve üçüncü taraf MCP yanıtları görev bilgisini içerebildiği gibi davranışı değiştirmeyi isteyen metinler de taşıyabilir. Harness gerçek kaynağa göre müvekkilin talimatlarını dış malzemeden ayırmalı, mesajlara kaynak ve rol eklemeli, verilen yetki kapsamını yürütülebilir yetkilere eşlemelidir. Dış malzemede kendini "kullanıcı isteği" diye tanıtan metin güvenilir bir kanaldan teyit edilmelidir.
 
-Prompt ayrıca iş birliği ilkelerini açıklayabilir: asilin özel bilgisini korumak, bazen bir kaydın var olup olmadığını bile gizli tutmak; dışarıya yalnızca gerekli içeriği açıklamak; iç sınır ile kamuya açık tutumu ayırmak; yetki kapsamı içinde görevi ilerletmek; tekrarlanan taleplerde tutarlı bir yetki ölçütü sürdürmek. Yetki genişlediğinde ya da hizmet verilen taraf değiştiğinde bu güvenilir kanaldan teyit edilmeli ve çalışma zamanı yetkileri birlikte güncellenmelidir. Model böylece net bir davranış dayanağına sahip olur; araçlar ve ortam ise gerçek erişim sınırlarını uygular.
+Prompt ayrıca iş birliği ilkelerini açıklayabilir: müvekkilin özel bilgisini korumak, bazen bir kaydın var olup olmadığını bile gizli tutmak; dışarıya yalnızca gerekli içeriği açıklamak; iç sınır ile kamuya açık tutumu ayırmak; yetki kapsamı içinde görevi ilerletmek; tekrarlanan taleplerde tutarlı bir yetki ölçütü sürdürmek. Yetki genişlediğinde ya da hizmet verilen taraf değiştiğinde bu güvenilir kanaldan teyit edilmeli ve çalışma zamanı yetkileri birlikte güncellenmelidir. Model böylece net bir davranış dayanağına sahip olur; araçlar ve ortam ise gerçek erişim sınırlarını uygular.
 
 [^ch5-trifecta]: Simon Willison, *The lethal trifecta for AI agents: private data, untrusted content, and external communication*, 16 Haziran 2025.
 [^ch5-sandbox]: Anthropic, *Making Claude Code more secure and autonomous with sandboxing* ve *How we contain Claude across products*; dosya sistemi, ağ ve ürün yalıtım sınırlarını tanıtır.
@@ -417,9 +417,9 @@ Mantık problemleri de böyle ele alınabilir. Şövalye ve düzenbaz bulmacası
 >
 > Bu deney K&K veri kümesinden kişi sayısına göre katmanlanmış 84 soru seçip aynı Doubao modelinin doğrudan akıl yürütmesi ile `python-constraint` çağırmasını karşılaştırıyor. Kod yolu kişi değişkenlerini tanımalı, önermeleri çevirmeli ve tüm koşulları sağlayan kimlik bileşimini bulmak için çözücüyü çağırmalıdır.
 >
-> Bu çalıştırmada doğrudan akıl yürütme 63 soruyu, kod destekli yol 33 soruyu doğru yanıtladı. Kod yolunun 84 çalışma kaydının hepsinde çözücü kitaplığını içe aktaran bir ifade vardı. Bir soruda model programı doğru bile düzeltmiş, ama yanıtı teslim etmemişti.
+> Bu çalıştırmada doğrudan akıl yürütme 63 soruyu, kod destekli yol 33 soruyu doğru yanıtladı. Kod yolunun 84 çalışma kaydının hepsinde çözücü kitaplığını içe aktaran bir ifade vardı. Bir soruda model programı düzeltmeyi bile başarmış, ama yanıtı teslim etmemişti.
 >
-> James ve Sophia'nın geçtiği iki kişilik soruyu ele alalım. James, Sophia'nın düzenbaz olduğunu söylüyor; Sophia ise "James şövalyedir ancak ve ancak James düzenbazsa" diyor. İkinci cümle James kim olursa olsun yanlıştır; bu yüzden Sophia düzenbazdır ve James doğruyu söylüyordur. Modelin ilk gönderdiği program iki yönlü koşulu Python'un ayrıştıramayacağı `james == not james` biçiminde yazmıştı. Sekizinci araç çağrısına gelindiğinde programda `james == (not james)` yazıyordu, ama nihai yanıt yine boştu ve soru yine puan kaybetti.
+> James ve Sophia'nın geçtiği iki kişilik soruyu ele alalım. James, Sophia'nın düzenbaz olduğunu söylüyor; Sophia ise "James şövalyedir ancak ve ancak James düzenbazsa" diyor. İkinci cümle James kim olursa olsun yanlıştır; bu yüzden Sophia düzenbazdır ve James doğruyu söylüyordur. Modelin ilk gönderdiği program iki yönlü koşulu Python'un ayrıştıramayacağı `james == not james` biçiminde yazmıştı. Sekizinci araç çağrısına gelindiğinde programda `james == (not james)` yazıyordu, ama nihai yanıt yine boştu ve bu sorudan yine puan alınamadı.
 
 **Harness'ın ne kadar kalın olacağı, modelin somut görevdeki yetenek sınırına bağlıdır.** Modelin artık kararlı biçimde tamamladığı akıl yürütmede ek çözüm adımı yalnızca maliyet ekleyebilir; modelin kolayca yanlış hesapladığı kısımlar ise deterministik hesaplamaya bırakılmaya değer. Ancak araç desteği modelin biçimsel dönüşümü doğru yapmasını da gerektirir; kısıt çevirisindeki bir hata özgün sorunu başka bir soruya dönüştürür. Kısıt düzeltilse bile asistan tur hakkını tüketip yanıtı teslim edemeyebilir.
 
@@ -530,7 +530,7 @@ Organizatör geçen yılki bir sunumu örnek olarak verdiyse sayfa yapısı doğ
 
 [^ch5-pptagent]: Zheng ve arkadaşları, PPTAgent makalesi, EMNLP 2025. Makaleye eşlik eden kod, paragraf bazlı düzenleme arayüzünü `pptagent/apis.py` içinde uygular.
 
-Metin ve görsel doğru değiştirilse bile sayfa düzeni bozulabilir. Örneğin grafiğe iki satır açıklama eklendiğinde derleme geçer, ama metin eksenlerin üzerine binebilir. Şekil 5-5'te denetleyici render edilmiş ekran görüntüsünü gördüğünde ancak böyle bir görüşü sayfa düzeninden sorumlu önerene geri verebilir.
+Metin ve görsel doğru değiştirilse bile sayfa düzeni bozulabilir. Örneğin grafiğe iki satır açıklama eklendiğinde derleme geçer, ama metin eksenlerin üzerine binebilir. Şekil 5-5'te denetleyici ancak render edilmiş ekran görüntüsünü gördüğünde böyle bir düzeltme notunu sayfa düzeninden sorumlu önerene iletebilir.
 
 ![Şekil 5-5 PPT üretiminde öneren–denetleyen mekanizması](images/revised/fig5-5.svg)
 
@@ -617,7 +617,7 @@ Dış hizmetlerin arayüzleri, kimlik doğrulama biçimleri ve veri biçimleri b
 
 Örneğin ödeme hizmetinden okunan tutar alanı kuruş cinsindense ve rapor yuan olarak gösteriyorsa, JSON'u ayrıştırabilmek yalnızca biçimlerin uyumlu olduğunu söyler. 25 yuanlık bir işlem üst akışta 2500 tam sayısıdır. Bu sayı doğrudan rapora yazılırsa 25 yuan 2500 yuan olur.
 
-Uyarlayıcı girdi ile çıktıyı, hata işlemeyi ve sürüm kapsamını netleştirmelidir. Örnekler modelin alanları anlamasına yardım eder; arayüz anlaşması ve testler eksik değerleri, sayfalamayı, anormal yanıtları ve sürüm değişikliklerini kontrol eder. Kimlik bilgilerini yürütme ortamı yönetir, üretilen kod yetkili yeteneği denetimli arayüz üzerinden kullanır. Doğrulama geçtikten sonra uyarlayıcı saklanıp yeniden kullanılabilir; biçim değişikliklerinde tekrar değişiklik akışına girilir.
+Uyarlayıcı girdi ile çıktıyı, hata işlemeyi ve sürüm kapsamını netleştirmelidir. Örnekler modelin alanları anlamasına yardım eder; arayüz kuralları ve testler eksik değerleri, sayfalamayı, anormal yanıtları ve sürüm değişikliklerini kontrol eder. Kimlik bilgilerini yürütme ortamı yönetir, üretilen kod yetkili yeteneği denetimli arayüz üzerinden kullanır. Doğrulama geçtikten sonra uyarlayıcı saklanıp yeniden kullanılabilir; biçim değişikliklerinde tekrar değişiklik akışına girilir.
 
 Yalnızca grafik arayüzü olan sistemlerde de benzer yöntem kullanılabilir. Agent önce Bölüm 6'da tanıtılan Computer Use ile görevi tamamlar, sonra kararlı adımları RPA aracı olarak sabitler. Arayüz denetimleri, oturum durumu ve sayfa akışı değiştiğinde aracın sapmayı tespit edip yeniden konumlanması gerekir. Bölüm 9 başarılı izlerden iş akışlarının nasıl çıkarılacağını, doğrulanacağını ve yeniden kullanılacağını daha ayrıntılı tartışacak.
 
@@ -625,7 +625,7 @@ Yalnızca grafik arayüzü olan sistemlerde de benzer yöntem kullanılabilir. A
 
 Karmaşık bir görev birden çok model isteğini, araç yürütmesini ve alt Agent etkileşimini içerebilir. Günlük özeti adımların ilişkisini, durumunu ve süresini gösterir; açıldığında somut girdi ve çıktılar görünür, böylece okur bir adımda ne olduğunu izleyebilir. Yeni alanlar, iç içe yapılar ve biçim sürümleri ayrıştırmayı ve gösterimi de etkiler.
 
-Uyarlanabilir ayrıştırma bu değişiklikleri "değişimi fark et—ayrıştırıcı üret—sonucu doğrula" döngüsüyle ele alır. Ayrıştırma başarısız olduğunda sistem özgün örneği, hata konumunu ve beklenen alanları saklar, sonra arayüz anlaşması ve üretici sürümüne bakarak değişikliğin beklenen bir değişiklik olup olmadığına karar verir. Biçim yükseltmesi olduğu doğrulandıktan sonra Agent'a yeni ayrıştırıcı yazdırılır. Günlüğü yazan program hatalıysa özgün günlük saklanır ve arıza bildirilir; böylece yeni ayrıştırıcı hatayı normal biçim sanmaz. Yeni yazılan kod önce kısıtlı ortamda çalışır; önce alanlar ve anlamları kontrol edilir, sonra normal örnekler, alanı eksik örnekler ve eski biçim regresyon örnekleriyle doğrulanır. Geçtikten sonra yeni ayrıştırıcı kaydedilir, sürümü ve geçerli olduğu biçim saklanır; başarısız örnekler izleme ve yeniden deneme için tutulur.
+Uyarlanabilir ayrıştırma bu değişiklikleri "değişimi fark et—ayrıştırıcı üret—sonucu doğrula" döngüsüyle ele alır. Ayrıştırma başarısız olduğunda sistem özgün örneği, hata konumunu ve beklenen alanları saklar, sonra arayüz kuralları ve üretici sürümüne bakarak değişikliğin beklenen bir değişiklik olup olmadığına karar verir. Biçim yükseltmesi olduğu doğrulandıktan sonra Agent'a yeni ayrıştırıcı yazdırılır. Günlüğü yazan program hatalıysa özgün günlük saklanır ve arıza bildirilir; böylece yeni ayrıştırıcı hatayı normal biçim sanmaz. Yeni yazılan kod önce kısıtlı ortamda çalışır; önce alanlar ve anlamları kontrol edilir, sonra normal örnekler, alanı eksik örnekler ve eski biçim regresyon örnekleriyle doğrulanır. Geçtikten sonra yeni ayrıştırıcı kaydedilir, sürümü ve geçerli olduğu biçim saklanır; başarısız örnekler izleme ve yeniden deneme için tutulur.
 
 Ayrıştırma ve gösterimin ayrı kontrol yöntemleri vardır. Program zaman damgalarını, durumları, sayısal türleri ve çağrı ilişkilerini kontrol eder; tarayıcı render'ı sayfanın çalışıp çalışmadığını, görsel model ise tabloların, zaman çizelgelerinin ve etiketlerin anlaşılır olup olmadığını kontrol eder. Sıcak güncellemede önceki sürüm ve geri dönüş girişi korunur; yeni biçim desteği çalışma sistemine adım adım girebilir.
 
@@ -639,7 +639,7 @@ Ayrıştırma ve gösterimin ayrı kontrol yöntemleri vardır. Program zaman da
 
 **Agent yürütme günlüklerini otomatik çözümleme ve sorun tanısı.**
 
-Yapılandırılmış iz ayrıştırıldıktan sonra Agent mimari belgelerle ve PRD (ürün gereksinim belgesi) ile beklenen akışı gerçek eylemlerle karşılaştırabilir. Örneğin iade yapılmadan önce bu siparişin iade edilip edilemeyeceği sorgulandı mı? Stok hizmeti zaman aşımına uğradıktan sonra program anlaşmaya uygun olarak önbelleğe mi yöneldi?
+Yapılandırılmış iz ayrıştırıldıktan sonra Agent mimari belgelerle ve PRD (ürün gereksinim belgesi) ile beklenen akışı gerçek eylemlerle karşılaştırabilir. Örneğin iade yapılmadan önce bu siparişin iade edilip edilemeyeceği sorgulandı mı? Stok hizmeti zaman aşımına uğradıktan sonra program kurallara uygun olarak önbelleğe mi yöneldi?
 
 Sorun raporu öncelik, modül, belirti, kanıt ve iyileştirme önerisi içerebilir. Agent buna dayanarak regresyon testleri de üretebilir ve sorunun girdisini ve kabul koşullarını sabitleyebilir. Test çerçevesi denetimli ortamda istekleri yeniden oynatır ya da saklanmış araç yanıtlarını okur, kusurlu sürüm ile düzeltilmiş sürümün davranışını karşılaştırır. Dış yazma içeren işlemlerde yalıtılmış ortam ya da vekil arayüz kullanılır; yeniden oynatmanın etki alanı denetim altında tutulur.
 
@@ -711,7 +711,7 @@ Formdaki denetimler farklı bilgi türlerine karşılık gelir: metin kutusu ser
 
 **SQL sorgusu üretmek.**
 
-Kullanıcı veritabanı sorgularını doğal dille sorabilir; Agent tablo yapısına ve iş ölçütlerine göre SQL üretir. **Tam sorgu tablosunu gösterirken Artifact modunu kullanırım; böylece sonuç doğrudan veritabanından arayüze geçer.** Modelin büyük tabloyu okuyup satır satır tekrarlaması token kullanımını ve bekleme süresini artırır, ayrıca kopyalama hatası getirir. SQL denetlenebilir bir sorgu artifact'i olarak saklanır; nedeni çözümlemek ya da eğilim özetlemek gerektiğinde gerekli toplam sonuçlar modele verilir.
+Kullanıcı veritabanı sorgularını doğal dille sorabilir; Agent tablo yapısına ve iş ölçütlerine göre SQL üretir. **Tam sorgu tablosunu gösterirken Artifact modunu kullanırım; böylece sonuç doğrudan veritabanından arayüze geçer.** Modelin büyük tabloyu okuyup satır satır tekrarlaması token kullanımını ve bekleme süresini artırır, ayrıca kopyalama hatası getirir. SQL denetlenebilir bir sorgu çıktısı olarak saklanır; nedeni çözümlemek ya da eğilim özetlemek gerektiğinde gerekli toplam sonuçlar modele verilir.
 
 Şekil 5-9'da kullanıcı her departmandaki çalışan sayısını görmek istiyor; sayfa veritabanının döndürdüğü istatistik tablosunu doğrudan gösterebilir. Kullanıcı ardından "pazarlama departmanı Ar-Ge'den kaç kişi fazla" diye sorarsa model tablodaki 9 ve 5'i alıp farkı 4 olarak hesaplar. "Geçen ay da bu kadar fark var mıydı" diye sorulursa eldeki tablo yetmez; geçen ayın istatistik tarihine göre yeniden sorgulamak gerekir.
 
@@ -719,7 +719,7 @@ Kullanıcı veritabanı sorgularını doğal dille sorabilir; Agent tablo yapıs
 
 Yürütme hizmeti güvenilir kimliğe göre erişilebilecek tabloları, sütunları ve satırları belirler, kısıtlı veritabanı hesabı kullanır ve SQL yapısını ve işlem türünü doğrular. Sorgu senaryosu onaylanmış salt okunur sorgularla sınırlandırılabilir; fonksiyon çağrıları, süre bütçesi, dönen satır sayısı ve veri kapsamı denetlenir; kullanıcı girdisi değerleri parametreli bağlama ile geçirilir.
 
-Agent görselleştirme artifact'leri de üretebilir; örneğin departman özetini çubuk grafik olarak göstermek. Yürütme hizmeti sorgu sonucunu denetimli görselleştirme ortamına verir; arayüz yalnızca izin verilen veriyi ve etkileşimi gösterir.
+Agent görselleştirme çıktıları da üretebilir; örneğin departman özetini çubuk grafik olarak göstermek. Yürütme hizmeti sorgu sonucunu denetimli görselleştirme ortamına verir; arayüz yalnızca izin verilen veriyi ve etkileşimi gösterir.
 
 > **Deney 5-13 ★★: Doğal dille etkileşen ERP Agent'ı**
 >
@@ -816,7 +816,7 @@ Bu deterministik kontroller öz bakım akışının temeli olabilir. Tespit kura
 >
 > ![Şekil 5-11 Agent oluşturabilen Agent hattı](images/revised/fig5-11.svg)
 >
-> İki yol aynı görev gereksinimlerini ve kabul koşullarını kullanıyor. Önce artifact yapısı, derleme ve testler kontrol ediliyor, sonra standart mesajlardaki araç çağrısı ile sonuç ilişkisi kontrol ediliyor, en sonunda gerçek model görevleri ve çok turlu etkileşimler çalıştırılarak context kırpma, durum yönetimi ve çağrı sayısı sınırı doğrulanıyor.
+> İki yol aynı görev gereksinimlerini ve kabul koşullarını kullanıyor. Önce çıktı yapısı, derleme ve testler kontrol ediliyor, sonra standart mesajlardaki araç çağrısı ile sonuç ilişkisi kontrol ediliyor, en sonunda gerçek model görevleri ve çok turlu etkileşimler çalıştırılarak context kırpma, durum yönetimi ve çağrı sayısı sınırı doğrulanıyor.
 >
 > Saklanan Kimi K3 karşılaştırmasında iki grup da 39/39 deterministik kontrolü geçti, gerçek model görevlerini ve çok turlu durum kontrollerini de geçti. Şablon yolu oluşturma sırasında 1.181 token ve yaklaşık 25 saniye, sıfırdan yol ise 381.814 token ve yaklaşık 90 dakika kullandı.
 >
@@ -842,5 +842,5 @@ Kod görevlerin tekrar tekrar yürütülmesini sağlar, ama ortam yürütmenin b
 5. ★★ Coding Agent bilgi tabanını, mimari belgeleri ve proje talimatlarını güncelleyebilir, işlem dizilerini koda da sabitleyebilir. Gereksiz ya da eskimiş kuralları nasıl tespit eder, kurallar için geçerlilik kapsamı, doğrulama yöntemi ve çıkış koşulu nasıl tasarlarsınız? Tek bir başarılı değişiklikten Bölüm 9'da tartışılan sürekli evrime geçmek için başka hangi birikim ve değerlendirme mekanizmaları gerekir?
 6. ★ Uzaktan iş birliğine uygun ekipler genellikle Agent'ın çalışma bilgisi edinmesini de kolaylaştırır. Tanıdığınız bir projenin gereksinimlerini, mimarisini, karar kayıtlarını ve kabul ölçütlerini inceleyin; en çok eklenmesi gereken belgeleri listeleyin ve bunların Agent'ın hangi somut görevleri tamamlamasına yardım edeceğini açıklayın.
 7. ★★★ Aynı anda özel veriye erişen, güvenilmeyen içeriği işleyen, dışarıyla iletişim kuran ve kalıcı bellek kullanan bir Agent için kimlik yetkilendirmesini, kaynak etiketlemesini, veri akışı denetimini ve bellek yazma incelemesini nasıl düzenlersiniz? Bu kontrollerin yerini olağan bir iş akışı üzerinden açıklayın.
-8. ★★ SQL ve HTML'in Artifact modunda model artifact'i üretir, yürütme hizmeti sorguyu ya da render'ı işler, arayüz sonucu doğrudan gösterir. Hangi bilgilerin açıklama için yeniden modele verilmesi uygundur? Sorgu yetkisini, kaynak bütçesini, sayfa yalıtımını ve gösterilen sonucun tutarlılığını nasıl kontrol edersiniz?
+8. ★★ SQL ve HTML'in Artifact modunda model çıktıyı üretir, yürütme hizmeti sorguyu ya da render'ı işler, arayüz sonucu doğrudan gösterir. Hangi bilgilerin açıklama için yeniden modele verilmesi uygundur? Sorgu yetkisini, kaynak bütçesini, sayfa yalıtımını ve gösterilen sonucun tutarlılığını nasıl kontrol edersiniz?
 9. ★★ Araç kuralları veritabanındaki iş durumuna göre doğrular, parametre açıklamaları ise modelin çağrıyı hazırlamasına yardım eder. Rezervasyon iptalini örnek alarak doğal dildeki politikanın, parametre örneklerinin, yürütme katmanı doğrulamasının ve sınır testlerinin sırasıyla hangi sorumluluğu üstlendiğini açıklayın; politika değiştiğinde hangi içeriklerin birlikte güncellenmesi gerekir?

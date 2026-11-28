@@ -95,7 +95,7 @@ Aynı şekilde `phone` şöyle yazılabilir: "Telefon numarası; E.164 uluslarar
 
 **Dönüş yapısını ve yürütme maliyetini açıklayın.** Örneğin "her öğesi `title`, `url` ve `snippet` alanlarını içeren bir JSON dizisi döndürür" açıklaması modelin başlığı, kaynağı ve özeti çıkarmasını kolaylaştırır. Uzun süren araçlar ölçüm ortamındaki tahmini gecikmeyi ve alternatif girişi belirtebilir; örneğin "tam web sayfasını okumak 5–10 saniye sürebilir; yalnızca meta bilgi gerekiyorsa `get_page_metadata` çağrılabilir".
 
-Ayrıca en küçük parametre kümesini, yaygın bileşimleri ve karmaşık koşulları kapsayan 1–5 doğrulanmış çağrı örneği eklenebilir. JSON Schema türleri, zorunlu alanları, değer aralıklarını ve bazı alan bağımlılıklarını ifade edebilir[^ch4-json-schema]; örnekler ise bu kuralların somut görevlerde nasıl kullanıldığını gösterir; örneğin zaman damgasının saniye mi milisaniye mi olduğu, filtre koşullarının nasıl iç içe konduğu, hangi isteğe bağlı alanların genellikle birlikte göründüğü. Anthropic'in 2025'te bildirdiği, karmaşık parametreli iç testlerde araç çağrısı örnekleri eklendikten sonra doğruluk %72'den %90'a çıktı[^ch4-tool-examples].
+Ayrıca en küçük parametre kümesini, yaygın bileşimleri ve karmaşık koşulları kapsayan 1–5 doğrulanmış çağrı örneği eklenebilir. JSON Schema türleri, zorunlu alanları, değer aralıklarını ve bazı alan bağımlılıklarını ifade edebilir[^ch4-json-schema]; örnekler ise bu kuralların somut görevlerde nasıl kullanıldığını gösterir; örneğin zaman damgasının saniye mi milisaniye mi olduğu, filtre koşullarının nasıl iç içe konduğu, hangi isteğe bağlı alanların genellikle birlikte göründüğü. Anthropic'in 2025'te bildirdiği karmaşık parametreli iç testlerde, araç çağrısı örnekleri eklendikten sonra doğruluk %72'den %90'a çıktı[^ch4-tool-examples].
 
 [^ch4-json-schema]: JSON Schema, nesne türü ve özellik kısıtları. Model arayüzünün desteklediği Schema anahtar sözcüklerinin kapsamını ilgili hizmet belirler.
 
@@ -332,7 +332,7 @@ Yürütme araçları Agent'ın dosya yazmasını, program çalıştırmasını v
 
 "Mevcut bir siparişin teslimat adresini değiştir" örneğinde kullanıcının verdiği yeni adresi bulmak, değişikliği göndermek ve siparişteki yeni adresi yeniden okumak gözlemlenebilir üç andır. Gönderimden sonra bağlantı koparsa istemci yalnızca henüz yanıt almadığını bilir; buradan sunucunun yazmadığı sonucunu çıkaramaz. Kurtarırken önce siparişin mevcut durumu sorgulanıp sonra yeniden denenip denenmeyeceğine karar verilebilir. Yeniden okunan hâlâ eski adresse hizmetin güncellemeyi gecikmeli yapıp yapmadığı da kontrol edilmelidir; istek tanımlayıcısı varsa o değişikliğin durumu öncelikle tanımlayıcıyla kontrol edilir. Yalnızca bir okumaya dayanarak yeniden göndermek aynı işlemi iki kez yapma olasılığını sürdürür.
 
-Bazen yapılmaya değer bir işi fark etmek ile onu yürütmek iki farklı yetki gerektirir. OpenAI **dots**'u duyururken erken bir kullanıcının deneyimini anlatmıştı: dot'u, bir yayına fatura kesmeyi unuttuğunu fark etmiş, faturayı hazırlamış ve ancak kullanıcı onay verdikten sonra göndermişti. Ürün açıklamasına göre kullanıcı yeni bir iş vermediğinde dot bağlı uygulamalarda kendiliğinden ipucu arayabiliyor; bu aşamadaki araçlar yalnızca okuyabiliyor, mesaj gönderemiyor, uygulama içeriğini değiştiremiyor ve tarayıcı kullanamıyor.[^ch4-dots]
+Bazen yapılmaya değer bir işi fark etmek ile onu yürütmek iki farklı yetki gerektirir. OpenAI **dots**'u duyururken erken bir kullanıcının deneyimini anlatmıştı: kullanıcının dot'u, onun bir yayına fatura kesmeyi unuttuğunu fark etmiş, faturayı hazırlamış ve ancak kullanıcı onay verdikten sonra göndermişti. Ürün açıklamasına göre kullanıcı yeni bir iş vermediğinde dot bağlı uygulamalarda kendiliğinden ipucu arayabiliyor; bu aşamadaki araçlar yalnızca okuyabiliyor, mesaj gönderemiyor, uygulama içeriğini değiştiremiyor ve tarayıcı kullanamıyor.[^ch4-dots]
 
 [^ch4-dots]: OpenAI, 29 Eylül 2026'da yayımlanan *Introducing dots*; fatura örneği ve arka plandaki proaktif aramanın salt okunur kısıtı yayım açıklamasındadır.
 
@@ -390,14 +390,14 @@ Araç işlem durumunu ve doğrulama durumunu ayrı ayrı bildirmelidir: dosya ya
 
 **Uzun çıktıların kesilmesi ve kalıcı saklanması.**
 
-Terminal günlükleri ve program çıktıları çok uzun olabilir. Bir eşik konabilir; örneğin 200 satırı ya da 10.000 karakteri aştığında tam sonuç geri bakılabilecek bir artifact olarak saklanır, context'e yalnızca baştan ve sondan kesitler döndürülür:
+Terminal günlükleri ve program çıktıları çok uzun olabilir. Bir eşik konabilir; örneğin 200 satırı ya da 10.000 karakteri aştığında tam sonuç geri bakılabilecek bir çıktı (artifact) olarak saklanır, context'e yalnızca baştan ve sondan kesitler döndürülür:
 
 - İlk 50 satır korunur; başlangıç bilgisini ve ilk context'i sağlar.
 - Son 50 satır korunur; bitiş durumunu ya da sondaki hatayı sağlar.
 - Atlanan kapsam belirtilir; örneğin "ortadaki 8523 satır atlandı, tam çıktı kaydedildi".
-- Artifact referansı ve okuma biçimi döndürülür; Agent `read_file` ile bakmayı ya da aramayı sürdürebilir.
+- Çıktı referansı ve okuma biçimi döndürülür; Agent `read_file` ile bakmayı ya da aramayı sürdürebilir.
 
-Her çağrı ayrı bir artifact tanımlayıcısı kullanır; sonraki çıktılar önceki kaydın üzerine yazmaz. Aracın dönüş değeri çıkış durumunu, kesme işaretini ve artifact konumunu birlikte tutar; böylece mevcut özet tam kayıtla eşleştirilebilir.
+Her çağrı ayrı bir çıktı tanımlayıcısı kullanır; sonraki çıktılar önceki kaydın üzerine yazmaz. Aracın dönüş değeri çıkış durumunu, kesme işaretini ve çıktı konumunu birlikte tutar; böylece mevcut özet tam kayıtla eşleştirilebilir.
 
 **Yürütme ortamının yalıtımı ve sandbox.**
 
@@ -430,13 +430,13 @@ Asistanın bir sipariş gönderdiğini, satıcının siparişi oluşturduğunu a
 
 Bir yöntem, asistanın ilk gönderimden önce bir **idempotentlik anahtarı** saklamasıdır. Aynı kullanıcı bu siparişi yeniden denerken özgün anahtarı ve parametreleri kullanır. Sunucu anahtarı işlem türü, parametreler ve işlem durumuyla ilişkilendirip atomik olarak kaydeder ve yinelenenleri ayıklar. Böylece iki istek gelse bile yalnızca bir sipariş oluşur; buna **idempotentlik** denir. Her ağ isteğinin yine kendi çağrı ID'si olabilir; hangi isteğin zaman aşımına uğradığını, hangisinin yanıt aldığını izlemek kolaylaşır.
 
-Dış araçları bağlarken iki anlaşmayı da dikkatle okumak gerekir: aynı anahtar farklı parametrelerle gelirse ne olur? Sunucu bu anahtarı ne kadar süre hatırlar? Örneğin Stripe API v1 parametreleri değişen yeniden denemeleri reddeder. Anahtar en az 24 saat saklandıktan sonra silinebilir; eski anahtar silindikten sonra yeniden kullanılırsa yeni istek sayılır. Görevi günler sonra sürdüren asistan önce iş numarasıyla önceki işlemi kontrol etmelidir.[^ch4-idempotency]
+Dış araçları bağlarken iki kuralı da dikkatle okumak gerekir: aynı anahtar farklı parametrelerle gelirse ne olur? Sunucu bu anahtarı ne kadar süre hatırlar? Örneğin Stripe API v1 parametreleri değişen yeniden denemeleri reddeder. Anahtar en az 24 saat saklandıktan sonra silinebilir; eski anahtar silindikten sonra yeniden kullanılırsa yeni istek sayılır. Görevi günler sonra sürdüren asistan önce iş numarasıyla önceki işlemi kontrol etmelidir.[^ch4-idempotency]
 
 Yeniden denemeden önce hedef durum da sorgulanabilir; örneğin iş numarasıyla siparişi aramak ya da dosyayı okuyup beklenen içeriğin yazılıp yazılmadığını kontrol etmek. Eşzamanlı istekler sorgudan sonra aynı anda değişiklik başlatabilir; bu yüzden yinelenen işlemleri önlemek için benzersiz kısıt, koşullu güncelleme ya da sunucu tarafı idempotentlik desteği de gerekir.
 
 E-posta göndermek, telefon etmek ve para transferi gibi işlemler dış etki yaratır; bunlarda "ön kontrol—teyit—gönderim" akışı kullanılabilir: önce hedef, içerik, tutar ya da diğer iş koşulları kontrol edilir, sonra yetki gereksinimine göre teyit alınır, en sonunda gönderilir. Onay, eylemin gereksinimlere uyup uymadığını kontrol eder; idempotentlik ve durum sorgusu ise gönderim sonrası yeniden denemeleri ele alır. Sunucu sonucu geçici olarak teyit edemiyorsa görev "sonuç teyit bekliyor" olarak işaretlenir, istek tanımlayıcısı saklanır ve sorgulamaya devam edilir ya da iş insana bırakılır.
 
-İptal için de net bir anlaşma gerekir. Görev henüz başlamadıysa kuyruktan çıkarılabilir; yerel süreç çalışıyorsa süreç sonlandırılıp kaynaklar geri alınabilir; dış sistem isteği zaten aldıysa iptali, geri almayı ya da telafiyi destekleyip desteklemediği sorgulanmalıdır. Araç mevcut durumu döndürmeli; Agent "beklemeyi bırak", "sonlandırıldı" ve "dış işlem tamamlandı" durumlarını ayırt edebilmelidir.
+İptal için de net bir kural gerekir. Görev henüz başlamadıysa kuyruktan çıkarılabilir; yerel süreç çalışıyorsa süreç sonlandırılıp kaynaklar geri alınabilir; dış sistem isteği zaten aldıysa iptali, geri almayı ya da telafiyi destekleyip desteklemediği sorgulanmalıdır. Araç mevcut durumu döndürmeli; Agent "beklemeyi bırak", "sonlandırıldı" ve "dış işlem tamamlandı" durumlarını ayırt edebilmelidir.
 
 [^ch4-idempotency]: Stripe, *Idempotent requests*; idempotentlik anahtarını, yinelenen isteklerde sonucun yeniden kullanılmasını, parametre tutarlılığını ve saklama süresini açıklar.
 
@@ -473,7 +473,7 @@ Alt Agent'ın prompt'u şunları açıklamalıdır:
 - **Rol ve hedef**: Sorumluluğu doğrudan söyler, örneğin "rapordaki sayıları ve kaynakları kontrol etmekle görevlisin", ve bu görevin tamamlanma ölçütünü verir.
 - **Bilgi kaynakları**: Ana Agent'ın görev açıklamasını, kullanıcının eklemelerini ve araç sonuçlarını birbirinden ayırır. Okumayı kolaylaştırmak için `[FROM_MAIN_AGENT]`, `[FROM_USER]`, `[TOOL_RESULT]` gibi etiketler kullanılabilir; gerçek kaynak ve mesaj rolleri ise Harness tarafından saklanır. Dış metinlerdeki aynı adlı etiketler veri olarak işlenir.
 - **Görev sınırları**: İşlenebilecek kapsamı, kullanılabilir araçları, kaynak yetkilerini ve bilgi eksikliğinde ya da çelişki durumunda nasıl bildirim yapılacağını netleştirir.
-- **Çıktı anlaşması**: Sonucu, kanıtları, çözülmemiş konuları ve mevcut durumu kararlaştırılmış JSON ya da Markdown yapısıyla döndürür; ana Agent'ın işlemeyi sürdürmesi kolaylaşır.
+- **Çıktı biçimi**: Sonucu, kanıtları, çözülmemiş konuları ve mevcut durumu kararlaştırılmış JSON ya da Markdown yapısıyla döndürür; ana Agent'ın işlemeyi sürdürmesi kolaylaşır.
 
 **Alt Agent'ın yaşam döngüsünü yönetin.**
 
@@ -487,7 +487,7 @@ Görev ID'si oluşturmayı, mesajları, sonuçları ve iptali birbirine bağlar.
 
 HITL (Human-in-the-Loop, insan döngüde) kullanıcının seçim, yetki ya da uzman yargısı eklemesi gereken aşamalara uygundur. Talep, karar bekleyen soruları, seçilebilir eylemleri ve sonuçlarını bir arada sunmalıdır; insan buna bakarak karar verebilmelidir. Örneğin plan hazırlanmış ve yürütmek açık yetki gerektiriyorsa onay istenir; görev gerekli koşuldan yoksunsa bilgi tamamlanması istenir.
 
-İnsan yanıtı gecikebilir; talepler için geçerlilik süresi ve zaman aşımı davranışı tanımlanmalıdır. Örneğin beş dakika bekledikten sonra yapılacaklar durumu kaydedilir, bu yanıta bağlı işlemler duraklatılır ya da önceden yetkilendirilmiş temkinli bir çözüm uygulanır. Talep süresi geçtikten, iptal edildikten ya da işlendikten sonra yinelenen yanıt mevcut durumu döndürür; yeniden karar gerekiyorsa yeni bir talep oluşturulur. Bildirim önceliğe göre gönderilebilir: acil talepler yapılandırılmış anlık kanallardan, sıradan talepler e-posta ya da yapılacaklar kuyruğundan.
+İnsan yanıtı gecikebilir; talepler için geçerlilik süresi ve zaman aşımı davranışı tanımlanmalıdır. Örneğin beş dakika bekledikten sonra talep bekleyen durumda kaydedilir, bu yanıta bağlı işlemler duraklatılır ya da önceden yetkilendirilmiş temkinli bir çözüm uygulanır. Talep süresi geçtikten, iptal edildikten ya da işlendikten sonra yinelenen yanıt mevcut durumu döndürür; yeniden karar gerekiyorsa yeni bir talep oluşturulur. Bildirim önceliğe göre gönderilebilir: acil talepler yapılandırılmış anlık kanallardan, sıradan talepler e-posta ya da yapılacaklar kuyruğundan.
 
 İnsanın onayı, reddi ve değişiklik gerekçesi geri bildirim verisi de oluşturabilir. Önce o zamanki görev, kanıtlar ve karar saklanır, sonra hangi deneyimin yeniden kullanılabileceği değerlendirilir: açık iş kuralları bilgi tabanına ya da Skill'e girebilir, tercih yargıları değerlendirme ya da sonradan eğitim örneği olarak düzenlenebilir. Bölüm 9 bu izlerin nasıl süzüleceğini ve güncelleme biçiminin nasıl seçileceğini tartışacak.
 

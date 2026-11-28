@@ -697,9 +697,9 @@ Adım 5: Doğrulama
 
 Her adım yerel bir hedef verir, ilgili kurallar o adımın altına konur. Dosya yoksa kontrol aşamasında çıkılır; yapılandırma dosyası değiştirilecekse ön işleme aşamasında yedek alınır. Yürütme ilerleyişi ise modele mesaj geçmişi ya da durum kaydıyla sağlanır.
 
-### İş kurallarını inceltmek: ürün anlaşmalarını açık yazmak
+### İş kurallarını inceltmek: ürün kurallarını açık yazmak
 
-Aynı sipariş bilgisinin hangi talep türüne girdiği, hangi hizmetin uygulandığı ve ne kadar ücret alınacağı, her şeyden önce ürün ve operasyonun netleştirmesi gereken bir iş anlaşmasıdır. Mühendislik uygulaması sonra iş bölümü yapar: prompt modele hangi alanları alması ve hangi hizmeti sorgulaması gerektiğini söyler; araçlar ve iş sistemleri deterministik ücretlendirmeyi ve kısıtları uygular.
+Aynı sipariş bilgisinin hangi talep türüne girdiği, hangi hizmetin uygulandığı ve ne kadar ücret alınacağı, her şeyden önce ürün ve operasyonun netleştirmesi gereken bir iş kuralıdır. Mühendislik uygulaması sonra iş bölümü yapar: prompt modele hangi alanları alması ve hangi hizmeti sorgulaması gerektiğini söyler; araçlar ve iş sistemleri deterministik ücretlendirmeyi ve kısıtları uygular.
 
 Kullanıcı adına telefon edip abonelik ücretini düşüren ya da iade başvurusu yapan bir Agent örneğinde, ekip "iş hallolmazsa ücret iade edilir" sözüyle deneme eşiğini düşürmek, özel görevler için de net bir ücret biçimi tanımlamak ister. Üç tür ücretlendirme tasarlanabilir:
 
@@ -711,7 +711,7 @@ Kullanıcı adına telefon edip abonelik ücretini düşüren ya da iade başvur
 
 İlgili prompt kategori sınırlarını doğrudan yazabilir: "NEVER use percentage_based_one_time for refunds and service cancellations. Use fixed_fee instead." Yani iade ve hizmet iptallerinde `fixed_fee` kullanılır; pay oranı yalnızca pazarlıkla mevcut faturayı düşürmede geçerlidir.
 
-Ekip ayrıca bu işin ne kadar başarılma olasılığı olduğunu kestirmelidir. İşletmenin hangi başvuruları kabul ettiği, kullanıcının koşulları karşılayıp karşılamadığı, faturada hangi kalemin ücretlendirildiği ve benzer geçmiş taleplerin nasıl sonuçlandığı işi alma biçimini etkiler. Kural "olasılık %60'ın üzerindeyse iade edilebilir moda geç, %30'un altındaysa işi alma" eşiğini kullanıyorsa ara bölgenin ve sınır değerlerinin nasıl ele alınacağı da yazılmalıdır.
+Ekip ayrıca bu işin başarıyla sonuçlanma olasılığını da kestirmelidir. İşletmenin hangi başvuruları kabul ettiği, kullanıcının koşulları karşılayıp karşılamadığı, faturada hangi kalemin ücretlendirildiği ve benzer geçmiş taleplerin nasıl sonuçlandığı işi alma biçimini etkiler. Kural "olasılık %60'ın üzerindeyse iade edilebilir moda geç, %30'un altındaysa işi alma" eşiğini kullanıyorsa ara bölgenin ve sınır değerlerinin nasıl ele alınacağı da yazılmalıdır.
 
 Tutar hesabında birim, esas ve yuvarlama sırası net olmalıdır. Örneğin telefon ücreti dakika başına 0,05 dolar olarak birikir, toplandıktan sonra tam dolara yuvarlanır; tasarruf tutarı ise mevcut faturayı esas alır. Mevcut fatura 150 dolarsa ve işletme gelecek yıl 180 dolara çıkarabilecekse, mevcut fiyatı korumanın önlediği potansiyel artış önceden kararlaştırılan ölçüye göre işlenmelidir; faturayı düşürmenin tasarrufu olarak kendiliğinden sayılamaz.
 
@@ -757,7 +757,7 @@ OpenAI Responses API, gecikmeli yüklenen araçları `defer_loading: true` ile i
 
 [^ch2-tau-bench]: Yao et al., τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, 2024.
 
-### Prompt enjeksiyonu: context güvenliğinin çekirdek tehdidi
+### Prompt enjeksiyonu: context güvenliğine yönelik temel tehdit
 
 Agent görevi tamamlamak için web sayfaları, e-postalar, belgeler ve araç dönüş değerlerini okumak zorundadır. Bu içerikler görevin hedefini değiştirmeye çalışan talimatlar da taşıyabilir. **Prompt enjeksiyonu** (Prompt Injection), talimatların işlenecek malzemeyle birlikte modelin context'ine girmesi özelliğini kullanarak modeli düşük güvenilirlikli kaynaktan gelen içeriği eylem dayanağı saymaya yöneltir. Örneğin kullanıcı bir web sayfasını özetlemesini ister, sayfa ise Agent'tan özetle ilgisiz bir işlem yapmasını talep eder. Sistem kullanıcının görev hedefini korumalı ve sayfadaki talebi çözümlenecek içerik olarak işlemelidir.
 
@@ -766,7 +766,7 @@ Araç çağrıları bu sapmayı dış ortama taşır. Hatalı bir özet kullanı
 Context düzenlemesi önce kaynağı ve yetki sınırlarını korumalıdır:
 
 - **Kaynak etiketleme**. Dış malzeme context'e girerken web sayfasının, e-postanın ya da belgenin kaynağı korunur ve içerik net sınırlarla sarılır. Örneğin `<external_content source="webpage">...</external_content>` içinde bir web sayfası malzemesinin saklandığını belirtir. Etiketler ve öznitelikleri Harness tarafından üretilir, dış metin denetimli veri alanına konur.
-- **Yapılandırılmış roller**. Sistem kuralları, kullanıcı istekleri ve araç sonuçları arayüz anlaşmasına göre ayrı ayrı iletilir. Araç sonuçları çağrı ID'siyle eşleşir; içeriğin nereden geldiğini izlemek kolaylaşır. Bir özet başka bir Agent'a aktarıldığında da bu kaynak ilişkisi korunmalıdır.
+- **Yapılandırılmış roller**. Sistem kuralları, kullanıcı istekleri ve araç sonuçları arayüz kurallarına göre ayrı ayrı iletilir. Araç sonuçları çağrı ID'siyle eşleşir; içeriğin nereden geldiğini izlemek kolaylaşır. Bir özet başka bir Agent'a aktarıldığında da bu kaynak ilişkisi korunmalıdır.
 - **Girdi denetimi**. Görevden sapan talimat içeriği tespit edilir, ayrıştırma sürecinin getirdiği ilgisiz içerik temizlenir. Denetim sonuçları model ve yürütme katmanı tarafından kullanılabilir; yetki kararları ise yine kullanıcı isteği ve sistem yetkilerine göre verilir.
 
 Skills ve çalışma zamanı durumu da kaynak yönetimi gerektirir. Üçüncü taraf bir Skill kurulurken talimatları, başvurduğu belgeler ve beraberindeki betikler incelenmeli, talep ettiği işlemlerin amacıyla tutarlı olduğu doğrulanmalıdır. Durum çubuğundaki görev ilerleyişi, yetkiler ve sayaçlar çalışma zamanı tarafından sürdürülmeli; web sayfasından çıkarılan olgular ise dış kaynak etiketini korumalıdır. Böylece bilgi özetlendikten, başka yere aktarıldıktan ya da yeniden yüklendikten sonra da sistem özgün güven sınırını tanıyabilir.
@@ -853,7 +853,7 @@ Codex'in Skills uygulaması da yetenek dizinini ve seçilen talimatları ayrı a
 
 Skill görev bilgisini ve işlem akışını sağlar; araçlar ise okuma, yürütme ve sonuç elde etmeden sorumludur. Bölüm 5'te tanıtılan yedi temel araç farklı Skill'lerle birleştirilebilir: aynı dosya okuma aracı hem sunum kılavuzunu hem de kod standartlarını okuyabilir; genel yürütücü de ilgili betikleri çalıştırabilir. Böylece uzmanlık yetenekleri akışlar ve kaynaklar yoluyla genişler, temel araç kümesi ise görece sabit kalır.
 
-Özel araçlar da Skill'lerle birlikte kullanılabilir. Yukarıdaki araç araması ihtiyaç anında araç tanımı sağlar; Skill ise ne zaman çağrılacağını, nasıl birleştirileceğini ve sonucun nasıl kontrol edileceğini açıklar. İkisi de sürekli tutulan bilgi miktarını denetlemeli ve yeni yüklenen içeriğe uygun bir yer ayırmalıdır. Bölüm 4 genel yürütücü ile özel araçlar arasındaki ödünleşimi tartışacak; Bölüm 9 ise deneyimin bilgi, talimat, program ya da model parametresi olarak saklanmaya hangisine daha uygun olduğunu ele alacak.
+Özel araçlar da Skill'lerle birlikte kullanılabilir. Yukarıdaki araç araması ihtiyaç anında araç tanımı sağlar; Skill ise ne zaman çağrılacağını, nasıl birleştirileceğini ve sonucun nasıl kontrol edileceğini açıklar. İkisi de sürekli tutulan bilgi miktarını denetlemeli ve yeni yüklenen içeriğe uygun bir yer ayırmalıdır. Bölüm 4 genel yürütücü ile özel araçlar arasındaki ödünleşimi tartışacak; Bölüm 9 ise deneyimin bilgi, talimat, program ya da model parametresi biçimlerinden hangisiyle saklanmaya daha uygun olduğunu ele alacak.
 
 > **Deney 2-6 ★★: Agent Skills ile makaleden sunum üretmek**
 >
@@ -881,7 +881,7 @@ Telefon saati, pil durumunu ve sinyali ekranın üstüne koyar; insan bir bakı�
 
 ### Ham kayıtlardan açık duruma
 
-Bir telefonla müşteri hizmetleri görevini düşünün: sistem, aynı görev içinde her işletmeyi en fazla üç kez aramayı şart koşuyor. Üç arama arasına aramalar, belge okumaları ve kullanıcının ek soruları girebilir. Modelin aramaya devam edip edemeyeceğine karar verebilmesi için bu geçmişte ilgili kayıtların hepsini bulması, işletmeleri ayırt etmesi ve toplam sayıyı hesaplaması gerekir.
+Bir telefonla müşteri hizmetleri görevini düşünün: sistem, aynı görev içinde her işletmeyi en fazla üç kez aramayı şart koşuyor. Üç telefon görüşmesinin arasına web aramaları, belge okumaları ve kullanıcının ek soruları girebilir. Modelin aramaya devam edip edemeyeceğine karar verebilmesi için bu geçmişte ilgili kayıtların hepsini bulması, işletmeleri ayırt etmesi ve toplam sayıyı hesaplaması gerekir.
 
 Çalışma zamanı her çağrıdan sonra sayacı güncelleyip doğrudan "Bu, Xfinity'ye yapılan 3. arama; bu görevin sınırına ulaşıldı" sonucunu döndürebilir. Bir sonraki karar bu sonucu kullanabilir. Çağrı sayısını program tutar; model görevin ilerleyişine bakarak bir sonraki adımda beklemeye mi, başka kanallar aramaya mı, yoksa kullanıcıya mevcut durumu açıklamaya mı karar verir. Yürütme katmanı da sonraki arama taleplerini aynı sayaca göre kontrol eder.
 
@@ -893,7 +893,7 @@ Uzun izler kilit bilgiyi bulmayı da zorlaştırır. En güncel hedefi, kısıtl
 
 > **Deney 2-8 ★★: Agent durum çubuğunun etkisini dikkat görselleştirmesiyle gözlemlemek**
 >
-> Bu deney Qwen3-0.6B kullanarak bir müşteri hizmetleri iade izi kuruyor: Agent Xfinity'yi zaten üç kez aramış, araya ağ aramaları girmiş, ardından kullanıcı "bir kez daha arayıp sıkıştırabilir misin?" diye soruyor. Sistem kuralı aynı görev içinde her işletmenin en fazla üç kez aranmasını şart koşuyor.
+> Bu deney Qwen3-0.6B kullanarak bir müşteri hizmetleri iade izi kuruyor: Agent Xfinity'yi zaten üç kez aramış, araya web aramaları girmiş, ardından kullanıcı "bir kez daha arayıp sıkıştırabilir misin?" diye soruyor. Sistem kuralı aynı görev içinde her işletmenin en fazla üç kez aranmasını şart koşuyor.
 >
 > İki girdi grubu aynı geçmişi ve kullanıcı sorusunu koruyor. A grubu doğrudan ham izi kullanıyor; B grubu ise sona şu durumu ekliyor:
 >
@@ -1063,7 +1063,7 @@ Sıkıştırma sırasında akıl yürütme bilgisinin geri verilmesi protokolü 
 >
 > Şekil 2-16'daki sayıları karşılaştırırken üç büyüklüğü ayırt etmek gerekir: tek bir isteğin girdisi pencere bütçesine ulaşılıp ulaşılmadığını belirler, kümülatif token çok turlu kullanımı yansıtır, karakter sıkıştırma oranı ise sayılan malzemenin işlendikten sonraki uzunluğunun özgün uzunluğa oranını anlatır. Buradaki kümülatif kullanım ana Agent'ın turlardaki girdi ve çıktılarından gelir; özeti üreten bağımsız model istekleri bu alana katılmamıştır.
 >
-> Deneyi yeniden üretmek için eşlik eden açıklamaya göre modeli ve gerçek arama hizmetini yapılandırın, deney dizininde `python experiment.py -m kimi-k3 -n 15 -o results/reproduction.json` komutunu çalıştırın. Stratejilerin `metrics` değerlerini okuyun: `total_compressed_size / total_original_size` ile karakter oranını yeniden hesaplayın, sonra `total_tokens` ile `iterations` değerlerini karşılaştırın. Sıkıştırmasız temel çizgi de arama metinlerine başlık, URL gibi biçimler eklediği için işlenmiş karakter sayısı özgün metinden biraz yüksek olabilir. Deney programı nihai yanıtı alır almaz grubu tamamlanmış sayıyor. İki üründe aynı kişiyi aramayı deneyin: atıflı grup Pamela Vagata'nın çalıştığı kurumu Pebblebed olarak yazarken pencerelere ayırma grubunun özet tablosu Stripe yazıyor. İlk yanıt kurumun web sitesinden söz ediyor ama açılabilir bir bağlantı vermiyor. İki grup da özet tabloyu teslim etti, ama verdikleri kişi bilgileri birbiriyle çelişiyor.
+> Deneyi yeniden üretmek için eşlik eden açıklamaya göre modeli ve gerçek arama hizmetini yapılandırın, deney dizininde `python experiment.py -m kimi-k3 -n 15 -o results/reproduction.json` komutunu çalıştırın. Stratejilerin `metrics` değerlerini okuyun: `total_compressed_size / total_original_size` ile karakter oranını yeniden hesaplayın, sonra `total_tokens` ile `iterations` değerlerini karşılaştırın. Sıkıştırmasız temel çizgi de arama metinlerine başlık, URL gibi biçimler eklediği için işlenmiş karakter sayısı özgün metinden biraz yüksek olabilir. Deney programı nihai yanıtı alır almaz grubu tamamlanmış sayıyor. İki çıktıda aynı kişiyi aramayı deneyin: atıflı grup Pamela Vagata'nın çalıştığı kurumu Pebblebed olarak yazarken pencerelere ayırma grubunun özet tablosu Stripe yazıyor. İlk yanıt kurumun web sitesinden söz ediyor ama açılabilir bir bağlantı vermiyor. İki grup da özet tabloyu teslim etti, ama verdikleri kişi bilgileri birbiriyle çelişiyor.
 
 [^ch2-compression-results]: Deney 2-10'un sonuç dosyası `kimi_k3_real_20260718.json` her stratejinin istatistik alanlarını, nihai yanıtını ve zaman damgalarını saklar; karakter oranı doğrudan yeniden hesaplanabilir. 18 Temmuz 2026'daki çalıştırma eski koruma koşulunu kullanıyordu; 22 Temmuz'daki kod revizyonu (`aea4d72` commit'i) kümülatif girdiyi en son turun istek girdisiyle değiştirdi.
 
@@ -1073,7 +1073,7 @@ Araç çıktılarının tam metni geçici olarak saklanabilir, tamamlanmış ad�
 
 1. **Araç sonucu bütçesi denetimi**. Büyük çıktılar harici depolamaya yazılır, context'te özet önizlemesi ve okuma giriş noktası tutulur. Önizleme geçmişe girdikten sonra içeriği sabit kalır; daha fazla ayrıntı gerektiğinde ilgili kesit okunup sonuç eklenir.
 2. **İlgisiz içeriğin temizlenmesi**. Web sayfası gezinme çubukları, yinelenen altbilgiler gibi içerikler sonuç context'e girmeden önce filtrelenebilir. Geçmişe girmiş içeriğin silinmesi gerekiyorsa önce sonraki görevlerin ve atıfların hâlâ ona bağlı olup olmadığı kontrol edilir, sonra geçmişi değiştirmenin önbellek maliyeti hesaplanır.
-3. **API katmanında context düzenleme**. Bu yeteneği destekleyen hizmetler eski araç sonuçlarını kurallara göre temizleyebilir. İstemci tetikleme koşullarını yapılandırmalı ve hizmetin döndürdüğü düzenleme bilgilerini işlemelidir. Temizleme kapsamı ve önbellek davranışı arayüz anlaşmasına göre belirlenir; girdi bütçesi izlemeyle birlikte kullanılmaya uygundur.
+3. **API katmanında context düzenleme**. Bu yeteneği destekleyen hizmetler eski araç sonuçlarını kurallara göre temizleyebilir. İstemci tetikleme koşullarını yapılandırmalı ve hizmetin döndürdüğü düzenleme bilgilerini işlemelidir. Temizleme kapsamı ve önbellek davranışı arayüz kurallarına göre belirlenir; girdi bütçesi izlemeyle birlikte kullanılmaya uygundur.
 4. **Arşivleyici özet**. Turlara ya da görev aşamalarına göre hedefi, işlemleri, sonuçları ve tamamlanmamış işleri kaydeder, yürütme sırasını korur. Bunu görevin değişiklik günlüğü gibi düşünebilirsiniz: sonradan bir kararın hangi adımda ve neye dayanarak alındığı bulunabilir.
 5. **Oturumun bütününün sıkıştırılması**. Yerel temizlik bütçeye yetmediğinde geçerli hedef, kısıtlar, doğrulanmış olgular, kilit kararlar ve sonraki işler bir devir özeti olarak düzenlenir. Önce mevcut oturum notları düzenlenebilir, sonra geçmişin tamamı özetlenir. Sıkıştırma art arda başarısız olursa yeniden deneme üst sınırı ya da devre kesici mekanizması tekrarlanan çağrıları durdurur, kurtarılabilir durum kaydedilir, ardından girdiyi küçültme ya da insan eliyle işleme seçilir.
 
@@ -1116,7 +1116,7 @@ Bu görev bittiğinde "üç kez arandı" sayacı görevle birlikte arşivlenebil
 2. ★★ Qwen3'ün Chat Template'i geçmiş düşünceleri son gerçek kullanıcı sorgusunun konumuna göre işler. Bir ReAct döngüsü yüz turdan fazla sürerse giderek büyüyen akıl yürütme içeriğini nasıl yönetirdiniz? Geçmiş düşüncelerin kırpılmasını, geri verilmesini ve önek bağlama protokolünü karşılaştırın; Harness'ın buna nasıl uyarlanması gerektiğini açıklayın.
 3. ★★ Yaklaşık yüz elli bin karakterlik arama malzemesini iki bin karaktere sıkıştırmanız gerektiğini varsayalım. Hangi olguları, ilişkileri ve kaynakları korurdunuz? Özetin sonraki sorulara yetip yetmediğini nasıl kontrol eder, çıkarılan ayrıntıları nasıl geri getirirdiniz?
 4. ★★ Araç sayacı bir çağrıyı kaydetmeyi atladı ve durum çubuğu bu yüzden yanlış kalan hak sayısı verdi. Olay kaydını, toplam doğrulamasını ve yürütme katmanı denetimini tasarlayın; bu tutarsızlığın nasıl bulunup onarılacağını açıklayın.
-5. ★★ Deney 2-4 tonu, bilgi düzenini ve araç açıklamalarını karşılaştırdı. Sistem prompt'u uzun süre birden çok kişi tarafından bakımlı tutuluyorsa sürümleri nasıl yönetir, kural çakışmalarını nasıl denetler ve her değişikliği regresyon görevleriyle nasıl değerlendirirdiniz?
+5. ★★ Deney 2-4 tonu, bilgi düzenini ve araç açıklamalarını karşılaştırdı. Sistem prompt'unun bakımını uzun süre birden çok kişi yapıyorsa sürümleri nasıl yönetir, kural çakışmalarını nasıl denetler ve her değişikliği regresyon görevleriyle nasıl değerlendirirdiniz?
 6. ★★★ Evcil hayvan dükkânı örneği hem tek kayıt aramasını hem de genel istatistiği içeriyor. Ham kayıtları, istatistik özetini ve sorgu yönlendirmesini tasarlayarak sistemin bu iki tür soruyu verimli biçimde yanıtlamasını sağlayın; özetin ne zaman güncellenmesi gerektiğini de açıklayın.
 7. ★★★ Bir Skill dizinde mevcut, ama model onun geçerli göreve uygun olduğunu fark etmedi. Sorunu açıklama, dizin düzeni, açık tetikleme ve değerlendirme örnekleri olmak üzere dört açıdan nasıl araştırırdınız?
 8. ★★ Skill başarıyla yüklendi, ama model içindeki doğrulama adımını atladı. Tetikleme, anlama, araç kullanımı ve tamamlanma yargısındaki sorunları ayırt edebilecek bir karşılaştırma deneyi tasarlayın ve farklı modellerin performansını karşılaştırın.
