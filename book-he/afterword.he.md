@@ -44,7 +44,7 @@
 
 [^afterword-muse]: ‏Meta, הודעת ההשקה של Muse והוראות השימוש בדפדפן.
 
-[^porto-jarvis]: לי בוג'ייה, הרצאה בפורטו, 10 בנובמבר 2026: "The Road to JARVIS: Where the Moats Are for Personal Agents".
+[^porto-jarvis]: Li Bojie, הרצאה בפורטו, 10 בנובמבר 2026: "The Road to JARVIS: Where the Moats Are for Personal Agents".
 
 ## ההתפתחות המשותפת של מודלים וסוכנים {.unnumbered}
 
