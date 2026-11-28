@@ -4,7 +4,7 @@
 
 > **Hogyan készült a könyv: ember és gép együttműködése**
 >
-> Az órákra készülve először elmondtam a vázlatot a Pine hangalapú ügynökének, és rábíztam az anyaggyűjtést meg az első változat megírását. Ezt a diktáláson alapuló együttműködést **whisper codingnak** nevezik. Az órák után ahhoz tértem vissza, hogy a hallgatók melyik lépésnél akadtak el, és melyik kísérlet eredménye lepte meg őket; ilyenkor újra átnéztem a vonatkozó példákat és érveket.
+> Az órákra készülve először elmondtam a vázlatot a Pine hangalapú ügynökének, és rábíztam az anyaggyűjtést meg az első változat megírását. Ezt a diktáláson alapuló együttműködést **whisper codingnak** nevezik. Az órák után, ha a hallgatók elakadtak egy lépésnél, vagy egy kísérlet váratlan eredményt hozott, újra átnéztem a vonatkozó példákat és érveket.
 
 2025 óta fontos változást látok: az AI-kutatás és az ipari gyakorlat súlypontja az alapmodellek képességeinek javításáról egyre inkább afelé tolódik, hogy az ügynökök valódi feladatokat végezzenek el. Ennek nyomán a modellek tanítása és alkalmazása is szorosabban összekapcsolódik. A DeepSeek-R1-hez hasonló következtető modellek megmutatták, mennyit javít a megerősítéses tanulás a matematikai, programozási és következtetési képességeken.[^preface-r1] Az ügynöki megerősítéses tanulás (Agentic Reinforcement Learning) az eszközhívást és a környezettel való interakciót is bevonja a tanításba, így a modell programozni is tanul, és grafikus felületet kezelni is. Ez utóbbi feladattípust gyakran Computer Use-nak hívják: a modell képernyőképből ítéli meg az oldal állapotát, majd kattintással, gépeléssel vagy görgetéssel hajtja végre a műveletet. Az olyan termékek pedig, mint a Manus, a Claude Code vagy az OpenClaw, lehetővé teszik, hogy a felhasználó közvetlenül adjon át feladatokat, és azt is megmutatják, hogyan tud a „kódgenerálás + fájlrendszer” általános célú ügynököt működtetni.
 
@@ -70,7 +70,7 @@ Minden fejezetben vannak kísérletek és gondolkodtató kérdések. A kísérle
 
 > **Kísérő kódrepó**: `bojieli/ai-agent-book`
 
-Ha most végzel először kísérletet, kezdheted az „1-1. kísérlet: a kontextus kulcsszerepe” feladattal. Ha Gitet használsz, futtasd a terminálban:
+Ha most végzel először kísérletet, kezdheted az „1-1. kísérlet: a kontextus kulcsfontosságú szerepe” feladattal. Ha Gitet használsz, futtasd a terminálban:
 
 ```bash
 git clone https://github.com/bojieli/ai-agent-book.git

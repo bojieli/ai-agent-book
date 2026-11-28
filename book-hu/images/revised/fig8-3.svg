@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="106.000mm" height="68.076mm" viewBox="0 0 900 578" role="img" aria-labelledby="title desc">
-<title id="title">Q-learning rácsvilág</title><desc id="desc">Minden cella az állapot normált értékét és a mohó akciót mutatja; a bal felső sarokból a nyilak mentén a kincshez lehet jutni.</desc>
+<title id="title">Q-learning rácsvilág</title><desc id="desc">Minden cella az állapot normált értékét és a mohó cselekvést mutatja; a bal felső sarokból a nyilak mentén a kincshez lehet jutni.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#333333" /></marker></defs>
 <rect width="900" height="578" fill="#ffffff" y="0" />
 <rect x="20" y="60" width="94" height="94" rx="6" fill="#eeeeee" stroke="#333333" stroke-width="1.8" />

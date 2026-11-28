@@ -20,7 +20,7 @@ Az előző fejezetek már bemutatták e rendszer fő összetevőit: a 2. fejezet
 
 Mely trajektóriákból érdemes tanulni? Ha az ügyfélszolgálat azt mondja a felhasználónak, hogy „a visszatérítés megtörtént”, először azt kell megnézni, mennyi pénzt utaltak vissza és szabályos volt-e a művelet, majd azt, hogy a felhasználó ebből a válaszból megérti-e, mikor érkezik meg a pénz. A 9-2. ábra ezt a három ellenőrzést egymás mellé helyezi. A három ítélethez rendre a rendelési nyilvántartásra, a műveleti naplóra és az ügyintéző szó szerinti válaszára van szükség.
 
-![9-2. ábra: Háromrétegű trajektória-ellenőrzés a környezeti eredményektől az LLM Rubricig](images/revised/fig9-2.svg)
+![9-2. ábra: Háromrétegű trajektória-ellenőrzés a környezeti eredménytől az LLM Rubricig](images/revised/fig9-2.svg)
 
 **Az eredmény-ellenőrzés azt vizsgálja, milyen változás történt a környezetben.** Egy kódoló ügynök futtathat teszteket, típusellenőrzést és teljesítménymérést; egy visszatérítéseket intéző ügynök lekérdezheti a rendelés állapotát és a ténylegesen visszautalt összeget. Én általában ezzel a réteggel kezdem. Ha a modell azt állítja, hogy a teljes összeget visszatérítette, a számlán viszont csak egy része jelent meg, a rendelési nyilvántartás alapján derül ki, melyik műveletet kell visszamenőleg megvizsgálni.
 

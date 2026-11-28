@@ -6,7 +6,7 @@ Tegyük fel, hogy a felhasználó ezt kéri: „Keresd ki az ügyfelek e-mailjei
 
 ## Az eszközök osztályozása
 
-Maradjunk a levelek lekérdezésénél: a modell választja ki a következő lépést, a Harness ellenőrzi a paramétereket és a jogosultságokat, majd elküldi a kérést, az adatokat pedig ténylegesen a levelezőszolgáltatás olvassa és írja. Az 1. fejezet rendeltetésük szerint különböztette meg az észlelő, a végrehajtó, az együttműködő, a felhasználói kommunikációs és az eseményindító eszközöket. Az első négyet az ügynök saját kezdeményezésére hívja meg, az eseményindított eszközök viszont lehetővé teszik, hogy külső események is felébresszék az ügynököt (4-1. táblázat).
+Maradjunk a levelek lekérdezésénél: a modell választja ki a következő lépést, a Harness ellenőrzi a paramétereket és a jogosultságokat, majd elküldi a kérést, az adatokat pedig ténylegesen a levelezőszolgáltatás olvassa és írja. Az 1. fejezet rendeltetésük szerint különböztette meg az észlelő, a végrehajtó, az együttműködő, a felhasználói kommunikációs és az eseményindító eszközöket. Az első négyet az ügynök saját kezdeményezésére hívja meg, az eseményindító eszközök viszont lehetővé teszik, hogy külső események is felébresszék az ügynököt (4-1. táblázat).
 
 4-1. táblázat: Az öt eszközkategória hívási iránya és fő rendeltetése
 
@@ -125,7 +125,7 @@ Az MCP megértéséhez érdemes három szerepből kiindulni: a gazdaalkalmazásb
 
 A 4-1. ábrán a kliensnek az időjárás-eszköz nevének és paramétereinek megszerzése után még egy hívást kell indítania ahhoz, hogy megtudja a pekingi időjárást. A kísérő megvalósítás az MCP 2026-07-28 verzióját használja: minden kérés magában hordozza a protokollverziót, a kliens adatait és képességeit, a kliens pedig a `server/discover` hívással előre is tájékozódhat a szerver által támogatott verziókról és képességekről. A korábbi verziók `initialize` kézfogással hozták létre a munkamenetet, ezért csatlakozáskor a két fél által támogatott verziók alapján kell kiválasztani az interakció módját[^ch4-mcp-versioning].
 
-![4-1. ábra: Az MCP protokoll interakciós sorrendje](images/revised/fig4-1.svg)
+![4-1. ábra: Az MCP-protokoll interakciós sorrendje](images/revised/fig4-1.svg)
 
 Ha nem sikerül lekérdezni az időjárást, a 4-1. ábra két különböző kiindulópontot kínál a hibakereséshez. Ha a gazdaalkalmazás csatlakozott a szerverhez, de a `tools/list` hívás után nem találja az időjárás-eszközt, azt kell ellenőrizni, milyen eszközöket tett közzé a szerver, és hogy a kliens végigolvasta-e a lapozott listát. Ha a modell a jó eszközt választotta, a szerver mégis hiányzó városnevet jelez, a hívásnaplóban kell megkeresni az `arguments` mezőt, és ellenőrizni, hogy a mezőnév az eszközdefinícióban előírt `location`-e.
 
@@ -230,7 +230,7 @@ Ez a kialakítás megköveteli, hogy a modell megértse a munkamenet során újo
 >
 > Ha az eszközöket véletlenszerűen húzzuk ki, előfordulhat, hogy az első lépésben szükséges interfész egyáltalán nincs a listán. Csak akkor beszélhetünk a modell hibás választásáról, ha az eszköz már szerepel a listán, a modell mégis másikat választ.
 >
-> A részvénylekérdezési feladat lépésenkénti naplójában kiderül, hogy a felhasználó valójában két dolgot kérdezett: mennyit változott az árfolyam, és milyen hírek magyarázhatják ezt a változást? Az első keresés öt eszközt talált, a modell a harmadik helyen álló `yfinance_quote` eszközt választotta. Az árajánlat 310,34 dollár volt, ami az előző 309,35 dolláros záróárhoz képest nagyjából 0,32%-os emelkedés, így az első kérdésre adott válasz közvetlenül ellenőrizhető. A második kérdéshez a kezdeti katalógusban már meglévő `web_search` eszközre volt szükség. Ez öt keresési találatot adott vissza, amelyek kivonata főleg árfolyamadatokat sorolt fel, de nem nevezett meg olyan konkrét eseményt, amely magyarázná a napi emelkedést. Mindkét szükséges eszköz kiválasztása megtörtént, ezért a képességlefedettség maximális pontszámot kapott; ha viszont a felhasználó az emelkedés okát is tudni szeretné, tovább kell keresni dátummal ellátott beszámolókat.
+> A részvénylekérdezési feladat lépésenkénti naplójában kiderül, hogy a felhasználó valójában két dolgot kérdezett: mennyit változott az árfolyam, és milyen hírek magyarázhatják ezt a változást? Az első keresés öt eszközt talált, a modell a harmadik helyen álló `yfinance_quote` eszközt választotta. A lekérdezett árfolyam 310,34 dollár volt, ami az előző 309,35 dolláros záróárhoz képest nagyjából 0,32%-os emelkedés, így az első kérdésre adott válasz közvetlenül ellenőrizhető. A második kérdéshez a kezdeti katalógusban már meglévő `web_search` eszközre volt szükség. Ez öt keresési találatot adott vissza, amelyek kivonata főleg árfolyamadatokat sorolt fel, de nem nevezett meg olyan konkrét eseményt, amely magyarázná a napi emelkedést. Mindkét szükséges eszköz kiválasztása megtörtént, ezért a képességlefedettség maximális pontszámot kapott; ha viszont a felhasználó az emelkedés okát is tudni szeretné, tovább kell keresni dátummal ellátott beszámolókat.
 
 ### Skill-ek: az eszközfelfedezés mint „igény szerinti utánanézés”
 

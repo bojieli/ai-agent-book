@@ -8,7 +8,7 @@ Mindkettőnek ugyanazt kell megoldania: hogyan őrizzük meg az információt, �
 
 ![3-1. ábra: A fejezet tudástérképe](images/revised/fig3-1.svg)
 
-## Felhasználói memória rendszer
+## A felhasználói memória rendszere
 
 Bontsuk elemeire ezt a mondatot: „Jövő héten külföldön leszek, a banki iratokat kérem e-mailben.” A felhasználó egy meghatározott időre szóló utazást említett, és erre az időszakra megszabta, hogyan akarja megkapni az iratokat. Ha a bank postán küldené a dokumentumokat, az asszisztens erre hivatkozva kérhet elektronikus kézbesítést; az utazás után viszont egy újabb levélküldésnél a pillanatnyi körülményeket kell ismét megvizsgálni. Ha csak annyit tárolnánk, hogy „a felhasználó nem szereti a papíralapú leveleket”, később ezt az emléket meg is találnánk, csakhogy rossz hatókörrel alkalmaznánk.
 
@@ -620,7 +620,7 @@ Nézzük most a 3-13. ábrát. Ha a tudásbázis háttérrendszerét vektorindex
 
 ![3-13. ábra: Az ügynökalapú RAG rendszerarchitektúrája](images/revised/fig3-13.svg)
 
-**A visszakeresett tartalom bizalmi határa.** A külső dokumentumok tartalmazhatnak olyan szöveget, amely a modell viselkedését próbálja megváltoztatni, és az adatbázisba kerülésük előtt hamis tények is bekerülhetnek beléjük. Az előbbi közvetett promptinjektálás, az utóbbi a tudásbázis mérgezése. Kezelésükhöz egyszerre kell gondoskodni a tartalom forrásáról és a végrehajtási jogosultságokról: a keresési találatok forrással, verzióval és hivatkozási hellyel együtt szolgálnak a válasz bizonyítékául; az átutalásokat, törléseket, külső levélküldést és más műveleteket viszont a Harness és a végrehajtási környezet a felhasználói felhatalmazás alapján ellenőrzi. A bekerülés előtti felülvizsgálat, a források visszakövetése és a tényellenőrzés tovább korlátozza a hibás tudás terjedését. Itt a 2. fejezetben bemutatott forrásjelölés és a 4. fejezet eszközkorlátozásai együtt fejtik ki hatásukat.
+**A visszakeresett tartalom bizalmi határa.** A külső dokumentumok tartalmazhatnak olyan szöveget, amely a modell viselkedését próbálja megváltoztatni, és az adatbázisba kerülésük előtt hamis tények is bekerülhetnek beléjük. Az előbbi közvetett promptinjekció, az utóbbi a tudásbázis mérgezése. Kezelésükhöz egyszerre kell gondoskodni a tartalom forrásáról és a végrehajtási jogosultságokról: a keresési találatok forrással, verzióval és hivatkozási hellyel együtt szolgálnak a válasz bizonyítékául; az átutalásokat, törléseket, külső levélküldést és más műveleteket viszont a Harness és a végrehajtási környezet a felhasználói felhatalmazás alapján ellenőrzi. A bekerülés előtti felülvizsgálat, a források visszakövetése és a tényellenőrzés tovább korlátozza a hibás tudás terjedését. Itt a 2. fejezetben bemutatott forrásjelölés és a 4. fejezet eszközkorlátozásai együtt fejtik ki hatásukat.
 
 > **3-8. kísérlet ★★: Az egyszeri és a többkörös keresés összehasonlítása**
 >

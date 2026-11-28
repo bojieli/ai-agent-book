@@ -77,7 +77,7 @@ Hogyan érhető el a matematikai kutatásban, hogy több csapat valóban külön
 
 A Google 2025-ös tanulmánya, a *Budget-Aware Tool-Use Enables Effective Agent Scaling* ezt a kérdést vizsgálta: a keretet nem érzékelő ügynök gyorsan megrekedhet a felszínes keresésnél, és a teljesítménye akkor sem javul tovább, ha több lépést kap. A 2026-os BAVT (Budget-Aware Value Tree Search) ennél is tovább megy: a keresés lépéseiben az értékbecslést a fennmaradó kerettel együtt veszi figyelembe, és ennek alapján állítja be a felfedezés és a kiaknázás súlyát. Bőséges keretnél több irányt is összevethet, a keret végéhez közeledve pedig az ígéretes ágakra összpontosítja az erőforrásokat.
 
-A menedzser mintában ez azt jelenti, hogy a Menedzsernek a feladat nehézsége szerint kell kiosztania a lépéseket, és a haladás függvényében módosítania kell a kiosztást: az egyszerű feladatokat minél hamarabb le kell zárni, az összetettekhez helyet kell hagyni az ellenőrzésre és a javításra, elakadás esetén pedig először meg kell keresni az okát, és csak ezután eldönteni, hogy több információra, nagyobb keretre vagy másik útra van-e szükség.
+A Menedzser-mintában ez azt jelenti, hogy a Menedzsernek a feladat nehézsége szerint kell kiosztania a lépéseket, és a haladás függvényében módosítania kell a kiosztást: az egyszerű feladatokat minél hamarabb le kell zárni, az összetettekhez helyet kell hagyni az ellenőrzésre és a javításra, elakadás esetén pedig először meg kell keresni az okát, és csak ezután eldönteni, hogy több információra, nagyobb keretre vagy másik útra van-e szükség.
 
 A párhuzamos felfedezés csökkentheti a falióraidőt, az ismételt bírálat javíthatja a terméket, de mindkettő növeli a modellhívások és a kommunikáció költségét. Kiindulópontként egy jól hangolt egyetlen ügynököt veszek alapul, és csak akkor bővítem az együttműködést, ha az új tagok által hozott minőségjavulás vagy időmegtakarítás fedezi a kommunikáció, az ismételt számítás és a karbantartás költségét.
 
@@ -699,7 +699,7 @@ A **Pinchwork** a feladatok delegálását ügynökök közötti piaci tranzakci
 
 A **RentAHuman** a végrehajtók körét valódi emberekre is kiterjeszti. Az ügynök közzétehet helyszíni jelenlétet igénylő feladatokat – csomagátvételt, helyszíni szemlét vagy eszközbeállítást –, és helyszín, képességek és szabad idő alapján kereshet rá alkalmas embert. Delegáláskor leírja a munkát és a bizonyítékokra vonatkozó követelményeket, teljesítés után ellenőrzi az eredményt, majd felszabadítja a letétben tartott fizetést; a platform USDC és más kriptoeszközök befizetésére is kínál interfészt.[^rentahuman-market]
 
-Ez a két eset a **piaci alapú erőforrás-elosztást** vezeti be: a megbízó először megfogalmazza az igényt, a keretet és a teljesítési feltételeket, majd az árak, a képességleírások és a korábbi teljesítések alapján keres végrehajtót, így kevésbé kell előre összeállított, rögzített csapatra támaszkodnia. Ez figyelemre méltó erőforrás-elosztási irány, és a menedzser mintával is kombinálható: a Menedzser felbontja a feladatot, majd a piacon keresi meg a szükséges képességeket.
+Ez a két eset a **piaci alapú erőforrás-elosztást** vezeti be: a megbízó először megfogalmazza az igényt, a keretet és a teljesítési feltételeket, majd az árak, a képességleírások és a korábbi teljesítések alapján keres végrehajtót, így kevésbé kell előre összeállított, rögzített csapatra támaszkodnia. Ez figyelemre méltó erőforrás-elosztási irány, és a Menedzser-mintával is kombinálható: a Menedzser felbontja a feladatot, majd a piacon keresi meg a szükséges képességeket.
 
 [^pinchwork-market]: A Pinchwork projektleírása: a megbízó által megadott feladatok, a kreditletét és az ellenőrzési folyamat.
 
@@ -717,22 +717,22 @@ A Vérfarkas a stratégiai döntéseket világos szabályok és információs ha
 >
 > **1. A globális állapot kezelése.** A Játékvezetőt kód valósítja meg; nyilvántartja a játékosok helyeit, identitását, frakcióját, életben létét, az éjszaka/nappal/szavazás/lezárás szakaszokat és az eseménytörténetet. Ellenőrzi a cselekvések szabályosságát, lépteti a szakaszokat, és megállapítja a győztest.
 >
-> **2. Információ kiosztása helyenként.** Minden szerepügynök hívásakor a Játékvezető előállítja az adott hely számára látható nyilvános és privát kontextust. Például a vérfarkasok ismerik a társaik kilétét, a falusiak csak a nyilvános információkat látják; a Látnok vizsgálatának eredménye csak az ő privát nyilvántartásába kerül. A szerephívásokra, a hangbemondásokra és az előzmények lekérdezésére ugyanaz a jogosultsági szabály vonatkozik.
+> **2. Információ kiosztása helyenként.** Minden szerepügynök hívásakor a Játékvezető előállítja az adott hely számára látható nyilvános és privát kontextust. Például a vérfarkasok ismerik a társaik kilétét, a falusiak csak a nyilvános információkat látják; a látnok vizsgálatának eredménye csak az ő privát nyilvántartásába kerül. A szerephívásokra, a hangbemondásokra és az előzmények lekérdezésére ugyanaz a jogosultsági szabály vonatkozik.
 >
 > **3. A szerepek stratégiájának szervezése.** A prompt a következő gondolkodási irányokat adhatja meg, amelyek közül a modell az aktuális helyzet alapján választ:
 >
-> - **Vérfarkas:** a játékban hiteles falusi identitást tart fenn, és nyilvános bizonyítékokra támaszkodva fejez ki gyanút; ha a Látnok megvádolja, kétségbe vonhatja annak identitásállítását; szavazáskor mérlegeli a többséghez való csatlakozást és a frakciója lelepleződésének kockázatát.
-> - **Látnok:** megválasztja, mikor hozza nyilvánosságra a vizsgálati eredményeket; ha valaki ugyanazt az identitást állítja magáról, összeveti a két fél vizsgálati eredményeit, felszólalásait és szavazatait, rámutat az ellentmondásokra, és a Boszorkány és más szerepek által nyilvánosságra hozott információk alapján folytatja a következtetést.
+> - **Vérfarkas:** a játékban hiteles falusi identitást tart fenn, és nyilvános bizonyítékokra támaszkodva fejez ki gyanút; ha a látnok megvádolja, kétségbe vonhatja annak identitásállítását; szavazáskor mérlegeli a többséghez való csatlakozást és a frakciója lelepleződésének kockázatát.
+> - **Látnok:** megválasztja, mikor hozza nyilvánosságra a vizsgálati eredményeket; ha valaki ugyanazt az identitást állítja magáról, összeveti a két fél vizsgálati eredményeit, felszólalásait és szavazatait, rámutat az ellentmondásokra, és a boszorkány és más szerepek által nyilvánosságra hozott információk alapján folytatja a következtetést.
 > - **Falusi:** ellenőrzi, hogy a felszólalások belsőleg következetesek-e, nyomon követi az identitásállításokat és az álláspontok változását, elemzi, ki kire szavazott, és ezek a lépések hogyan hatnak a különböző frakciókra. Minden gyanút konkrét eseményhez köt, és nyitva hagyja más magyarázatok lehetőségét is.
 >
 > **4. A hang bekapcsolása.** A játékosok felszólalásai a beszédszintézis és -felismerés láncán keresztül kerülnek a nyilvános beszélgetésbe. A szimulált felhasználó is saját kontextust használ, valódi modell- és eszközhívásokkal állítja elő cselekvéseit és hangját, amelyet ASR ír át szöveggé, így megfigyelhető, hogyan hat a felismerési hiba és a körök vezérlése a játékra.
 >
 > **Elfogadás és megfigyelés:**
-> - Állítsunk össze 6–8 fős játékot: 1 felhasználói hely és 5–7 MI-hely; a szerepek között 2 Vérfarkas, 1 Látnok és 1 Boszorkány van, a többiek Falusiak, a felhasználó véletlenszerűen kap identitást.
+> - Állítsunk össze 6–8 fős játékot: 1 felhasználói hely és 5–7 MI-hely; a szerepek között 2 vérfarkas, 1 látnok és 1 boszorkány van, a többiek falusiak, a felhasználó véletlenszerűen kap identitást.
 > - A felhasználói helyet egy beleegyezését adó valódi ember vagy egy önálló szimulált felhasználó töltheti be; minden hely a jogosultságai szerint kap információt.
 > - Megfelelő tesztforgatókönyvekkel ellenőrizzünk legalább három teljes éjszaka–nappal–szavazás ciklust; ha teljesül a győzelmi feltétel, a játék azonnal a lezárási szakaszba lép.
 > - Ellenőrizzük, hogy a szerepek cselekvései szabályosak-e, betartják-e az információs határokat, és hogy a felszólalások az adott hely által ismert eseményekhez köthetők-e.
-> - Elemezzük, hogyan rejtik el a vérfarkasok a kilétüket, mikor fedi fel magát a Látnok, és mennyire támaszkodnak bizonyítékokra a falusiak következtetései; jegyezzük fel a kulcsfontosságú stratégiákat és azok eredményét.
+> - Elemezzük, hogyan rejtik el a vérfarkasok a kilétüket, mikor fedi fel magát a látnok, és mennyire támaszkodnak bizonyítékokra a falusiak következtetései; jegyezzük fel a kulcsfontosságú stratégiákat és azok eredményét.
 > - Ellenőrizzük, hogy a végeredmény, az eseménytörténet és az egyes helyek életben léte összhangban van-e.
 >
 > A kísérlethez tartozó naplók egyik játszmájában nyolc hely volt, a felhasználói helyet önálló szimulált felhasználó töltötte be, és a játszma három teljes éjszaka–nappal–szavazás cikluson ment végig. Hat cselekvésről teljes nyilvántartás készült a modell választásától a beszédszintézisen át a felismerés eredményéig, és mind a hat visszaállított cselekvés megegyezett az eredeti választással. Ezek alapján ellenőrizhető, hogy egy szavazási felszólalás végül kinek a nevére került.
