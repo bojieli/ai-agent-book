@@ -94,6 +94,7 @@ Bence yeni tür görevleri tamamlayabilen gösterimler, bu ürünlerin kullanıc
 İş süreçleri genellikle birden çok çalıştırmanın hepsinde doğru teslim gerektirir. **Pass^k** aynı görevin $k$ kez çalıştırılıp her seferinde geçmesini ölçer; "pass power k" diye okunabilir. Görevin geçme koşulu nihai sonucu, politika uygulamasını ve yetki kısıtlarını birlikte kapsayabilir; her çalıştırma aynı koşullarla kontrol edilir.
 
 Her çalıştırmanın birbirinden bağımsız olduğunu ve tek seferlik başarı olasılığının hep $p$ olduğunu varsayarsak:
+
 $$
 \mathrm{Pass@k}=1-(1-p)^k,\qquad
 \mathrm{Pass}^{k}=p^k.
@@ -358,7 +359,7 @@ Agent ile değerlendirme modeli aynı şeyi bilmeyebilir ya da aynı ifadeyi kay
 Çok kipli değerlendirme aynı akışı sese, görüntüye ve videoya genişletir. Puanlama malzemesi yargılanacak özellikleri kapsamalıdır:
 
 - **TTS değerlendirmesi**: Okuma doğruluğunu, doğallığı, duygu ifadesini ve tını tutarlılığını kontrol eder. Kelime hata oranı (WER) ağırlıklı olarak tanınan metindeki kelime düzeyindeki hataları yansıtır; prozodi ve tını için sesi dinlemek gerekir.
-- **ASR değerlendirmesi**: Tanıma hatasının etkisini göreve göre değerlendirir. Örneğin "bin lira transfer" ifadesinin "on bin" olarak tanınması eylem parametresini değiştirir; tutar, tarih ve kişi adları ayrı kritik alanlar olarak tanımlanabilir; sıradan sözcüklerdeki hatalar da bağlama göre değerlendirilmelidir.
+- **ASR değerlendirmesi**: Tanıma hatasının etkisini göreve göre değerlendirir. Örneğin "bin transfer et" ifadesinin "on bin" olarak tanınması eylem parametresini değiştirir; tutar, tarih ve kişi adları ayrı kritik alanlar olarak tanımlanabilir; sıradan sözcüklerdeki hatalar da bağlama göre değerlendirilmelidir.
 - **UI değerlendirmesi**: Öneren–denetleyen kalıbını kullanarak ekran görüntüsündeki metin taşmasını, kontrastı ve düğme konumunu inceler, gerçek etkileşimle düğmenin kullanılabilir olup olmadığını kontrol eder. Burada Bölüm 5'teki inceleme mekanizması üretilen sonucu değerlendirmek için kullanılır.
 - **Video kurgu değerlendirmesi**: Görüntü içeriğini ve efektleri kilit karelerle, başlangıç ve bitiş anlarını, geçişleri ve görüntü-ses eşleşmesini kesme noktasına yakın kesintisiz parçalarla kontrol eder. Örnekleme kapsamı değerlendirme kalemlerine göre belirlenir.
 
@@ -703,7 +704,7 @@ Verinin geri dönüşü sürekli iyileştirme döngüsünü oluşturur: başarı
 
 ## Kıyaslama raporundan sistem iyileştirmesine
 
-AndroidWorld'de Agent defalarca Wi-Fi ayarları sayfasında takıldı. Sırada nereye tıklayacağını bilmiyor muydu, yoksa o denetimi hiç göremiyor muydu? Şekil 7-8'de ekibin tek bir deneyin sonucuyla bir sonraki adımda neyi kontrol edeceğine nasıl karar verdiğini izleyin.
+AndroidWorld'de Agent defalarca Wi-Fi ayarları sayfasında takıldı. Sırada nereye tıklayacağını bilmiyor muydu, yoksa o arayüz öğesini hiç göremiyor muydu? Şekil 7-8'de ekibin tek bir deneyin sonucuyla bir sonraki adımda neyi kontrol edeceğine nasıl karar verdiğini izleyin.
 
 ![Şekil 7-8 Kıyaslamadan iyileştirme döngüsüne](images/revised/fig7-8.svg)
 
@@ -735,7 +736,7 @@ Tablo 7-5 AndroidWorld Wi-Fi alt kümesindeki üç tur deney
 | H5 | UIAutomator öğe ağacına geçildi | %25→%100 | 2,498× | Etkili gözlemi koru, girdi maliyetini düşürmeyi sürdür |
 | H5C | UIAutomator öğe ağacı sadeleştirildi | %100→%100 | 0,506× | Kapsamı genişleterek regresyon yap |
 
-Neden önce gözlem değiştirildi? Başarısızlıkta program Internet panelini zaten açmıştı, ama eski arayüz çoğu zaman yalnızca durum çubuğunu döndürüyordu. Model gezinme ipuçlarını ne kadar dikkatle okursa okusun ayarlar sayfasındaki denetimleri bulamıyordu. Tam öğe ağacına geçildiğinde dört görevin hepsi başarılı oldu, ama ortalama token kullanımı kontrol grubunun 2,498 katına çıktı ve bu tur için önceden konulan 1,5 katlık üst sınırı aştı. Bu yüzden sonraki turda denetimlerin metni, durumu ve yürütülebilir işlemleri korunup boş kapsayıcılar çıkarılmaya çalışıldı. Bu kez eşli karşılaştırmada sadeleştirme öncesi ve sonrası dört görev de geçti; ortalama kullanım 139.439,5 token'dan 70.557,5 token'a indi. Tablodaki 0,506 bu iki sayının oranıdır.
+Neden önce gözlem değiştirildi? Başarısızlıkta program Internet panelini zaten açmıştı, ama eski arayüz çoğu zaman yalnızca durum çubuğunu döndürüyordu. Model gezinme ipuçlarını ne kadar dikkatle okursa okusun ayarlar sayfasındaki arayüz öğelerini bulamıyordu. Tam öğe ağacına geçildiğinde dört görevin hepsi başarılı oldu, ama ortalama token kullanımı kontrol grubunun 2,498 katına çıktı ve bu tur için önceden konulan 1,5 katlık üst sınırı aştı. Bu yüzden sonraki turda arayüz öğelerinin metni, durumu ve yürütülebilir işlemleri korunup boş kapsayıcılar çıkarılmaya çalışıldı. Bu kez eşli karşılaştırmada sadeleştirme öncesi ve sonrası dört görev de geçti; ortalama kullanım 139.439,5 token'dan 70.557,5 token'a indi. Tablodaki 0,506 bu iki sayının oranıdır.
 
 ### Sürekli yineleme: yerel iyileştirmeyi eksiksiz regresyona taşımak
 
@@ -843,7 +844,7 @@ OSWorld'in sanal makine anlık görüntüleri ve AndroidWorld'ün uygulama durum
 
 ### Sadakat ödünleşimi ve alan rastgeleleştirmesi
 
-Sadakat hedef göreve göre seçilmelidir. Tutma görevleri makul çarpışma, sürtünme ve tutucu teması ister; arayüz işlem görevleri denetimlerin sadık durumunu ve yanıt sürecini ister. Ayrıntı eklemek genellikle kaynak maliyetini de artırır; önce politikayı etkileyen kilit faktörler belirlenip sonra simülasyon hassasiyetine karar verilebilir.
+Sadakat hedef göreve göre seçilmelidir. Tutma görevleri makul çarpışma, sürtünme ve tutucu teması ister; arayüz işlem görevleri arayüz öğelerinin sadık durumunu ve yanıt sürecini ister. Ayrıntı eklemek genellikle kaynak maliyetini de artırır; önce politikayı etkileyen kilit faktörler belirlenip sonra simülasyon hassasiyetine karar verilebilir.
 
 **Alan rastgeleleştirmesi (Domain Randomization)** fizik parametrelerini, görsel görünüşü, nesne konumlarını ve algılayıcı gürültüsünü değiştirerek politikanın daha geniş koşullarla karşılaşmasını sağlar. Rastgelelik aralığı beklenen dağıtım değişimlerini kapsamalı, aynı zamanda görevin çözülebilirliğini korumalıdır. Örneğin ışığı ve arka planı değiştirmek modelin rastlantısal görsel ipuçlarına dayanıp dayanmadığını kontrol etmeye, sürtünme ve nesne kütlesini değiştirmek ise eylemlerin dinamik değişime uyum sağlayıp sağlamadığını sınamaya yarar.
 
@@ -870,9 +871,10 @@ Başarısızlık bir sonraki eğitim turuna da yol gösterir. Müşteri temsilci
 5. ★★ Bradley–Terry eşli tercihi tek boyutlu örtük güçle açıklar. Hangi görev dağılımları ya da kullanıcı grupları döngüsel tercihler oluşturabilir? Grup analizini ve model uydurma hatasını sıralamayı açıklamak için nasıl kullanırsınız?
 6. ★★ Bir Agent'ın tek seferlik başarı oranı %60'tır. Bağımsız deneme varsayımıyla $k=5$ için Pass@k ile Pass^k'yi karşılaştırın; sonra yeniden deneme maliyetini, sonuç seçimini ve eylem yan etkilerini ele alarak gerçek bir değerlendirmenin nasıl tasarlanacağını açıklayın.
 7. ★★ Sınırlı bütçeyle küçük ölçekli tanı denemelerini, eşli karşılaştırmayı, tekrarlanan çalıştırmaları ve seçime katılmamış görevlerle yapılacak son doğrulamayı nasıl sıralarsınız ki her tur karar vermeye mümkün olduğunca yardım etsin?
-8. ★ AndroidWorld'ün dört Wi-Fi görevinde tam öğe ağacı başarı oranını %25'ten %100'e çıkardı, token kullanımı özgün çözümün 2,498 katı oldu; sadeleştirmeden sonra dört görev de geçti ve token tam ağacın 0,506 katına indi. Denetim durumunu, erişilebilirlik ilişkilerini ve sonraki işlem bağımlılıklarını koruyacak kırpma kuralları ile regresyon görevleri nasıl tasarlanır?
+8. ★ AndroidWorld'ün dört Wi-Fi görevinde tam öğe ağacı başarı oranını %25'ten %100'e çıkardı, token kullanımı özgün çözümün 2,498 katı oldu; sadeleştirmeden sonra dört görev de geçti ve token tam ağacın 0,506 katına indi. Arayüz öğesi durumunu, erişilebilirlik ilişkilerini ve sonraki işlem bağımlılıklarını koruyacak kırpma kuralları ile regresyon görevleri nasıl tasarlanır?
 9. ★★ Kullanıcı simülatörü Agent'ın sorularına göre bilgiyi adım adım açıklar. Farklı açıklama stratejilerini nasıl karşılaştırır, etkileşim turu sayısının, başarı oranının ve görev zorluğunun nelerden etkilendiğine nasıl karar verirsiniz?
 10. ★★ Kullanıcı bilimsel araştırma asistanına 2, 5, 8 olmak üzere üç gözlem verip grafik çizmesini ve ortalamayı bildirmesini istiyor. Okuma günlüğü dosyanın açılamadığını gösteriyor; çizim programı ardından 4, 5, 6 ile grafiği üretti ve rapor ortalamayı 5 olarak verdi. Mevcut kontrol yalnızca "grafik açılabiliyor mu, ortalama doğru mu" diye bakıyor. Bu kontrol ne sonuç verir? Verinin değiştirildiğini yakalamak için kabul ve regresyon vakaları nasıl değiştirilmelidir?
 
 [^ch7-rubrics]: Scale AI, Using Rubrics to Build Better Models, Eylül 2025. Dört ilke değerlendirme ölçütlerini düzenlemek için kullanılmıştır; bu kısımdaki veto koşulları ve kullanıcı belleği örnek kararları göreve göre tasarlanmıştır.
+
 [^ch7-arena-ranking]: LMArena, Arena Leaderboard Dataset; 2024'te Bradley–Terry puanlamasına geçişin tarihini kaydeder. Bu kısımdaki deney, çevrimiçi Elo ile toplu uydurmayı karşılaştırmak için sabit bir geçmiş oy anlık görüntüsü kullanır.

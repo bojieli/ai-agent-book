@@ -65,7 +65,7 @@ SFT'nin verimi token token yoğun gösterimden gelir. Biçimi kararlı ve görev
 
 RL, modelin kendi ürettiği yanıtı ya da izi ödülle değerlendirir. Politikanın verilen başlangıçtan sona kadar çalışıp bir iz toplamasına bir **rollout** denir. Eğitimin geçerli geri bildirim üretip üretemeyeceği çıktı protokolüne ve mevcut yetenek dağılımına bağlıdır.
 
-Önce **çıktı protokolünü** kontrol edin. Model sık sık ayrıştırılamayan JSON üretiyorsa doğrulayıcı bunu biçim başarısızlığı olarak kaydedebilir, ama bu geri bildirim görev yeteneğini inceltmeye yetmez. Alanları, araç çağrılarını ve temel akışı SFT gösterimleriyle kararlı hâle getirdikten sonra ödül içeriği ya da eylem kalitesini daha iyi yansıtır. "Önce SFT, sonra RL" yaklaşımının yaygın bir kullanımı budur.
+Önce **çıktı protokolünü** kontrol edin. Model sık sık ayrıştırılamayan JSON üretiyorsa doğrulayıcı bunu biçim başarısızlığı olarak kaydedebilir, ama bu geri bildirim görev yeteneğindeki farkları ayırt etmeye yetmez. Alanları, araç çağrılarını ve temel akışı SFT gösterimleriyle kararlı hâle getirdikten sonra ödül içeriği ya da eylem kalitesini daha iyi yansıtır. "Önce SFT, sonra RL" yaklaşımının yaygın bir kullanımı budur.
 
 Sonra **başarılı davranışın örneklenme olasılığını** kontrol edin. Eğitime yakın koşullarda ayrılmış görevlerde Pass@1 ve Pass@k ölçülür. Aynı sorunun her seferindeki başarı olasılığı $p$ ve örneklemeler yaklaşık bağımsızsa $k$ denemede en az bir başarı olasılığı:
 
@@ -802,7 +802,7 @@ Tablo 8-5 Bölüm 7'nin değerlendirme malzemeleri ve sonradan eğitimdeki kulla
 
 | Bölüm 7'deki malzeme | Bölüm 8'deki eğitim kullanımı |
 | --- | --- |
-| Uçtan uca görev ve doğrulayıcı | RL örnekleme görevleri, doğrulanabilir ödül, ret örneklemesi için görev havuzu |
+| Uçtan uca görev ve doğrulayıcı | RL örnekleme görevleri, doğrulanabilir ödül, reddetme yoluyla örnekleme için görev havuzu |
 | İz öneki ve sonraki davranış | DPO tercih çiftleri, SFT karar gösterimleri, politika içi damıtmada öğretmen girdisi |
 | Başarısızlık konumu ve hata türü | Süreç değerlendirme etiketleri, doğrulanabilir yol cezası kuralları |
 | Rubric kalemlerinin puanları ve insan etiketli standart yanıtlar | Çok boyutlu ödül, üretken ödül modelinin eğitimi ve kalibrasyonu |
@@ -893,7 +893,7 @@ Bir sistem önce context ile stratejiyi doğrulayabilir, RAG ile kanıt sağlaya
 
 "Model geri bildirimden yargıda bulunmayı öğrendi" nasıl kabul edilir? Porto'daki konuşmamda modelin yargıyı ağırlıklarında sürekli öğrenmesini ve aynı anda eski yetenekleri korumasını açık sorunlar arasında saydım. Kullanıcının düzelttiği bakiyeyi hatırlamak olgusal belleği sınar. Modelin nasıl yargıda bulunmayı öğrendiğini görmek için senaryoyu değiştirip yeniden sormak gerekir.
 
-Örneğin eğitim malzemesi, kullanıcının iş seyahatinde bütçeyi biraz aşan bir uçak biletini kabul etmesini içersin. Testte bunun yerine yabancı bir otel ve yeni bir tutar verilir; bir soru toplantıya yetişme zaman kısıtını korur, diğeri açıkça aile tatili ve sıkı bütçe koşulunu verir. İki soru da o anda erişilebilen alternatifleri sunar ve hangi eylem ve açıklamaların kabul edilebilir olduğu önceden yazılır. Model iki soruda da hep fazla öder ya da hep soru sorarsa yalnızca yüzeydeki eylemi ezberlemiş olabilir. Ardından eski sürümün zaten iyi yaptığı görevler, örneğin kullanıcının açıkça belirlediği masraf limitine sıkı sıkıya uymak, yeniden oynatılır.
+Örneğin eğitim malzemesi, kullanıcının iş seyahatinde bütçeyi biraz aşan bir uçak biletini kabul etmesini içersin. Testte bunun yerine eğitimde görülmemiş bir otel ve yeni bir tutar verilir; bir soru toplantıya yetişme zaman kısıtını korur, diğeri açıkça aile tatili ve sıkı bütçe koşulunu verir. İki soru da o anda erişilebilen alternatifleri sunar ve hangi eylem ve açıklamaların kabul edilebilir olduğu önceden yazılır. Model iki soruda da hep fazla öder ya da hep soru sorarsa yalnızca yüzeydeki eylemi ezberlemiş olabilir. Ardından eski sürümün zaten iyi yaptığı görevler, örneğin kullanıcının açıkça belirlediği masraf limitine sıkı sıkıya uymak, yeniden oynatılır.
 
 ## Bölüm özeti
 
@@ -956,5 +956,5 @@ Erken toparlama, düzenleme kapsamını yanlış belirleme ve dizeleri tam kopya
 9. ★★ Bir izin ara adımlarının çoğu doğru ama sonunda başarısız oluyor; başka bir iz doğru sonuca ulaşıyor ama süreç kısıtını ihlal ediyor. Bu iki izi değerlendirmek için süreç ve sonuç nasıl birleştirilir?
 10. ★★★ SWE-bench, τ²-bench ve AndroidWorld'ün ortamları ve doğrulayıcıları eğitimde kullanılabilir. Eğitim malzemesinden yararlanırken bağımsız değerlendirmeyi de korumak için görev örneklerini ve şablonları nasıl bölersiniz?
 11. ★★★ Hedef görevin pass@1 değeri çok düşük. Mid-training, SFT ya da RL arasında karar vermek için pass@k'yı, biçim ayrıştırma oranını, kısmi ilerleme oranını ve başarısızlık nedenlerini nasıl birleştirirsiniz?
-12. ★★★ Bir rollout partisinde yalnızca birkaç aşırı uzun yanıt henüz bitmemiş, diğer görevler tamamlanmış. Asenkron örneklemenin getirdiği politika eskimesini denetim altında tutarken eğitim cluster'ının (hesaplama kümesinin) kullanım oranını nasıl artırırsınız?
+12. ★★★ Bir rollout partisinde yalnızca birkaç aşırı uzun yanıt henüz bitmemiş, diğer görevler tamamlanmış. Asenkron örneklemenin getirdiği politika eskimesini denetim altında tutarken eğitim kümesinin kullanım oranını nasıl artırırsınız?
 13. ★★★ Arama motorunu ya da kullanıcıyı bir modelle simüle ederken hangi simülasyon yanlılıkları Agent'ı yanıltabilir? Eğitimi görev durumu ve gerçek etkileşimlerle nasıl kalibre edersiniz?

@@ -144,7 +144,7 @@ Yaygın dört kaynak türü vardır. **Sohbet kanalları** ürünün kendi konu�
 | Sıra kapsamı | Sohbet içinde | Çoğu olayda garanti yok | Garanti yok | Garanti yok | Standart kuyrukta garanti yok, FIFO'da mesaj grubu içinde | Bölüm içinde |
 | Yerleşik tekilleştirme dayanağı | İstemci mesaj ID'si | Mesaj ID'si, olay ID'si | Message-ID | Teslim ID'si | Mesaj ID'si; FIFO'da ayrıca `MessageDeduplicationId` | Konu, bölüm ve ofset |
 | Yeniden oynatılabilir mi | Kendi kaydına bağlı | Geri çağrı yeniden oynatılamaz, Feishu geçmiş mesaj arayüzüyle tamamlayabilir | Posta kutusu yeniden okunabilir | Hizmete göre değişir | Silindikten sonra hayır | Saklama süresi içinde evet |
-| Onay biçimi | İstemci makbuzu | Süre içinde başarı döndürme | Okuma konumu kendi kaydı | Süre içinde 2xx döndürme | Mesajı silme | Ofset commit'i |
+| Onay biçimi | İstemci makbuzu | Süre içinde başarı döndürme | Okuma konumu uygulama tarafından kaydedilir | Süre içinde 2xx döndürme | Mesajı silme | Ofset commit'i |
 | Yanıt yolu | Özgün sohbet | Özgün sohbet | Yanıt e-postası | Yok | Yok | Yok |
 
 **Birleşik zarf.**
@@ -220,7 +220,7 @@ Aynı iş parçacığında saniyede yüzlerce olay akıyorsa hepsi tek tek model
 
 Kullanıcı mesajları, araç sonuçları, zamanlayıcılar ve iş birliği talepleri aynı Agent'a aynı anda girebilir. Çalışma zamanı bu olayları saklamalı, işleme sırasını belirlemeli ve ilgili bilgiyi modele vermelidir. **Olay döngüsü** (event loop) bu süreci sürekli yürütür: kuyruktan olay alır, görev durumunu günceller, model isteğini düzenler, araç çağrılarını yönetir, sonra yeni bir girdiyi ya da tamamlanma bildirimini bekler. Go programları goroutine, channel ve `select` ile çok yollu mesajları düzenler; burada da benzer bir yaklaşım kullanılır.
 
-dsh-superagent prototipini örnek alırsak, aynı GitHub projesinde bir Issue altındaki tartışma ile bir pull request (PR) altındaki tartışma iki ayrı iş parçacığına (Thread) aittir. Sistem yeni bir işi devralıp almayacağına karar verirken iş parçacığı durumunu okur ve modele değerlendirtir (Eval). Aynı iş parçacığında aynı anda en fazla bir değerlendirme yapılır, ama birden çok iş kaydı (Ticket) ona abone olabilir. Hata düzeltme ve belge tamamlama için açılmış iki iş kaydının da aynı PR'a abone olduğunu varsayalım; inceleyici PR altına yorum yazdığında iki iş kaydı da bu mesajı context olarak alır. Ardından biri Issue altına yeniden üretme koşullarını eklerse bu mesaj yalnızca o Issue'ya abone iş kayıtlarına ulaşır. Mesajın kime ulaştığı iş parçacığına ve abonelik ilişkisine bağlıdır. Mesaj alındıktan sonra nelerin yapılabileceğini ise her iş kaydının kendi yetkisi belirler.[^ch6-dsh-threads]
+dsh-superagent prototipini örnek alırsak, aynı GitHub projesinde bir Issue altındaki tartışma ile bir pull request (PR) altındaki tartışma iki ayrı iş parçacığına (Thread) aittir. Sistem yeni bir işi devralıp almayacağına karar verirken iş parçacığı durumunu okur ve modele değerlendirtir (Eval). Aynı iş parçacığında aynı anda en fazla bir değerlendirme yapılır, ama birden çok iş kaydı (Ticket) ona abone olabilir. Hata düzeltme ve belge tamamlama için açılmış iki iş kaydının da aynı PR'a abone olduğunu varsayalım; inceleyici PR altına yorum yazdığında iki iş kaydı da bu mesajı context olarak alır. Ardından biri Issue altına yeniden üretme koşullarını eklerse bu mesaj o Issue'ya abone iş kayıtlarına ulaşır. Mesajın kime ulaştığı iş parçacığına ve abonelik ilişkisine bağlıdır. Mesaj alındıktan sonra nelerin yapılabileceğini ise her iş kaydının kendi yetkisi belirler.[^ch6-dsh-threads]
 
 dsh-superagent ayrıca "insanla görüşmeyi" ve "işi yapmayı" farklı oturumlara ayırır. Ana oturum (Main Session) yalnızca iş alır, yanıt verir ve yetki yazar; kod okumaz, sonucu beklemek için de durmaz. Her iş kaydının kendi yürütme oturumu (Executor Session) vardır; ayrı bir çalışma dizininde kodu değiştirir ve testleri çalıştırır. Yürütme oturumu işi bitirdiğinde, tıkandığında ya da insana sorması gerektiğinde ana oturuma bir özet ve okuma adresi içeren tek bir mesaj gönderir; Bölüm 2'deki "özet artı nesne ID'si" yaklaşımı budur. Böylece ana oturum her zaman bir sonraki talebi alacak kadar boş kalır; insana soru sormak, bildirim göndermek ve durdurmak da ondan geçer, taahhüt tek bir kapıdan çıkar. İlerideki ses kısmında anlatılan hızlı–yavaş model ayrımı bu iş bölümünün gerçek zamanlı görüşmedeki biçimidir.[^ch6-dsh-sessions]
 
@@ -332,6 +332,7 @@ Aynı görev numarası başlatmayı, ilerleme bildirimlerini ve nihai yürütme 
 > 4. **Paralel görevler ve ilerleme kararı.** Üç analiz süreci aynı anda başlatılır; her mantıksal zaman adımında sırasıyla %3, %2, %1 ilerler. Bu deneyin paralel ilerleme kaydında en hızlı T1 bittiğinde sorgu makbuzu T2'nin %68'e, T3'ün %34'e geldiğini gösterir. Şekil 6-5 boyunca izlendiğinde ilerlemesi %50'yi geçmeyen görevler iptal edilir. Betik yalnızca T3'ü iptal etti ve sonunda T1 ile T2'nin sonuçları alındı. Bu, aynı çalışma zamanının hem toplu durdurmaya tepki verebildiğini hem de hâlâ yararlı olan paralel işi koruyabildiğini gösterir.
 >
 > ![Şekil 6-5 Deney 6-2 asenkron Agent'ta kesme ve kurtarma](images/revised/fig6-5.svg)
+>
 
 ### Modelde yerleşik asenkron destek: GPT-6 Astra
 
@@ -613,7 +614,7 @@ Modele arama kutusuna tıklatmak için soruyu iki biçimde sorabilirsiniz. Birin
 
 **Set-of-Mark: görsel işaretleme.**
 
-Set-of-Mark (SoM) görüntüye atıf yapılabilir numaralar bindirir ve görsel bölgeleri model çıktısıyla birleştirir. İlk çalışma aday bölgeleri bölütleme gibi yöntemlerle üretir; örneğin SAM, SEEM ile bölgeler elde edilir, sonra işaretler yerleştirilir. Model numarayı seçtikten sonra yürütme katmanı ilgili bölgeye göre işlem konumunu belirler. Bu yöntem DOM'un bulunmadığı masaüstü yazılımlarında ya da oyun arayüzlerinde kullanılabilir; tıklanacak denetimin numaralı bir bölgeye düşmesi ve modelin hangi numaraya karşılık geldiğini görmesi gerekir.[^ch6-som]
+Set-of-Mark (SoM) görüntüye atıf yapılabilir numaralar bindirir ve görsel bölgeleri model çıktısıyla birleştirir. İlk çalışma aday bölgeleri bölütleme gibi yöntemlerle üretir; örneğin SAM, SEEM ile bölgeler elde edilir, sonra işaretler yerleştirilir. Model numarayı seçtikten sonra yürütme katmanı ilgili bölgeye göre işlem konumunu belirler. Bu yöntem DOM'un bulunmadığı masaüstü yazılımlarında ya da oyun arayüzlerinde kullanılabilir; tıklanacak arayüz öğesinin numaralı bir bölgeye düşmesi ve modelin hangi numaraya karşılık geldiğini görmesi gerekir.[^ch6-som]
 
 **Yapılandırılmış öğe indeksi.**
 
@@ -649,7 +650,7 @@ $$
 
 ![Şekil 6-15 Çözünürlük eşleştirmesi ve iki yönlü koordinat ölçekleme](images/revised/fig6-15.svg)
 
-Referans uygulama bir dönem XGA (1024×768), WXGA (1280×800) ve FWXGA (1366×768) gibi hedef boyutlar kullandı. En-boy oranını zorla değiştirmek denetimlerin biçimini bozar; yanlış geri eşleme ise doğru kestirimi yanlış konuma düşürür.[^ch6-computer-tools]
+Referans uygulama bir dönem XGA (1024×768), WXGA (1280×800) ve FWXGA (1366×768) gibi hedef boyutlar kullandı. En-boy oranını zorla değiştirmek arayüz öğelerinin biçimini bozar; yanlış geri eşleme ise doğru kestirimi yanlış konuma düşürür.[^ch6-computer-tools]
 
 **Yapılandırılmış bilgi eksiksiz olduğunda önce DOM ya da erişilebilirlik ağacı indeksini kullanırım.** Öğenin adı, rolü ve referansı doğrudan konumlandırmaya katılır; modelin piksel konumunu anlık kestirme işi azalır. Yapı yoksa genel görsel model önce SoM ile birlikte kullanılıp modelin işaretli bölgelerden birini seçmesi sağlanabilir; GUI konumlandırma eğitimi almış modeller ise koordinatı doğrudan kestirip ayrı işaretlemeyi ortadan kaldırabilir.
 
@@ -888,10 +889,10 @@ Bu akış arızaların yerini bulmaya yardım eder. Kullanıcı söze girdiği h
 3. ★★★ Agent kendine ait bir e-posta ve telefon numarası kullanabilir ya da yetki aldıktan sonra kullanıcının kişisel hesaplarını kullanabilir. Arka planda çalışmayı, karşı tarafın kimlik doğrulama gereksinimlerini, yetki kapsamını ve denetimi göz önünde tutarak iki kimlik biçiminin hangi senaryolara uygun olduğunu tartışın.
 4. ★★ Uçtan uca ses modelleri sesi doğrudan işler; ara halkalardaki hataların dışarıdan bulunması zordur. Algılama hatasını, akıl yürütme hatasını ve ifade hatasını ayırt etmek için gözlemleri ve karşılaştırma deneylerini nasıl tasarlarsınız?
 5. ★ Step-Audio R1.1'in MPS'i kurgulama ile ifadenin birlikte ilerlemesini sağlıyor. Sistem duraklamaları, ilerleme açıklamalarını ve parçalı ifadeyi nasıl kullanmalı? Sonraki akıl yürütme söylenmiş bir sonucu değiştirdiğinde nasıl davranılmalı?
-6. ★★ SoM'un görsel bölge işaretlemesi de DOM öğe indeksi de modelin tek bir numarayla nerede işlem yapacağını göstermesini sağlar. Standart dışı denetimler, örtüşme ya da dinamik değişikliklerle karşılaşıldığında yeniden işaretleme, koordinat tahmini ve işlem sonrası kontrol nasıl birleştirilir?
+6. ★★ SoM'un görsel bölge işaretlemesi de DOM öğe indeksi de modelin tek bir numarayla nerede işlem yapacağını göstermesini sağlar. Standart dışı arayüz öğeleri, örtüşme ya da dinamik değişikliklerle karşılaşıldığında yeniden işaretleme, koordinat tahmini ve işlem sonrası kontrol nasıl birleştirilir?
 7. ★★ Uzaktan kumanda verisinin kalitesi operatörün becerisinden etkilenir. Titreme, dolambaçlı yollar, duraklamalar ve tutma başarısızlıkları VLA eğitimini nasıl etkiler? Değerli başarısızlıktan kurtarma süreçlerini koruyarak veriyi nasıl süzersiniz?
 8. ★★★ Ses, Computer Use ve robotların hepsi birleşik model, modüler kademeli yapı ya da ön plan etkileşimi ile arka plan akıl yürütmesi iş bölümünü kullanabilir. Önümüzdeki beş yıl için bu yolları nasıl birleştirmeyi tercih edersiniz? Gecikme, gözlemlenebilirlik, yükseltme maliyeti ve görev riskiyle birlikte gerekçelendirin.
-9. ★★ Standart web sayfaları DOM ya da erişilebilirlik bilgisi sağlayabilir; Canvas, WebGL ve kendi çizilen denetimler ise çoğu zaman görsel konumlandırmaya dayanır. Yapılandırılmış ve görsel iki yolu birlikte sürdürmek hangi maliyetleri artırır, hangi kazançları getirir?
+9. ★★ Standart web sayfaları DOM ya da erişilebilirlik bilgisi sağlayabilir; Canvas, WebGL ve kendi çizilen arayüz öğeleri ise çoğu zaman görsel konumlandırmaya dayanır. Yapılandırılmış ve görsel iki yolu birlikte sürdürmek hangi maliyetleri artırır, hangi kazançları getirir?
 10. ★★ Eylem parçalama VLA'nın tek seferde bir gelecek eylem parçası üretmesini sağlar. Yürütme sırasında nesne yerinden oynatılırsa parça uzunluğu, yeniden gözlem, arka plan akıl yürütmesi ve eylem kesme nasıl eşgüdümlenerek yürütme verimi ile tepki hızı birlikte gözetilir?
 11. ★★★ Hızlı etkileşim zamanında eylem gerektirir. Sesli yanıt, web formu gönderme ve robotun tutması örneklerinin her biri için eylem kademelendirmesi, durum teyidi ve durdurma mekanizması tasarlayın; tepki hızını görevin sonuçlarıyla uyumlu hâle getirin.
 12. ★★★ Uyandırma, güvenli nokta, iptal, önalım (preemption) ya da hızlı–yavaş iş bölümü ilkellerinden birini seçin; olay güdümlü görevlerdeki ve robot eylem parçalamasındaki uygulamalarını karşılaştırın. Ortam değişim hızı, eylemin geri alınabilirliği ve gözlem maliyeti tasarımı nasıl etkiler?

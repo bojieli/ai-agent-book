@@ -661,7 +661,7 @@ Simülasyonu dört tasarımla düzenler.
 - **Dosya tabanlı bellek.** Her Agent kişisel notlarını ve tanıdıkları hakkındaki kanaatlerini yönetir; hangi içeriğin saklanacağına, güncelleneceğine ya da eleneceğine kendisi karar verir. Değişiklikten önce mevcut kayıtlar okunur, böylece eski bilginin üzerine yazılarak kaybolması azalır.
 - **Yaşam ödülü (Life Reward).** İhtiyaç hiyerarşisini tasarım önseli olarak alır ve sosyal statüyü, öznel memnuniyeti ve ekonomik kazancı birleştirir. Sosyal statü diğer üyelerin sevgi ve saygısına göre ağırlıklı PageRank ile hesaplanır ve karşılıklı değer verilen ilişkiler dikkate alınır; memnuniyet duygusal, maddi, sosyal ve özsaygı boyutlarını izler ve uzun süre eşiğin altında kalırsa ceza uygulanır; ekonomik kazanç yıl sonu net varlığındaki değişime dayanır. Puanlama ortam tarafında üretilir.
 
-Eğitimde araştırmacılar yaşam ödülünün kişinin kendi geçmişine göre iyileşmesine dayanarak avantaj hesapladı ve en çok ilerleyen %25 Agent'ın izlerini ret örneklemesi ince ayarı için seçti. Makale, eğitimden sonra simülasyonda elde edilen saygı ve sevgi göstergelerinin sırasıyla %24,2 ve %15,9, alt akıştaki rol yapma kıyaslaması CoSER Test'in ise %15,6 arttığını bildiriyor.
+Eğitimde araştırmacılar yaşam ödülünün kişinin kendi geçmişine göre iyileşmesine dayanarak avantaj hesapladı ve en çok ilerleyen %25 Agent'ın izlerini reddetme yoluyla örnekleme ince ayarı için seçti. Makale, eğitimden sonra simülasyonda elde edilen saygı ve sevgi göstergelerinin sırasıyla %24,2 ve %15,9, alt akıştaki rol yapma kıyaslaması CoSER Test'in ise %15,6 arttığını bildiriyor.
 
 Böylece simüle toplum Bölüm 9'daki deneyim öğrenmesi için de bir veri kaynağı oluyor. Bu yönün eğitim verisini sürekli tamamlama potansiyelini önemserim: karakterleri, ilişkileri ve görev koşullarını değiştirmek yeni etkileşim deneyimleri üretebilir. Eğitim örnekleri yaşam ödülü en çok iyileşen karakterlerden alındığı için ortamdaki puanlama kuralları modelin en sık hangi davranış türünü öğreneceğini de belirler. Modelin bu davranışları yeni senaryolara aktarıp aktaramayacağı ayrı rol yapma görevlerinde sınanabilir.
 
@@ -719,7 +719,7 @@ Kurt adam strateji seçimini net kurallar ve bilgi sınırları içine koyar: oy
 >
 > **2. Bilgiyi koltuğa göre dağıtmak.** Rol Agent'ı her çağrıldığında hakem o koltuğun görebildiği açık ve özel context'i üretir. Örneğin kurt adamlar yoldaşlarının kimliğini bilir, köylüler yalnızca açık bilgiyi görür; kâhinin kontrol sonucu yalnızca kendi özel kaydına girer. Rol çağrıları, sesli duyurular ve geçmiş sorguları aynı yetki kuralına uyar.
 >
-> **3. Rol stratejilerini düzenlemek.** İstem, modelin geçerli durumla birlikte değerlendirebileceği şu düşünme yönlerini verebilir:
+> **3. Rol stratejilerini düzenlemek.** Prompt, modelin geçerli durumla birlikte değerlendirebileceği şu düşünme yönlerini verebilir:
 >
 > - **Kurt adam:** Oyunda inandırıcı bir köylü kimliği sürdürmek, açık kanıtlarla birlikte şüphe ifade etmek; kâhinin işaret etmesi karşısında onun kimlik iddiasını sorgulayabilmek; oylamada çoğunluğu izlemekle kampı açığa çıkarma riskini tartmak.
 > - **Kâhin:** Kontrol bilgisini açıklama zamanını seçmek; biri aynı kimliği iddia ettiğinde iki tarafın kontrol kayıtlarını, konuşmalarını ve oylarını karşılaştırıp çelişkiyi göstermek ve cadı gibi rollerin açıkladığı bilgilerle yargıyı sürdürmek.

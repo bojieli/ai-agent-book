@@ -217,7 +217,7 @@ Hedef arayüz eski çağrıyı ifade edemiyorsa tamamlanmış adımlar açık bi
 >
 > Bu deney akışı akıl yürütme çıktısı, gövde ve araç parametreleri olmak üzere üç konumda kesmeyi dener; turun tamamını yeniden göndermeyi, mevcut gövdeyi önek olarak kullanıp yazmayı sürdürmeyi ve sürdürme talimatı eklemeyi karşılaştırır. Araç çağrısı yürütülmeden önce tam parametre gerektirir; kesilen parça çalışma kaydında saklanır, kurtarmadan sonra yeniden ayrıştırılıp doğrulanır.
 >
-> Somut bir hata şehir parametresinde ortaya çıktı: normalde "Tokyo" üretilmesi gerekirken kesme noktası `{"city":"To` bıraktı, sürdürme ise bunu `{"city":"To"}` diye kapattı. JSON geçerliydi, şehir yine yanlıştı.
+> Somut bir hata şehir parametresinde ortaya çıktı: normalde "东京" (Tokyo) üretilmesi gerekirken kesme noktası yalnızca ilk karakteri içeren `{"city":"东` parçasını bıraktı, sürdürme ise bunu `{"city":"东"}` diye kapattı. JSON geçerliydi, şehir yine yanlıştı.
 >
 > Bu kez uzun gövde testinde öneki sürdürmek sonraki çıktı token'larını azalttı; parametre kesintisinde ise tablo farklıydı. Moonshot'taki üç testin hiçbirinde öneki sürdürme doğru şehri geri getiremedi.
 
@@ -619,7 +619,7 @@ Dış hizmetlerin arayüzleri, kimlik doğrulama biçimleri ve veri biçimleri b
 
 Uyarlayıcı girdi ile çıktıyı, hata işlemeyi ve sürüm kapsamını netleştirmelidir. Örnekler modelin alanları anlamasına yardım eder; arayüz kuralları ve testler eksik değerleri, sayfalamayı, anormal yanıtları ve sürüm değişikliklerini kontrol eder. Kimlik bilgilerini yürütme ortamı yönetir, üretilen kod yetkili yeteneği denetimli arayüz üzerinden kullanır. Doğrulama geçtikten sonra uyarlayıcı saklanıp yeniden kullanılabilir; biçim değişikliklerinde tekrar değişiklik akışına girilir.
 
-Yalnızca grafik arayüzü olan sistemlerde de benzer yöntem kullanılabilir. Agent önce Bölüm 6'da tanıtılan Computer Use ile görevi tamamlar, sonra kararlı adımları RPA aracı olarak sabitler. Arayüz denetimleri, oturum durumu ve sayfa akışı değiştiğinde aracın sapmayı tespit edip yeniden konumlanması gerekir. Bölüm 9 başarılı izlerden iş akışlarının nasıl çıkarılacağını, doğrulanacağını ve yeniden kullanılacağını daha ayrıntılı tartışacak.
+Yalnızca grafik arayüzü olan sistemlerde de benzer yöntem kullanılabilir. Agent önce Bölüm 6'da tanıtılan Computer Use ile görevi tamamlar, sonra kararlı adımları RPA aracı olarak sabitler. Arayüz öğeleri, oturum durumu ve sayfa akışı değiştiğinde aracın sapmayı tespit edip yeniden konumlanması gerekir. Bölüm 9 başarılı izlerden iş akışlarının nasıl çıkarılacağını, doğrulanacağını ve yeniden kullanılacağını daha ayrıntılı tartışacak.
 
 **Agent günlüklerini ayrıştırma ve görselleştirme.**
 
@@ -693,7 +693,7 @@ Birincisi **deney verisinin izlenebilirliği**. Sayfa örnekleri, prompt'ları, 
 
 Kullanıcı "Pekin'e bir uçak bileti almak istiyorum" dediğinde varış noktası bellidir; kalkış şehri, tarih ve gidiş-dönüş bilgisi hâlâ eksiktir. Agent bir turda toplu soru sorabilir ya da bir form üretip ilgili koşulları aynı sayfada gösterebilir.
 
-Formdaki denetimler farklı bilgi türlerine karşılık gelir: metin kutusu serbest girdi toplar, açılır menü ve radyo düğmeleri seçenekleri listeler, onay kutuları çoklu seçime izin verir, tarih seçici zaman doldurmayı kolaylaştırır. JavaScript basamaklı ilişkileri ifade edebilir; örneğin "gidiş-dönüş" seçildiğinde dönüş tarihi gösterilir ve dönüşün kalkıştan önce olmaması kontrol edilir. Seçim değiştiğinde geçersiz alanların temizlenmesi ya da yok sayılması da gerekir.
+Formdaki arayüz öğeleri farklı bilgi türlerine karşılık gelir: metin kutusu serbest girdi toplar, açılır menü ve radyo düğmeleri seçenekleri listeler, onay kutuları çoklu seçime izin verir, tarih seçici zaman doldurmayı kolaylaştırır. JavaScript basamaklı ilişkileri ifade edebilir; örneğin "gidiş-dönüş" seçildiğinde dönüş tarihi gösterilir ve dönüşün kalkıştan önce olmaması kontrol edilir. Seçim değiştiğinde geçersiz alanların temizlenmesi ya da yok sayılması da gerekir.
 
 Şekil 5-8 aşağıdaki deneyin bir çalıştırmasından alınmıştır. Bu gönderimi adım adım izleyin: tarayıcının döndürdüğü dört alanın içinde varış noktası yok; model yolcunun Pekin'e gideceğini nereden biliyor?
 
@@ -703,7 +703,7 @@ Formdaki denetimler farklı bilgi türlerine karşılık gelir: metin kutusu ser
 >
 > Bu deney "Pekin'e bir uçak bileti almak istiyorum" isteğinden yola çıkıp modele bir HTML formu ürettiriyor: kalkış şehri metin kutusu, kalkış tarihi tarih seçici, seyahat türü tek yön ve gidiş-dönüş seçenekleri, dönüş tarihi ise gidiş-dönüş seçildiğinde görünür.
 >
-> Program ilk talebi ve form verisini birlikte modele geri verir. Yalnızca gönderilen alanlar korunursa, her denetim doğru doldurulmuş olsa bile varış noktası yine eksik kalır.
+> Program ilk talebi ve form verisini birlikte modele geri verir. Yalnızca gönderilen alanlar korunursa, her arayüz öğesi doğru doldurulmuş olsa bile varış noktası yine eksik kalır.
 >
 > Aynı formla bir adım daha deneyin: dönüş tarihini doldurduktan sonra tek yön seçeneğine geçin. Sayfa dönüş girdisini gizler, ama gönderilen JSON hem tek yön seçimini hem de 18 Ağustos dönüş tarihini korur. Tek yön seçildiğinde istemci geçersiz dönüş tarihini de temizlemelidir.
 

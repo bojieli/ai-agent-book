@@ -612,7 +612,7 @@ Derleme sonucu da değişiklik olarak incelemeye gönderilir. Büyük yeniden d�
 
 Önce tek bir getirmenin yeterli olup olmadığını soralım. Örneğin "satış sonrası telefon numarası nedir" sorusunun yanıtı genellikle yürürlükteki bir hizmet el kitabından çıkar; bu durumda tek getirme ve ardından üretim yolunu sürdürmeyi öneriyorum. Kullanıcı "aldığım bu modeli geçen ayın garanti koşullarına göre değiştirebilir miyim" diye sorarsa ilk aramada yalnızca ürün ailesi bulunur ve geçen ayın değişim koşullarına henüz karar verilemez. Getirmeyi bir araca dönüştürmek, Agent'ın bir önceki dönüşün ipuçlarıyla sonraki sorguyu kurmasını sağlar. Agent'ın ek arama gerekip gerekmediğine ve sırada neyi arayacağına karar verdiği bu yaklaşıma **Agent'a dayalı RAG (Agentic RAG)** denir. Şekil 3-12'de ilk dönüşte verilen ürün bilgisi iki tarafta da aynıdır. Sağdaki yol hangi ek ipuçlarını kullanarak o dönemde geçerli koşulları buluyor?
 
-![Şekil 3-12 Agent'a dayalı RAG ile geleneksel RAG'nin karşılaştırması](images/revised/fig3-12.svg)
+![Şekil 3-12 Agent'a dayalı RAG ile Agent'a dayalı olmayan RAG'nin karşılaştırması](images/revised/fig3-12.svg)
 
 Örneğin ReAct'ta model önce soruyu çözümler ve sorguyu seçer, `knowledge_base_search` aracını çağırır; araç gözlem döndürdükten sonra model kanıtın yeterli olup olmadığına karar verir. Koşullar ya da ilgili nesneler eksikse sorguyu yeniden yazıp getirmeyi sürdürür; malzeme yeterliyse kaynaklarıyla birlikte yanıt üretir. Harness geçmişi, araç çağrılarını ve bütçeyi yönetir; sınıra ulaşıldığında aramayı bitirir ya da netleştirmeye geçer.
 
