@@ -489,7 +489,7 @@ En los modelos de atención causal que considera esta sección, añadir tokens p
 >
 > Aquí se ve también para qué sirve la caché de K y V: a medida que avanza la generación, las nuevas posiciones siguen leyendo las Key y los Value de las posiciones existentes. Si se guardan esos vectores, la nueva posición puede usarlos directamente para comparar y agregar, sin repetir el cálculo de las posiciones históricas.
 >
-> Una vez entendidos estos pesos ilustrativos, veamos con Qwen3-0.6B la distribución de atención que calcula realmente el modelo. El experimento registra por separado una frase corta y una secuencia generada que incluye razonamiento y respuesta final, y compara las matrices de atención de distintas capas. La figura 2-7 muestra las capas 0, 13 y 27: la columna izquierda corresponde a la frase corta de nueve tokens, y la derecha, a la secuencia generada, de la que se calcula una matriz de 17 × 23, con los rangos de posiciones marcados como entrada, razonamiento y respuesta. La escala de grises es logarítmica para que se aprecien a la vez los pesos de atención fuertes y los débiles.
+> Una vez entendidos estos pesos ilustrativos, veamos con Qwen3-0.6B la distribución de atención que calcula realmente el modelo. El experimento registra por separado una frase corta y una secuencia generada que incluye razonamiento y respuesta final, y compara las matrices de atención de distintas capas. La figura 2-7 muestra las capas 0, 13 y 27: la columna izquierda corresponde a la frase corta de nueve tokens, y la derecha, a la secuencia generada al calcular 17 × 23, con los rangos de posiciones marcados como entrada, razonamiento y respuesta. La escala de grises es logarítmica para que se aprecien a la vez los pesos de atención fuertes y los débiles.
 >
 > ![Figura 2-7: Visualización del mapa de calor de atención](images/revised/fig2-7.png)
 >
@@ -994,7 +994,7 @@ Qué información reúne la barra de estado debe elegirse de antemano. Por ejemp
 
 ## Estrategias de compresión del contexto
 
-Supongamos que, tras leer diez páginas web largas en una tarea de investigación, la ventana solo admite dos documentos más. Primero hay que preguntar al modelo qué va a hacer en la siguiente ronda: si va a comparar dos presupuestos, hay que conservar los presupuestos, sus condiciones de validez y su procedencia; si va a verificar una cita, hay que guardar la posición que permite recuperar el texto original. El cuerpo de las páginas ya consultadas e irrelevantes puede archivarse para dejar sitio a la nueva entrada y a la salida. Aquí hay que calcular cuánto espacio se libera, pero también otra cosa: si el material eliminado se necesita más adelante, ¿cuánto costará recuperarlo?
+Supongamos que, tras leer diez páginas web largas en una tarea de investigación, la ventana solo admite dos documentos más. Primero hay que preguntarse qué va a hacer el modelo en la siguiente ronda: si va a comparar dos presupuestos, hay que conservar los presupuestos, sus condiciones de validez y su procedencia; si va a verificar una cita, hay que guardar la posición que permite recuperar el texto original. El cuerpo de las páginas ya consultadas e irrelevantes puede archivarse para dejar sitio a la nueva entrada y a la salida. Aquí hay que calcular cuánto espacio se libera, pero también otra cosa: si el material eliminado se necesita más adelante, ¿cuánto costará recuperarlo?
 
 ### Los tres objetivos de la compresión
 

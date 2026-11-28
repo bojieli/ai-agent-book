@@ -440,7 +440,7 @@ La solución serial facilita la inspección tramo a tramo, pero también deja a 
 
 La implementación convencional de transcripción de Whisper codifica y decodifica por ventanas de audio[^ch6-whisper]. Cortando el audio desde fuera o reenviando repetidamente el prefijo acumulado se puede construir un flujo de transcripción incremental; la reutilización del estado continuo, el coste de codificar dos veces y la revisión del texto anterior tienen que gestionarlos la implementación concreta. Los modelos de reconocimiento nativamente en streaming, en cambio, tratan la entrada continua directamente en su arquitectura y en su entrenamiento.
 
-Un sistema de percepción basado en un modelo de audio y lenguaje también puede emitir a la vez texto y eventos acústicos. El audio histórico, las transcripciones y las pistas de vocabulario ayudan a reconocer nombres de personas, marcas y términos propios, y cuánta historia se conserva depende del contexto y del diseño de la caché. Para decidir si «el usuario ha terminado», el modelo puede combinar la completitud semántica con el silencio. En la pausa de «Quiero reservar...», un sistema en tiempo real solo ha oído esas tres palabras y todavía no puede saber que después vendrá una fecha.
+Un sistema de percepción basado en un modelo de audio y lenguaje también puede emitir a la vez texto y eventos acústicos. El audio histórico, las transcripciones y las pistas de vocabulario ayudan a reconocer nombres de personas, marcas y términos propios, y cuánta historia se conserva depende del contexto y del diseño de la caché. Para decidir si «el usuario ha terminado», el modelo puede combinar la completitud semántica con el silencio. En la pausa de «Quiero reservar...», un sistema en tiempo real solo ha oído esas dos palabras y todavía no puede saber que después vendrá una fecha.
 
 Además de la transcripción, la interfaz puede acordar los siguientes eventos: `speak_start` y `speak_end` indican el inicio y el final de una intervención, `interrupt` indica una interrupción, `emotion` describe el estado emocional, y `laugh`, `sigh` y `noise` registran risas, suspiros y sonidos del entorno. Estos eventos pueden enviarse al Agente junto con el texto y las marcas de tiempo.
 
@@ -474,7 +474,7 @@ Un sistema de dúplex completo habla y escucha a la vez, y la mejora que más se
 
 **Moshi**, presentado por Kyutai en 2024, modela por separado los flujos de audio del usuario y del modelo y representa mediante flujos paralelos las hablas solapadas y las interrupciones[^ch6-moshi]. Si estas relaciones temporales se conservan en la entrada, el modelo puede aprender cuándo responder y cuándo seguir escuchando.
 
-El modelo de interacción de Thinking Machines Lab corta la entrada y la salida continuas en bloques de igual longitud, de 200 milisegundos cada uno, a los que llama microturnos (micro-turn)[^ch6-14]. Si se sigue la línea de tiempo de la figura 6-10, en la segunda casilla el asistente aún está diciendo «cuatro», pero ya oye el «no» con el que el usuario corrige el día. En la tercera casilla, el asistente se detiene y sigue escuchando hasta que el usuario termina de decir «viernes».
+El modelo de interacción de Thinking Machines Lab corta la entrada y la salida continuas en bloques de igual longitud, de 200 milisegundos cada uno, a los que llama microturnos (micro-turn)[^ch6-14]. Si se sigue la línea de tiempo de la figura 6-10, en la segunda casilla el asistente aún está diciendo «jueves», pero ya oye el «no» con el que el usuario corrige el día. En la tercera casilla, el asistente se detiene y sigue escuchando hasta que el usuario termina de decir «viernes».
 
 ![Figura 6-10: Entrada, salida y microturnos de 200 milisegundos en la voz de dúplex completo](images/revised/fig6-10.svg)
 
@@ -699,9 +699,9 @@ Operaciones como borrar un archivo necesitan además condiciones de ejecución p
 
 Esta propuesta aprende además, mediante ajuste fino, las instrucciones y el formato de las acciones: primero predice el estado al que quiere llegar, luego genera las operaciones que llevan a ese estado y mejora el desempeño de la tarea con entrenamiento en línea dentro de una máquina virtual. El ajuste fino condicionado por la acción sirve para predecir cómo cambia el escritorio tras una operación dada. Estos dos usos conectan respectivamente la planificación y la simulación, y muestran cómo participa la representación de estados en Computer Use.
 
-[^ch6-osworld-human]: Reyna Abhyankar y otros, *OSWorld-Human: Benchmarking the Efficiency of Computer-Use Agents*; analiza las trayectorias de las tareas y el coste temporal.
+[^ch6-osworld-human]: Reyna Abhyankar et al., *OSWorld-Human: Benchmarking the Efficiency of Computer-Use Agents*; analiza las trayectorias de las tareas y el coste temporal.
 [^ch6-20]: David Li, Jonathan Li, *Scaling Video Pretraining with Imagination Models*, Induction Labs, 2026-07-23; presentan el preentrenamiento, el aprendizaje de acciones y la simulación de estados de Photon-1.
-[^ch6-21]: Google DeepMind, *Genie 3: A new frontier for world models*, 2025-08-05; Zachary Lin y otros, *Cosmos World Foundation Model Platform for Physical AI*, 2025.
+[^ch6-21]: Google DeepMind, *Genie 3: A new frontier for world models*, 2025-08-05; Zachary Lin et al., *Cosmos World Foundation Model Platform for Physical AI*, 2025.
 
 ### Dispositivos móviles: interfaces técnicas y colaboración en el ecosistema
 
@@ -835,7 +835,7 @@ Cuanto más largo es el horizonte de predicción, más se acumula el error. En l
 >
 > Se comparan tres formas de control. **La ejecución en bucle abierto** realiza cuatro acciones en un orden fijo. **La comprobación paso a paso** lee el estado tras cada acción, vuelve a obtener la observación tras un fallo y elige el paso que se puede ejecutar en ese momento. **La ejecución predictiva** usa una pequeña red neuronal que aprende la correspondencia «estado y acción → estado siguiente» y ordena las acciones ejecutables según el avance previsto hacia su destino.
 >
-> Se comparan la finalización de la tarea, el número de llamadas a herramientas y el proceso de recuperación tras el fallo. Por ejemplo, si el agarre del papel falla y el papel sigue en la mesa, ejecutar directamente la colocación fracasará porque no hay ningún objeto recogido; solo leyendo el estado y reintentando el agarre se puede continuar con la colocación. Las dos estrategias con realimentación llaman a `verify_state` al final para comprobar que todo quedó en su sitio.
+> Se comparan la finalización de la tarea, el número de llamadas a herramientas y el proceso de recuperación tras el fallo. Por ejemplo, si el agarre del papel falla y el papel sigue en la mesa, ejecutar directamente la colocación fracasará porque no hay ningún objeto recogido; solo leyendo el estado y reintentando el agarre se puede continuar con la colocación. Las dos estrategias con retroalimentación llaman a `verify_state` al final para comprobar que todo quedó en su sitio.
 >
 > Se miran primero los episodios sin fallos inyectados: las tres estrategias los completan. Al subir la probabilidad de inyectar el fallo al 50 %, cada estrategia se ejecuta durante 384 episodios repartidos en tres semillas (128 por semilla). El bucle abierto sigue haciendo 4 llamadas a herramientas por episodio y solo completa 205 episodios. La comprobación paso a paso y la ejecución predictiva completan los 384 episodios, con unas 6,93 llamadas de media en ambos casos. Las llamadas adicionales son las que permiten al controlador descubrir el agarre vacío y recuperarse. En esta tarea, en la que solo se inyecta un fallo recuperable, predecir el estado siguiente no salvó ni un episodio más que la comprobación directa.
 
@@ -865,7 +865,7 @@ Si cambiamos a una pantalla o a un brazo robótico, el mismo problema sigue ahí
 Obtener la observación
   → Determinar el estado actual y el momento de ejecutar
   → Elegir la respuesta o la acción
-  → Ejecutar y obtener la realimentación del entorno
+  → Ejecutar y obtener la retroalimentación del entorno
   → Continuar, corregir, reintentar, detener o replanificar
 ```
 
@@ -874,7 +874,7 @@ Este flujo ayuda a localizar los fallos. Si el usuario interviene y el precio an
 [^ch6-1]: XLeRobot, documentación de teleoperación.
 [^ch6-2]: Google DeepMind, *Gemini Robotics-ER 1.5*. XLeRobot, control con un Agente LLM. El ejemplo original de XLeRobot muestra la orquestación entre el modelo y las llamadas a herramientas; esta sección mantiene el mismo principio de orquestación, pero limita las herramientas de acción a primitivas calibradas de agarre, colocación, comprobación y parada sobre la mesa.
 [^ch6-6]: LeRobot, tutorial de Sim2Real.
-[^ch6-15]: Moo Jin Kim y otros, *OpenVLA: An Open-Source Vision-Language-Action Model*, arXiv:2406.09246, 2024. Véanse también la descripción del proyecto RT-2 y *Our First Generalist Policy*, de Physical Intelligence.
+[^ch6-15]: Moo Jin Kim et al., *OpenVLA: An Open-Source Vision-Language-Action Model*, arXiv:2406.09246, 2024. Véanse también la descripción del proyecto RT-2 y *Our First Generalist Policy*, de Physical Intelligence.
 [^ch6-16]: Meta AI, *Introducing the V-JEPA 2 world model and new benchmarks for physical reasoning*, 11 de junio de 2025. El informe técnico es arXiv:2506.09985.
 [^ch6-22]: OpenAI, «Async tool calling»; «Using GPT-6 Astra». Fecha de consulta: 2026-09-05.
 [^ch6-23]: OpenAI, «Mid-turn steering». Fecha de consulta: 2026-09-05.

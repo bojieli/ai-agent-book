@@ -30,7 +30,7 @@ Las **herramientas disparadas por eventos** conectan los eventos externos con la
 
 Volvamos a la tarea de correo del principio: abrir el mensaje original para obtener la fecha de entrega es percepción; generar y guardar la tabla resumen modifica el espacio de trabajo, así que es ejecución; entregar la tabla a quien hizo el encargo es comunicación con el usuario. Solo si el sistema continúa automáticamente cuando llega el siguiente correo de un cliente entra en juego el disparo por eventos. Un mismo servicio de correo puede cumplir varias de estas funciones. Lo que hay que decidir a continuación es el grado de detalle de las herramientas que se entregan al modelo: ¿dejar que consulte el correo, lea el cuerpo y busque los adjuntos por separado, o reunir en una sola herramienta los pasos que suele encadenar?
 
-## Principios universales del diseño de herramientas
+## Principios generales del diseño de herramientas
 
 En los primeros tiempos, la práctica habitual al integrar herramientas era envolver directamente cada endpoint de la API. Así la integración es rápida, pero se obtiene con facilidad un conjunto de interfaces de granularidad muy fina. Para completar una tarea, el Agente puede verse obligado a buscar objetos, leer atributos y comprobar condiciones una y otra vez antes de llamar a la interfaz de ejecución. Al diseñar herramientas, estas operaciones pueden integrarse en torno a las tareas habituales; por ejemplo, encadenar la búsqueda de un contacto con el envío del mensaje, o hacer que la búsqueda en registros devuelva directamente las líneas relevantes junto con su contexto[^ch4-tool-design].
 
