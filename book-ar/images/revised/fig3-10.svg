@@ -32,4 +32,4 @@
 <path d="M450 466 L575 466 L575 416" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#arrow)" />
 <path d="M450 466 L700 466 L700 416" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#arrow)" />
 <path d="M450 466 L825 466 L825 416" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#arrow)" />
-<text x="655" y="498" text-anchor="middle" font-family="&quot;Noto Naskh Arabic&quot;, &quot;Noto Sans Arabic&quot;, Amiri, &quot;Geeza Pro&quot;, sans-serif" font-size="26.0" font-weight="400" fill="#292929" direction="rtl">التقطيع وفق الحدود</text><defs /></svg>
+<text x="655" y="494" text-anchor="middle" font-family="&quot;Noto Naskh Arabic&quot;, &quot;Noto Sans Arabic&quot;, Amiri, &quot;Geeza Pro&quot;, sans-serif" font-size="24.0" font-weight="400" fill="#292929" direction="rtl">التقطيع وفق الحدود</text><defs /></svg>
