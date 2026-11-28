@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="106.000mm" height="146.044mm" viewBox="0 0 900 1240" role="img" aria-labelledby="title desc">
-<title id="title">மாதிரி வழிநடத்தும் கருவி அழைப்பு: கிளையண்ட் சுழற்சியும் சேவையகம் நிர்வகிக்கும் சுழற்சியும்</title><desc id="desc">Kimi தேடலில் சுழற்சியைக் கிளையண்ட் ஒழுங்கமைக்கிறது; நிர்வகிக்கப்பட்ட தேடலிலும் குறியீடு இயக்கத்திலும் சர்வர் ஒழுங்கமைக்கிறது. பணி, வினவல், திரும்பும் முடிவுகள், பகுப்பாய்வுப் படிகள் காட்டப்பட்டுள்ளன.</desc>
+<title id="title">மாதிரி வழிநடத்தும் கருவி அழைப்பு: கிளையண்ட் சுழற்சியும் சேவையகம் நிர்வகிக்கும் சுழற்சியும்</title><desc id="desc">Kimi தேடலில் சுழற்சியைக் கிளையண்ட் ஒழுங்கமைக்கிறது; நிர்வகிக்கப்பட்ட தேடலிலும் குறியீடு இயக்கத்திலும் சேவையகம் ஒழுங்கமைக்கிறது. பணி, வினவல், திரும்பும் முடிவுகள், பகுப்பாய்வுப் படிகள் காட்டப்பட்டுள்ளன.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#333333" /></marker></defs>
 <rect width="900" height="1240" fill="#ffffff" y="0" />
 <rect x="20" y="20" width="860" height="70" rx="6" fill="#dedede" stroke="#333333" stroke-width="1.8" />
