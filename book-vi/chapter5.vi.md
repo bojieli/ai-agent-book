@@ -102,7 +102,7 @@ Bản mô tả thiết kế cần trả lời: sửa những mô-đun nào, dùn
 
 Khi hiện thực, tuân theo quy ước của dự án, dùng lại các trừu tượng và công cụ sẵn có, và giữ thay đổi trong phạm vi liên quan đến nhiệm vụ. Test được thiết kế quanh hành vi mong đợi, bao quát đường đi bình thường, điều kiện biên và tình huống ngoại lệ; khi sửa bug, test hồi quy phải làm lộ ra lỗi ban đầu và xác nhận kết quả sửa.
 
-Test thất bại thì Agent đọc chẩn đoán, định vị nguyên nhân, sửa mã rồi chạy lại các kiểm tra liên quan. **Nhiệm vụ lập trình lấy việc vượt qua nghiệm thu làm tiêu chuẩn hoàn thành.** Viết ra bản vá chỉ là một bước trong đó; các test liên quan, yêu cầu của người dùng và sản phẩm bàn giao đều cần đối chiếu. Vòng lặp “kiểm thử — sửa — xác minh” giúp Agent tiếp tục sửa vấn đề, đồng thời cho kỹ thuật vòng lặp (Loop) một căn cứ dừng rõ ràng.
+Test thất bại thì Agent đọc chẩn đoán, định vị nguyên nhân, sửa mã rồi chạy lại các kiểm tra liên quan. **Nhiệm vụ lập trình lấy việc vượt qua nghiệm thu làm tiêu chuẩn hoàn thành.** Viết ra bản vá chỉ là một bước trong đó; các test liên quan, yêu cầu của người dùng và sản phẩm bàn giao đều cần đối chiếu. Vòng lặp “kiểm thử — sửa — xác minh” giúp Agent tiếp tục sửa vấn đề, đồng thời cho Loop Engineering (kỹ thuật vòng lặp) một căn cứ dừng rõ ràng.
 
 Review mã kiểm tra thêm những khía cạnh mà test chưa chắc bao quát, như khả năng đọc, tương thích giao diện, hiệu năng, quyền hạn và việc dùng phụ thuộc. Có thể đối chiếu bằng cách đọc diff, kiểm tra tĩnh hoặc dùng Agent con chuyên review; phát hiện vấn đề thì tiếp tục sửa và chạy lại các kiểm tra bị ảnh hưởng.
 

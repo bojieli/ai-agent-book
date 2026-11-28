@@ -117,7 +117,7 @@ Hình 8-1 dùng một trò chơi truy tìm kho báu giản lược để minh h�
 
 ![Hình 8-1 Vòng lặp tương tác Agent–môi trường trong học tăng cường](images/revised/fig8-1.svg)
 
-Tương tác liên tục tạo thành **trajectory (quỹ đạo)**, gồm quan sát, hành động, phần thưởng và thông tin kết thúc ở mỗi bước; khi hệ thống huấn luyện lấy được trạng thái môi trường, có thể ghi lại cả trạng thái. Chiến lược quyết định hành động ra sao, còn **hàm giá trị (Value Function)** ước lượng: xuất phát từ trạng thái hiện tại và tiếp tục theo một chiến lược nào đó thì kỳ vọng nhận được bao nhiêu lợi ích tương lai.
+Tương tác liên tục tạo thành **trajectory (quỹ đạo)**, gồm quan sát, hành động, phần thưởng và thông tin kết thúc ở mỗi bước; khi hệ thống huấn luyện lấy được trạng thái môi trường, có thể ghi lại cả trạng thái. Chiến lược quyết định hành động ra sao, còn **hàm giá trị (Value Function)** ước lượng: xuất phát từ trạng thái hiện tại và tiếp tục theo một chiến lược nào đó thì kỳ vọng nhận được bao nhiêu lợi tức (return) tương lai.
 
 Ranh giới giữa Agent và môi trường do phạm vi hệ thống được chọn khi mô hình hóa quyết định. Mô hình và Harness mà cuốn sách bàn đến nằm trong Agent; giao diện công cụ nối chúng với ứng dụng, thiết bị và dịch vụ bên ngoài. Chẳng hạn, yêu cầu sửa tệp do Agent đưa ra, hệ thống tệp thực hiện việc ghi, rồi công cụ trả kết quả thực thi về cho Agent.
 
@@ -127,8 +127,8 @@ Trong quá trình học, cần phân bổ cơ hội giữa **khám phá và khai
 
 - **Không gian hành động**: được phép xuất ra những gì. Cờ dùng các nước đi rời rạc, điều khiển robot có thể dùng mục tiêu khớp liên tục; hành động còn có thể bị ràng buộc bởi trạng thái, giới hạn vật lý và quyền hạn.
 - **Chiến lược (policy)**: quy tắc chọn hành động dựa trên trạng thái, quan sát hoặc lịch sử. Nó có thể là một cái bảng, cũng có thể là mạng nơ-ron.
-- **Tín hiệu phần thưởng**: mục tiêu huấn luyện được thể hiện qua những phản hồi nào. Phần thưởng mỗi bước góp phần tạo nên lợi ích dài hạn, và chiến lược có thể chấp nhận cái giá trước mắt vì lợi ích tương lai.
-- **Hàm giá trị**: ước lượng lợi ích về sau, dùng để so sánh hành động hoặc xây dựng tín hiệu cập nhật chiến lược. Thuật toán cụ thể quyết định có học tường minh hàm này hay không.
+- **Tín hiệu phần thưởng**: mục tiêu huấn luyện được thể hiện qua những phản hồi nào. Phần thưởng mỗi bước góp phần tạo nên lợi tức dài hạn, và chiến lược có thể chấp nhận cái giá trước mắt vì lợi ích tương lai.
+- **Hàm giá trị**: ước lượng lợi tức về sau, dùng để so sánh hành động hoặc xây dựng tín hiệu cập nhật chiến lược. Thuật toán cụ thể quyết định có học tường minh hàm này hay không.
 - **Mô hình môi trường**: dự đoán trạng thái, quan sát hoặc phần thưởng sau một hành động. Phương pháp dựa trên mô hình dùng mô hình môi trường đã biết hoặc học được để lập kế hoạch; phương pháp không dùng mô hình học chiến lược hoặc giá trị trực tiếp từ dữ liệu tương tác.
 
 Bảng 8-3 chọn ra môi trường, hành động và mục tiêu trong số các khái niệm này để so sánh vài hệ thống quen thuộc. Khi đọc hai dòng đầu, có thể hiểu “giữ thăng bằng” và “diện tích làm sạch” là những mục tiêu ta có thể chọn khi mô hình hóa nhiệm vụ.
@@ -155,13 +155,13 @@ Cờ vua là một ví dụ về thiết kế trạng thái. Ngoài vị trí qu
 
 MDP chứa được hành động rời rạc, liên tục lẫn hành động tổ hợp. Cờ vây có 361 giao điểm trên bàn, còn phải tính đến nước bỏ lượt và tính hợp lệ; trò chơi Atari thường chỉ có vài thao tác rời rạc; lượng điều khiển của robot thì do khớp, tay kẹp và ràng buộc vật lý định nghĩa. Khi số trạng thái và số hành động đều nhỏ, có thể lưu giá trị trực tiếp vào bảng. Khi quy mô lớn, xấp xỉ hàm, tối ưu chiến lược và tìm kiếm là những cách xử lý khác nhau.
 
-**Q-learning dạng bảng: cập nhật giá trị hành động bằng phản hồi một bước.** $Q(s,a)$ ước lượng lợi ích sau khi thực hiện hành động $a$ ở trạng thái $s$. Giá trị hành động tối ưu thỏa mãn phương trình tối ưu Bellman:
+**Q-learning dạng bảng: cập nhật giá trị hành động bằng phản hồi một bước.** $Q(s,a)$ ước lượng lợi tức sau khi thực hiện hành động $a$ ở trạng thái $s$. Giá trị hành động tối ưu thỏa mãn phương trình tối ưu Bellman:
 
 $$
 Q^*(s,a)=\mathbb E\left[r+\gamma\max_{a'}Q^*(s',a')\mid s,a\right]
 $$
 
-Trong đó $r$ là phần thưởng của bước này, $s'$ là trạng thái kế tiếp, $\gamma$ là hệ số chiết khấu. Với nhiệm vụ liên tục thường lấy $0\leq\gamma<1$; nhiệm vụ có điểm kết thúc rõ và lợi ích hữu hạn cũng có thể lấy bằng 1. Hệ số chiết khấu càng lớn thì phần thưởng ở xa càng giữ được nhiều trọng số. Lợi ích tính từ thời điểm hiện tại là $G_t=\sum_{k\geq0}\gamma^k r_{t+k+1}$.
+Trong đó $r$ là phần thưởng của bước này, $s'$ là trạng thái kế tiếp, $\gamma$ là hệ số chiết khấu. Với nhiệm vụ liên tục thường lấy $0\leq\gamma<1$; nhiệm vụ có điểm kết thúc rõ và lợi tức hữu hạn cũng có thể lấy bằng 1. Hệ số chiết khấu càng lớn thì phần thưởng ở xa càng giữ được nhiều trọng số. Lợi tức tính từ thời điểm hiện tại là $G_t=\sum_{k\geq0}\gamma^k r_{t+k+1}$.
 
 Sau một lần tương tác thu được $r$ và $s'$, Q-learning cập nhật theo công thức:
 
@@ -191,7 +191,7 @@ Chiến lược hành vi của Q-learning có thể chứa khám phá ngẫu nhi
 >
 > Trong một lần huấn luyện trước đây, 1.000 ván đầu chưa qua màn, bảng Q có 124 trạng thái; đến 5.000 ván vẫn chưa thắng ổn định, số trạng thái là 133; trong khoảng 7.000–8.000 ván, tỷ lệ thắng tăng từ 34% lên 96%; đến 10.000 ván đạt 100%, bảng Q có 145 trạng thái và tìm ra đường đi 11 bước.
 >
-> Vì sao giai đoạn đầu mãi không tiến triển, rồi về sau tỷ lệ thắng lại tăng rất nhanh? Khám phá tìm ra các hành động và đường đi then chốt trước, những lượt ghé sau đó mới lan truyền dần lợi ích ở điểm cuối về các trạng thái phía trước. Cả lần mô phỏng nhỏ này chỉ mất khoảng 10 giây, nên gánh được một lượng lớn tương tác lặp lại.
+> Vì sao giai đoạn đầu mãi không tiến triển, rồi về sau tỷ lệ thắng lại tăng rất nhanh? Khám phá tìm ra các hành động và đường đi then chốt trước, những lượt ghé sau đó mới lan truyền dần lợi tức ở điểm cuối về các trạng thái phía trước. Cả lần mô phỏng nhỏ này chỉ mất khoảng 10 giây, nên gánh được một lượng lớn tương tác lặp lại.
 >
 > Khi phân tích, hãy ghi đồng thời thời gian tính toán và số lần tương tác. Trong trò chơi, một hành động rất rẻ; đổi sang trình duyệt, điện thoại hay thiết bị vật lý thì một lần tương tác còn kéo theo thời gian chờ, chi phí và thay đổi trạng thái. Cái bảng lại gắn với một cách mã hóa trạng thái cụ thể; khi luật chơi hoặc bản đồ thay đổi, phải kiểm tra lại xem các giá trị đã có còn dùng được không. Thí nghiệm tiếp theo sẽ so sánh xem kiến thức tiền huấn luyện thay đổi điểm xuất phát của khám phá như thế nào.
 
@@ -402,7 +402,7 @@ Bảng 8-4 Tiêu chí lựa chọn giữa Mid-training, SFT và RL
 | Thỉnh thoảng hoàn thành được nhiệm vụ, nhưng tỷ lệ thành công thấp hoặc hay đi đường vòng | Chất lượng phần thưởng, khám phá và phân phối nhiệm vụ | RL | Lợi ích nhiệm vụ, chênh lệch phần thưởng, khái quát hóa độc lập và chi phí |
 | Có dữ liệu trình diễn hoặc sở thích, môi trường tương tác chưa dựng | Độ phủ dữ liệu ngoại tuyến và cách kiểm chứng | SFT, RFT, tối ưu sở thích ngoại tuyến | Chất lượng đường cơ sở, độ lệch dữ liệu và lợi ích của việc xây môi trường |
 
-Có thể tiến hành theo bốn bước. Trước tiên, dựng đường cơ sở cho phương án gồm prompt, ngữ cảnh, công cụ và ràng buộc. Khi các phương pháp này đã đáp ứng yêu cầu nhiệm vụ, tác giả ưu tiên giữ phương án bên ngoài chỉnh sửa được, giảm chi phí bảo trì cho huấn luyện, triển khai và kiểm thử hồi quy. Sự kiện động được cung cấp qua truy xuất và quản lý phiên bản; những phán đoán ngầm, khuôn mẫu cảm nhận và hành vi ổn định cần học đi học lại mới cân nhắc cải thiện qua huấn luyện tham số.
+Có thể tiến hành theo bốn bước. Trước tiên, dựng đường cơ sở cho phương án gồm prompt, ngữ cảnh, công cụ và ràng buộc. Khi các phương pháp này đã đáp ứng yêu cầu nhiệm vụ, tác giả ưu tiên giữ phương án bên ngoài chỉnh sửa được, giảm chi phí bảo trì cho huấn luyện, triển khai và kiểm thử hồi quy. Sự kiện động được cung cấp qua truy xuất và quản lý phiên bản; những phán đoán ngầm, khuôn mẫu tri giác và hành vi ổn định cần học đi học lại mới cân nhắc cải thiện qua huấn luyện tham số.
 
 Bước hai, quan sát thành công, tiến triển từng phần, kết quả phân tích cú pháp và các loại lỗi trên nhiệm vụ để dành riêng. Khi cấu hình lấy mẫu đã cố định, Pass@1 và Pass@k cho thấy chiến lược hiện tại đã có đường đi tận dụng được chưa; trajectory thất bại giúp phân biệt thiếu kiến thức, thiếu phản hồi và lỗi quy trình.
 
@@ -432,7 +432,7 @@ for prompt in batch:
     update(policy, group, advantages)
 ```
 
-PPO dùng một lô trajectory dài ngắn khác nhau để cập nhật chiến lược như thế nào? Trước hết, trong từng trajectory, tính lợi ích chiết khấu của mỗi bước từ cuối lên đầu. Trajectory kết thúc thì dừng cộng dồn, để không tính lẫn phần thưởng của bài tiếp theo. Sau đó gom mọi hành động mà mô hình thực sự chọn trong tất cả trajectory, tính mất mát trung bình của lô hành động này. Dưới đây viết ra một lần cập nhật, lược bỏ tối ưu nhiều vòng theo minibatch.[^ch8-ppo-method]
+PPO dùng một lô trajectory dài ngắn khác nhau để cập nhật chiến lược như thế nào? Trước hết, trong từng trajectory, tính lợi tức chiết khấu của mỗi bước từ cuối lên đầu. Trajectory kết thúc thì dừng cộng dồn, để không tính lẫn phần thưởng của bài tiếp theo. Sau đó gom mọi hành động mà mô hình thực sự chọn trong tất cả trajectory, tính mất mát trung bình của lô hành động này. Dưới đây viết ra một lần cập nhật, lược bỏ tối ưu nhiều vòng theo minibatch.[^ch8-ppo-method]
 
 ```python
 states, actions, returns = [], [], []
@@ -454,7 +454,7 @@ value_loss = mean((values - returns) ** 2)
 update(policy, value_model, policy_loss + value_coef * value_loss)
 ```
 
-Chữ “tương đối” trong GRPO đến từ nhiều câu trả lời cho cùng một câu hỏi; còn PPO ở đây dùng mạng giá trị để ước lượng lợi ích kỳ vọng của từng trạng thái. `old_policy` là chiến lược được đóng băng khi sinh lô trajectory này. Giả sử lợi thế của hành động ở một bước là 1, và chiến lược hiện tại gán cho nó xác suất bằng 1,4 lần lúc lấy mẫu; lấy `epsilon = 0.2`, đóng góp của số hạng này trong mục tiêu thay thế là `min(1.4, 1.2) = 1.2`. Tiếp tục tăng xác suất của hành động này không còn đem lại lợi ích thêm từ số hạng đó.
+Chữ “tương đối” trong GRPO đến từ nhiều câu trả lời cho cùng một câu hỏi; còn PPO ở đây dùng mạng giá trị để ước lượng lợi tức kỳ vọng của từng trạng thái. `old_policy` là chiến lược được đóng băng khi sinh lô trajectory này. Giả sử lợi thế của hành động ở một bước là 1, và chiến lược hiện tại gán cho nó xác suất bằng 1,4 lần lúc lấy mẫu; lấy `epsilon = 0.2`, đóng góp của số hạng này trong mục tiêu thay thế là `min(1.4, 1.2) = 1.2`. Tiếp tục tăng xác suất của hành động này không còn đem lại lợi ích thêm từ số hạng đó.
 
 Nếu lợi thế là −1 thì chiều ngược lại. Khi tỷ số xác suất đã giảm xuống 0,6, thay vào cùng dòng mã được `min(-0.6, -0.8) = -0.8`, tiếp tục ép xác suất xuống cũng không được thêm lợi ích. Ngược lại, nếu hành động kém này lại trở nên phổ biến hơn, tỷ số xác suất tăng lên 1,4, lấy giá trị nhỏ hơn được `min(-1.4, -1.2) = -1.4`, tăng xác suất của nó vẫn phải trả giá.
 
@@ -486,7 +486,7 @@ Nếu lợi thế là −1 thì chiều ngược lại. Khi tỷ số xác suấ
 >
 > Hai phương pháp huấn luyện khác biệt rõ rệt trong kiểm thử ngoài phân phối. **OOD quy tắc**: trên GP-L, tỷ lệ thành công của RL tăng từ 11,5% lên 15,0%, thêm 3,5 điểm phần trăm; SFT giảm từ 11,5% xuống 3,4%, mất 8,1 điểm phần trăm. Trên GP-VL, RL tăng 3,0 điểm phần trăm, SFT giảm 5,6 điểm phần trăm. **OOD thị giác**: trên GP-VL, RL tăng từ 23,6% lên 41,2%, thêm 17,6 điểm phần trăm; SFT giảm từ 23,6% xuống 13,7%, mất 9,9 điểm phần trăm.
 >
-> Kiểm tra thêm kết quả nhận diện lá bài, có thể liên hệ kết quả giải bài cuối cùng với cảm nhận thị giác: độ chính xác nhận diện của nhánh RL tăng cùng tỷ lệ thành công nhiệm vụ, còn của nhánh SFT thì giảm. Nghiên cứu gắn khác biệt này với mục tiêu huấn luyện: khớp từng token có thể củng cố khuôn mẫu văn bản trong trình diễn, còn phần thưởng theo kết quả liên tục buộc mô hình đọc đúng lá bài và tính xong. Độ chính xác cảm nhận cung cấp một chỉ số trung gian để phân tích cơ chế này.
+> Kiểm tra thêm kết quả nhận diện lá bài, có thể liên hệ kết quả giải bài cuối cùng với tri giác thị giác: độ chính xác nhận diện của nhánh RL tăng cùng tỷ lệ thành công nhiệm vụ, còn của nhánh SFT thì giảm. Nghiên cứu gắn khác biệt này với mục tiêu huấn luyện: khớp từng token có thể củng cố khuôn mẫu văn bản trong trình diễn, còn phần thưởng theo kết quả liên tục buộc mô hình đọc đúng lá bài và tính xong. Độ chính xác tri giác cung cấp một chỉ số trung gian để phân tích cơ chế này.
 >
 > Lý do làm SFT trước cũng có thể hiểu qua định dạng đầu ra. Mô hình nền Llama-3.2-Vision-11B trong thí nghiệm không sinh được đầu ra có cấu trúc theo yêu cầu một cách ổn định, verifier không dựa vào đó tính được phần thưởng nhiệm vụ, nên các lần thử RL đầu-cuối trực tiếp đều thất bại. SFT dựng trước đầu ra phân tích được, chấm được, thì RL sau đó mới tận dụng được phản hồi của nhiệm vụ. Còn DeepSeek-R1-Zero nói ở phần trước khởi đầu bằng một mô hình nền vốn đã sinh được câu trả lời chấm được, nên đi thẳng vào RL.
 >
@@ -494,7 +494,7 @@ Nếu lợi thế là −1 thì chiều ngược lại. Khi tỷ số xác suấ
 >
 > Vì sao dưới sự dịch chuyển phân phối trong thí nghiệm này, hiệu năng của SFT giảm còn RL tốt hơn? Một giải thích khớp với quan sát là: dữ liệu SFT có hạn đã củng cố khuôn mẫu cố định “gặp J/Q/K thì coi là 10”; khi kiểm thử J=11, mô hình vẫn tính theo 10. Nhánh RL hướng kết quả thì nhiều khả năng củng cố chiến lược “tính lại cho đến khi ra đáp án đúng”, nên vẫn áp dụng được khi J thành 11.
 >
-> Thay đổi quy tắc và thay đổi chất bài trong GeneralPoints cho phép ta quan sát riêng xem mô hình có học được cách tính theo điều kiện mới không, và có đọc đúng đầu vào thị giác mới không. Với mô hình, dữ liệu huấn luyện và ngân sách kiểm thử ở đây, nhánh tiếp tục SFT thụt lùi trong kiểm thử ngoài phân phối, còn nhánh nối tiếp bằng RL thì tiến bộ. Nếu muốn áp kết luận này vào nhiệm vụ của mình, hãy hỏi trước: mô hình trò đã nắm định dạng đầu ra chưa? Phép thử mới rốt cuộc đổi quy tắc, đổi diện mạo đầu vào, hay đổi cả hai? Làm đối chứng tách riêng thì mới biết nên bổ sung trình diễn, cải thiện cảm nhận hay tăng khám phá có phản hồi kết quả.
+> Thay đổi quy tắc và thay đổi chất bài trong GeneralPoints cho phép ta quan sát riêng xem mô hình có học được cách tính theo điều kiện mới không, và có đọc đúng đầu vào thị giác mới không. Với mô hình, dữ liệu huấn luyện và ngân sách kiểm thử ở đây, nhánh tiếp tục SFT thụt lùi trong kiểm thử ngoài phân phối, còn nhánh nối tiếp bằng RL thì tiến bộ. Nếu muốn áp kết luận này vào nhiệm vụ của mình, hãy hỏi trước: mô hình trò đã nắm định dạng đầu ra chưa? Phép thử mới rốt cuộc đổi quy tắc, đổi diện mạo đầu vào, hay đổi cả hai? Làm đối chứng tách riêng thì mới biết nên bổ sung trình diễn, cải thiện tri giác hay tăng khám phá có phản hồi kết quả.
 
 ## Thuật toán RL: từ 16 lần rollout đến một lần cập nhật tham số
 
@@ -541,9 +541,9 @@ Giả sử sau cùng một đoạn tiền tố, chiến lược lấy mẫu ch�
 
 Tái sử dụng trajectory cũ cho phép lấy mẫu và huấn luyện chạy bất đồng bộ, tăng thông lượng. Nhưng hai chiến lược càng cách xa nhau, một số ít mẫu càng dễ nhận trọng số rất lớn. Khi đánh lại trọng số cho cả trajectory, tỷ số xác suất của các bước còn phải nhân dồn với nhau. PPO cắt bớt một phần lợi ích dôi ra trong mục tiêu thay thế của từng hành động, làm yếu tác động của tỷ số xác suất cực đoan; còn những trạng thái mà mẫu cũ chưa từng đi tới thì chỉ lấy mẫu mới mới thấy được. Đây cũng là lý do tác giả nghiêng về dùng trajectory mới.[^ch8-32]
 
-#### Chênh lệch số học giữa huấn luyện và suy luận
+#### Chênh lệch số trị (numerical) giữa huấn luyện và suy luận
 
-RL quy mô lớn cho LLM thường lấy mẫu bằng các engine suy luận như vLLM, SGLang, rồi dùng các hệ thống huấn luyện như FSDP, Megatron để tính log xác suất và gradient. Dù hai phía nạp cùng trọng số, chúng vẫn có thể tính ra log xác suất hơi khác nhau cho cùng một token do khác biệt về độ chính xác dấu phẩy động, thứ tự rút gọn (reduction), song song tensor, kích thước lô, KV Cache và kernel hợp nhất. Khi đó, tham số chưa cập nhật mà $\rho_t$ đã lệch khỏi 1, giữa huấn luyện và lấy mẫu xuất hiện chênh lệch chiến lược ở tầng số học. Thí nghiệm có kiểm soát cho thấy chênh lệch rất nhỏ ở cấp token cũng có thể làm sụp đổ quá trình huấn luyện.[^ch8-33]
+RL quy mô lớn cho LLM thường lấy mẫu bằng các engine suy luận như vLLM, SGLang, rồi dùng các hệ thống huấn luyện như FSDP, Megatron để tính log xác suất và gradient. Dù hai phía nạp cùng trọng số, chúng vẫn có thể tính ra log xác suất hơi khác nhau cho cùng một token do khác biệt về độ chính xác dấu phẩy động, thứ tự rút gọn (reduction), song song tensor, kích thước lô, KV Cache và kernel hợp nhất. Khi đó, tham số chưa cập nhật mà $\rho_t$ đã lệch khỏi 1, giữa huấn luyện và lấy mẫu xuất hiện chênh lệch chiến lược ở tầng số trị. Thí nghiệm có kiểm soát cho thấy chênh lệch rất nhỏ ở cấp token cũng có thể làm sụp đổ quá trình huấn luyện.[^ch8-33]
 
 Phân phối lấy mẫu vừa thay đổi, thì dù phần thưởng của hai hành động hoàn toàn như nhau, policy gradient ngây thơ vẫn có thể nghiêng về một trong hai. Giả sử khi lấy mẫu, A và B mỗi bên có một nửa cơ hội, nhưng lúc huấn luyện xác suất mô hình chọn A đã thành 0,8. Với logit điều khiển A, khi chọn A, gradient của log xác suất là $1-0{,}8=0{,}2$; khi chọn B thì là $0-0{,}8=-0{,}8$. Nếu cả hai hành động đều được 1 điểm, lấy trung bình theo xác suất lúc lấy mẫu thì gradient là $-0{,}3$. Hai lựa chọn rõ ràng cùng điểm, vậy mà bước cập nhật lại ép xác suất của A xuống.
 
@@ -551,11 +551,11 @@ Score centering lấy gradient của log xác suất tại cùng một tiền t�
 
 [^ch8-sc]: Martin Marek, Max Ryabinin, *Score Centering Stabilizes Off-policy Reinforcement Learning*, 2026. Khi chiến lược lấy mẫu tụt lại quá xa, cũng có thể dùng chính quy hóa KL để ràng buộc khoảng cách giữa chiến lược huấn luyện và chiến lược hành vi (arXiv:2611.21791).
 
-Sai số số học giữa phía huấn luyện và phía lấy mẫu còn khuếch đại dọc theo chuỗi dài: **sai số log xác suất → lệch tỷ số xác suất → tích lũy qua tiền tố dài → thay đổi việc cắt và trọng số lợi thế → thay đổi gradient và số mẫu hiệu dụng**. Chẳng hạn, nếu tỷ số log xác suất của 4.000 token đều mang độ lệch $10^{-3}$ cùng chiều, tỷ số xác suất cấp trajectory tính ra sẽ bằng $e^{4000\times0{,}001}=e^4\approx54{,}6$ lần giá trị thật.
+Sai số số trị giữa phía huấn luyện và phía lấy mẫu còn khuếch đại dọc theo chuỗi dài: **sai số log xác suất → lệch tỷ số xác suất → tích lũy qua tiền tố dài → thay đổi việc cắt và trọng số lợi thế → thay đổi gradient và số mẫu hiệu dụng**. Chẳng hạn, nếu tỷ số log xác suất của 4.000 token đều mang độ lệch $10^{-3}$ cùng chiều, tỷ số xác suất cấp trajectory tính ra sẽ bằng $e^{4000\times0{,}001}=e^4\approx54{,}6$ lần giá trị thật.
 
-Thay đổi xác suất ở giai đoạn đầu còn có thể đổi kết quả lấy mẫu, khiến các trạng thái sau phát triển theo một đường đi khác. Những tín hiệu quan sát được trong huấn luyện gồm đỉnh nhọn ở tỷ số trọng số quan trọng, tỷ lệ bị cắt tăng, gradient hoặc độ dài phản hồi đột biến, và phần thưởng cùng entropy giảm. Khi kích thước lô làm thay đổi quá trình rút gọn, kết quả số học của cùng một đầu vào cũng có thể thay đổi, tức là tính bất biến theo lô (batch invariance) bị phá vỡ. Các nghiên cứu liên quan đã quan sát được hiệu ứng off-policy ngầm phát sinh từ đây, và cải thiện độ ổn định bằng cách căn chỉnh tính toán giữa lấy mẫu và huấn luyện, hoặc hiệu chỉnh tường minh chênh lệch chiến lược.[^ch8-34]
+Thay đổi xác suất ở giai đoạn đầu còn có thể đổi kết quả lấy mẫu, khiến các trạng thái sau phát triển theo một đường đi khác. Những tín hiệu quan sát được trong huấn luyện gồm đỉnh nhọn ở tỷ số trọng số quan trọng, tỷ lệ bị cắt tăng, gradient hoặc độ dài phản hồi đột biến, và phần thưởng cùng entropy giảm. Khi kích thước lô làm thay đổi quá trình rút gọn, kết quả số trị của cùng một đầu vào cũng có thể thay đổi, tức là tính bất biến theo lô (batch invariance) bị phá vỡ. Các nghiên cứu liên quan đã quan sát được hiệu ứng off-policy ngầm phát sinh từ đây, và cải thiện độ ổn định bằng cách căn chỉnh tính toán giữa lấy mẫu và huấn luyện, hoặc hiệu chỉnh tường minh chênh lệch chiến lược.[^ch8-34]
 
-Vì vậy, tác giả đưa tính nhất quán số học giữa lấy mẫu và huấn luyện vào danh sách kiểm tra cốt lõi trước khi khởi động huấn luyện, và giám sát liên tục cùng với đường cong phần thưởng. Có thể xử lý theo bốn bước “đo chênh lệch – căn chỉnh cấu hình – hiệu chỉnh độ lệch – kiểm soát độ cũ”:
+Vì vậy, tác giả đưa tính nhất quán số trị giữa lấy mẫu và huấn luyện vào danh sách kiểm tra cốt lõi trước khi khởi động huấn luyện, và giám sát liên tục cùng với đường cong phần thưởng. Có thể xử lý theo bốn bước “đo chênh lệch – căn chỉnh cấu hình – hiệu chỉnh độ lệch – kiểm soát độ cũ”:
 
 - **Trước mọi lần cập nhật tham số**, dùng cùng một lô trajectory để so log xác suất token do phía lấy mẫu (sampler) và phía huấn luyện (trainer) đưa ra, giám sát trung bình, phân vị, giá trị lớn nhất, KL xấp xỉ và tỷ lệ bị cắt của $\rho_t$; đây là unit test on-policy trực tiếp nhất.
 - Khi đồng bộ trọng số, căn chỉnh luôn adapter LoRA, bộ tách từ, mẫu hội thoại, phiên bản mô hình và cấu hình mã hóa vị trí. Rollout nên lưu log xác suất mà chiến lược lấy mẫu đưa ra lúc sinh, để sau đó tính tỷ số xác suất.
@@ -606,7 +606,7 @@ Bên trái Hình 8-14 là bài tính 24. Mô hình có thể tính nhẩm nhiề
 
 ![Hình 8-14 So sánh RL một lượt và RL nhiều lượt](images/revised/fig8-14.svg)
 
-Trong Hình 8-15, Agent bỏ lỡ ngã tư ở bước 3, đến bước 4 phát hiện đi lệch thì quay đầu, bước 5 tới đích. Phần thưởng ở điểm cuối khẳng định cả chuyến điều hướng, nhưng không phân biệt việc đi sai đường với việc kịp thời quay đầu. Lần sau gặp ngã tư này, ta muốn nó đi đúng ngay; lỡ lại đi sai thì vẫn nên khuyến khích nó quay đầu. Trong huấn luyện phải ước lượng tác dụng của từng bước trước đó đối với lợi ích cuối cùng; bài toán này gọi là **phân bổ tín dụng (Credit Assignment)**. Ước lượng giá trị và lợi thế có thể tận dụng lợi ích về sau; khi kiểm tra được hành động trung gian một cách tin cậy, còn có thể thêm phần thưởng quá trình. Bước 4 quay đầu được 0 điểm trong phần thưởng quá trình, nhưng vẫn giúp đi tới đích. Khi ước lượng giá trị của bước này, cũng phải tính cả lợi ích về sau.
+Trong Hình 8-15, Agent bỏ lỡ ngã tư ở bước 3, đến bước 4 phát hiện đi lệch thì quay đầu, bước 5 tới đích. Phần thưởng ở điểm cuối khẳng định cả chuyến điều hướng, nhưng không phân biệt việc đi sai đường với việc kịp thời quay đầu. Lần sau gặp ngã tư này, ta muốn nó đi đúng ngay; lỡ lại đi sai thì vẫn nên khuyến khích nó quay đầu. Trong huấn luyện phải ước lượng tác dụng của từng bước trước đó đối với lợi ích cuối cùng; bài toán này gọi là **phân bổ tín dụng (Credit Assignment)**. Ước lượng giá trị và lợi thế có thể tận dụng lợi tức về sau; khi kiểm tra được hành động trung gian một cách tin cậy, còn có thể thêm phần thưởng quá trình. Bước 4 quay đầu được 0 điểm trong phần thưởng quá trình, nhưng vẫn giúp đi tới đích. Khi ước lượng giá trị của bước này, cũng phải tính cả lợi tức về sau.
 
 ![Hình 8-15 Phân bổ tín dụng trong tương tác nhiều lượt](images/revised/fig8-15.svg)
 
@@ -881,7 +881,7 @@ Khi đưa vào dự án, có thể kiểm tra theo thứ tự dưới đây.
 6. **Hiệu chỉnh phản hồi của môi trường.** So sánh cách người dùng diễn đạt, lỗi công cụ và thay đổi trạng thái giữa mô phỏng và triển khai, bổ sung các chênh lệch vào nhiệm vụ huấn luyện. Chi phí xây môi trường ổn định cũng phải được tính vào ngân sách huấn luyện.
 7. **Dùng nhiệm vụ để dành để theo dõi khái quát hóa và quên.** Quan sát đồng thời năng lực mục tiêu và năng lực tổng quát vốn có. Khi chỉ số huấn luyện tiếp tục cải thiện mà kết quả trên tập để dành giảm, hãy điều chỉnh tỷ lệ phối dữ liệu, số epoch hoặc chính quy hóa, và chọn checkpoint dựa trên kết quả kiểm định.
 8. **Quan sát ước lượng giá trị và khám phá.** Sai số giá trị của PPO ảnh hưởng đến việc tính lợi thế; nhiệt độ lấy mẫu và tính ngẫu nhiên ảnh hưởng đến độ đa dạng của đường đi ứng viên. Xem cùng lúc dao động phần thưởng, sai số giá trị, entropy đầu ra và chênh lệch trajectory giúp chẩn đoán vì sao huấn luyện chững lại.
-9. **Đo tính nhất quán số học giữa lấy mẫu và huấn luyện.** Trước khi cập nhật, so sánh log probability của hai phía, giám sát tỷ số xác suất, KL xấp xỉ, tỷ lệ bị cắt và độ cũ của chiến lược, đồng thời căn chỉnh trọng số, mẫu hội thoại và cấu hình tính toán.
+9. **Đo tính nhất quán số trị giữa lấy mẫu và huấn luyện.** Trước khi cập nhật, so sánh log probability của hai phía, giám sát tỷ số xác suất, KL xấp xỉ, tỷ lệ bị cắt và độ cũ của chiến lược, đồng thời căn chỉnh trọng số, mẫu hội thoại và cấu hình tính toán.
 10. **Ước tính chi phí theo cả chuỗi.** Chi phí RL gồm sinh của mô hình, thực thi công cụ, kiểm chứng, cập nhật tham số và thời gian chờ. Phép đối chiếu thời gian của ReTool cho thấy lấy mẫu có thể kéo dài chu kỳ huấn luyện rất nhiều. Nếu SFT đã đạt kết quả mục tiêu, có thể ưu tiên dồn tài nguyên cho bổ sung dữ liệu và đánh giá triển khai.
 11. **Kiểm tra chất lượng giám sát của từng loại dữ liệu.** Liên hệ sai trong ngữ liệu Mid-training, nhiễu trong trình diễn SFT, độ lệch của verifier RL đều đi vào tín hiệu huấn luyện. Hãy kiểm tra ngẫu nhiên một lô nhỏ dữ liệu và trajectory trước, rồi mới mở rộng quy mô.
 

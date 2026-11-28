@@ -84,7 +84,7 @@ Nếu giao cho trợ lý việc “khách hàng hồi âm thì nhắc tôi”, l
 
 Ví dụ, sau khi đăng ký nhận cập nhật trạng thái cho một phiếu yêu cầu đang chờ xử lý, mô hình có thể kết thúc lượt suy luận này và đợi thông báo mang mã phiếu đánh thức nó. Nếu bên kia chỉ cung cấp lối truy vấn, mô hình có thể tự đặt một tác vụ hẹn giờ cho lần kiểm tra sau. Đến lúc đó nếu thấy “vẫn đang xử lý” thì hẹn thêm một lần nữa; nếu thấy phiếu đã xử lý xong thì hủy các lần kiểm tra tiếp theo. Cả hai cách đều để runtime lo việc chờ, mô hình chỉ đánh giá lại khi nhận được thông báo hoặc khi bộ hẹn giờ hết hạn.
 
-**Kênh sự kiện bên ngoài (`connect_channel`)** dùng để đăng ký nhận email, tin nhắn tức thời hoặc callback API. Bộ điều hợp kênh xác minh nguồn, ánh xạ định danh riêng của dịch vụ thành luồng và đối tượng liên quan, rồi gửi sự kiện theo định dạng thống nhất; mục “Tầng tiếp nhận” ở phần sau sẽ trình bày kỹ. Thông báo trạng thái cuộc gọi của PineClaw thuộc loại này.
+**Kênh sự kiện bên ngoài (`connect_channel`)** dùng để đăng ký nhận email, tin nhắn tức thời hoặc callback API. Bộ điều hợp kênh xác minh nguồn, ánh xạ định danh riêng của dịch vụ thành luồng và đối tượng liên kết, rồi gửi sự kiện theo định dạng thống nhất; mục “Tầng tiếp nhận” ở phần sau sẽ trình bày kỹ. Thông báo trạng thái cuộc gọi của PineClaw thuộc loại này.
 
 Cả ba loại công cụ đều cần xác định rõ điều kiện kích hoạt, quy tắc lọc và payload của sự kiện. Payload nên chứa định danh sự kiện, thời điểm xảy ra, nguồn, tác vụ liên quan và nội dung cần thiết, để Agent đánh giá được sự kiện còn hiệu lực không và bước tiếp theo cần những thông tin gì.
 
@@ -234,7 +234,7 @@ Hình 6-3 so sánh ba lựa chọn khi sự kiện mới đến. Để nó xếp
 
 ![Hình 6-3 Ba chiến lược xử lý sự kiện bất đồng bộ](images/revised/fig6-3.svg)
 
-**Xử lý kiểu hủy (Cancellation-Based)** hợp với lệnh dừng của người dùng hoặc các sự kiện điều khiển cần xử lý ngay. Runtime trước hết ngừng phân phát thêm các thao tác liên quan, gửi tín hiệu dừng tới yêu cầu đang sinh và các công cụ có thể hủy, rồi lưu các tin nhắn đã hoàn tất, trạng thái công cụ và biên nhận hủy. Sau đó sự kiện mới mới vào ngữ cảnh ra quyết định. Ví dụ, người dùng nói “Dừng! Tôi nói nhầm”, hệ thống trước hết chặn các bước thực thi tiếp theo, rồi dựa trên trạng thái thực tế hiện tại để xác nhận lại tác vụ. Các mục chưa xử lý trong hàng đợi giữ nguyên định danh và trạng thái, được sắp xếp lại theo phạm vi liên quan.
+**Xử lý kiểu hủy (Cancellation-Based)** hợp với lệnh dừng của người dùng hoặc các sự kiện điều khiển cần xử lý ngay. Runtime trước hết ngừng phân phát thêm các thao tác liên quan, gửi tín hiệu dừng tới yêu cầu đang sinh và các công cụ có thể hủy, rồi lưu các tin nhắn đã hoàn tất, trạng thái công cụ và biên nhận hủy. Chỉ sau bước này, sự kiện vừa đến mới được đưa vào ngữ cảnh ra quyết định. Ví dụ, người dùng nói “Dừng! Tôi nói nhầm”, hệ thống trước hết chặn các bước thực thi tiếp theo, rồi dựa trên trạng thái thực tế hiện tại để xác nhận lại tác vụ. Các mục chưa xử lý trong hàng đợi giữ nguyên định danh và trạng thái, được sắp xếp lại theo phạm vi liên quan.
 
 **Xử lý kiểu hàng đợi (Queued)** hợp với thông tin bổ sung thông thường và cập nhật tiến độ. Sự kiện vào hàng đợi, đến điểm an toàn kế tiếp thì được giao cho mô hình cùng với kết quả công cụ. Ví dụ, trong lúc tìm kiếm, người dùng bổ sung “chỉ xem kết quả trong tháng gần nhất”; khi kết quả tìm kiếm trả về, mô hình đọc đồng thời kết quả và điều kiện mới, rồi quyết định lọc lại hay tìm lại.
 

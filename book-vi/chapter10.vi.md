@@ -149,7 +149,7 @@ Một thiết kế phổ biến là cung cấp cho Agent một **hệ thống t�
 
 Tác giả thường phân định rõ các vùng lưu trữ trước, rồi mới nối vào quy trình cộng tác. Nếu bản nháp tạm, sản phẩm giao chính thức và tệp bên ngoài của người dùng nằm lẫn với nhau, rất dễ ghi đè nhầm hoặc đọc vượt quyền. Giao diện thống nhất giúp dùng tiện lợi, còn khả năng hiển thị, vòng đời và quyền của từng vùng do cấu hình gắn kết và kiểm soát truy cập quyết định. Có thể chia cây thư mục này thành bốn loại vùng.
 
-**Một, vùng làm việc riêng của Agent (Scratchpad).** Mỗi phiên bản chạy dùng vùng làm việc của riêng mình để lưu bản nháp, tệp tạm, nhật ký gỡ lỗi và sản phẩm trung gian. Mặc định chỉ Agent sở hữu mới truy cập được, và vùng này được dọn hoặc lưu trữ theo chính sách của nhiệm vụ. Nhờ vậy các tệp tạm không ghi đè lên nhau; Agent con làm xong thì đặt kết quả cần giao vào không gian chung, kèm bản tóm tắt có cấu trúc gửi cho Agent chính. Nhật ký thử sai vẫn ở lại vùng làm việc cũ để chẩn đoán về sau. Đây cũng là cách đưa cách ly ngữ cảnh xuống tầng lưu trữ: Agent chính nhận kết quả giao và bằng chứng cần thiết, không phải tốn công đọc toàn bộ quá trình thử sai trong việc điều phối hằng ngày.
+**Một, vùng làm việc riêng của Agent (Scratchpad).** Mỗi instance dùng vùng làm việc của riêng mình để lưu bản nháp, tệp tạm, nhật ký gỡ lỗi và sản phẩm trung gian. Mặc định chỉ Agent sở hữu mới truy cập được, và vùng này được dọn hoặc lưu trữ theo chính sách của nhiệm vụ. Nhờ vậy các tệp tạm không ghi đè lên nhau; Agent con làm xong thì đặt kết quả cần giao vào không gian chung, kèm bản tóm tắt có cấu trúc gửi cho Agent chính. Nhật ký thử sai vẫn ở lại vùng làm việc cũ để chẩn đoán về sau. Đây cũng là cách đưa cách ly ngữ cảnh xuống tầng lưu trữ: Agent chính nhận kết quả giao và bằng chứng cần thiết, không phải tốn công đọc toàn bộ quá trình thử sai trong việc điều phối hằng ngày.
 
 **Hai, không gian dùng chung của nhiều Agent (Shared Workspace).** Các thành viên cộng tác trao đổi sản phẩm ở đây; người dùng cũng có thể tải tài liệu lên hoặc tải sản phẩm về qua lối vào được cấp quyền. Ví dụ, Glossary Agent ghi bảng thuật ngữ, Translation Agent đọc rồi dịch, người duyệt kiểm tra bản dịch. Không gian chung thường được lưu bền theo nhiệm vụ, cần xử lý ghi đồng thời, cập nhật phiên bản và phạm vi truy cập. Ở Chương 6, Agent và máy tính ảo trao đổi tệp CSV và biểu đồ qua bộ lưu trữ dùng chung; đó chính là một ví dụ của kiểu bàn giao sản phẩm này. Phần sau sẽ giới thiệu các phương pháp như khóa lạc quan và cách ly bản sao làm việc.
 
@@ -167,7 +167,7 @@ Bảng 10-3 Bốn loại vùng của hệ thống tệp ảo cho Agent
 
 | Vùng | Khả năng hiển thị | Vòng đời | Đọc ghi | Quản lý đồng thời |
 |---|---|---|---|---|
-| Vùng làm việc riêng của Agent | Mặc định chỉ Agent sở hữu | Dọn theo phiên bản chạy, lưu trữ khi cần | Agent sở hữu đọc và ghi | Ngăn thử lại hoặc thao tác nền ghi trùng |
+| Vùng làm việc riêng của Agent | Mặc định chỉ Agent sở hữu | Dọn cùng instance, lưu trữ khi cần | Agent sở hữu đọc và ghi | Ngăn thử lại hoặc thao tác nền ghi trùng |
 | Không gian dùng chung của nhiều Agent | Thành viên và người dùng được cấp quyền | Lưu bền theo nhiệm vụ | Cấp quyền theo vai trò | Khóa, kiểm tra phiên bản hoặc worktree |
 | Tài nguyên bên ngoài được gắn vào | Bị giới hạn bởi cả quyền bên ngoài lẫn bộ chuyển đổi | Do hệ thống nguồn và chính sách bộ đệm quyết định | Chỉ đọc theo nhu cầu hoặc ghi khi được cấp quyền | Tuân theo giao diện phiên bản và đồng thời của hệ thống nguồn |
 | Tài nguyên có sẵn của hệ thống | Agent được cấp quyền | Phiên bản cố định, tái sử dụng qua các phiên | Chỉ đọc | Chuyển phiên bản tài nguyên đồng loạt |
@@ -252,7 +252,7 @@ Mô thức người đề xuất–người thẩm định giao việc tạo s�
 
 Đối tượng kiểm tra thay đổi thì bằng chứng cần xem khi duyệt cũng phải đổi theo. Duyệt câu trả lời chăm sóc khách hàng thì đối chiếu quy tắc nghiệp vụ và nguồn sự thật; duyệt thay đổi mã thì xem kiểm thử và kết quả chạy thực tế; duyệt phương án thao tác thì đối chiếu quy chuẩn áp dụng và điều kiện tiên quyết.
 
-Bài báo ICLR 2024 *Large Language Models Cannot Self-Correct Reasoning Yet* của Huang và cộng sự phát hiện rằng, với các nhiệm vụ suy luận và thiết lập prompt mà họ nghiên cứu, khi GPT-4 tự sửa mà không có phản hồi bên ngoài, có trường hợp nó sửa đáp án đúng thành sai, khiến độ chính xác tổng thể giảm xuống. Bài tổng quan về tự sửa lỗi trên TACL bàn sâu hơn về việc điều kiện nhiệm vụ và độ tin cậy của phản hồi ảnh hưởng thế nào đến hiệu quả sửa.[^self-correction-survey] Vì vậy, tác giả coi bằng chứng độc lập và điều kiện sửa khoanh vùng được là yêu cầu cơ bản của vòng lặp duyệt. Người duyệt phải đọc được kết quả kiểm thử thực tế, trạng thái môi trường hoặc kết quả kết xuất, và chỉ ra yêu cầu nào chưa đạt, kiểm chứng bản sửa bằng cách nào.
+Bài báo ICLR 2024 *Large Language Models Cannot Self-Correct Reasoning Yet* của Huang và cộng sự phát hiện rằng, với các nhiệm vụ suy luận và thiết lập prompt mà họ nghiên cứu, khi GPT-4 tự sửa mà không có phản hồi bên ngoài, có trường hợp nó sửa đáp án đúng thành sai, khiến độ chính xác tổng thể giảm xuống. Bài tổng quan về tự sửa lỗi trên TACL bàn sâu hơn về việc điều kiện nhiệm vụ và độ tin cậy của phản hồi ảnh hưởng thế nào đến hiệu quả sửa.[^self-correction-survey] Vì vậy, tác giả coi bằng chứng độc lập và điều kiện sửa khoanh vùng được là yêu cầu cơ bản của vòng lặp duyệt. Người thẩm định phải đọc được kết quả kiểm thử thực tế, trạng thái môi trường hoặc kết quả kết xuất, và chỉ ra yêu cầu nào chưa đạt, kiểm chứng bản sửa bằng cách nào.
 
 [^self-correction-survey]: Kamoi, R., et al. *When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs.* TACL, 2024.
 
@@ -355,12 +355,12 @@ Nếu nhiệm vụ yêu cầu thu thập toàn bộ kết quả, thì phải đ�
 
 > **Thí nghiệm 10-2 ★★: Agent dịch sách**
 >
-> Dịch sách kỹ thuật phải xử lý cùng lúc thuật ngữ, ngữ cảnh và văn phong. Ví dụ, từ tiếng Anh agent có nhiều cách dịch; nếu bản dịch đã thống nhất dùng “tác tử”, các chương sau phải giữ nguyên cách dịch đó. Bảng thuật ngữ, nguyên văn từng chương, bản dịch và bản ghi hiệu đính cần được tổ chức rõ ràng. Một cuốn sách dài cùng với các bản dịch trung gian, kết quả công cụ và lịch sử hiệu đính sẽ liên tục chiếm chỗ trong ngữ cảnh; đến chương 9, mô hình có thể đã quên cách dịch ở chương 2, hoặc kiểm tra đi kiểm tra lại cùng một đoạn. Chia nhiệm vụ theo trách nhiệm và theo chương giúp mỗi phiên bản chạy chỉ tập trung vào tài liệu mà trách nhiệm hiện tại cần.
+> Dịch sách kỹ thuật phải xử lý cùng lúc thuật ngữ, ngữ cảnh và văn phong. Ví dụ, từ tiếng Anh agent có nhiều cách dịch; nếu bản dịch đã thống nhất dùng “tác tử”, các chương sau phải giữ nguyên cách dịch đó. Bảng thuật ngữ, nguyên văn từng chương, bản dịch và bản ghi hiệu đính cần được tổ chức rõ ràng. Một cuốn sách dài cùng với các bản dịch trung gian, kết quả công cụ và lịch sử hiệu đính sẽ liên tục chiếm chỗ trong ngữ cảnh; đến chương 9, mô hình có thể đã quên cách dịch ở chương 2, hoặc kiểm tra đi kiểm tra lại cùng một đoạn. Chia nhiệm vụ theo trách nhiệm và theo chương giúp mỗi instance chỉ tập trung vào tài liệu mà trách nhiệm hiện tại cần.
 >
 > Có thể chia việc cho bốn loại Agent:
 >
-> - **Glossary Agent: lập bảng thuật ngữ.** Đọc toàn bộ sách theo từng đợt, nhận diện thuật ngữ chuyên môn xuất hiện lặp lại, tham khảo từ điển chuyên ngành và quy chuẩn dịch, rồi sinh bảng đối chiếu JSON hoặc CSV gồm thuật ngữ tiếng Anh, cách dịch, từ loại và ngữ cảnh sử dụng. Bảng thuật ngữ được lưu vào không gian chung, nhiệm vụ xong thì giải phóng phiên bản chạy này.
-> - **Translation Agent: dịch từng chương.** Đọc chương hiện tại, các thuật ngữ liên quan và hướng dẫn dịch, rồi hoàn thành bản dịch theo độc giả mục tiêu và văn phong. Với thuật ngữ mới xuất hiện, đưa ra cách dịch đề xuất và đánh dấu chờ duyệt. Mỗi phiên bản chạy duy trì ngữ cảnh độc lập, bản dịch lưu vào không gian chung; các chương khác nhau có thể xử lý tuần tự hoặc song song tùy quan hệ phụ thuộc.
+> - **Glossary Agent: lập bảng thuật ngữ.** Đọc toàn bộ sách theo từng đợt, nhận diện thuật ngữ chuyên môn xuất hiện lặp lại, tham khảo từ điển chuyên ngành và quy chuẩn dịch, rồi sinh bảng đối chiếu JSON hoặc CSV gồm thuật ngữ tiếng Anh, cách dịch, từ loại và ngữ cảnh sử dụng. Bảng thuật ngữ được lưu vào không gian chung, nhiệm vụ xong thì giải phóng instance này.
+> - **Translation Agent: dịch từng chương.** Đọc chương hiện tại, các thuật ngữ liên quan và hướng dẫn dịch, rồi hoàn thành bản dịch theo độc giả mục tiêu và văn phong. Với thuật ngữ mới xuất hiện, đưa ra cách dịch đề xuất và đánh dấu chờ duyệt. Mỗi instance duy trì ngữ cảnh độc lập, bản dịch lưu vào không gian chung; các chương khác nhau có thể xử lý tuần tự hoặc song song tùy quan hệ phụ thuộc.
 > - **Proofreading Agent: hiệu đính toàn văn.** Dựa vào bảng thuật ngữ và bản dịch các chương để kiểm tra cách dịch, sự nhất quán trong cách diễn đạt và độ dễ đọc. Hoàn thành việc kiểm tra toàn văn bằng cách đọc theo chương và dùng chỉ mục xuyên chương, rồi ghi vị trí vấn đề, căn cứ và yêu cầu sửa vào báo cáo hiệu đính.
 > - **Manager Agent: sắp xếp và thu hồi nhiệm vụ.** Duy trì mục tiêu, kế hoạch, trạng thái nhiệm vụ, tóm tắt các lời gọi và chỉ mục sản phẩm; dựa vào báo cáo hiệu đính để trả các chương cần sửa về cho người dịch, rồi tổ chức kiểm tra lại.
 >
@@ -418,7 +418,7 @@ Bus tin nhắn phù hợp để tổ chức loại giao tiếp bất đồng b�
 >
 > Thí nghiệm này dùng nhiều Agent đồng nhất tìm kiếm song song, luyện tập cơ chế hướng sự kiện và ngắt ở Chương 6. Nhiệm vụ là tìm một giảng viên chỉ định trên các trang web của nhiều khoa trong một trường đại học, ví dụ “Trương Vĩ”, rồi trả về khoa, chức danh, hướng nghiên cứu và trang nguồn. Trước khi tìm, thống nhất điều kiện nhận diện, như họ tên, ngành và thông tin trang cá nhân, để phân biệt những người trùng tên.
 >
-> **1. Khởi động song song.** Manager tạo 10 Computer Use Agent, mỗi Agent phụ trách trang web của một khoa. Mỗi phiên bản chạy duy trì ngữ cảnh và phiên trình duyệt riêng, có thể điều phối bằng nhiệm vụ bất đồng bộ, luồng hoặc tiến trình. Đầu vào gồm URL trang web, họ tên mục tiêu, điều kiện khớp và mã nhiệm vụ dùng để định tuyến.
+> **1. Khởi động song song.** Manager tạo 10 Computer Use Agent, mỗi Agent phụ trách trang web của một khoa. Mỗi instance duy trì ngữ cảnh và phiên trình duyệt riêng, có thể điều phối bằng nhiệm vụ bất đồng bộ, luồng hoặc tiến trình. Đầu vào gồm URL trang web, họ tên mục tiêu, điều kiện khớp và mã nhiệm vụ dùng để định tuyến.
 >
 > **2. Tổng hợp tiến độ.** Các thành viên định kỳ gửi trạng thái như “đang tải trang”, “đang đọc danh sách giảng viên”, “đã kiểm tra, không khớp”, “phát hiện giảng viên trùng tên”. Manager duy trì bảng nhiệm vụ qua bus tin nhắn, ghi riêng các trạng thái đang chạy, đã xong, bị chặn và thất bại, đồng thời giữ lại nguồn và nguyên nhân lỗi.
 >
@@ -469,7 +469,7 @@ Khi bàn giao, mỗi vai trò phải bổ sung những thông tin gì?
 - **Product Manager Agent** nhận yêu cầu, soạn PRD, xác định rõ chức năng, câu chuyện người dùng, tiêu chí nghiệm thu và mức ưu tiên.
 - **Architect Agent** đọc PRD, chọn bộ công nghệ, chia mô-đun, định nghĩa giao diện và mô hình dữ liệu, tạo thành tài liệu thiết kế.
 - **Project Manager Agent** dựa vào thiết kế để chia nhiệm vụ và phân công tệp, sắp xếp các phụ thuộc, rồi bố trí kỹ sư thực hiện.
-- **Engineer Agents** hiện thực mô-đun theo thiết kế, nộp mã; những phần độc lập với nhau có thể giao cho nhiều phiên bản chạy.
+- **Engineer Agents** hiện thực mô-đun theo thiết kế, nộp mã; những phần độc lập với nhau có thể giao cho nhiều instance.
 - **QA Engineer Agent** dựa vào mã và yêu cầu để sinh kiểm thử, chạy kiểm tra và ghi nhận vấn đề, tạo thành báo cáo kiểm thử.
 
 Nếu phải thiết kế định dạng bàn giao cho các vai trò này, tác giả khuyên viết rõ ba điều: nhiệm vụ và tiêu chí nghiệm thu, các dữ kiện và ràng buộc đã xác nhận, cùng tham chiếu tới sản phẩm có cấu trúc. Bên nhận dựa vào đó để lấy tài liệu cần thiết, tiếp tục công việc, và đặt câu hỏi cụ thể khi thiếu thông tin.
@@ -498,7 +498,7 @@ Chuỗi bàn giao phải xử lý chuyện quay lại cùng một thành viên. 
 >
 > Agent Swarm được giới thiệu cùng Kimi K2.5 dùng học tăng cường Agent song song để huấn luyện bộ điều phối, học khi nào chia nhiệm vụ và phân việc ra sao, hỗ trợ tối đa 100 Agent con. Các phiên bản sau mở rộng quy mô lên 300; K3 Swarm tiếp tục được dùng cho tìm kiếm quy mô lớn và xử lý hàng loạt. AgentENV thì cung cấp môi trường có khả năng mở rộng cho học tăng cường Agent của Kimi K3, hỗ trợ snapshot và phân nhánh, dùng để tổ chức thực thi song song.[^ch10-kimi-swarm]
 
-**Nhiều phiên bản Agent trên cùng một máy.** Nhiều phiên bản chạy có thể đảm nhận các nhiệm vụ khác nhau nhưng dùng chung tệp, dịch vụ công cụ hoặc GPU. Khi đó, giao tiếp có thể dùng để nói rõ phạm vi sửa, báo tài nguyên đã được giải phóng hoặc thương lượng thứ tự thực thi. Ví dụ, khi hai phiên bản đều cần một GPU, có thể đăng ký trước nhiệm vụ và mức dùng dự kiến, rồi để bộ quản lý tài nguyên cấp quyền sử dụng.
+**Nhiều instance Agent trên cùng một máy.** Nhiều instance có thể đảm nhận các nhiệm vụ khác nhau nhưng dùng chung tệp, dịch vụ công cụ hoặc GPU. Khi đó, giao tiếp có thể dùng để nói rõ phạm vi sửa, báo tài nguyên đã được giải phóng hoặc thương lượng thứ tự thực thi. Ví dụ, khi hai instance đều cần một GPU, có thể đăng ký trước nhiệm vụ và mức dùng dự kiến, rồi để bộ quản lý tài nguyên cấp quyền sử dụng.
 
 Agent Teams của Claude Code cung cấp khả năng khám phá thành viên trong đội, nhắn tin và quản lý nhiệm vụ dùng chung. Các thành viên lấy thông tin của nhau trong phạm vi đội đã lập, runtime tổ chức việc giao tiếp.[^claude-agent-teams] Khi tự xây dựng cộng tác trên cùng một máy, cũng có thể dùng các giao diện như `list_agents` ở Chương 4, và đặt quy tắc rõ ràng cho phạm vi khám phá, quyền truy cập và quyền sở hữu tài nguyên. Kết quả thương lượng trong tin nhắn sau đó được thực thi bằng khóa, hạn mức hoặc bộ điều phối.
 

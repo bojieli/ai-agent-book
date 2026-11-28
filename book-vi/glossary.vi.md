@@ -47,7 +47,7 @@ Bản dịch tiếng Việt ưu tiên **giữ thuật ngữ kỹ thuật chính 
 | Pass@k / Pass^k | Pass@k / Pass^k | Pass@k: ít nhất một trong $k$ lần chạy thành công (trần năng lực); Pass^k: cả $k$ lần đều thành công (độ tin cậy). |
 | Verifier | bộ kiểm chứng (verifier) | Chương trình hoặc mô hình phán định kết quả có thật sự đạt yêu cầu hay không. |
 | LLM-as-a-Judge | LLM-as-a-Judge | Dùng LLM chấm điểm theo rubric khi thiếu tiêu chí tất định. |
-| Artifact | artifact | Sản phẩm trung gian/cuối cùng do Agent tạo ra: tá»p, SQL, slide, video, report. |
+| Artifact | artifact | Sản phẩm trung gian/cuối cùng do Agent tạo ra: tệp, SQL, slide, video, report. |
 | Vibe coding | vibe coding | Cách làm việc/lập trình với AI bằng mô tả ý định, thảo luận và để Agent triển khai; trong sách có nhấn mạnh dùng giọng nói. |
 | Event-driven | bất đồng bộ, hướng sự kiện | Agent được sự kiện bên ngoài (email, tin nhắn, hẹn giờ) đánh thức thay vì chỉ chờ người dùng hỏi. |
 | Full-duplex | full-duplex | Tương tác giọng nói nghe và nói cùng lúc, cho phép ngắt lời; đối lập với cascade và mô hình theo lượt. |

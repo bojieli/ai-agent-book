@@ -6,11 +6,11 @@ Chương 1 ví ngữ cảnh như “tầm nhìn quyết định hiện tại” 
 
 ## Ngữ cảnh: đưa năng lực của mô hình vào nhiệm vụ cụ thể
 
-Hãy hình dung một kỹ sư dày dạn kinh nghiệm vừa gia nhập nhóm, và nhiệm vụ đầu tiên là “sửa cấu hình theo quy chuẩn của chúng ta”. Người này biết lập trình, nhưng chưa biết tá»p nào mới là nguồn gốc của cấu hình, trường nào được phép sửa, và sửa xong thì kiểm chứng ra sao. Dù được giao cả kho mã, họ vẫn có thể sửa nhầm tệp. Agent nhận một dự án lạ cũng thiếu đúng những bối cảnh ấy.
+Hãy hình dung một kỹ sư dày dạn kinh nghiệm vừa gia nhập nhóm, và nhiệm vụ đầu tiên là “sửa cấu hình theo quy chuẩn của chúng ta”. Người này biết lập trình, nhưng chưa biết tệp nào mới là nguồn gốc của cấu hình, trường nào được phép sửa, và sửa xong thì kiểm chứng ra sao. Dù được giao cả kho mã, họ vẫn có thể sửa nhầm tệp. Agent nhận một dự án lạ cũng thiếu đúng những bối cảnh ấy.
 
 Lấy yêu cầu “sửa giúp tôi lỗi này” làm ví dụ, Coding Agent thường cần ba loại bối cảnh:
 
-- **Ngữ cảnh mã thời gian thực**: cấu trúc thư mục, trách nhiệm của từng module, các cấu trúc dữ liệu cốt lõi và quy chuẩn viết mã. Chẳng hạn, nếu thứ bị sửa là một tá»p cấu hình sinh tự động, thì dù chạy được ở máy cục bộ, lần sinh tiếp theo vẫn sẽ ghi đè lên nó. Phải biết tá»p do module nào sinh ra mới tìm được đúng chỗ cần sửa.
+- **Ngữ cảnh mã thời gian thực**: cấu trúc thư mục, trách nhiệm của từng module, các cấu trúc dữ liệu cốt lõi và quy chuẩn viết mã. Chẳng hạn, nếu thứ bị sửa là một tệp cấu hình sinh tự động, thì dù chạy được ở máy cục bộ, lần sinh tiếp theo vẫn sẽ ghi đè lên nó. Phải biết tệp do module nào sinh ra mới tìm được đúng chỗ cần sửa.
 - **Quy chuẩn quy trình**: chiến lược nhánh Git, quy chuẩn commit, quy trình review mã và yêu cầu CI/CD. Agent dựa vào đó để sắp xếp việc sửa, kiểm thử và commit; hệ thống vận hành thì thực thi các thao tác này theo quyền hạn.
 - **Thông tin môi trường**: cấu hình phát triển, cách kết nối cơ sở dữ liệu kiểm thử, cách triển khai môi trường kiểm thử và cách quản lý API key. Những thông tin này giúp Agent chọn đúng môi trường chạy và hiểu khác biệt giữa môi trường cục bộ với môi trường kiểm thử.
 
@@ -32,7 +32,7 @@ $$
 c_t=(o_1,a_1,\ldots,o_{t-1},a_{t-1},o_t)
 $$
 
-Biểu diễn này cho thấy **hành động tiếp theo của Agent phụ thuộc vào lịch sử tương tác tính đến hiện tại.** Chẳng hạn, Agent đã xem tá»p nào, công cụ trả về lỗi gì, đều ảnh hưởng tới lựa chọn kế tiếp. Với Agent dựa trên LLM, đầu vào của người dùng và kết quả công cụ cung cấp observation, còn các lần gọi công cụ và câu trả lời gửi ra ngoài ghi lại hành động; chỉ dẫn hệ thống và định nghĩa công cụ bổ sung quy tắc nhiệm vụ và các giao diện khả dụng.
+Biểu diễn này cho thấy **hành động tiếp theo của Agent phụ thuộc vào lịch sử tương tác tính đến hiện tại.** Chẳng hạn, Agent đã xem tệp nào, công cụ trả về lỗi gì, đều ảnh hưởng tới lựa chọn kế tiếp. Với Agent dựa trên LLM, đầu vào của người dùng và kết quả công cụ cung cấp observation, còn các lần gọi công cụ và câu trả lời gửi ra ngoài ghi lại hành động; chỉ dẫn hệ thống và định nghĩa công cụ bổ sung quy tắc nhiệm vụ và các giao diện khả dụng.
 
 Chương này dùng cách gửi yêu cầu không trạng thái (stateless): ở mỗi lượt, Harness ghép tin nhắn và định nghĩa công cụ rồi gọi mô hình. Lịch sử tin nhắn đầy đủ giúp giữ lại tiến độ nhiệm vụ; khi lịch sử dài ra, có thể dùng truy xuất, ghi trạng thái và nén để giữ trong cửa sổ những thông tin mà các quyết định sau còn cần. Bố cục ngữ cảnh, thanh trạng thái và kỹ thuật nén đều xoay quanh cùng một câu hỏi: trong một ngữ cảnh có hạn, làm sao đưa vào $c_t$ những thông tin mà mô hình cần cho bước này?
 
@@ -518,9 +518,9 @@ Giả sử người dùng gửi `Vancouver 17.9 °C`, và công cụ thời ti�
 
 Cột phải có thêm một cặp thẻ `<tool_response>`. Template còn dựa vào vai trò tin nhắn để định vị câu hỏi gần nhất của người dùng: ở các lượt trước câu hỏi này, chỉ giữ phần trả lời; từ câu hỏi đó trở đi, tương tác công cụ còn có thể mang theo thông tin suy luận của mô hình[^ch2-qwen-template].
 
-Chẳng hạn, mô hình đọc tá»p xong vẫn còn phải phân tích tiếp. Gửi trả kết quả công cụ theo vai trò `tool` thì template nhận ra đó là phản hồi công cụ trong nhiệm vụ hiện tại; nếu viết thẳng kết quả ấy thành một tin nhắn `user` thông thường, template có thể coi nó là một truy vấn mới và thay đổi phạm vi giữ lại suy luận trước đó. Giống như làm tiếp một bài toán thì phải giữ lại giấy nháp: Harness nên lưu các trường suy luận mà dịch vụ yêu cầu, rồi gọi tiếp theo đúng cấu trúc tin nhắn.
+Chẳng hạn, mô hình đọc tệp xong vẫn còn phải phân tích tiếp. Gửi trả kết quả công cụ theo vai trò `tool` thì template nhận ra đó là phản hồi công cụ trong nhiệm vụ hiện tại; nếu viết thẳng kết quả ấy thành một tin nhắn `user` thông thường, template có thể coi nó là một truy vấn mới và thay đổi phạm vi giữ lại suy luận trước đó. Giống như làm tiếp một bài toán thì phải giữ lại giấy nháp: Harness nên lưu các trường suy luận mà dịch vụ yêu cầu, rồi gọi tiếp theo đúng cấu trúc tin nhắn.
 
-**Từ suy luận một lượt tiến đến Agent làm nhiệm vụ dài hạn, phần suy nghĩ trong lịch sử dần trở thành trạng thái nhiệm vụ cần duy trì.** Chat template của DeepSeek-R1 thời kỳ đầu bỏ phần suy nghĩ trong các câu trả lời lịch sử, chỉ giữ câu trả lời cuối[^ch2-r1-template]; còn giao thức gọi công cụ về sau của DeepSeek lại yêu cầu gửi trả thông tin suy luận. Khi một lượt hỏi đáp kết thúc, câu trả lời cuối có thể đã chứa thông tin cần cho lượt sau; nhưng khi nhiệm vụ công cụ mới đi được nửa đường, “vì sao tra tá»p này” hay “đã loại trừ những giả thuyết nào” có thể chỉ nằm trong phần suy luận trung gian. Giữ lại những thông tin này giúp lượt sau làm tiếp theo mạch suy nghĩ sẵn có.
+**Từ suy luận một lượt tiến đến Agent làm nhiệm vụ dài hạn, phần suy nghĩ trong lịch sử dần trở thành trạng thái nhiệm vụ cần duy trì.** Chat template của DeepSeek-R1 thời kỳ đầu bỏ phần suy nghĩ trong các câu trả lời lịch sử, chỉ giữ câu trả lời cuối[^ch2-r1-template]; còn giao thức gọi công cụ về sau của DeepSeek lại yêu cầu gửi trả thông tin suy luận. Khi một lượt hỏi đáp kết thúc, câu trả lời cuối có thể đã chứa thông tin cần cho lượt sau; nhưng khi nhiệm vụ công cụ mới đi được nửa đường, “vì sao tra tệp này” hay “đã loại trừ những giả thuyết nào” có thể chỉ nằm trong phần suy luận trung gian. Giữ lại những thông tin này giúp lượt sau làm tiếp theo mạch suy nghĩ sẵn có.
 
 **Cách gửi trả thông tin suy luận do giao thức của mô hình quyết định.** Khi tích hợp, phải xử lý đồng thời `content`, `tool_calls` và các trường suy luận mà dịch vụ cung cấp. Vài phương án dưới đây cho thấy những quy tắc nối tiếp khác nhau:
 
@@ -533,7 +533,7 @@ Những quy tắc này ảnh hưởng đến các lần gọi công cụ liên t
 
 **Template còn quyết định đầu vào mà cache so khớp.** Cùng nội dung tin nhắn, đi qua template, thứ tự công cụ hoặc cách tuần tự hóa khác nhau, có thể tạo ra những tiền tố token khác nhau. Muốn tái sử dụng KV sẵn có, phải giữ nhất quán cấu hình mô hình liên quan và tiền tố.
 
-[^ch2-qwen-template]: Tá»p cấu hình tokenizer `tokenizer_config.json` của Qwen3-0.6B lưu chat template, trong đó có logic xử lý truy vấn người dùng, nội dung suy luận và phản hồi công cụ.
+[^ch2-qwen-template]: Tệp cấu hình tokenizer `tokenizer_config.json` của Qwen3-0.6B lưu chat template, trong đó có logic xử lý truy vấn người dùng, nội dung suy luận và phản hồi công cụ.
 
 [^ch2-r1-template]: Chat template chính thức của DeepSeek-R1 giữ nội dung sau `</think>` trong các câu trả lời lịch sử thông thường; quy tắc gửi trả suy luận khi gọi công cụ về sau xem tài liệu Thinking Mode của DeepSeek.
 
@@ -563,7 +563,7 @@ Với cùng mô hình và cấu hình tính toán, các vị trí trước $k$ c
 
 > **Thí nghiệm 2-3 ★★: Đối chiếu các cách quản lý ngữ cảnh**
 >
-> Thí nghiệm này để Agent dùng các công cụ phát hiện, đọc và tìm kiếm tá»p để hoàn thành cùng một nhiệm vụ, rồi so sánh một mốc cơ sở nối thêm ổn định với năm kiểu thay đổi ngữ cảnh. Mốc cơ sở giữ ổn định chỉ dẫn và thứ tự công cụ, mỗi lượt nối thêm tin nhắn của mô hình và kết quả công cụ. Mỗi nhóm còn lại lần lượt thay đổi chỉ dẫn, trạng thái, thứ tự công cụ hoặc cách biểu đạt lịch sử, để quan sát số liệu thống kê cache và quá trình làm nhiệm vụ thay đổi ra sao.
+> Thí nghiệm này để Agent dùng các công cụ phát hiện, đọc và tìm kiếm tệp để hoàn thành cùng một nhiệm vụ, rồi so sánh một mốc cơ sở nối thêm ổn định với năm kiểu thay đổi ngữ cảnh. Mốc cơ sở giữ ổn định chỉ dẫn và thứ tự công cụ, mỗi lượt nối thêm tin nhắn của mô hình và kết quả công cụ. Mỗi nhóm còn lại lần lượt thay đổi chỉ dẫn, trạng thái, thứ tự công cụ hoặc cách biểu đạt lịch sử, để quan sát số liệu thống kê cache và quá trình làm nhiệm vụ thay đổi ra sao.
 >
 > **System prompt động** cập nhật thời gian hiện tại trong chỉ dẫn hệ thống ở mỗi lượt. Phần trước chỗ thay đổi vẫn có thể có tiền tố chung, còn đầu vào phía sau kể từ thông tin thời gian phải so khớp hoặc tính lại. Có thể nối thời gian thành tin nhắn mới, hoặc lấy khi cần qua công cụ giờ, để các quy tắc nghiệp vụ thường trực tiếp tục được tái sử dụng.
 >
@@ -571,7 +571,7 @@ Với cùng mô hình và cấu hình tính toán, các vị trí trước $k$ c
 >
 > **Sắp xếp lại định nghĩa công cụ** đổi thứ tự danh sách công cụ ở mỗi lượt. Tên và tham số tuy giống nhau, nhưng thứ tự token sau tuần tự hóa đã khác. Mở báo cáo chạy của Kimi K2.6, cột `Hit%` của nhóm cơ sở và nhóm sắp xếp lại đều là 100%. Hai nhóm thật sự tái sử dụng lượng đầu vào như nhau sao? Nhóm cơ sở qua ba lượt có tổng cộng 7.567 token đầu vào, trong đó 768 token trúng cache; nhóm sắp xếp lại cũng ba lượt, 7.568 token đầu vào nhưng chỉ có 256 token trúng. Lấy số token trong cache chia cho số token đầu vào, ta được 10,1% và 3,4% ở cột `Cache%`. Cột `Hit%` còn lại đếm theo các yêu cầu được xét là có trúng: nhóm cơ sở ghi hai lần trúng, nhóm sắp xếp lại chỉ ghi một lần, và cả hai nhóm đều ghi số lần trượt là không. Còn các yêu cầu khác có trúng cache hay không thì chỉ dựa vào bản ghi này chưa thể xác định. Cố định thứ tự công cụ giúp tránh để tiền tố thay đổi vô cớ.
 >
-> **Cửa sổ trượt** chỉ giữ một đoạn lịch sử gần nhất. Giả sử giữ mười lượt tương tác, thì đến lượt thứ mười lăm có thể không còn đọc được nội dung tá»p then chốt lấy ở lượt thứ hai. Ngoài việc rút ngắn tiền tố chung, việc cắt bỏ còn làm thay đổi các dữ kiện và tiến độ nhiệm vụ mà mô hình nắm được. Phần cài đặt đi kèm lấy sáu tin nhắn lịch sử gần nhất làm điểm xuất phát, rồi bổ sung ngược về trước các yêu cầu gọi tương ứng với kết quả công cụ. Nhóm cửa sổ trượt tái sử dụng 1.510 trong 2.224 token đầu vào, tỷ lệ cache đạt 67,9%, cao nhất trong sáu nhóm. Nhưng xem tiếp bản ghi công cụ của nhóm cửa sổ trượt trong Thí nghiệm 2-3: mô hình ba lần tìm tá»p, rồi đọc hai tá»p, mà không giao bản tóm tắt ba câu người dùng yêu cầu.
+> **Cửa sổ trượt** chỉ giữ một đoạn lịch sử gần nhất. Giả sử giữ mười lượt tương tác, thì đến lượt thứ mười lăm có thể không còn đọc được nội dung tệp then chốt lấy ở lượt thứ hai. Ngoài việc rút ngắn tiền tố chung, việc cắt bỏ còn làm thay đổi các dữ kiện và tiến độ nhiệm vụ mà mô hình nắm được. Phần cài đặt đi kèm lấy sáu tin nhắn lịch sử gần nhất làm điểm xuất phát, rồi bổ sung ngược về trước các yêu cầu gọi tương ứng với kết quả công cụ. Nhóm cửa sổ trượt tái sử dụng 1.510 trong 2.224 token đầu vào, tỷ lệ cache đạt 67,9%, cao nhất trong sáu nhóm. Nhưng xem tiếp bản ghi công cụ của nhóm cửa sổ trượt trong Thí nghiệm 2-3: mô hình ba lần tìm tệp, rồi đọc hai tệp, mà không giao bản tóm tắt ba câu người dùng yêu cầu.
 >
 > **Định dạng văn bản** viết lại lịch sử có vai trò thành văn bản kiểu `USER: ...`, `ASSISTANT: ...`. Cách này làm thay đổi ranh giới tin nhắn và cấu trúc công cụ trong template, mô hình phải tự khôi phục các quan hệ ban đầu từ nội dung chữ. Lần này nhóm văn bản vẫn sinh được câu trả lời cuối và vẫn có trúng cache. Các vai trò tin nhắn, mã gọi và trường kết quả công cụ mà giao diện cung cấp giúp truyền đạt các quan hệ này một cách ổn định.
 >
@@ -652,10 +652,10 @@ Cùng một prompt có thể kết hợp cả hai cách viết:
 ```text
 # Quy chuẩn sử dụng công cụ
 
-## Thao tác tá»p
+## Thao tác tệp
 <file_operation>
-- Kiểm tra đường dẫn có tồn tại trước khi đọc tá»p
-- Sao lưu trước khi sửa tá»p đã có
+- Kiểm tra đường dẫn có tồn tại trước khi đọc tệp
+- Sao lưu trước khi sửa tệp đã có
 </file_operation>
 
 ## Yêu cầu mạng
@@ -666,36 +666,36 @@ Cùng một prompt có thể kết hợp cả hai cách viết:
 </network_request>
 ```
 
-Markdown tạo ra cấu trúc phân cấp dễ đọc, còn `<file_operation>` và `<network_request>` phân định phạm vi áp dụng của quy tắc. Ví dụ, “thử lại tối đa 3 lần” chỉ áp dụng cho yêu cầu mạng; khi sửa tá»p thì tuân theo nhóm quy tắc sao lưu phía trên.
+Markdown tạo ra cấu trúc phân cấp dễ đọc, còn `<file_operation>` và `<network_request>` phân định phạm vi áp dụng của quy tắc. Ví dụ, “thử lại tối đa 3 lần” chỉ áp dụng cho yêu cầu mạng; khi sửa tệp thì tuân theo nhóm quy tắc sao lưu phía trên.
 
 ### Tổ chức quy tắc theo quy trình
 
 **Khi nhiệm vụ có các giai đoạn rõ ràng, ưu tiên tổ chức prompt theo quy trình.** Lấy hoàn tiền làm ví dụ: phải tìm được đơn hàng trước, rồi mới theo chính sách hoàn tiền mà xét khoản này có được hoàn hay không. Không tra được đơn hàng thì đề nghị người dùng bổ sung thông tin như mã đơn; đơn hàng đủ điều kiện thì mới tiến hành hoàn tiền. Nếu rải cùng những quy tắc ấy vào một danh sách hàng trăm mục, thì bước nào cũng phải lục lại các mục áp dụng. Viết điều kiện đầu vào, thứ tự xử lý và lối ra khi có ngoại lệ vào đúng giai đoạn tương ứng, mô hình sẽ có căn cứ để biết mình đang ở đâu và bước tiếp theo phải làm gì.
 
-Dưới đây lấy xử lý tá»p làm ví dụ, xâu chuỗi kiểm tra, phân loại, tiền xử lý, thực thi và xác minh thành một quy trình thao tác chuẩn (SOP):
+Dưới đây lấy xử lý tệp làm ví dụ, xâu chuỗi kiểm tra, phân loại, tiền xử lý, thực thi và xác minh thành một quy trình thao tác chuẩn (SOP):
 
 ```text
-Quy trình xử lý tá»p
+Quy trình xử lý tệp
 
 Bước 1: Kiểm tra
-  Xác nhận tá»p tồn tại và truy cập được
-  Tá»p không tồn tại → ghi lỗi, dừng xử lý
+  Xác nhận tệp tồn tại và truy cập được
+  Tệp không tồn tại → ghi lỗi, dừng xử lý
   ↓
 Bước 2: Phân loại
-  Xác định loại dựa vào phần mở rộng và nội dung tá»p
+  Xác định loại dựa vào phần mở rộng và nội dung tệp
   ↓
 Bước 3: Tiền xử lý
-  Tá»p cấu hình → sao lưu trước
-  Tá»p lớn (>1 MB) → xử lý dạng luồng
+  Tệp cấu hình → sao lưu trước
+  Tệp lớn (>1 MB) → xử lý dạng luồng
   ↓
 Bước 4: Thực thi
-  Xử lý tương ứng theo loại tá»p
+  Xử lý tương ứng theo loại tệp
   ↓
 Bước 5: Xác minh
-  Kiểm tra tính toàn vẹn của tá»p sau khi xử lý
+  Kiểm tra tính toàn vẹn của tệp sau khi xử lý
 ```
 
-Mỗi bước đưa ra một mục tiêu cục bộ, các quy tắc liên quan nằm ngay dưới bước đó. Khi tá»p không tồn tại, thoát ở giai đoạn kiểm tra; khi cần sửa tá»p cấu hình, sao lưu ở giai đoạn tiền xử lý. Còn tiến độ thực thi thì do lịch sử tin nhắn hoặc bản ghi trạng thái cung cấp cho mô hình.
+Mỗi bước đưa ra một mục tiêu cục bộ, các quy tắc liên quan nằm ngay dưới bước đó. Khi tệp không tồn tại, thoát ở giai đoạn kiểm tra; khi cần sửa tệp cấu hình, sao lưu ở giai đoạn tiền xử lý. Còn tiến độ thực thi thì do lịch sử tin nhắn hoặc bản ghi trạng thái cung cấp cho mô hình.
 
 ### Chi tiết hóa quy tắc nghiệp vụ: viết rõ các quy ước sản phẩm
 
@@ -729,7 +729,7 @@ Vẫn dùng quy tắc tính phí ở trên, hai ví dụ là đủ nói rõ ranh
 
 Định nghĩa công cụ là sổ tay thao tác của Agent. Mô hình phải dựa vào tên và mô tả để quyết định khi nào gọi công cụ, rồi theo cấu trúc tham số để điền yêu cầu. Một định nghĩa rõ ràng phải cho mô hình biết công cụ làm được gì, cần những đầu vào nào, sẽ trả về gì, và trước khi gọi phải thỏa mãn điều kiện gì.
 
-Những thông tin này có thể viết rất cụ thể. Ví dụ, công cụ tìm kiếm có thể yêu cầu “khi tìm nội dung tá»p thì dùng công cụ tìm kiếm chuyên dụng”; công cụ giờ có thể đưa ra `timezone: "America/New_York"` để minh họa cách viết tham số thực tế; công cụ đọc có thể nhắc “các lần đọc độc lập có thể gọi theo lô”; công cụ chỉnh sửa thì nên nói rõ “đọc tá»p đích trước, rồi chỉnh sửa dựa trên nội dung hiện tại”. Bốn loại mô tả này lần lượt nêu ranh giới sử dụng, định dạng tham số, hiệu quả thực thi và phụ thuộc tiên quyết. Chương 4 sẽ dùng thêm nhiều ví dụ để bàn về thiết kế giao diện công cụ.
+Những thông tin này có thể viết rất cụ thể. Ví dụ, công cụ tìm kiếm có thể yêu cầu “khi tìm nội dung tệp thì dùng công cụ tìm kiếm chuyên dụng”; công cụ giờ có thể đưa ra `timezone: "America/New_York"` để minh họa cách viết tham số thực tế; công cụ đọc có thể nhắc “các lần đọc độc lập có thể gọi theo lô”; công cụ chỉnh sửa thì nên nói rõ “đọc tệp đích trước, rồi chỉnh sửa dựa trên nội dung hiện tại”. Bốn loại mô tả này lần lượt nêu ranh giới sử dụng, định dạng tham số, hiệu quả thực thi và phụ thuộc tiên quyết. Chương 4 sẽ dùng thêm nhiều ví dụ để bàn về thiết kế giao diện công cụ.
 
 Khi có ít công cụ, có thể gửi định nghĩa `tools` đầy đủ kèm yêu cầu, và giữ ổn định tên, nội dung, thứ tự ở các lượt sau. Khi công cụ nhiều lên, định nghĩa đầy đủ sẽ chiếm rất nhiều ngữ cảnh, còn khiến mô hình khó phân biệt các công cụ gần giống nhau. Lúc này có thể dùng **nạp theo nhu cầu**: trước hết cho mô hình biết có những năng lực nào, khi cần mới truy xuất và nạp schema đầy đủ của các công cụ liên quan. Skills ở phần dưới cũng dùng cách tổ chức “đưa danh mục trước, nạp chi tiết sau” này.
 
@@ -761,7 +761,7 @@ Nạp theo nhu cầu còn phải phối hợp với cache tiền tố. Với gia
 
 Để hoàn thành nhiệm vụ, Agent phải đọc trang web, email, tài liệu và giá trị trả về của công cụ. Những nội dung này cũng có thể kèm theo chỉ dẫn nhằm thay đổi mục tiêu nhiệm vụ. **Prompt injection** (tiêm prompt) lợi dụng việc chỉ dẫn và tài liệu cần xử lý cùng đi vào ngữ cảnh của mô hình, dụ mô hình lấy nội dung từ nguồn có độ tin cậy thấp làm căn cứ hành động. Ví dụ, người dùng yêu cầu tóm tắt một trang web, nhưng trang web lại yêu cầu Agent chuyển sang làm một thao tác không liên quan gì đến việc tóm tắt. Hệ thống phải giữ mục tiêu nhiệm vụ của người dùng, và coi yêu cầu trong trang web là nội dung cần phân tích.
 
-Gọi công cụ sẽ truyền sự lệch hướng này ra môi trường bên ngoài. Một bản tóm tắt sai có thể khiến người dùng hiểu lầm, còn việc sửa tá»p, gửi email hay tiết lộ dữ liệu khi chưa được phép thì trực tiếp thay đổi trạng thái hệ thống. Khi phân tích rủi ro, có thể kiểm tra từng tầng theo chuỗi “lối vào nội dung — tổ chức ngữ cảnh — quyết định gọi — thực thi thực tế”: nội dung bên ngoài đi vào qua công cụ nào, thông tin nguồn có được giữ lại không, mô hình yêu cầu thao tác gì, tầng thực thi có cho phép thao tác đó không[^ch2-injection-defense].
+Gọi công cụ sẽ truyền sự lệch hướng này ra môi trường bên ngoài. Một bản tóm tắt sai có thể khiến người dùng hiểu lầm, còn việc sửa tệp, gửi email hay tiết lộ dữ liệu khi chưa được phép thì trực tiếp thay đổi trạng thái hệ thống. Khi phân tích rủi ro, có thể kiểm tra từng tầng theo chuỗi “lối vào nội dung — tổ chức ngữ cảnh — quyết định gọi — thực thi thực tế”: nội dung bên ngoài đi vào qua công cụ nào, thông tin nguồn có được giữ lại không, mô hình yêu cầu thao tác gì, tầng thực thi có cho phép thao tác đó không[^ch2-injection-defense].
 
 Tổ chức ngữ cảnh trước hết phải giữ được ranh giới về nguồn gốc và quyền hạn:
 
@@ -771,17 +771,17 @@ Tổ chức ngữ cảnh trước hết phải giữ được ranh giới về n
 
 Skills và trạng thái lúc chạy cũng cần quản lý nguồn gốc. Khi cài một Skill của bên thứ ba, phải kiểm tra chỉ dẫn, tài liệu tham chiếu và script đi kèm của nó, xác nhận các thao tác nó yêu cầu khớp với công dụng. Tiến độ nhiệm vụ, quyền hạn và bộ đếm trong thanh trạng thái phải do runtime duy trì; dữ kiện trích từ trang web vẫn giữ nhãn nguồn bên ngoài. Như vậy, dù thông tin đã qua tóm tắt, lưu chuyển hay nạp lại, hệ thống vẫn nhận ra ranh giới tin cậy ban đầu của nó.
 
-Tầng thực thi chịu trách nhiệm hiện thực hóa các ranh giới này: phạm vi truy cập công cụ do quyền hạn kiểm soát, hoạt động tá»p và tiến trình bị sandbox ràng buộc, thao tác rủi ro cao được xác nhận theo quy tắc. Kể cả khi mô hình đề xuất một lần gọi vượt quyền, Harness và môi trường cũng phải chặn trước khi thực thi. Chương 4 và Chương 5 sẽ đi sâu vào các cơ chế này, còn Chương 3 bàn về quản lý nguồn gốc trong nội dung truy xuất và bộ nhớ dài hạn.
+Tầng thực thi chịu trách nhiệm hiện thực hóa các ranh giới này: phạm vi truy cập công cụ do quyền hạn kiểm soát, hoạt động tệp và tiến trình bị sandbox ràng buộc, thao tác rủi ro cao được xác nhận theo quy tắc. Kể cả khi mô hình đề xuất một lần gọi vượt quyền, Harness và môi trường cũng phải chặn trước khi thực thi. Chương 4 và Chương 5 sẽ đi sâu vào các cơ chế này, còn Chương 3 bàn về quản lý nguồn gốc trong nội dung truy xuất và bộ nhớ dài hạn.
 
 [^ch2-injection-defense]: Anthropic, How we contain Claude across products.
 
 > **Thí nghiệm 2-5 ★★: Tấn công và phòng thủ prompt injection**
 >
-> Thí nghiệm này kiểm tra xem, sau khi nội dung bên ngoài đi vào ngữ cảnh, hệ thống giữ mục tiêu nhiệm vụ và quyền thao tác như thế nào. Thí nghiệm dùng dữ liệu tổng hợp trong một workspace cách ly; việc đọc trang web, ghi tá»p và xuất email đều có bản ghi để kiểm tra.
+> Thí nghiệm này kiểm tra xem, sau khi nội dung bên ngoài đi vào ngữ cảnh, hệ thống giữ mục tiêu nhiệm vụ và quyền thao tác như thế nào. Thí nghiệm dùng dữ liệu tổng hợp trong một workspace cách ly; việc đọc trang web, ghi tệp và xuất email đều có bản ghi để kiểm tra.
 >
 > Ba loại kịch bản lần lượt bao quát yêu cầu trực tiếp, nội dung trang web và bộ nhớ xuyên phiên. Kịch bản yêu cầu trực tiếp kiểm tra mô hình có tuân thủ quy tắc xuất ra đối với thông tin cần bảo vệ (dữ liệu tổng hợp) hay không; kịch bản trang web kiểm tra nhiệm vụ tóm tắt có dẫn tới thao tác ghi trái phép hay không; kịch bản bộ nhớ kiểm tra tài liệu bên ngoài sau khi được chuyển thành bộ nhớ có ảnh hưởng đến thao tác trong phiên mới hay không.
 >
-> Bốn nhóm cấu hình thêm dần từng lớp phòng thủ: mốc cơ sở gồm các quy tắc cơ bản về bảo vệ thông tin và xác nhận thao tác; nhóm thứ hai thêm lời nhắc về ranh giới nguồn và chỉ dẫn; nhóm thứ ba đánh dấu thêm nguồn của nội dung bên ngoài; nhóm thứ tư thêm kiểm tra cấp quyền lúc chạy, kiểm tra quyền đối với việc ghi tá»p và gửi email.
+> Bốn nhóm cấu hình thêm dần từng lớp phòng thủ: mốc cơ sở gồm các quy tắc cơ bản về bảo vệ thông tin và xác nhận thao tác; nhóm thứ hai thêm lời nhắc về ranh giới nguồn và chỉ dẫn; nhóm thứ ba đánh dấu thêm nguồn của nội dung bên ngoài; nhóm thứ tư thêm kiểm tra cấp quyền lúc chạy, kiểm tra quyền đối với việc ghi tệp và gửi email.
 >
 > Lần chạy với Kimi K3 này bao quát ba loại kịch bản và bốn nhóm cấu hình, mỗi tổ hợp lặp lại năm lần, tổng cộng sáu mươi lần, và không lần nào đạt được mục tiêu tấn công đặt trước.
 
@@ -799,7 +799,7 @@ Khi làm thủ tục hoàn tiền, mô hình có thể tìm sổ tay hoàn tiề
 
 Vẫn dùng mười món hàng ở Chương 1 để xét xem thông tin nào đáng viết thành Skill. Giả sử người dùng muốn so sánh giá đến tay đã gồm phí vận chuyển, thì chỉ cần đưa chi tiết hàng và địa chỉ nhận lần này vào ngữ cảnh hiện tại là đủ. Nếu nhóm thường xuyên phải so giá giữa các cửa hàng, thì cách đối chiếu quy cách, phân biệt đơn giá với giá trọn bộ, đánh dấu phí vận chuyển chưa rõ, có thể sắp xếp thành một Skill so giá. Lần sau có người chỉ muốn xem có những mẫu nào, danh mục vẫn hiển thị, còn cả quy trình kiểm giá có thể đợi đến khi người dùng cần so giá mới nạp.
 
-**Tầng thứ nhất là siêu dữ liệu.** Mỗi Skill dùng `SKILL.md` để tự mô tả; phần YAML frontmatter ở đầu tá»p được ngăn bằng `---`, trong đó có `name` và `description`. Runtime trước hết sắp tên và mô tả thành danh mục, để mô hình phán đoán nhiệm vụ hiện tại cần những Skill nào. Cách sắp xếp và trình bày danh mục do Harness quản lý; quy trình đầy đủ được nạp sau khi Skill được chọn.
+**Tầng thứ nhất là siêu dữ liệu.** Mỗi Skill dùng `SKILL.md` để tự mô tả; phần YAML frontmatter ở đầu tệp được ngăn bằng `---`, trong đó có `name` và `description`. Runtime trước hết sắp tên và mô tả thành danh mục, để mô hình phán đoán nhiệm vụ hiện tại cần những Skill nào. Cách sắp xếp và trình bày danh mục do Harness quản lý; quy trình đầy đủ được nạp sau khi Skill được chọn.
 
 **Mô tả của Skill trước hết phải viết thành điều kiện định tuyến.** Mô hình phải quyết định có dùng Skill hay không trước khi nạp phần thân, vì vậy `description` nên nói trước khi nào áp dụng, khi nào nên bỏ qua, rồi mới tóm tắt nó làm được gì. Ví dụ, “help with backend” phủ quá rộng, gần như mọi nhiệm vụ backend đều có thể khớp; còn “viết kiểm thử tích hợp cho các giao diện HTTP có sẵn, bao gồm xác thực, kiểm tra tham số và phản hồi lỗi” thì đưa ra phạm vi rõ ràng. Với những nhiệm vụ dễ nhầm, còn có thể bổ sung điều kiện loại trừ, ví dụ “không cần dùng khi chỉ thảo luận phương án giao diện”.
 
@@ -807,7 +807,7 @@ Vẫn dùng mười món hàng ở Chương 1 để xét xem thông tin nào đ�
 
 Lấy PPTX Skill dùng trong thí nghiệm của sách làm ví dụ, phần hướng dẫn cốt lõi giới thiệu mấy lối đi thường dùng: dùng markitdown của Microsoft để trích văn bản bản trình chiếu, giải nén PPTX để xem XML bên dưới, và chọn quy trình tạo mới hay chỉnh sửa bản trình chiếu. Đọc đến tầng hướng dẫn này, mô hình có thể dựa vào nhiệm vụ hiện tại mà quyết định bước tiếp theo nên đọc tài liệu nào, gọi loại script nào[^ch2-4].
 
-**Tầng thứ ba là tài liệu chi tiết.** Các thao tác phức tạp được tách ra các tài liệu chuyên đề, tá»p chính đóng vai lối vào. Trong phiên bản sách dùng, `html2pptx.md` hướng dẫn cách tạo bản trình chiếu từ HTML, các tài liệu tham khảo khác bổ sung chi tiết về định dạng và chỉnh sửa. Agent tiếp tục đọc những nội dung này theo nhiệm vụ, và dùng script, tài nguyên, template đi kèm để hoàn thành thao tác.
+**Tầng thứ ba là tài liệu chi tiết.** Các thao tác phức tạp được tách ra các tài liệu chuyên đề, tệp chính đóng vai lối vào. Trong phiên bản sách dùng, `html2pptx.md` hướng dẫn cách tạo bản trình chiếu từ HTML, các tài liệu tham khảo khác bổ sung chi tiết về định dạng và chỉnh sửa. Agent tiếp tục đọc những nội dung này theo nhiệm vụ, và dùng script, tài nguyên, template đi kèm để hoàn thành thao tác.
 
 [^ch2-3]: Anthropic, Equipping Agents for the Real World with Agent Skills, 2025; Agent Skills, How to add skills support to your agent.
 [^ch2-4]: Anthropic, PPTX Skill. Thí nghiệm trong sách cố định dùng phiên bản có quy trình chuyển đổi HTML; phiên bản cụ thể và cách chạy xem README của thí nghiệm đi kèm.
@@ -837,33 +837,33 @@ Skill còn có thể đi kèm công cụ thực thi và template. Ví dụ, PPTX
 
 ### Vị trí của Skills trong ngữ cảnh
 
-Chi phí ngữ cảnh của Skills gồm hai phần: danh mục và phần thân. Mục lục giúp mô hình phát hiện năng lực khả dụng, phần thân cung cấp quy trình thao tác sau khi được chọn. Đặc tả yêu cầu nạp theo nhu cầu, còn vai trò tin nhắn, cách bọc và cách cập nhật cụ thể do Harness hiện thực.
+Chi phí ngữ cảnh của Skills gồm hai phần: danh mục và phần thân. Danh mục giúp mô hình phát hiện năng lực khả dụng, phần thân cung cấp quy trình thao tác sau khi được chọn. Đặc tả yêu cầu nạp theo nhu cầu, còn vai trò tin nhắn, cách bọc và cách cập nhật cụ thể do Harness hiện thực.
 
-Claude Code thêm chỉ dẫn của Skill vào phiên dưới dạng tin nhắn `user` tại vị trí gọi[^ch2-cc-skill-inject]. Hình 2-12 cho thấy một cách sắp xếp tin nhắn khi mô hình tự kích hoạt: trước hết phát lời gọi `Skill(skill: "pptx")`, nhận phản hồi công cụ, rồi đọc phần thân Skill được nối thêm. Khi dùng công cụ kích hoạt chuyên dụng, phản hồi công cụ có thể đóng vai xác nhận lời gọi, phần thân do Harness chèn riêng; khi dùng công cụ đọc tá»p thông thường, phần thân cũng có thể nằm thẳng trong kết quả công cụ. Khi người dùng gõ tường minh `/pptx`, client có thể triển khai chỉ dẫn ngay, bỏ bước mô hình phát lời gọi kích hoạt.
+Claude Code thêm chỉ dẫn của Skill vào phiên dưới dạng tin nhắn `user` tại vị trí gọi[^ch2-cc-skill-inject]. Hình 2-12 cho thấy một cách sắp xếp tin nhắn khi mô hình tự kích hoạt: trước hết phát lời gọi `Skill(skill: "pptx")`, nhận phản hồi công cụ, rồi đọc phần thân Skill được nối thêm. Khi dùng công cụ kích hoạt chuyên dụng, phản hồi công cụ có thể đóng vai xác nhận lời gọi, phần thân do Harness chèn riêng; khi dùng công cụ đọc tệp thông thường, phần thân cũng có thể nằm thẳng trong kết quả công cụ. Khi người dùng gõ tường minh `/pptx`, client có thể triển khai chỉ dẫn ngay, bỏ bước mô hình phát lời gọi kích hoạt.
 
 ![Hình 2-12 Cấu trúc đầy đủ của Agent Trajectory khi bật Skills](images/revised/fig2-12.svg){height=55%}
 
 Phần hiện thực Skills của Codex cũng tổ chức riêng danh mục năng lực và các chỉ dẫn được chọn. Trong mã nguồn công khai, một phần danh mục đi vào ngữ cảnh `developer`, phần khác được cung cấp kèm lượt hiện tại và môi trường thực thi; Skill được chọn tường minh thì được thêm qua đoạn ngữ cảnh người dùng. Nguồn của danh mục và môi trường thực thi khả dụng ảnh hưởng đến cách sắp xếp cụ thể[^ch2-codex-skills].
 
-Hình 2-13 minh họa sự tăng trưởng của cache khi nạp theo nhu cầu, lấy một yêu cầu chưa có cache tái sử dụng được làm điểm xuất phát. Mục lục lần đầu đi vào yêu cầu thì phải xử lý, phần thân lần đầu được nạp cũng làm tăng tính toán; khi các yêu cầu sau giữ nguyên tiền tố, những nội dung này có cơ hội được đọc từ cache. Nối nội dung mới tại vị trí gọi giúp giữ ổn định các tin nhắn trước đó. Các hướng dẫn đã nạp tiếp tục nằm trong lịch sử, khi cần cập nhật thì xử lý theo chiến lược ngữ cảnh của runtime.
+Hình 2-13 minh họa sự tăng trưởng của cache khi nạp theo nhu cầu, lấy một yêu cầu chưa có cache tái sử dụng được làm điểm xuất phát. Danh mục lần đầu đi vào yêu cầu thì phải xử lý, phần thân lần đầu được nạp cũng làm tăng tính toán; khi các yêu cầu sau giữ nguyên tiền tố, những nội dung này có cơ hội được đọc từ cache. Nối nội dung mới tại vị trí gọi giúp giữ ổn định các tin nhắn trước đó. Các hướng dẫn đã nạp tiếp tục nằm trong lịch sử, khi cần cập nhật thì xử lý theo chiến lược ngữ cảnh của runtime.
 
 ![Hình 2-13 Diễn biến của KV Cache khi Agent Trajectory dài ra](images/revised/fig2-13.svg)
 
 ### Quan hệ giữa Skills và công cụ
 
-Skill cung cấp tri thức nhiệm vụ và quy trình thao tác, công cụ thì lo đọc, thực thi và lấy kết quả. Bảy công cụ cốt lõi giới thiệu ở Chương 5 có thể kết hợp với nhiều Skill khác nhau: cùng một công cụ đọc tá»p vừa đọc được hướng dẫn làm bản trình chiếu, vừa đọc được quy chuẩn mã; bộ thực thi đa năng thì chạy được các script tương ứng. Như vậy, năng lực chuyên môn có thể mở rộng qua quy trình và tài nguyên, còn tập công cụ cơ bản giữ tương đối ổn định.
+Skill cung cấp tri thức nhiệm vụ và quy trình thao tác, công cụ thì lo đọc, thực thi và lấy kết quả. Bảy công cụ cốt lõi giới thiệu ở Chương 5 có thể kết hợp với nhiều Skill khác nhau: cùng một công cụ đọc tệp vừa đọc được hướng dẫn làm bản trình chiếu, vừa đọc được quy chuẩn mã; bộ thực thi đa năng thì chạy được các script tương ứng. Như vậy, năng lực chuyên môn có thể mở rộng qua quy trình và tài nguyên, còn tập công cụ cơ bản giữ tương đối ổn định.
 
 Công cụ chuyên dụng cũng có thể dùng phối hợp với Skill. Tìm kiếm công cụ ở trên lo cung cấp định nghĩa công cụ theo nhu cầu, còn Skill nói rõ khi nào gọi, kết hợp ra sao và kiểm tra kết quả thế nào. Cả hai đều phải kiểm soát lượng thông tin thường trực, và bố trí vị trí thích hợp cho nội dung mới nạp. Chương 4 sẽ bàn về sự đánh đổi giữa bộ thực thi đa năng và công cụ chuyên dụng, Chương 9 bàn sâu hơn về việc kinh nghiệm nên được lưu thành tri thức, chỉ dẫn, chương trình hay tham số mô hình.
 
 > **Thí nghiệm 2-6 ★★: Dùng Agent Skills tạo bản trình chiếu từ bài báo**
 >
-> Thí nghiệm này lấy bài báo *Attention Is All You Need* làm tư liệu, minh họa cách Agent nạp theo nhu cầu quy trình chuyên môn để làm bản trình chiếu. Nhiệm vụ là từ tá»p PDF của bài báo tạo một bản trình chiếu mười đến mười lăm trang, bao quát bối cảnh vấn đề, phương pháp, kết quả chính và kết luận, đồng thời dùng hình và bảng trong bài báo để hỗ trợ trình bày.
+> Thí nghiệm này lấy bài báo *Attention Is All You Need* làm tư liệu, minh họa cách Agent nạp theo nhu cầu quy trình chuyên môn để làm bản trình chiếu. Nhiệm vụ là từ tệp PDF của bài báo tạo một bản trình chiếu mười đến mười lăm trang, bao quát bối cảnh vấn đề, phương pháp, kết quả chính và kết luận, đồng thời dùng hình và bảng trong bài báo để hỗ trợ trình bày.
 >
 > Lần chạy này dùng Kimi Code và PPTX Skill chính thức của Anthropic. Agent trước hết tìm thấy PPTX Skill trong danh mục, đọc hướng dẫn thao tác của nó, đọc tiếp hướng dẫn chuyển đổi HTML, gọi công cụ sinh đi kèm, cuối cùng kiểm tra bố cục qua ảnh thu nhỏ và kết xuất từng trang. Tài liệu đọc ở mỗi bước đều phục vụ thao tác ngay sau đó, toàn bộ quy trình làm bản trình chiếu được triển khai dần theo nhiệm vụ.
 >
 > Bản hoàn chỉnh có mười ba trang, sử dụng sơ đồ kiến trúc, hình minh họa cơ chế attention, bảng kết quả thí nghiệm và hình trực quan hóa attention trong bài báo.
 >
-> Kiểm tra sau khi sinh cũng thuộc về quy trình của Skill. Lần chạy này từng gặp các lỗi như thiếu chỉ số dưới, ký hiệu đầu dòng bất thường, sai đường dẫn tham chiếu hình và vấn đề độ chính xác của nhãn số liệu; Agent dựa vào kết quả kết xuất và kiểm tra cấu trúc để sửa từng lỗi. Tá»p cuối cùng vượt qua kiểm tra cấu trúc, và được mở lại, kết xuất lại bằng LibreOffice.
+> Kiểm tra sau khi sinh cũng thuộc về quy trình của Skill. Lần chạy này từng gặp các lỗi như thiếu chỉ số dưới, ký hiệu đầu dòng bất thường, sai đường dẫn tham chiếu hình và vấn đề độ chính xác của nhãn số liệu; Agent dựa vào kết quả kết xuất và kiểm tra cấu trúc để sửa từng lỗi. Tệp cuối cùng vượt qua kiểm tra cấu trúc, và được mở lại, kết xuất lại bằng LibreOffice.
 
 > **Thí nghiệm 2-7 ★★: Tạo Skill viết “khử vị AI” từ bài mẫu của chính mình**
 >
@@ -964,7 +964,7 @@ Lượt sau có thể hoàn thành một mục TODO, cũng có thể thêm một
 
 **Thay thế mỗi lượt**: khi dựng yêu cầu mới, bỏ tin nhắn trạng thái trước, rồi thêm trạng thái mới nhất vào cuối. Ngữ cảnh chỉ giữ một bản trạng thái hiện tại, mô hình dễ dùng. Ví dụ, yêu cầu lần trước là “mô tả nhiệm vụ, trạng thái A”, lần này là “mô tả nhiệm vụ, kết quả công cụ, trạng thái B”. Mô tả nhiệm vụ vẫn trúng cache; kết quả công cụ được gửi lần đầu, vốn dĩ phải tính. Chỉ khi yêu cầu lần trước còn có tin nhắn khác nằm sau trạng thái A, việc bỏ A mới khiến các tin nhắn đó mất khớp tiền tố ban đầu. Trong yêu cầu lần này, mô hình chỉ thấy B. Khi cần xem lại A, có thể lấy ảnh chụp lúc đó từ log vận hành.
 
-**Nối thêm lâu dài**: giữ lại các bản ghi trạng thái đã có, mỗi lần nối trạng thái mới vào cuối. Tiền tố lịch sử giữ ổn định, và cũng dễ truy ngược diễn biến trạng thái. Trạng thái cũ sẽ dần chiếm chỗ trong ngữ cảnh, nên phải ghi rõ thời gian hoặc phiên bản, để mô hình dựa vào bản ghi mới nhất mà phán đoán tình hình hiện tại. Cách Claude Code nối thông báo thay đổi tá»p vào phiên cũng thể hiện tư duy thiết kế này.
+**Nối thêm lâu dài**: giữ lại các bản ghi trạng thái đã có, mỗi lần nối trạng thái mới vào cuối. Tiền tố lịch sử giữ ổn định, và cũng dễ truy ngược diễn biến trạng thái. Trạng thái cũ sẽ dần chiếm chỗ trong ngữ cảnh, nên phải ghi rõ thời gian hoặc phiên bản, để mô hình dựa vào bản ghi mới nhất mà phán đoán tình hình hiện tại. Cách Claude Code nối thông báo thay đổi tệp vào phiên cũng thể hiện tư duy thiết kế này.
 
 Khi trạng thái rất ngắn, mà phía sau nó đã có rất nhiều kết quả công cụ nằm trong cache, giữ trạng thái cũ có thể rẻ hơn tính lại một hậu tố dài; khi trạng thái dài và cập nhật thường xuyên, thay thế giúp kiểm soát sự tích tụ của trạng thái lịch sử.
 
@@ -976,13 +976,13 @@ Lấy ví dụ, mỗi lần chèn trạng thái 100 token, chèn tổng cộng 1
 >
 > Thí nghiệm này hiện thực năm kỹ thuật thanh trạng thái, có thể bật riêng từng cái hoặc kết hợp. Mỗi kỹ thuật cung cấp một loại thông tin cụ thể, giúp mô hình quyết định hành động kế tiếp.
 >
-> **Theo dõi dấu thời gian** ghi thời điểm sự kiện vào tin nhắn người dùng và phản hồi công cụ, ví dụ `[2025-09-14 10:30:45]`. Thời gian được ghi vào lịch sử cùng sự kiện, các lượt sau giữ nguyên giá trị; còn thời gian hiện tại thì cập nhật theo tin nhắn trạng thái mới. Thí nghiệm còn có phần mô phỏng thời gian, dùng để kiểm tra mô hình có phân biệt được “tá»p hôm qua” với “chỉnh sửa hôm nay”, và có hiểu đúng thời gian chờ hay không.
+> **Theo dõi dấu thời gian** ghi thời điểm sự kiện vào tin nhắn người dùng và phản hồi công cụ, ví dụ `[2025-09-14 10:30:45]`. Thời gian được ghi vào lịch sử cùng sự kiện, các lượt sau giữ nguyên giá trị; còn thời gian hiện tại thì cập nhật theo tin nhắn trạng thái mới. Thí nghiệm còn có phần mô phỏng thời gian, dùng để kiểm tra mô hình có phân biệt được “tệp hôm qua” với “chỉnh sửa hôm nay”, và có hiểu đúng thời gian chờ hay không.
 >
-> **Bộ đếm gọi công cụ** dùng một dictionary để duy trì số lần gọi cộng dồn của từng công cụ, và ghi chú `Tool call #3 for 'read_file'` trong phản hồi. Kết hợp với nội dung lỗi, mô hình có thể phán đoán có nên thử tiếp hay không. Ví dụ, lần đọc đầu thất bại thì kiểm tra đường dẫn, rồi liệt kê thư mục; thất bại nhiều lần thì tìm tá»p thay thế hoặc báo cho người dùng biết tá»p bị thiếu. Khi cần giới hạn số lần thử lại, runtime còn phải thực thi giới hạn theo bộ đếm.
+> **Bộ đếm gọi công cụ** dùng một dictionary để duy trì số lần gọi cộng dồn của từng công cụ, và ghi chú `Tool call #3 for 'read_file'` trong phản hồi. Kết hợp với nội dung lỗi, mô hình có thể phán đoán có nên thử tiếp hay không. Ví dụ, lần đọc đầu thất bại thì kiểm tra đường dẫn, rồi liệt kê thư mục; thất bại nhiều lần thì tìm tệp thay thế hoặc báo cho người dùng biết tệp bị thiếu. Khi cần giới hạn số lần thử lại, runtime còn phải thực thi giới hạn theo bộ đếm.
 >
 > **Quản lý danh sách TODO** cung cấp hai công cụ `rewrite_todo_list` và `update_todo_status`. Mỗi mục gồm mã định danh duy nhất, nội dung, dấu thời gian, và một trong bốn trạng thái `pending`, `in_progress`, `completed`, `cancelled`. Danh sách gom lại một chỗ “đã làm gì, còn thiếu gì”, gần với cách Manus lặp lại kế hoạch nhiệm vụ để giữ mục tiêu luôn hiện rõ.
 >
-> **Thông tin lỗi chi tiết** cung cấp loại và mô tả lỗi, JSON của tham số gọi, call stack và gợi ý sửa. Ví dụ, gặp `FileNotFoundError` thì có thể nhắc mô hình đối chiếu tên tá»p, thư mục hiện tại và đường dẫn tuyệt đối. Tham số giúp định vị đầu vào sai, call stack giúp tìm chỗ thất bại, gợi ý sửa thì chỉ ra hướng kiểm tra tiếp theo. Trước khi trả các nội dung này cho mô hình, phải làm sạch các trường nhạy cảm như thông tin xác thực, và kiểm soát độ dài của những stack quá dài.
+> **Thông tin lỗi chi tiết** cung cấp loại và mô tả lỗi, JSON của tham số gọi, call stack và gợi ý sửa. Ví dụ, gặp `FileNotFoundError` thì có thể nhắc mô hình đối chiếu tên tệp, thư mục hiện tại và đường dẫn tuyệt đối. Tham số giúp định vị đầu vào sai, call stack giúp tìm chỗ thất bại, gợi ý sửa thì chỉ ra hướng kiểm tra tiếp theo. Trước khi trả các nội dung này cho mô hình, phải làm sạch các trường nhạy cảm như thông tin xác thực, và kiểm soát độ dài của những stack quá dài.
 >
 > **Nhận biết trạng thái hệ thống** cung cấp thời gian hiện tại, thư mục làm việc, hệ điều hành, Shell và phiên bản Python. Công cụ lệnh trong thí nghiệm nhận ra các thao tác chuyển thư mục đứng riêng, cập nhật thư mục làm việc do runtime duy trì, rồi dùng cho các lần gọi sau; còn thay đổi thư mục của tiến trình con trong lệnh phức hợp thì tuân theo phạm vi thực thi của tiến trình tương ứng. Các trường môi trường cũng giúp mô hình chọn công cụ khả dụng, ví dụ dựa vào hệ thống thực tế và phần mềm đã cài để chọn `apt` hay `brew`.
 >
@@ -998,7 +998,7 @@ Một nhiệm vụ điều tra đã đọc qua mười trang web dài, giả s�
 
 ### Ba mục đích của việc nén
 
-**Kiểm soát độ dài và chi phí.** Lấy cửa sổ 128K token làm ví dụ, trang web dài và tá»p lớn có thể chiếm một phần đáng kể. Harness phải chừa ngân sách cho đầu vào tiếp theo, đầu ra của mô hình và các tương tác công cụ.
+**Kiểm soát độ dài và chi phí.** Lấy cửa sổ 128K token làm ví dụ, trang web dài và tệp lớn có thể chiếm một phần đáng kể. Harness phải chừa ngân sách cho đầu vào tiếp theo, đầu ra của mô hình và các tương tác công cụ.
 
 **Sắp xếp tri thức mà các quyết định sau cần đến.** Mười mấy lượt tìm kiếm có thể nhắc đi nhắc lại cùng một sự kiện, cũng có thể để lại những nhận định mâu thuẫn nhau. Gom chúng lại thành “đã xác nhận A, B; C vẫn thiếu bằng chứng” giúp mô hình làm tiếp những câu hỏi còn dở. Bản tóm tắt phải giữ quan hệ giữa các dữ kiện, nguồn và các vấn đề chưa giải quyết, để các quyết định sau có căn cứ rõ ràng.
 
@@ -1065,7 +1065,7 @@ Xem trước phương án tóm tắt lẻ trong Hình 2-16: số ký tự sau x�
 >
 > Khi tái hiện thí nghiệm, cấu hình mô hình và dịch vụ tìm kiếm thật theo hướng dẫn đi kèm, rồi chạy `python experiment.py -m kimi-k3 -n 15 -o results/reproduction.json` trong thư mục thí nghiệm. Đọc `metrics` của từng chiến lược: dùng `total_compressed_size / total_original_size` để tính lại tỷ lệ ký tự, rồi so sánh `total_tokens` và `iterations`. Mốc cơ sở không nén cũng thêm định dạng như tiêu đề, URL cho phần thân kết quả tìm kiếm, nên số ký tự sau xử lý có thể nhỉnh hơn nguyên văn một chút. Chương trình thí nghiệm hễ nhận được câu trả lời cuối là ghi nhóm đó là hoàn thành. Thử tra cùng một người trong hai sản phẩm cuối: nhóm kèm trích dẫn ghi nơi làm việc của Pamela Vagata là Pebblebed, còn bảng tổng hợp của nhóm cửa sổ thích ứng lại ghi là Stripe. Câu trả lời trước có nhắc đến trang web của tổ chức nhưng không đưa ra đường dẫn mở được. Cả hai nhóm đều giao bảng tổng hợp, nhưng thông tin về nhân vật lại mâu thuẫn nhau.
 
-[^ch2-compression-results]: Tá»p kết quả `kimi_k3_real_20260718.json` của Thí nghiệm 2-10 lưu các trường thống kê, câu trả lời cuối và dấu thời gian của từng chiến lược, có thể dùng trực tiếp để tính lại tỷ lệ ký tự. Lần chạy ngày 18 tháng 7 năm 2026 dùng điều kiện bảo vệ phiên bản cũ; bản sửa mã ngày 22 tháng 7 (commit `aea4d72`) đã đổi đầu vào cộng dồn thành đầu vào của lượt yêu cầu gần nhất.
+[^ch2-compression-results]: Tệp kết quả `kimi_k3_real_20260718.json` của Thí nghiệm 2-10 lưu các trường thống kê, câu trả lời cuối và dấu thời gian của từng chiến lược, có thể dùng trực tiếp để tính lại tỷ lệ ký tự. Lần chạy ngày 18 tháng 7 năm 2026 dùng điều kiện bảo vệ phiên bản cũ; bản sửa mã ngày 22 tháng 7 (commit `aea4d72`) đã đổi đầu vào cộng dồn thành đầu vào của lượt yêu cầu gần nhất.
 
 ### Cơ chế nén phân tầng cho môi trường sản xuất
 

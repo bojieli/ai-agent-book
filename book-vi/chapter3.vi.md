@@ -77,7 +77,7 @@ Xoay quanh các nhiệm vụ thực tế của Agent, cuốn sách dùng thêm m
 >
 > Việc chấm điểm dùng LLM-as-a-judge: một mô hình giám khảo độc lập đối chiếu câu trả lời với đáp án tham khảo và yêu cầu chấm điểm, kiểm tra những dữ kiện được bao quát và các lỗi sai. Lần chạy này dùng Doubao Seed 1.6 để sinh bộ nhớ và câu trả lời, dùng mô hình của Moonshot để chấm điểm. Giám khảo thấy được hội thoại gốc; mô hình trả lời chỉ thấy bộ nhớ được giữ lại sau cùng.
 >
-> Đọc bảng điểm thế nào? Ví dụ, người dùng chỉ muốn tìm lại số tài khoản dịch vụ băng thông rộng. Ở nhóm ghi chú nâng cao, trợ lý trả lời đúng con số. Giám khảo cho 4 điểm ở độ chính xác, độ phủ và suy luận, chỉ cho 1 điểm ở tính chủ động, và câu này vẫn đạt. Điều kiện đạt trong chương trình là ba tiêu chí đầu mỗi tiêu chí ít nhất 3 điểm (tối đa 4 điểm), và giám khảo không phát hiện dữ kiện quan trọng nào thiếu căn cứ hoặc mâu thuẫn với lời gốc. Tính chủ động được tính vào điểm tổng hợp; chỉ nhìn số câu đạt thì không biết trợ lý đã chủ động giúp đến mức nào.
+> Đọc bảng điểm thế nào? Ví dụ, người dùng chỉ muốn tìm lại số tài khoản dịch vụ băng thông rộng. Ở nhóm Enhanced Notes, trợ lý trả lời đúng con số. Giám khảo cho 4 điểm ở độ chính xác, độ phủ và suy luận, chỉ cho 1 điểm ở tính chủ động, và câu này vẫn đạt. Điều kiện đạt trong chương trình là ba tiêu chí đầu mỗi tiêu chí ít nhất 3 điểm (tối đa 4 điểm), và giám khảo không phát hiện dữ kiện quan trọng nào thiếu căn cứ hoặc mâu thuẫn với lời gốc. Tính chủ động được tính vào điểm tổng hợp; chỉ nhìn số câu đạt thì không biết trợ lý đã chủ động giúp đến mức nào.
 
 ### Cấu trúc phân tầng của bộ nhớ
 
@@ -113,9 +113,9 @@ Khi người dùng nói “sắp xếp lịch khám sức khỏe định kỳ h�
 >
 > Trong lần chạy này, Simple Notes, Enhanced Notes, JSON Cards và Advanced JSON Cards lần lượt đạt 48, 52, 51 và 49 trường hợp. Ở cấp độ 2, Enhanced Notes đạt 16 trường hợp, Advanced JSON Cards đạt 12; ở cấp độ 3, cả hai cùng đạt 19. Tính cả duy trì bộ nhớ, trả lời và chấm điểm, Enhanced Notes tốn khoảng 990 nghìn token, Advanced JSON Cards khoảng 1,55 triệu token, và thời gian trung bình mỗi lần gọi mô hình của định dạng sau cũng dài hơn.
 >
-> Lấy câu hỏi về dịch vụ xem phim trực tuyến ở cấp độ 2 làm ví dụ. Người dùng muốn tiết kiệm chi tiêu, hỏi mình đã đăng ký những dịch vụ nào và mỗi dịch vụ bao nhiêu tiền. Nhóm ghi chú nâng cao liệt kê phí hằng tháng của Netflix, Disney+ và Max, lần lượt 22,99, 19,99 và 19,99 đô la. Nhóm thẻ JSON nâng cao chỉ báo giá Max, kèm theo hai gói giá rẻ của Max. Lời khuyên cụ thể đến đâu cũng không bù được hai hóa đơn còn lại.
+> Lấy câu hỏi về dịch vụ xem phim trực tuyến ở cấp độ 2 làm ví dụ. Người dùng muốn tiết kiệm chi tiêu, hỏi mình đã đăng ký những dịch vụ nào và mỗi dịch vụ bao nhiêu tiền. Nhóm Enhanced Notes liệt kê phí hằng tháng của Netflix, Disney+ và Max, lần lượt 22,99, 19,99 và 19,99 đô la. Nhóm Advanced JSON Cards chỉ báo giá Max, kèm theo hai gói giá rẻ của Max. Lời khuyên cụ thể đến đâu cũng không bù được hai hóa đơn còn lại.
 >
-> Vấn đề bắt đầu từ lần cập nhật nào? Lật lại bộ nhớ mà nhóm thẻ nâng cao lưu sau từng lần: sau đoạn hội thoại thứ nhất vẫn còn Netflix, sau đoạn thứ hai chỉ còn bản ghi liên quan đến Disney+, sau đoạn thứ ba lại chỉ còn Max. Đến lúc đặt câu hỏi, hai gói đăng ký đầu đã biến mất khỏi bộ nhớ.
+> Vấn đề bắt đầu từ lần cập nhật nào? Lật lại bộ nhớ mà nhóm Advanced JSON Cards lưu sau từng lần: sau đoạn hội thoại thứ nhất vẫn còn Netflix, sau đoạn thứ hai chỉ còn bản ghi liên quan đến Disney+, sau đoạn thứ ba lại chỉ còn Max. Đến lúc đặt câu hỏi, hai gói đăng ký đầu đã biến mất khỏi bộ nhớ.
 
 ### Hình thức biểu diễn tri thức nâng cao: mã thực thi được
 

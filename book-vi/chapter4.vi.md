@@ -358,7 +358,7 @@ Khi từ chối, đưa lý do cụ thể vào trajectory dưới dạng kết qu
 
 **Sidecar: mô-đun kiểm tra chạy kèm vòng lặp chính.**
 
-Sidecar mượn hình ảnh chiếc thùng gắn bên xe mô tô (sidecar) trong kiến trúc microservice, chỉ một mô-đun phụ chạy kèm Agent chính và đảm nhận một việc chuyên biệt. Khi dùng cho kiểm tra an toàn, nó thẩm định hành động cụ thể trước khi lời gọi được thực thi; khi dùng để xử lý ngữ cảnh, nó cũng có thể song song lọc bộ nhớ hoặc nén kết quả công cụ.
+Sidecar mượn ẩn dụ “thùng xe gắn bên” (sidecar) vốn dùng trong kiến trúc microservice, chỉ một mô-đun phụ chạy kèm Agent chính và đảm nhận một việc chuyên biệt. Khi dùng cho kiểm tra an toàn, nó thẩm định hành động cụ thể trước khi lời gọi được thực thi; khi dùng để xử lý ngữ cảnh, nó cũng có thể song song lọc bộ nhớ hoặc nén kết quả công cụ.
 
 Auto Mode của Claude Code tự động phán đoán một lời gọi công cụ có được cho qua hay không. Trong bản hiện thực Anthropic công bố tháng 3 năm 2026, các quy tắc cho phép thông thường xử lý trước một phần lời gọi, phần còn lại giao cho bộ phân loại dựa trên mô hình; bộ phân loại phán đoán nhanh trước, rồi phân tích sâu hơn những lời gọi bị chặn lại. Nó đọc tin nhắn người dùng và lời gọi công cụ, loại bỏ phần giải thích của mô hình chính và nội dung công cụ trả về, để phán đoán xoay quanh ý định người dùng và hành động thực tế[^ch4-auto-mode].
 
