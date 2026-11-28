@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="106.000mm" height="123.667mm" viewBox="0 0 900 1050" role="img" aria-labelledby="title desc">
-<title id="title">تحسين KV Cache عند التحميل الديناميكي للأدوات</title><desc id="desc">يعرض اليسار كيف يؤدي تعديل قائمة الأدوات في المقدمة إلى إعادة الحساب من نقطة التغيير؛ ويعرض اليمين الإبقاء على البادئة وإلحاق نتيجة الاكتشاف بنهاية السجل. يتأثر إصابة الذاكرة المؤقتة أيضًا بسياسة الخدمة.</desc>
+<title id="title">تحسين KV Cache عند التحميل الديناميكي للأدوات</title><desc id="desc">يعرض اليسار كيف يؤدي تعديل قائمة الأدوات في المقدمة إلى إعادة الحساب من نقطة التغيير؛ ويعرض اليمين الإبقاء على البادئة وإلحاق نتيجة الاكتشاف بنهاية السجل. وتتأثر إصابة ذاكرة التخزين المؤقت أيضًا بسياسة الخدمة.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#333333" /></marker></defs>
 <rect width="900" height="1050" fill="#ffffff" y="0" />
 <rect x="20" y="20" width="410" height="55" rx="6" fill="#dedede" stroke="#333333" stroke-width="1.8" />
