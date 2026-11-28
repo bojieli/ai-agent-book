@@ -415,6 +415,79 @@ def chromium() -> str | None:
     return None
 
 
+
+def font_file(family: str, bold: bool) -> Path | None:
+    """The installed file for one face of a family, found through fontconfig."""
+    try:
+        listing = subprocess.run(
+            ['fc-list', f':family={family}', 'file', 'style', 'weight'],
+            check=True, capture_output=True, text=True, timeout=30,
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    faces = []
+    for line in listing.splitlines():
+        path, _, rest = line.partition(': ')
+        path = path.strip()
+        style = rest.lower()
+        if not path or path.endswith(('.ttc', '.otc')) or 'italic' in style or 'oblique' in style \
+                or 'condensed' in style:
+            continue
+        weight = re.search(r'weight=(\d+)', rest)
+        weight = int(weight[1]) if weight else (200 if 'bold' in style else 80)
+        faces.append((weight, path))
+    if not faces:
+        return None
+    # fontconfig weights: regular 80, medium 100, bold 200.
+    target = 200 if bold else 80
+    return Path(min(faces, key=lambda face: abs(face[0] - target))[1])
+
+
+def stage_fonts(markup: str, workspace: Path) -> str:
+    """Copy the fonts a figure names into the page and declare them.
+
+    A headless browser does not reliably see user-installed fonts, and falls
+    back to another face whose widths differ by 10-30%. Declaring each family
+    explicitly makes the browser lay out the same glyphs the PDF build uses.
+    Families that are not installed are left to the browser's own fallback.
+    """
+    families = []
+    for stack in re.findall(r'font-family="([^"]+)"', markup):
+        for name in html_lib.unescape(stack).split(','):
+            name = name.strip().strip('"\'')
+            if name and name not in families and name not in ('serif', 'sans-serif', 'monospace'):
+                families.append(name)
+    rules = []
+    for index, family in enumerate(families):
+        for bold in (False, True):
+            path = font_file(family, bold)
+            if path is None:
+                continue
+            target = workspace / f'font{index}{"b" if bold else ""}{path.suffix}'
+            if not target.exists():
+                shutil.copyfile(path, target)
+            rules.append(
+                f'@font-face{{font-family:"{family}";font-weight:{700 if bold else 400};'
+                f'src:url("{target.name}")}}'
+            )
+    return '<style>' + ''.join(rules) + '</style>'
+
+
+def figure_page(svg: Path, workspace: Path, script: str = '', size: tuple[int, int] | None = None) -> Path:
+    """An HTML page with the figure inlined and its fonts loaded before any script runs."""
+    markup = re.sub(r'^<\?xml[^>]*>\s*', '', svg.read_text(encoding='utf-8'))
+    page = workspace / 'page.html'
+    page.write_text(
+        '<!doctype html><meta charset="utf-8">'
+        '<style>html,body{margin:0;padding:0;background:#fff}svg{display:block'
+        + (f';width:{size[0]}px;height:{size[1]}px' if size else '') + '}</style>'
+        + stage_fonts(markup, workspace) + '<body>' + markup
+        + '<script>document.fonts.ready.then(() => {' + script + '});</script></body>',
+        encoding='utf-8',
+    )
+    return page
+
+
 def render(svg: Path, png: Path, scale: float = 1.0) -> None:
     view_box = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg.read_text(encoding='utf-8'))
     if not view_box:
@@ -426,20 +499,13 @@ def render(svg: Path, png: Path, scale: float = 1.0) -> None:
         raise SystemExit('no headless Chromium found; install Playwright browsers or Chrome')
     png.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as workspace:
-        # A wrapper page gives a white background and no browser chrome margins.
-        page = Path(workspace) / 'page.html'
-        page.write_text(
-            '<!doctype html><meta charset="utf-8">'
-            '<style>html,body{margin:0;padding:0;background:#fff}'
-            f'img{{display:block;width:{width}px;height:{height}px}}</style>'
-            f'<img src="file://{svg.resolve()}">',
-            encoding='utf-8',
-        )
+        page = figure_page(svg, Path(workspace), size=(math.ceil(width / scale), math.ceil(height / scale)))
         subprocess.run(
             [
                 binary, '--headless', '--disable-gpu', '--no-sandbox',
-                '--hide-scrollbars', '--force-device-scale-factor=1',
-                f'--window-size={width},{height}',
+                '--allow-file-access-from-files', '--virtual-time-budget=5000',
+                '--hide-scrollbars', f'--force-device-scale-factor={scale}',
+                f'--window-size={math.ceil(width / scale)},{math.ceil(height / scale)}',
                 f'--screenshot={png.resolve()}', f'file://{page}',
             ],
             check=True,
@@ -541,19 +607,14 @@ document.body.setAttribute('data-result', JSON.stringify(problems));
 
 def measured_problems(svg: Path, binary: str) -> list[dict] | None:
     """Real glyph boxes from a browser; None when it cannot be measured."""
-    markup = re.sub(r'^<\?xml[^>]*>\s*', '', svg.read_text(encoding='utf-8'))
     with tempfile.TemporaryDirectory() as workspace:
-        page = Path(workspace) / 'measure.html'
-        page.write_text(
-            '<!doctype html><meta charset="utf-8"><body>' + markup
-            + '<script>' + MEASURE_JS + '</script></body>',
-            encoding='utf-8',
-        )
+        page = figure_page(svg, Path(workspace), MEASURE_JS)
         try:
             result = subprocess.run(
                 [binary, '--headless', '--disable-gpu', '--no-sandbox',
-                 '--virtual-time-budget=3000', '--dump-dom', f'file://{page}'],
-                check=True, capture_output=True, text=True, timeout=120,
+                 '--allow-file-access-from-files', '--virtual-time-budget=5000',
+                 '--dump-dom', f'file://{page}'],
+                check=True, capture_output=True, text=True, timeout=180,
             )
         except (subprocess.SubprocessError, OSError):
             return None
