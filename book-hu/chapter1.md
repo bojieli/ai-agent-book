@@ -207,7 +207,7 @@ A szakasz alapmegvalósításában **minden kör kontextusa = viszonylag stabil 
 
 Az eurós kérés azonosítója a `convert_currency_0`. A Harness ellenőrzi a paramétereket, végrehajtja az eszközt, majd ugyanezt az azonosítót írja az eszközüzenet `tool_call_id` mezőjébe. Így megkereshető a 2 282 608,70 dolláros eredmény is, és megnézhetjük, hogy a második körben az összegzés helyesen használta-e. Az összeg újraszámolható: a kísérlet rögzített árfolyamtáblázatában 1 dollár 0,92 euró, a 2 100 000-et elosztva 0,92-vel, két tizedesjegyre kerekítve éppen ezt kapjuk. Az eszköz által visszaadott fordított árfolyam, az 1,087 már kerekített érték; ha ezzel szorozzuk meg az euróösszeget, 91,30 dollárral eltérő eredmény jön ki.[^ch1-context-runs]
 
-A futási ciklust az alábbi Python stílusú pszeudokód írja le. A Modell dönt a következő lépésről, a Harness állítja össze a kontextust, ellenőrzi és ütemezi a hívásokat, az eszközök pedig a környezetben hajtódnak végre, és megfigyelést adnak vissza. Itt a modell azzal zárja le a feladatot, hogy már nem kér eszközt; az éles rendszerek ellenőrzési és kilépési mechanizmusait a későbbi fejezetek tárgyalják.
+A futási ciklust az alábbi Python stílusú pszeudokód írja le. A Modell dönt a következő lépésről, a Harness állítja össze a kontextust, ellenőrzi és ütemezi a hívásokat, az eszközök pedig a környezetben hajtódnak végre, és megfigyelést adnak vissza. Itt a modell azzal zárja le a feladatot, hogy már nem kér eszközt; az éles rendszerek ellenőrzési és kilépési mechanizmusait a fejezet későbbi részében tárgyaljuk.
 
 ```python
 history = [user_request]

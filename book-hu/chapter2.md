@@ -437,7 +437,7 @@ A tömörítés megtartja a döntéseket, a korlátokat, a hibákat és a hivatk
 >
 > ![2-5. ábra: Helyi LLM eszközhívási architektúra](images/revised/fig2-5.svg)
 >
-> **Először kövessünk végig egy teljes feladatot.** A modell ugyanabban a válaszban kéri az időt és a hőmérsékletet, és rendre az `America/Vancouver`, a `Vancouver` és a `celsius` paramétert adja meg. A kliens párhuzamosan futtatja a két eszközt. Az első nyugta a helyi időt adja meg: 11:11:28, a második a hőmérsékletet: 17,9 °C. Miután mindkét eredmény visszajut a modellhez, az perc pontossággal mondja meg az időt, 17,9 °C-ként az időjárást, és lezárja ezt a ciklust. A futás azt mutatja, hogy egy hatszázmillió paraméteres modell már képes kiválasztani a feladathoz a két megfelelő eszközt, kitölteni a paramétereket, és a visszakapott értékekkel válaszolni a felhasználónak.
+> **Először kövessünk végig egy teljes feladatot.** A modell ugyanabban a válaszban kéri az időt és a hőmérsékletet, és rendre az `America/Vancouver`, a `Vancouver` és a `celsius` paramétert adja meg. A kliens párhuzamosan futtatja a két eszközt. Az első nyugta a helyi időt adja meg: 11:11:28, a második a hőmérsékletet: 17,9 °C. Miután mindkét eredmény visszajut a modellhez, perc pontossággal megadja az időt, a hőmérsékletet pedig 17,9 °C-nak mondja, és lezárja ezt a ciklust. A futás azt mutatja, hogy egy hatszázmillió paraméteres modell már képes kiválasztani a feladathoz a két megfelelő eszközt, kitölteni a paramétereket, és a visszakapott értékekkel válaszolni a felhasználónak.
 >
 > **Utána nézzük meg, hogyan felelnek meg a nyers kimenet részei az API mezőinek.** A Qwen3 gondolkodási módja `<think>` jelöléssel ellátott érvelési tartalmat állíthat elő, az eszközkérések pedig a hozzájuk tartozó hívásjelöléseket használják. A szerver feldolgozása után a kliens külön `thinking` vagy eszközhívási mezőt kaphat. A kimenet egyes részeinek sorrendjét és megőrzését a modell sablonja és a szolgáltatási protokoll együtt határozza meg.
 >
@@ -873,7 +873,7 @@ A célzott eszközök is együttműködhetnek a Skillekkel. A korábban tárgyal
 
 ## Ügynöki állapotsáv: a trajektória kezelése metainformációkkal
 
-A felhasználó sürget: „nem tudnál még egyszer felhívni?” A 2-14. ábra bal oldala három tárcsázást rögzít. Az elsőnél 45 percet várt, de nem kapcsolták, a harmadikra sikerült 59 dolláros havidíjat kialkudni. A példa szabályai szerint minden tárcsázás egy próbálkozást használ el; ha csak kétszer sikerült kapcsolatot létesíteni, a három próbálkozás így is elfogyott. A Harness az ilyen számlálókat, az ügyintézés előrehaladását és a megerősítésre váró tételeket üzenetről üzenetre frissülő összefoglalóvá rendezheti, amelyet **ügynöki állapotsávnak (Agent Status Bar)** nevezünk.
+A felhasználó sürget: „Felhívnád még egyszer?” A 2-14. ábra bal oldala három tárcsázást rögzít. Az elsőnél 45 percet várt, de nem kapcsolták, a harmadikra sikerült 59 dolláros havidíjat kialkudni. A példa szabályai szerint minden tárcsázás egy próbálkozást használ el; ha csak kétszer sikerült kapcsolatot létesíteni, a három próbálkozás így is elfogyott. A Harness az ilyen számlálókat, az ügyintézés előrehaladását és a megerősítésre váró tételeket üzenetről üzenetre frissülő összefoglalóvá rendezheti, amelyet **ügynöki állapotsávnak (Agent Status Bar)** nevezünk.
 
 ![2-14. ábra: Az ügynöki állapotsáv architektúrája](images/revised/fig2-14.svg)
 

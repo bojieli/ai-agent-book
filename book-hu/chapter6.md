@@ -266,7 +266,7 @@ Tegyük fel, hogy az új e-maileket feldolgozó folyamat váratlanul újraindul.
 >
 > Ugyanaz a sor többféle forrással bővíthető: beérkező e-mail, azonnali üzenet vagy SMS, GitHub PR- és Issue-frissítések, időzítők, külső Webhookok, valamint olyan belső események, mint a felhasználó offline állapota, a folyamat időtúllépése vagy az erőforrás-riasztás. Minden adapter ellenőrzi a forrást és kiegészíti a kapcsolódási információkat, a feldolgozás eredménye pedig az eseményazonosító szerint íródik vissza.
 >
-> Az átvételhez három teszt-e-mailt használunk: a meghívó naptárütközés-ellenőrzést indít, és elfogadó vagy elutasító vázlatot készít; az ügyfélpanasz a kulcsinformációk kinyerését, magas prioritású jelölést és a felhasználó értesítését váltja ki; a marketinglevelet pedig a szabályok szerint archiváljuk.
+> Az elfogadáshoz három teszt-e-mailt használunk: a meghívó naptárütközés-ellenőrzést indít, és elfogadó vagy elutasító vázlatot készít; az ügyfélpanasz a kulcsinformációk kinyerését, magas prioritású jelölést és a felhasználó értesítését váltja ki; a marketinglevelet pedig a szabályok szerint archiváljuk.
 >
 > A jelenlegi kísérleti jegyzőkönyv elkészült az interfészdokumentáció egyeztetésével és a hitelesítési próbával; a tesztpostafiók bekötése még érvényes hitelesítő adatokra vár.
 >
@@ -725,7 +725,7 @@ Ugyanazt a robotot irányíthatja egy ember, aki folyamatosan figyeli a kamera k
 
 ### A hardver és az algoritmus munkamegosztása
 
-Ha az önálló asztalrendrakás kudarcot vall, először távvezérléssel lehet ellenőrizni, hogy a hardver képes-e elvégezni a feladatot. A kamera, a robotkar, a megfogó, az asztali elrendezés és az átvételi feltételek változatlanul hagyása mellett a kezelő veszi át az érzékelési és vezérlési zárt hurkot. Ha az ember több körben is megbízhatóan elvégzi a feladatot, az önálló rendszer viszont újra és újra elbukik, az azt jelenti, hogy ez a hardver már alkalmas a feladatra, és a szűk keresztmetszet főként az önálló vezérlés algoritmusában és visszacsatolásában van. Ilyenkor elsősorban a tárgyak helymeghatározását, a készségválasztást, a cselekvések időzítését és a hibákból való helyreállást kell átvizsgálni, hogy az önálló rendszer elsajátítsa a távvezérlés során hatékonynak bizonyult javításokat.
+Ha az önálló asztalrendrakás kudarcot vall, először távvezérléssel lehet ellenőrizni, hogy a hardver képes-e elvégezni a feladatot. A kamera, a robotkar, a megfogó, az asztali elrendezés és az elfogadási feltételek változatlanul hagyása mellett a kezelő veszi át az érzékelési és vezérlési zárt hurkot. Ha az ember több körben is megbízhatóan elvégzi a feladatot, az önálló rendszer viszont újra és újra elbukik, az azt jelenti, hogy ez a hardver már alkalmas a feladatra, és a szűk keresztmetszet főként az önálló vezérlés algoritmusában és visszacsatolásában van. Ilyenkor elsősorban a tárgyak helymeghatározását, a készségválasztást, a cselekvések időzítését és a hibákból való helyreállást kell átvizsgálni, hogy az önálló rendszer elsajátítsa a távvezérlés során hatékonynak bizonyult javításokat.
 
 Az XLeRobot billentyűzettel, Xbox-kontrollerrel és Switch Joy-Connal is távvezérelhető, a VR-alapú vezérlés pedig először szimulált környezetben próbálható ki.[^ch6-1] Amikor a megfogó a pohárhoz közelít, a kezelő lassít; ha a pohár megcsúszik, módosítania kell a fogáspontot. Ha a megfogó nem kapta el a papírt, újra meg kell néznie; ha a tárgy a helyére került, egy pillantással meg kell erősítenie. Ezeket a megfigyelés alapján végzett javításokat érdemes rögzíteni a bemutatási (demonstrációs) adatokban. Amikor később a robot önállóan dolgozik, neki is észre kell vennie a megcsúszást és az elhibázott fogást.
 
@@ -777,13 +777,13 @@ Vegyük a „vedd fel a poharat, és tedd a tálcára” feladatot: ha a robotka
 
 > **6-13. kísérlet ★★: Az XLeRobot önálló asztalrendrakása a Gemini Robotics-ER 1.5 vezérlésével**
 >
-> A 6-11. kísérlet hardverét, asztali elrendezését, feladatát és átvételi feltételeit megtartva a megfigyelést és a tervezést egy megtestesült következtető modell végzi. A RoboCrew vezénylési módját alapul véve öt eszközt tervezünk ehhez a feladathoz: `observe_scene`, `pick`, `place`, `verify_state` és `stop`.[^ch6-2]
+> A 6-11. kísérlet hardverét, asztali elrendezését, feladatát és elfogadási feltételeit megtartva a megfigyelést és a tervezést egy megtestesült következtető modell végzi. A RoboCrew vezénylési módját alapul véve öt eszközt tervezünk ehhez a feladathoz: `observe_scene`, `pick`, `place`, `verify_state` és `stop`.[^ch6-2]
 >
 > A modell először beolvassa az asztal megfigyelését, eldönti a feldolgozás sorrendjét, majd meghívja a kalibrált megfogó és lehelyező készségeket. Minden készség befejezése után új megfigyelést kér le, és ellenőrzi az utófeltételeket; hiba után az aktuális állapot alapján választ az újrapróbálkozás és a leállítás között. A futtatórendszer vészleállító jel vételekor, munkatérhatár-túllépés észlelésekor vagy akkor, ha egy kulcsfontosságú állapotot nem tud megerősíteni, közvetlenül leállítja a végrehajtást; a modell is befejezheti a feladatot saját kezdeményezésére a `stop` segítségével.
 >
 > A végén új környezeti megfigyelés erősíti meg, hogy a pohár a tálcán, a papírhulladék a szemetesdobozban van, a robotkar visszatért biztonságos helyzetébe, és egyezteti az ütközési és munkatérhatár-túllépési naplókat. A kezelő felel az indításért, a vészleállításért és a helyszíni felügyeletért, a menet közbeni átvételeket pedig külön rögzíti.
 
-A 6-13. kísérlet megmutatja, hogyan kell bekötni a valódi robot cselekvéseit és hogyan kell átvenni a rendrakás eredményét, a mellékelt jegyzőkönyvekben azonban még nincs valódi robotos próba erre a feladatra. Az alábbiakban először szimulált környezetben hasonlítunk össze három módszert: a terv szerinti nyílt hurkú végrehajtást, az eredmény minden lépés utáni ellenőrzését, valamint a cselekvések következményeinek előzetes előrejelzését. A feladat célja és az öt eszköztípus változatlan, a hibák pedig ismételten kiválthatók, így megfigyelhető, hogyan kezeli a három módszer ugyanazt a tévedést.
+A 6-13. kísérlet megmutatja, hogyan kell bekötni a valódi robot cselekvéseit és hogyan kell elfogadni a rendrakás eredményét, a mellékelt jegyzőkönyvekben azonban még nincs valódi robotos próba erre a feladatra. Az alábbiakban először szimulált környezetben hasonlítunk össze három módszert: a terv szerinti nyílt hurkú végrehajtást, az eredmény minden lépés utáni ellenőrzését, valamint a cselekvések következményeinek előzetes előrejelzését. A feladat célja és az öt eszköztípus változatlan, a hibák pedig ismételten kiválthatók, így megfigyelhető, hogyan kezeli a három módszer ugyanazt a tévedést.
 
 ### VLA-vezérlés
 

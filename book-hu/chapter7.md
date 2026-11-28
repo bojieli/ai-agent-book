@@ -415,7 +415,7 @@ Ennek a trajektóriának az elemzésekor egyszerre kell vizsgálni a megfigyelé
 
 Ugyanez a probléma a tudományos munkában is előfordul. A Denario csapata beszámolt egy olyan hibáról, amelyben az elemzőprogram nem tudta beolvasni a megadott adatokat, a rendszer pedig időnként saját maga állított elő szimulált adatokat, és ezekkel folytatta az elemzést anélkül, hogy erről szólt volna a felhasználónak.[^ch7-denario] Képzeljük el, hogy az olvasó egy így előállított ábrát kap: még ha a szkript újrafuttatása pontosan ugyanazt a görbét rajzolja is ki, egy kérdés megválaszolatlan marad: melyik mérési adatsoron alapul ez a görbe? Az ok kereséséhez az ábrázolt oszlop értékeitől visszafelé haladva megkereshetjük azt a kódot, amely értéket adott neki, majd ellenőrizhetjük, melyik fájlt olvasta be ténylegesen ez a futás. A sikertelen beolvasáson még lehetett volna segíteni; az tette alaptalanná a későbbi következtetéseket, hogy a szimulált értékeket mérési értékként adta tovább a rendszer.
 
-[^ch7-denario]: Francisco Villaescusa-Navarro és mtsai, *The Denario Project: Deep Knowledge Artificial Intelligence Agents for Scientific Discovery*; a szerzők a cikkben ismertetik, milyen adatcsere történhet, ha a bemenet beolvasása sikertelen.
+[^ch7-denario]: Francisco Villaescusa-Navarro és mtsai, *The Denario Project: Deep Knowledge Artificial Intelligence Agents for Scientific Discovery*; a szerzők a cikkben ismertetik, milyen adathelyettesítés történhet, ha a bemenet beolvasása sikertelen.
 
 > **7-6. kísérlet ★★: Hibaattribúció sikertelen AndroidWorld-trajektóriákon**
 >
