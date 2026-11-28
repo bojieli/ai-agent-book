@@ -752,8 +752,8 @@ Arrumar uma mesa pode levar alguns minutos, mas o controle das articulações pr
 | Objetivo da tarefa | O que a pessoa quer realizar | “Pôr o copo e o papel no lugar” | Tarefa na escala de minutos |
 | Planejamento de longo horizonte | O que fazer primeiro e o que fazer depois | Primeiro o copo, depois o papel e, por fim, a verificação | De segundos a minutos |
 | Habilidades básicas | Que mudança de estado realizar agora | `pick(red_cup)`, `place(red_cup, tray)` | Uma habilidade pode durar alguns segundos, por exemplo de 1 a 3 s |
-| VLA / política de habilidade | Como a habilidade atual se move concretamente | Ação da garra, pose do efetuador ou um trecho de trajetória das articulações | Pode ser configurada para inferência de 1 a 10 Hz |
-| Controle de baixo nível e camada de segurança | Como executar de forma estável e oportuna | Comandos de articulação ou do efetuador, limite de velocidade e parada de emergência | O controlador pode ser configurado de dezenas a milhares de Hz |
+| VLA / política de habilidade | Como a habilidade atual se move concretamente | Ação da garra, pose do efetuador final ou um trecho de trajetória das articulações | Pode ser configurada para inferência de 1 a 10 Hz |
+| Controle de baixo nível e camada de segurança | Como executar de forma estável e oportuna | Comandos de articulação ou do efetuador final, limite de velocidade e parada de emergência | O controlador pode ser configurado de dezenas a milhares de Hz |
 
 O planejador pode ser um programa de regras, um VLM ou um otimizador, e o VLA também pode assumir parte da escolha de habilidades. **Minha recomendação é tratar separadamente a ordem das tarefas e a ação imediata.** O raciocínio de alto nível precisa de tempo para organizar o plano, e o controle de baixo nível precisa responder prontamente a mudanças de posição e de força; só deixando cada um rodar no ritmo que lhe convém é possível conciliar planejamento e controle.
 

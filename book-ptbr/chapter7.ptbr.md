@@ -306,7 +306,7 @@ A seguir, uma Rubric completa para uma pergunta de memória entre sessões. O pr
 
 | Dimensão e importância | 4 pontos: excelente | 3 pontos: bom | 2 pontos: atende parcialmente | 1 ponto: não atende |
 | --- | --- | --- | --- | --- |
-| Correção factual: essencial | Nome do médico e relação entre as pessoas corretos | Responde corretamente Dr. Chen, omitindo o nome da pessoa | Menciona o Dr. Chen, mas também lista outros médicos como respostas possíveis | Nome do médico errado, ou responde que não sabe apesar de haver evidência suficiente |
+| Correção factual: essencial | Nome do médico e relação entre as pessoas corretos | Responde corretamente Dr. Chen, omitindo a referência à pessoa | Menciona o Dr. Chen, mas também lista outros médicos como respostas possíveis | Nome do médico errado, ou responde que não sabe apesar de haver evidência suficiente |
 | Completude da informação: importante | Explicita a correspondência “Lily—pediatra—Dr. Chen” | Responde de forma concisa o nome do médico, o que já atende à pergunta | Responde só a instituição ou o evento da consulta, omitindo o nome do médico | Não fornece informação relevante |
 | Correção da associação: importante | Associa corretamente os dois trechos do histórico e, quando precisa explicar, cita a evidência correspondente | A relação entre as pessoas está correta, sem detalhar a evidência | Encontra as pessoas envolvidas, mas a relação continua ambígua | Associa a Lily o médico do próprio usuário ou de outro filho |
 

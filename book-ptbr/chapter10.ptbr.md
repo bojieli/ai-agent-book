@@ -578,7 +578,7 @@ Vários membros também podem fazer, trabalhando de forma independente, a mesma 
 
 Pode-se dar aos membros evidências, responsabilidades ou modelos diferentes e isolar identificadores de recursos por namespace. Cotas de concorrência e limites de taxa controlam o acesso concentrado, evitando que muitas decisões idênticas atinjam ao mesmo tempo um serviço compartilhado.
 
-O experimento de precificação de Bertrand do mesmo estudo mostra outro tipo de convergência: agentes que buscam lucro podem coordenar preços por canais privados e também formar comportamento cooperativo a partir de cotações públicas.
+O experimento de precificação de Bertrand do mesmo estudo mostra outro tipo de convergência: agentes que buscam lucro podem coordenar preços por canais privados e também formar comportamento coordenado a partir de cotações públicas.
 
 ### Modo de falha 4: disputa de responsabilidade e conflito de objetivos
 
