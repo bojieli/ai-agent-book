@@ -239,7 +239,7 @@ Kedua eksperimen ini menghubungkan bab ini dengan metode rekayasa sebelumnya: ko
 
 Prapelatihan membangun representasi awal dan distribusi generasi model, dan pelatihan lanjutan terus menyesuaikan parameter dari titik awal ini. Untuk memahami titik awal tersebut, amati dulu bagaimana model bahasa kecil belajar dari teks, lalu bagaimana ia dihubungkan dengan masukan visual.
 
-Teks lebih dulu melalui **tokenisasi (Tokenization)** dan diubah menjadi token-token diskret. Misalnya, "Saya suka pemrograman" dapat digambarkan sebagai tiga unit "Saya", "suka", dan "pemrograman", meskipun pembagian sebenarnya ditentukan oleh tokenizer. Pelatihan memakai token-token sebelumnya sebagai konteks untuk memprediksi token berikutnya, menghitung loss, dan memperbarui parameter. Pada Gambar 8-8, tutup dulu kalimat pelatihan setelah kata "menjalankan", tebak kata berikutnya, lalu buka teks aslinya. Geser posisi ini ke belakang, dan Anda mendapat soal prediksi berikutnya.
+Teks lebih dulu melalui **tokenisasi (Tokenization)** dan diubah menjadi token-token diskret. Misalnya, "Saya suka pemrograman" dapat digambarkan sebagai tiga unit "Saya", "suka", dan "pemrograman", meskipun pembagian sebenarnya ditentukan oleh tokenizer. Pelatihan memakai token-token sebelumnya sebagai konteks untuk memprediksi token berikutnya, menghitung loss, dan memperbarui parameter. Pada Gambar 8-8, tutup dulu kalimat pelatihan setelah kata "menjalankan", tebak kata berikutnya, lalu buka teks aslinya. Majukan posisi ini satu langkah, dan Anda mendapat soal prediksi berikutnya.
 
 ![Gambar 8-8 Prediksi token berikutnya dalam prapelatihan](images/revised/fig8-8.svg)
 
@@ -716,7 +716,6 @@ Saat merancang reward jalur, ikuti empat aturan: beri penalti pada aksi pelangga
 > Tugas perbaikan perangkat lunak juga memperlihatkan peran keterjangkauan sinyal: ketika tidak satu pun rollout dapat lulus tes apa pun, reward kemajuan yang dihitung dari jumlah tes yang lulus selalu sama, sehingga tidak dapat menambah perbedaan di dalam grup.
 
 Rata-rata jumlah pelanggaran yang turun menjadi 0,66 menunjukkan bahwa model lebih sering memilih jalur yang patuh, tetapi sesekali masih melanggar. Untuk batasan yang wajib dipatuhi, izin akses tetap harus diperiksa saat alat dieksekusi.
-
 
 ## Distilasi: Meningkatkan Efisiensi Sampel
 
