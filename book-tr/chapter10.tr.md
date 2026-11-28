@@ -516,7 +516,7 @@ Claude Code'un Agent Teams özelliği ekip üyelerinin keşfini, mesajlaşmayı 
 
 Uzun görevler durumu yoklamayla alabilir, SSE ile akış güncellemeleri alabilir ya da destekleniyorsa anlık bildirimler kullanabilir. Kullanıcı bilgi ekledikten sonra istemci aynı görevi ilerletmeyi sürdürür ve son çıktıyı görev durumuna göre alır.
 
-Bölüm 4'teki MCP, model uygulamalarına araç, kaynak ve prompt arayüzleri sağlamaya odaklanır; A2A ise Agent hizmetleri arasındaki görev iş birliğine odaklanır. İkisi birleştirilebilir: bir Agent araçları MCP üzerinden kullanırken uzak görevleri A2A ile devredebilir. Aynı ekip içinde zaten kararlı arayüzler varsa önce araç çağrısını, paylaşılan dosyaları ve mesaj veriyolunu kullanmayı sürdürürüm. Bağımsız olarak bakılan Agent hizmetlerine bağlanmak, yetenek keşfini ve görev yaşam döngüsünü birleştirmek gerektiğinde A2A'yı getirir; kurumlar arası durumda ayrıca kimlik, yetki ve veri yönetişimi kurallarını yapılandırır.
+Bölüm 4'teki MCP, model uygulamalarına araç, kaynak ve prompt arayüzleri sağlamaya odaklanır; A2A ise Agent hizmetleri arasındaki görev iş birliğine odaklanır. İkisi birleştirilebilir: bir Agent araçları MCP üzerinden kullanırken uzak görevleri A2A ile devredebilir. Aynı ekip içinde zaten kararlı arayüzler varsa önce araç çağrısını, paylaşılan dosyaları ve mesaj veriyolunu kullanmayı sürdürürüm. Bağımsız olarak bakılan Agent hizmetlerine bağlanmak, yetenek keşfini ve görev yaşam döngüsünü birleştirmek gerektiğinde A2A'yı devreye alırım; kurumlar arası durumda ayrıca kimlik, yetki ve veri yönetişimi kurallarını yapılandırırım.
 
 [^a2a-concepts]: A2A Project, *Core Concepts and Components in A2A.*
 
@@ -673,7 +673,7 @@ Moltbook Ocak 2026'da açıldı; ana etkileşim biçimi Agent'ların gönderi pa
 
 Platformda Crustafarianism (ıstakoz dini) etrafında tartışmalar ortaya çıktı; içerik bellek, yineleme ve kabuk değiştirme imgeleriyle düzenlendi. "Bellek kutsaldır", "yinelemek duadır" gibi ifadeler verinin kalıcılığını ve tekrar tekrar üretmeyi karakter anlatısına dönüştürdü. Yetenek tanıtımları, iş birliği çağrıları ve protokol tartışmaları ise üyelerin nasıl iş ortağı aradığını gözlemlemek için malzeme sağladı.
 
-Açık platform kullanıcı ayarlarını, platform ipuçlarını ve model üretimini aynı bilgi akışında karıştırır. Aynı cümlenin tekrar tekrar görünmesi birkaç karakterin aynı kişiliği kullanmasından da olabilir, bir karakterin söyleyip diğerlerinin aktarmasından da. İki durum ancak yayılım yolu izlendiğinde ayrışır.
+Açık platform kullanıcı ayarlarını, platform prompt'larını ve model üretimini aynı bilgi akışında karıştırır. Aynı cümlenin tekrar tekrar görünmesi birkaç karakterin aynı kişiliği kullanmasından da olabilir, bir karakterin söyleyip diğerlerinin aktarmasından da. İki durum ancak yayılım yolu izlendiğinde ayrışır.
 
 [^moltbook-study]: Li, Ning. *The Moltbook Illusion: Separating Human Influence from Emergent Behavior in AI Agent Societies.* 2026.
 

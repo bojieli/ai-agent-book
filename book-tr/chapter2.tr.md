@@ -627,7 +627,7 @@ Görev ortasında model değiştirildiğinde hizmet ayrıca hedef modelin özgü
 
 ### Önbellek mekanizmasından context içeriğinin tasarımına
 
-Önbelleğin hesaplamayı nasıl yeniden kullandığını anladıktan sonra sıra her turda neyin girip bu içeriğin nasıl güncelleneceğine karar vermeye gelir. İzleyen bölüm üç kısma ayrılıyor:
+Önbelleğin hesaplamayı nasıl yeniden kullandığını anladıktan sonra sıra her turda girdiye neyin konacağına ve bu içeriğin nasıl güncelleneceğine karar vermeye gelir. İzleyen bölüm üç kısma ayrılıyor:
 
 - **Prompt mühendisliği ve Agent Skills**: Önce sistem talimatları ve araç tanımları tasarlanır; hedef, kurallar ve çalışma biçimi açıklanır. Sonra kademeli açıklama yoluyla alan bilgisi ihtiyaç anında yüklenir. Prompt enjeksiyonuna karşı koruma ise dış içerik context'e girerken kaynağa ve talimat sınırına odaklanır.
 - **Agent durum çubuğu**: Görev ilerleyişi, ortam gözlemi özeti ve çağrı sayacı gibi durumlar modele sunulur; uzun geçmişten yeniden çıkarım yapma yükü azalır. Telefondaki saat, batarya ve ağ durumu gibi çalışma anındaki durumu görünür kılar.
