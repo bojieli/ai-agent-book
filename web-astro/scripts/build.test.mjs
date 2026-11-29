@@ -296,14 +296,11 @@ test('Arabic citation punctuation stays outside links', () => {
       `Punctuation absorbed into URL: ${href}`,
     );
   }
-  for (const href of [
-    'https://www.drjoshcsimmons.com/writing/we-are-entering-the-graph-engineering-phase',
-    'https://x.com/steipete/status/2078277297791189132',
-    'https://docs.langchain.com/oss/python/langgraph/overview',
-    'https://learn.microsoft.com/en-us/agent-framework/workflows/',
-  ]) {
-    assert.ok(html.includes(`href="${href}"`));
-  }
+  // The 3.0 text cites its sources by name in footnotes rather than as links.
+  const footnotes = html.match(/<section[^>]*data-footnotes[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(footnotes, 'Arabic chapter renders its footnotes');
+  for (const source of ['Google Drive Connector', 'OpenClaw', 'We Are Entering the Graph Engineering Phase'])
+    assert.ok(footnotes.includes(source), source);
 });
 
 test('Chapter 1 language section links resolve and round-trip across editions', () => {
