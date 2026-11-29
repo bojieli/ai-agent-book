@@ -413,7 +413,7 @@ test('Chapter 2 visual replacements preserve originals and highlight teaching ex
   );
   assert.equal(
     [...html.matchAll(/data-language="agent-instructions"/g)].length,
-    2,
+    1,
   );
   assert.ok(
     html.includes('color:#9DA7B3'),
@@ -758,19 +758,20 @@ for (const chapterNumber of [3, 4, 5, 6, 7, 8, 9, 10])
         }
       }
       if (edition.lang === 'en' && chapterNumber === 3) {
+        // Counts follow the 3.0 text: two transcript examples, five Python
+        // listings, and no standalone viking:// directory tree.
         assert.equal(
           (article.match(/data-language="book-example"/g) || []).length,
-          3,
+          2,
         );
         assert.equal(
           (article.match(/data-language="book-tree"/g) || []).length,
-          1,
+          0,
         );
         assert.equal(
           (article.match(/data-language="python"/g) || []).length,
           5,
         );
-        assert.ok(article.includes('Python-style pseudocode'));
       }
       assert.equal(count(article, 'img'), images.length, edition.lang);
       assert.equal(count(article, 'h3'), headings.length, edition.lang);
