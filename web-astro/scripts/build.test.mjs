@@ -233,22 +233,15 @@ test('Chinese footnotes keep separate citation URLs and translated navigation', 
         `Merged or punctuated citation: ${href}`,
       );
     }
-    if (edition.lang === 'zh-CN') {
-      const footnotes = html.match(/<section[^>]*data-footnotes[^>]*>([\s\S]*?)<\/section>/)?.[1];
-      assert.ok(footnotes, 'Simplified Chinese chapter renders its footnotes');
-      for (const source of ['Google Drive Connector', 'OpenClaw 官方仓库', 'We Are Entering the Graph Engineering Phase'])
-        assert.ok(footnotes.includes(source), source);
-      continue;
-    }
-    for (const url of [
-      'https://manus.im/blog/manus-sandbox',
-      'https://manus.im/blog/manus-google-drive-connector',
-      'https://manus.im/blog/manus-my-computer-desktop',
-      'https://github.com/openclaw/openclaw',
-      'https://docs.openclaw.ai/tools',
-      'https://adk.dev/workflows/',
+    // Both Chinese editions now follow the 3.0 text, which cites sources by name.
+    const footnotes = html.match(/<section[^>]*data-footnotes[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(footnotes, `${edition.lang} chapter renders its footnotes`);
+    for (const source of [
+      'Google Drive Connector',
+      edition.lang === 'zh-CN' ? 'OpenClaw 官方仓库' : 'OpenClaw 官方儲存庫',
+      'We Are Entering the Graph Engineering Phase',
     ])
-      assert.ok(html.includes(`href="${url}"`));
+      assert.ok(footnotes.includes(source), source);
   }
 });
 
