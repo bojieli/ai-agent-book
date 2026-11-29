@@ -32,7 +32,10 @@ function Pandoc(doc)
         open_box("experimentbox")
         table.insert(new_blocks, block)
 
-      elseif text:match("^思考題") then
+      -- Only a section heading opens the box: the reference answers' title
+      -- (a level-1 heading) also names the questions and must not swallow
+      -- the whole answers file into one box taller than TeX allows.
+      elseif text:match("^思考題") and block.level > 1 then
         if in_box then close_box() end
         box_level = block.level
         block.classes:insert("unnumbered")
