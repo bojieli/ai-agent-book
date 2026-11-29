@@ -82,7 +82,11 @@ def roadmap():
         (482,'第 9 章 持续进化','怎样用运行经验改进系统？'),
         (682,'第 10 章 多 Agent 协作','多位成员怎样分工、交接？'),
     ]:
-        f.path([(500,y+65),(522,y+65)],arrow=True)
+        f.path([(500,y+65),(515,y+65)])
+        # Draw the arrowhead explicitly for renderers that omit SVG markers.
+        f.parts.append(
+            f'<path d="M 512 {y+59} L 522 {y+65} L 512 {y+71} Z" fill="#333333"/>'
+        )
         f.box(522,y,358,130)
         f.text(701,y+46,chapter,22,True)
         f.text(701,y+94,question,20)
