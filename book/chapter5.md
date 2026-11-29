@@ -848,7 +848,7 @@ Agent 可以从需求开始生成界面和交互逻辑，再根据用户操作�
 > 2. 换成 `--backend landlock` 再运行一次。对照 `landlock.c` 中的规则，看看脚本为什么能读取输入，却不能读取旁边的表格。
 > 3. 查看程序的保存检查：另存到已有文件名时，原有文件是否保持不变；原件在保存前被改动时，程序是否停止保存，并保留原件的改动。
 
-[^ch5-linux-sandbox]: Bubblewrap，[项目文档的安全模型与命名空间说明](https://github.com/containers/bubblewrap#sandbox-security)；Linux Kernel Documentation，[Landlock: unprivileged access control](https://docs.kernel.org/userspace-api/landlock.html) 与 [Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html)。
+[^ch5-linux-sandbox]: Bubblewrap [安全模型](https://github.com/containers/bubblewrap#sandbox-security)和 [bwrap(1)，Ubuntu 24.04 手册](https://manpages.ubuntu.com/manpages/noble/man1/bwrap.1.html)。Linux 手册页 [namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html)、[landlock(7)](https://man7.org/linux/man-pages/man7/landlock.7.html)和 [cgroups(7)](https://man7.org/linux/man-pages/man7/cgroups.7.html)。Linux 内核文档 [Landlock: unprivileged access control](https://docs.kernel.org/userspace-api/landlock.html) 和 [Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html)。
 [^ch5-desktop-sandbox]: Apple，[Accessing files from the macOS App Sandbox](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox) 与 [Creating XPC Services](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)；Microsoft，[AppContainer isolation](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation)。
 
 ## 本章小结
