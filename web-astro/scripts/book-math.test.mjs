@@ -149,8 +149,8 @@ test('the rendered English chapters use KaTeX for formulas and text for prices',
       `Missing rendered formula ${expression}`,
     );
 
-  assert.match(String(moneyHtml), /billed at \$0\.05 per minute/);
-  assert.match(String(moneyHtml), /rises to \$180 next year/);
+  assert.match(String(moneyHtml), /accumulate at \$0\.05 per minute/);
+  assert.match(String(moneyHtml), /raise it to \$180 next year/);
   assert.doesNotMatch(
     String(moneyHtml),
     /<annotation encoding="application\/x-tex">0\.05 per minute/,
