@@ -30,6 +30,7 @@
 | 5-14 | [conversational-ui](conversational-ui/) | ✅ | 自然语言提 UI 定制需求（颜色/字体/文案/布局），Agent 改 React 源码借 Vite HMR 即时生效 |
 | 5-15 | [permission-embedded-data-objects](permission-embedded-data-objects/) | ✅ | 在 PostgreSQL 之上的权限内嵌对象存储：应用层代码可以动态生成，但每次读写仍由数据层强制执行权限、校验、引用完整性和受控后果反应 |
 | 5-16 | [agent-creator](agent-creator/) | ✅ | 用模板生成和从零生成的两个 Agent 在同一套质量检查中都得了 39/39 分。模板路线创建时用了 1,181 个 token，从零路线用了 381,814 个；生成后的任务运行开销另计。[查看检查步骤和两组结果](agent-creator/README.md#learning-3) |
+| 5-17 | [local-spreadsheet-sandbox](local-spreadsheet-sandbox/) | ✅ | 用 Bubblewrap 和 Landlock 限制脚本读写，计算表格合计，再检查相邻文件是否读不到、输入是否未被改动，以及另存时是否保留已有文件 |
 
 ## 正式实验验收
 

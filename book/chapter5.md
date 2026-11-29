@@ -824,6 +824,33 @@ Agent 可以从需求开始生成界面和交互逻辑，再根据用户操作�
 
 [^ch5-doctor]: OpenClaw，Doctor，介绍配置与状态检查、迁移和修复功能。
 
+### 在用户电脑上运行生成的代码
+
+个人 Agent 经常需要处理用户电脑上的文件。假设用户选中 `费用汇总.xlsx` 和报销系统导出的 `报销记录.sqlite`，请助手按员工编号和月份汇总已报销的差旅费和餐费，给每张工作表补一列合计，再另存一份。未查到记录的行也要列出来，留给用户核对。如果现有表格工具不能查询 SQLite，助手便可以像“代码作为系统适配器”一节那样，编写 Python 脚本，从数据库查询金额，再填入工作簿。
+
+如果不加限制，Shell 和它启动的 Python 通常以当前用户的身份运行，可以访问这个账户有权读写的文件。传给脚本的两个文件路径只说明这次要处理什么，并不会限制它访问其他文件。如果脚本把“读取这份工作簿”写成了“读取当前目录里的所有工作簿”，就可能读到其他报销表；如果保存路径拼错，还可能覆盖原件。前面“Coding Agent 的安全”一节介绍的网络、文件和资源限制，在这里同样需要，只是要根据用户这次选定的文件具体设置。
+
+**只允许脚本处理这次选定的文件。** 用户选中了两份文件，并不意味着同意助手读取整个桌面。负责启动脚本的应用应先复制这两份文件，再建一个空的输出目录。沙盒中的脚本只能读取副本和运行所需的程序、依赖库，生成的文件都写入输出目录，不能直接改动原件。在这个范围内，Agent 可以反复查看列名、计算和检查结果，用户无须逐条批准命令。如果要读取其他文件或改为覆盖原件，应用应先请用户确认。
+
+**用操作系统限制脚本的读写。** Linux 上可以使用 Bubblewrap 和 Landlock，两者限制访问的方式不同。Bubblewrap（命令名为 `bwrap`）为脚本提供一套单独的目录视图，把解释器、依赖库和两份输入副本以只读方式挂载进去，输出目录则允许写入。相邻的报销表没有挂进去，脚本即使知道它们在用户电脑上的路径，也无法从这里打开。Landlock 是 Linux 内核的安全模块，不改变目录结构，而是按规则检查文件操作。如果规则只允许读取输入副本和依赖库，那么即使相邻报表对运行账户可读，内核也会拒绝脚本打开它。子进程会继承这些限制，两种机制也可以一起使用。
+
+网络和资源用量还需单独限制。Bubblewrap 可以建立独立的网络环境；Landlock 能限制 TCP 端口的绑定和连接，但不等于禁止了所有通信。CPU、内存和进程数可以通过控制组（cgroup）限制，运行时间和磁盘空间也要另设上限。[^ch5-linux-sandbox]
+
+在 macOS 上，启用 App Sandbox 并配置相应权限后，应用可以通过系统的打开窗口取得用户所选文件的访问权限，保存时再通过保存窗口取得目标位置的权限。应用可以把表格副本交给权限更少的 XPC 服务处理，自己负责打开原件和最终保存。Windows 可以用 AppContainer 启动受限进程，只给它读取输入副本、写入输出目录所需的权限。[^ch5-desktop-sandbox]
+
+**检查生成的表格，再保存。** 脚本退出码为零，不代表表格已经改对。应用要先确认脚本及其子进程都已结束，再打开生成的工作簿，用数据库副本复算合计，检查未找到记录的行是否列出、原有单元格和公式是否保留。另存时，应使用“同名文件已存在就失败”的创建方式，避免覆盖用户已有的文件。如果用户要求覆盖原件，还要确认原件没有在任务期间被修改。用户可能已经在 Excel 中补了一行，这时应保留两份表，由用户决定合并还是重新计算。检查之后也可能有别的程序修改原件；如果应用无法避免同时修改，另存一份比直接覆盖更稳妥。即使另一个 Agent 参与审校，最后保存文件的仍是沙盒外的应用。
+
+> **实验 5-17 ★★：在沙盒中修改表格，再另存一份**
+>
+> 配套实验在临时目录里生成两份 CSV 表格，只允许脚本读取其中一份，计算合计后另存。表格已经包含计算所需的数据，实验不查询 SQLite，也不调用模型。请在 Linux 上完成以下操作。
+>
+> 1. 运行 `python3 chapter5/local-spreadsheet-sandbox/main.py --backend bwrap`。观察合计是否正确，以及读取相邻表格、改写输入文件、连接沙盒外测试端口的尝试是否被拒绝。
+> 2. 换成 `--backend landlock` 再运行一次。对照 `landlock.c` 中的规则，看看脚本为什么能读取输入，却不能读取旁边的表格。
+> 3. 查看程序的保存检查：另存到已有文件名时，原有文件是否保持不变；原件在保存前被改动时，程序是否停止保存，并保留原件的改动。
+
+[^ch5-linux-sandbox]: Bubblewrap [安全模型](https://github.com/containers/bubblewrap#sandbox-security)和 [bwrap(1)，Ubuntu 24.04 手册](https://manpages.ubuntu.com/manpages/noble/man1/bwrap.1.html)。Linux 手册页 [namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html)、[landlock(7)](https://man7.org/linux/man-pages/man7/landlock.7.html)和 [cgroups(7)](https://man7.org/linux/man-pages/man7/cgroups.7.html)。Linux 内核文档 [Landlock: unprivileged access control](https://docs.kernel.org/userspace-api/landlock.html) 和 [Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html)。
+[^ch5-desktop-sandbox]: Apple，[Accessing files from the macOS App Sandbox](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox) 与 [Creating XPC Services](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)；Microsoft，[AppContainer isolation](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation)。
+
 ## 本章小结
 
 **Coding Agent 较早成熟，有一个容易被忽略的原因：软件工程已经有类型系统、测试套件、版本控制和调试工具。** 代码改错了，测试往往能指出哪组输入得到了意料之外的结果；换一种改法，还能用原来的输入再试。把这套经验用到其他任务，先问三个具体问题：怎样发现错误，怎样恢复到已知状态，何时需要停下来请人接手？例如退款调用中途断线，Harness 应先查账再决定是否重试，否则一次故障恢复就可能变成第二次退款。
