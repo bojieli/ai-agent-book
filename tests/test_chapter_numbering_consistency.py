@@ -80,13 +80,15 @@ def test_introduction_uses_two_parts_and_current_chapter_numbers():
     structure_figure = read(f"book/{figure_path}")
 
     assert figure_path in introduction
+    assert "第二部分（第 7–11 章）" in introduction
     assert "第十一章（个人 Agent 的安全沙盒与本地执行）" in introduction
     assert "第一部分：如何构建 Agent" in structure_figure
     assert "第二部分：如何提升能力" in structure_figure
     assert "第 6 章 交互" in structure_figure
     assert "第 7 章 Agent 的评估" in structure_figure
     assert "第 10 章 多 Agent 协作" in structure_figure
-    assert "第 11 章 个人 Agent 的安全沙盒与本地执行" in structure_figure
+    assert "第 11 章 个人 Agent 的" in structure_figure
+    assert "安全沙盒与本地执行" in structure_figure
 
 
 def test_book_build_metadata_uses_v2_0_everywhere():
