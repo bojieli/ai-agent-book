@@ -1,3 +1,5 @@
+local chapter_links = dofile(pandoc.path.join({pandoc.path.directory(PANDOC_SCRIPT_FILE), '..', 'book_chapter_links.lua'}))
+
 -- crossref.lua — internal cross-reference links for the Arabic edition.
 --
 -- Keeps the existing manual numbering (Figure N-M, Chapter N) but turns every
@@ -44,6 +46,8 @@ local function split_kw(text, kw)
 end
 
 return {
+  { Pandoc = chapter_links.collect },
+  { Link = chapter_links.Link },
   {
     traverse = 'topdown',
 

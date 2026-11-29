@@ -1,3 +1,5 @@
+local chapter_links = dofile(pandoc.path.join({pandoc.path.directory(PANDOC_SCRIPT_FILE), '..', 'book_chapter_links.lua'}))
+
 -- crossref.lua — internal cross-reference links for the Hungarian edition.
 --
 -- Hungarian references put the number before the noun ("2-6. ábra",
@@ -34,6 +36,8 @@ local function split_keyword(text, keyword)
 end
 
 return {
+  { Pandoc = chapter_links.collect },
+  { Link = chapter_links.Link },
   {
     traverse = "topdown",
 

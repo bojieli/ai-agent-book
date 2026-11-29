@@ -1,3 +1,5 @@
+local chapter_links = dofile(pandoc.path.join({pandoc.path.directory(PANDOC_SCRIPT_FILE), '..', 'book_chapter_links.lua'}))
+
 -- crossref.lua — internal cross-reference links for the book.
 --
 -- Keeps the existing manual numbering (图N-M, 第N章) but turns every in-text
@@ -47,6 +49,8 @@ local function linkify(text)
 end
 
 return {
+  { Pandoc = chapter_links.collect },
+  { Link = chapter_links.Link },
   {
     traverse = 'topdown',
 
@@ -87,20 +91,5 @@ return {
         return linkify(el.text)
       end
     end,
--- A link from one chapter source file to another, as in the reading guide at
--- the end of the afterword (chapter6.md#从邮件事件建立基本循环). All chapters are
--- one LaTeX document, so a section anchor becomes an internal link and Pandoc
--- resolves it to that heading; a bare chapter link goes to the chapter label.
-Link = function(el)
-  local number, anchor = el.target:match('^chapter(%d+)%.md#(.+)$')
-  if anchor then
-    el.target = '#' .. anchor
-    return el
-  end
-  number = el.target:match('^chapter(%d+)%.md$')
-  if number then
-    return pandoc.RawInline('latex',
-      '\\crossreflink{' .. chap_label(number) .. '}{' .. pandoc.utils.stringify(el.content) .. '}')
-  end
-end,  },
+  },
 }

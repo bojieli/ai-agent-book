@@ -63,6 +63,7 @@ pandoc "${CHAPTERS[@]}" \
     -o "$OUT" \
     --from markdown+lists_without_preceding_blankline \
     --pdf-engine=lualatex \
+    --lua-filter=crossref.lua \
     --lua-filter=experiment_box.lua \
     --toc \
     --toc-depth=3 \

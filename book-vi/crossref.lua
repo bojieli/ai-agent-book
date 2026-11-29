@@ -1,3 +1,5 @@
+local chapter_links = dofile(pandoc.path.join({pandoc.path.directory(PANDOC_SCRIPT_FILE), '..', 'book_chapter_links.lua'}))
+
 -- Internal cross-reference links for the Vietnamese edition.
 --
 -- Keeps the manual Hình N-M / Chương N wording while adding clickable LaTeX
@@ -43,6 +45,8 @@ local function linkify(text)
 end
 
 return {
+  { Pandoc = chapter_links.collect },
+  { Link = chapter_links.Link },
   {
     traverse = "topdown",
 

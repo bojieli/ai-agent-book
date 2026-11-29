@@ -1,3 +1,5 @@
+local chapter_links = dofile(pandoc.path.join({pandoc.path.directory(PANDOC_SCRIPT_FILE), '..', 'book_chapter_links.lua'}))
+
 -- crossref.lua — номын дотоод эшлэл, холбоос (монгол хэвлэл).
 --
 -- Одоогийн гараар өгсөн дугаарыг (Зураг N-M, Бүлэг N) хадгалж, текст дэх
@@ -44,6 +46,8 @@ local function split_kw(text, kw)
 end
 
 return {
+  { Pandoc = chapter_links.collect },
+  { Link = chapter_links.Link },
   {
     traverse = 'topdown',
 
