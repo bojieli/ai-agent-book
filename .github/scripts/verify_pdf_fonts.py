@@ -16,8 +16,10 @@ is missing. This check therefore verifies two things:
 Usage: verify_pdf_fonts.py <pdf> [--outlined-dir DIR]
 """
 
+import argparse
 import re
 import sys
+import xml.etree.ElementTree as ET
 import zlib
 from collections import Counter
 from pathlib import Path
@@ -49,28 +51,39 @@ def check_outlined(directory):
     figures = sorted(Path(directory).glob("*.svg"))
     if not figures:
         return [f"no outlined figures in {directory}; did the build skip outline_svg.py?"]
-    live = [f.name for f in figures if "<text" in f.read_text(encoding="utf-8")]
+    errors, live = [], []
+    for figure in figures:
+        try:
+            root = ET.parse(figure).getroot()
+        except (OSError, ET.ParseError) as error:
+            errors.append(f"cannot check outlined figure {figure.name}: {error}")
+            continue
+        # XML namespaces can be default or prefixed (<svg:text>); neither
+        # spelling should let a label evade the check.
+        if any(node.tag.rsplit("}", 1)[-1] in {"text", "tspan", "textPath"}
+               for node in root.iter()):
+            live.append(figure.name)
     if live:
-        return [f"{len(live)} outlined figure(s) still contain live text: {', '.join(live[:5])}"]
-    print(f"{directory}: {len(figures)} figures, all text outlined")
-    return []
+        errors.append(f"{len(live)} outlined figure(s) still contain live text: {', '.join(live[:5])}")
+    if not errors:
+        print(f"{directory}: {len(figures)} figures, all text outlined")
+    return errors
 
 
 def main(argv):
-    outlined = None
-    if "--outlined-dir" in argv:
-        index = argv.index("--outlined-dir")
-        outlined = argv[index + 1]
-        del argv[index:index + 2]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pdfs", nargs="+")
+    parser.add_argument("--outlined-dir", type=Path)
+    args = parser.parse_args(argv)
     errors = []
-    for path in argv:
+    for path in args.pdfs:
         hits = scan(path)
         print(f"{path}: {dict(hits)}")
         if hits["Hiragino"] > HIRAGINO_LIMIT:
             errors.append(f"{hits['Hiragino']} Hiragino streams (limit {HIRAGINO_LIMIT})"
                           " -- Japanese fallback font used for Chinese text")
-    if outlined:
-        errors += check_outlined(outlined)
+    if args.outlined_dir:
+        errors += check_outlined(args.outlined_dir)
     for error in errors:
         print(f"  ERROR: {error}")
     return 1 if errors else 0
