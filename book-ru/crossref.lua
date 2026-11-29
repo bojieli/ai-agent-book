@@ -61,5 +61,16 @@ return {
         return linkify(el.text)
       end
     end,
+
+    -- Ссылки между файлами глав (например, в обзоре изменений в послесловии):
+    -- все главы собираются в один документ LaTeX, поэтому якорь раздела
+    -- становится внутренней ссылкой, и Pandoc связывает её с заголовком.
+    Link = function(el)
+      local anchor = el.target:match('^chapter%d+%.md#(.+)$')
+      if anchor then
+        el.target = '#' .. anchor
+        return el
+      end
+    end,
   }
 }
