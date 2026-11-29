@@ -2,9 +2,10 @@
 import { translator, type Locale } from '../lib/i18n';
 import Icon from './Icon.astro';
 import '../styles/highlights.css';
-const { locale = 'en', chapterNumber = 1 } = Astro.props as {
+const { locale = 'en', chapterNumber, sectionTitle = '' } = Astro.props as {
   locale?: Locale;
   chapterNumber?: number;
+  sectionTitle?: string;
 };
 const t = translator(locale);
 ---
@@ -55,10 +56,9 @@ const t = translator(locale);
   </div>
   <p class="highlights-intro">
     {
-      t('Chapter {chapter} · Saved in this browser').replace(
-        '{chapter}',
-        String(chapterNumber),
-      )
+      chapterNumber
+        ? t('Chapter {chapter} · Saved in this browser').replace('{chapter}', String(chapterNumber))
+        : t('{section} · Saved in this browser').replace('{section}', sectionTitle)
     }
   </p>
   <p class="highlights-help">

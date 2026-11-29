@@ -185,5 +185,10 @@
   "Back to reference": "Вернуться к ссылке",
   "Open image": "Открыть изображение",
   "Wrap lines": "Перенос строк",
-  "Chapter {chapter} · Saved in this browser": "Глава {chapter} · Сохранено в этом браузере"
+  "Chapter {chapter} · Saved in this browser": "Глава {chapter} · Сохранено в этом браузере",
+  "Preface": "Предисловие",
+  "Afterword": "Послесловие",
+  "Appendix": "Приложение",
+  "View source": "Посмотреть исходный текст",
+  "{section} · Saved in this browser": "{section} · Сохранено в этом браузере"
 }

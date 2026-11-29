@@ -49,8 +49,8 @@ function edges(svg) {
   }));
 }
 
-test('coding-production layouts preserve all source labels at readable sizes in all 15 editions', () => {
-  assert.equal(Object.keys(editions).length, 15);
+test('coding-production layouts preserve all source labels at readable sizes in all 16 editions', () => {
+  assert.equal(Object.keys(editions).length, 16);
   for (const { directory, dir } of Object.values(editions))
     for (const figure of [5, 6, 7]) {
       const source = readFigure(directory, figure);

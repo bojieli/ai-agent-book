@@ -1,10 +1,11 @@
 # Astro book reader
 
 The web reader for **AI Agents in Depth**, built with plain Astro.
-The homepage and complete Chapters 1–10 are implemented in all 15 maintained editions:
-English, Simplified Chinese, Traditional Chinese, Spanish, Indonesian, Russian,
-Tamil, Vietnamese, Japanese, Korean, Arabic, Turkish, Hungarian, Hebrew, and
-Brazilian Portuguese. All ten chapters are available in the reader.
+The homepage, preface, complete Chapters 1–10, afterword, and the 3.0 updates
+appendix are implemented in all 16 maintained editions: English, Simplified
+Chinese, Traditional Chinese, Spanish, Indonesian, Russian, Tamil, Vietnamese,
+Japanese, Korean, Arabic, Turkish, Hungarian, Hebrew, Brazilian Portuguese, and
+Mongolian.
 
 ## Publishing
 
@@ -30,7 +31,7 @@ ASTRO_BASE=/ai-agent-book/astro/ npm run check:deployment
 
 The existing test suite runs against the root build. The deployment check then
 verifies the prefixed build's page links, scripts, styles, fonts, figure variants,
-and README links for all 15 editions. `ASTRO_BASE` must match the directory where
+and README links for all 16 editions. `ASTRO_BASE` must match the directory where
 the generated `dist/` contents will be served; it does not change the on-disk layout.
 
 ## Run locally
@@ -64,6 +65,10 @@ npm test
 - Editorial homepage with an animated agent loop and all 10 chapters.
 - The loop supports pause/play, manual steps, reduced motion, and off-screen suspension.
 - Chapter reader with book navigation and an active section outline.
+- Preface, ten chapters, afterword, and the 3.0 updates appendix in every edition's
+  table of contents. The appendix is the afterword's last section; its entry links
+  straight to that heading, and every chapter link in it resolves to that edition's
+  own section.
 - A persistent reading bar on phones and tablets keeps sections, highlights, text sizing,
   and focus mode available while scrolling.
 - Light/dark themes, adjustable text size, focus mode, and chapter progress.
@@ -171,7 +176,7 @@ The new SVGs use wrapping XHTML text for browser layout. Figure 2-7 embeds the o
 
 ### Shared diagram style across Chapters 1–10
 
-`figure-style.mjs` defines the common slate/blue palette, surfaces, rounded boxes, and connectors for both themes. `prepare-assets.mjs` generates light/dark presentation variants for all referenced chapter figures across all 15 editions under ignored `public/figures/book/`. Source labels and geometry are preserved, using the existing reflowed layouts for figures 1-1 and 2-1 and the authored English Chapter 2 replacements where available. Experimental heatmap cell colors and embedded raster data are protected.
+`figure-style.mjs` defines the common slate/blue palette, surfaces, rounded boxes, and connectors for both themes. `prepare-assets.mjs` generates light/dark presentation variants for all referenced chapter figures across all 16 editions under ignored `public/figures/book/`. Source labels and geometry are preserved, using the existing reflowed layouts for figures 1-1 and 2-1 and the authored English Chapter 2 replacements where available. Experimental heatmap cell colors and embedded raster data are protected.
 
 Original source URLs now always serve byte-for-byte originals, including figures 1-1 and 2-1. Each rendered caption has a localized original-figure link. The reader switches image variants with its theme, including the expanded viewer. Raster figures retain their pixels inside a matching frame. To change the design, edit the shared palette rather than editing the original artwork.
 
@@ -193,7 +198,7 @@ The remaining Chapter 7 figures also use generated web layouts: 7-1 separates it
 
 ### Chapter 8: model post-training
 
-Chapter 8 uses the maintained Markdown in all 15 editions, with native Python highlighting for its five teaching examples, KaTeX equations, source footnotes, and the existing reading, highlighting, and note controls. The original Markdown and SVGs remain the MkDocs/PDF sources.
+Chapter 8 uses the maintained Markdown in all 16 editions, with native Python highlighting for its five teaching examples, KaTeX equations, source footnotes, and the existing reading, highlighting, and note controls. The original Markdown and SVGs remain the MkDocs/PDF sources.
 
 Figure 8-2 separates its five state transitions from their action labels with right-angle connectors and wrapping text slots. All 13 localized labels, the terminal reward, and the original five-state graph are preserved in both themes; the raw SVGs remain unchanged.
 
@@ -211,13 +216,13 @@ Figure 8-13 is a content correction in the web presentation: the Simplified Chin
 
 ### Chapter 9: continual evolution of agents
 
-Chapter 9 reads the maintained Markdown directly in all 15 editions, including its three comparison tables, 25 source footnotes, and existing highlighting and note controls. It contains no fenced code examples. Chapter 8 links forward to the local Chapter 9, which continues to the local Chapter 10.
+Chapter 9 reads the maintained Markdown directly in all 16 editions, including its three comparison tables, 25 source footnotes, and existing highlighting and note controls. It contains no fenced code examples. Chapter 8 links forward to the local Chapter 9, which continues to the local Chapter 10.
 
 All five figures use generated wrapping layouts in the shared light/dark style. The overall evolution and experience-to-knowledge flows reserve space for feedback connectors. The trajectory-verification diagram retains the outcome/process/quality hierarchy, while the four update methods remain complementary choices. The deployment diagram separates online execution from offline candidate generation and verification, with a distinct release path and trust boundary. Localized labels and original SVGs are preserved; original-figure links continue to serve unchanged source files.
 
 ### Chapter 10: multi-agent collaboration
 
-The final chapter reads the maintained Markdown in all 15 editions, including four tables, five highlighted code/flow examples, and each edition’s source footnotes (14 in most editions; 15 in Hungarian). Chapter 9 links to the local Chapter 10, and the final reader navigation returns to the edition’s homepage contents instead of linking to a nonexistent next chapter.
+The final chapter reads the maintained Markdown in all 16 editions, including four tables, five highlighted code/flow examples, and each edition’s source footnotes (14 in most editions; 15 in Hungarian). Chapter 9 links to the local Chapter 10, and the final reader navigation returns to the edition’s homepage contents instead of linking to a nonexistent next chapter.
 
 All 11 diagrams use generated wrapping layouts in the shared light/dark palette, preserving the localized source labels and original SVG files. Context boundaries, private and shared workspaces, reviewer feedback, sequential and parallel delegation, and society/game information flows retain their distinct relationships. Figure 10-2 also adds the missing mount connector to the shared workspace, matching the four mounted areas described in the chapter. The original-image links continue to serve the untouched source assets.
 

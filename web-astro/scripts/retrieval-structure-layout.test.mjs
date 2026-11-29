@@ -28,7 +28,7 @@ const readFigure = (directory, figure) =>
   );
 
 test('retrieval structure layouts preserve every localized source label once', () => {
-  assert.equal(Object.keys(editions).length, 15);
+  assert.equal(Object.keys(editions).length, 16);
   for (const edition of Object.values(editions))
     for (const figure of [9, 10, 11, 12]) {
       const source = readFigure(edition.directory, figure);

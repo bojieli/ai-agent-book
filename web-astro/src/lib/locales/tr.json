@@ -185,5 +185,10 @@
   "Back to reference": "Referansa dön",
   "Open image": "Görseli aç",
   "Wrap lines": "Satırları kaydır",
-  "Chapter {chapter} · Saved in this browser": "Bölüm {chapter} · Bu tarayıcıda kayıtlı"
+  "Chapter {chapter} · Saved in this browser": "Bölüm {chapter} · Bu tarayıcıda kayıtlı",
+  "Preface": "Önsöz",
+  "Afterword": "Sonsöz",
+  "Appendix": "Ek",
+  "View source": "Kaynağı görüntüle",
+  "{section} · Saved in this browser": "{section} · Bu tarayıcıda kayıtlı"
 }

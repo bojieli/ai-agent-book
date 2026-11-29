@@ -74,6 +74,23 @@
 
 接下來，去造點什麼吧。
 
+## 附錄：3.0 版主要更新 {.unnumbered}
+
+3.0 版沿用十章架構，主要更新如下，各條後的連結指向正文相應小節。
+
+- **重寫大部分小節的行文。** 綜述式的羅列改為教學式的講解：先提出問題和實際結果，再引出概念。一次預算 1200 元的訂票委託貫穿第一、六、九章（[觀測空間與動作空間](chapter1.zhtw.md#觀測空間與動作空間模型與世界的介面)），第十章則以合譯一本書貫穿全章（[上下文經濟學](chapter10.zhtw.md#多-agent-何時優於單-agent)）。本版沒有專門討論上下文經濟學的小節，因此連結指向最接近的相關內容「多 Agent 何時優於單 Agent」。
+- **新增專用判斷模型的用法。** 書中主張由主模型想清楚怎樣完成任務，把範圍明確的判斷交給 TypeSafe 的 Jev 這類專用判斷模型（[Harness 工程](chapter1.zhtw.md#harness-工程模型之外的競爭力)）。書中用它判斷新訊息要不要喚醒主模型（[事件處理機制](chapter6.zhtw.md#事件處理機制)），檢查工具呼叫是否超出使用者交代的範圍（[執行工具](chapter4.zhtw.md#執行工具)），按評分細則批次評分（[LLM-as-a-Judge](chapter7.zhtw.md#llm-as-a-judge把品質要求轉成逐項評分)），以及從取回的記憶中挑出本次用得上的幾條（[記憶框架案例](chapter3.zhtw.md#記憶框架案例)）。
+- **新增觀測空間的稀疏化。** 系統持續觀察環境，只把可能改變下一步行動的變化交給主模型。訊息由判斷模型篩選；語音靠語意 VAD 根據話意判斷使用者是否說完（[互動時序](chapter6.zhtw.md#互動時序從級聯到全雙工)）；螢幕畫面則按像素差異挑出關鍵影格（[能看動畫、能聽聲音的 Computer Use Agent](chapter6.zhtw.md#能看動畫能聽聲音的-computer-use-agent)）。
+- **新增個人代辦 Agent 的案例。** 前言用 Pine 協商帳單說明，客服在電話裡答應減免時，助手只能報告「客服答應了」；要說「錢已經退了」，還得等帳單上出現這筆退款。DeepSeek Harness 團隊的 dsh-superagent 原型讓主會話只負責接收請求、答覆使用者，不讀程式碼；每張工單另有執行會話和工作目錄（[事件處理機制](chapter6.zhtw.md#事件處理機制)、[管理者模式](chapter10.zhtw.md#管理者模式中心化協調)）。
+- **新增辦公 Agent 案例。** 使用者在 Multica 的工單評論中點名某個 Agent，就能請它臨時協助，工單的負責人和狀態都不變，書中藉此區分臨時求助與責任移交（[Agent 間的通訊與控制](chapter10.zhtw.md#agent-間的通訊與控制)）。LobeHub 的群聊把同一個方案同時廣播給幾位專家；若一位專家要用到另一位的結果，就得等前一輪答覆寫回後再請他發言（[專家小組模式](chapter10.zhtw.md#專家小組模式)）。
+- **新增科研 Agent 案例。** 數學家 Levent Alpöge 與 Claude 合作，發布了涉及黎曼猜想的 Lean 形式化證明，當天已由獨立的證明核心檢查通過。書中用它說明怎樣審核這類產物：先確認最後的定理確實是原來的猜想，再交給獨立的工具檢查（[提議者—審核者範式](chapter10.zhtw.md#提議者審核者範式)）。三維 Navier–Stokes 方程是千禧年難題之一。OpenAI 把「證明光滑性」和「建構反例」分給不同小組，其中一組約一萬個 Agent 找到了反例：流體在光滑外力作用下會在有限時間內出現奇異性。團隊報告，這滿足克雷數學研究所題面中允許外力的兩種表述，評定結果尚待研究所按程序給出。書中用它說明怎樣讓多支隊伍真正採取不同的研究路線（[管理者模式](chapter10.zhtw.md#管理者模式中心化協調)）。
+- **修訂語音互動。** 新增「工具由前台還是後台呼叫」的討論，對照 GPT-Live-1、GPT-Realtime 和豆包即時語音模型 3.0 的做法，並配套新的實驗 6-7（[認知時序](chapter6.zhtw.md#認知時序即時互動與深度思考)）。全雙工部分以 Thinking Machines Lab 互動模型的 200 毫秒微輪次為例，配新圖逐格說明聽和說怎樣交錯（[互動時序](chapter6.zhtw.md#互動時序從級聯到全雙工)）。
+- **全書插圖重繪。** 115 幅插圖全部改為適合印刷的灰階向量圖。
+- **新增蒙古語版。** 由社群譯者 [@ZERO1zx1](https://github.com/ZERO1zx1) 翻譯，可下載 [PDF](https://github.com/bojieli/ai-agent-book/releases/download/latest/AI-Agents-in-Depth-mn.pdf) 和 [EPUB](https://github.com/bojieli/ai-agent-book/releases/download/latest/AI-Agents-in-Depth-mn.epub)。
+- **合併社群貢獻。** 共合併 30 多個 PR，解決 20 多個 Issue。
+
+分章的完整變更，以及實驗和思考題的編號對照，見 [3.0 版變更清單](https://github.com/bojieli/ai-agent-book/blob/main/docs/CHANGELOG-v3.0.md)。
+
 [^kelvin]: Lord Kelvin, *Nineteenth Century Clouds over the Dynamical Theory of Heat and Light*, 1901，根據 1900 年 4 月 27 日演講整理。
 
 [^mimo]: 小米 MiMo，「MiMo-V2.5-Pro-UltraSpeed: Pushing 1T-Parameter Model Generation Speed to 1000 TPS」，2026-06-08。文中介紹 FP4 量化、DFlash 塊級並行推測解碼與 TileRT 的協同設計。

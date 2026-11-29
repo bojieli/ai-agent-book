@@ -185,5 +185,10 @@
   "Back to reference": "חזרה למקום ההפניה",
   "Open image": "פתיחת תמונה",
   "Wrap lines": "גלישת שורות",
-  "Chapter {chapter} · Saved in this browser": "פרק {chapter} · נשמר בדפדפן הזה"
+  "Chapter {chapter} · Saved in this browser": "פרק {chapter} · נשמר בדפדפן הזה",
+  "Preface": "הקדמה",
+  "Afterword": "אחרית דבר",
+  "Appendix": "נספח",
+  "View source": "הצגת המקור",
+  "{section} · Saved in this browser": "{section} · נשמר בדפדפן זה"
 }

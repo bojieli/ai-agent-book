@@ -33,8 +33,8 @@ function assertBalancedXml(svg, label) {
     );
 }
 
-test('coding application layouts preserve labels, bounds, and typography in 15 editions', () => {
-  assert.equal(Object.keys(editions).length, 15);
+test('coding application layouts preserve labels, bounds, and typography in 16 editions', () => {
+  assert.equal(Object.keys(editions).length, 16);
   for (const { directory, dir } of Object.values(editions))
     for (const figure of [8, 9, 10, 11]) {
       const input = source(directory, figure);

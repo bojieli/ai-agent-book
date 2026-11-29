@@ -6,7 +6,7 @@ import { layoutRetrievalStructure } from './retrieval-structure-layout.mjs';
 import { layoutRetrievalWorkflow } from './retrieval-workflow-layout.mjs';
 import { layoutTrajectory } from './trajectory-figure.mjs';
 import { layoutContextFlow } from './context-flow-figures.mjs';
-import { availableChapters } from '../src/lib/available-chapters.mjs';
+import { availableDocuments } from '../src/lib/reader-documents.mjs';
 import editions from '../src/lib/editions.json' with { type: 'json' };
 import { layoutToolProtocol } from './tool-protocol-layout.mjs';
 import { layoutToolCache } from './tool-cache-layout.mjs';
@@ -85,9 +85,9 @@ import { readFile, mkdir, copyFile, writeFile } from 'node:fs/promises';
 const root = new URL('../../', import.meta.url);
 let count = 0;
 for (const [locale, { directory, suffix }] of Object.entries(editions)) {
-  for (const chapterNumber of availableChapters) {
+  for (const document of availableDocuments) {
     const markdown = await readFile(
-      new URL(`${directory}/chapter${chapterNumber}${suffix}.md`, root),
+      new URL(`${directory}/${document}${suffix}.md`, root),
       'utf8',
     );
     const images = new Set(

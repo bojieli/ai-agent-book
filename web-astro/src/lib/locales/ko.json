@@ -185,5 +185,10 @@
   "Back to reference": "참조 위치로 돌아가기",
   "Open image": "이미지 열기",
   "Wrap lines": "줄 바꿈",
-  "Chapter {chapter} · Saved in this browser": "{chapter}장 · 이 브라우저에 저장됨"
+  "Chapter {chapter} · Saved in this browser": "{chapter}장 · 이 브라우저에 저장됨",
+  "Preface": "머리말",
+  "Afterword": "맺음말",
+  "Appendix": "부록",
+  "View source": "원문 보기",
+  "{section} · Saved in this browser": "{section} · 이 브라우저에 저장됨"
 }

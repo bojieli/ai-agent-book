@@ -185,5 +185,10 @@
   "Back to reference": "Vissza a hivatkozáshoz",
   "Open image": "Kép megnyitása",
   "Wrap lines": "Sortördelés",
-  "Chapter {chapter} · Saved in this browser": "{chapter}. fejezet · Ebben a böngészőben mentve"
+  "Chapter {chapter} · Saved in this browser": "{chapter}. fejezet · Ebben a böngészőben mentve",
+  "Preface": "Előszó",
+  "Afterword": "Utószó",
+  "Appendix": "Függelék",
+  "View source": "Forrás megtekintése",
+  "{section} · Saved in this browser": "{section} · Ebben a böngészőben tárolva"
 }

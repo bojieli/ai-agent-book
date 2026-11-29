@@ -1,3 +1,5 @@
+local chapter_links = dofile(pandoc.path.join({pandoc.path.directory(PANDOC_SCRIPT_FILE), '..', 'book_chapter_links.lua'}))
+
 -- crossref.lua — внутренние кросс-ссылки (адаптация оригинала под русский).
 --
 -- Оригинал линковал китайские «图N-M» и «第N章». В русском переводе:
@@ -38,6 +40,8 @@ local function linkify(text)
 end
 
 return {
+  { Pandoc = chapter_links.collect },
+  { Link = chapter_links.Link },
   {
     traverse = 'topdown',
 
@@ -62,15 +66,5 @@ return {
       end
     end,
 
-    -- Ссылки между файлами глав (например, в обзоре изменений в послесловии):
-    -- все главы собираются в один документ LaTeX, поэтому якорь раздела
-    -- становится внутренней ссылкой, и Pandoc связывает её с заголовком.
-    Link = function(el)
-      local anchor = el.target:match('^chapter%d+%.md#(.+)$')
-      if anchor then
-        el.target = '#' .. anchor
-        return el
-      end
-    end,
   }
 }

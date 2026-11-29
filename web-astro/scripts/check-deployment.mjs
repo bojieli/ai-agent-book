@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import editions from '../src/lib/editions.json' with { type: 'json' };
+import { availableDocuments, documentPath } from '../src/lib/reader-documents.mjs';
 
 const base = process.env.ASTRO_BASE;
 assert.ok(
@@ -76,16 +77,10 @@ for (const [locale, edition] of Object.entries(editions)) {
     pages.has(join(dist, edition.home, 'index.html')),
     `Missing ${locale} homepage`,
   );
-  for (let chapter = 1; chapter <= 10; chapter++) {
+  for (const document of availableDocuments) {
     assert.ok(
-      pages.has(
-        join(
-          dist,
-          edition.chapter.replace('chapter1', `chapter${chapter}`),
-          'index.html',
-        ),
-      ),
-      `Missing ${locale} chapter ${chapter}`,
+      pages.has(join(dist, documentPath(edition, document), 'index.html')),
+      `Missing ${locale} ${document}`,
     );
   }
   const readme =
@@ -93,7 +88,9 @@ for (const [locale, edition] of Object.entries(editions)) {
       ? 'README.he.md'
       : locale === 'pt-BR'
         ? 'README.ptbr.md'
-        : `docs/${locale}/README.md`;
+        : locale === 'mn'
+          ? 'book-mn/README.md'
+          : `docs/${locale}/README.md`;
   // README links always point to the canonical deployment, including on forks.
   const url = `https://bojieli.github.io/ai-agent-book/astro${edition.home}`;
   assert.ok(
@@ -106,5 +103,5 @@ assert.ok(
   'Chinese homepage redirect must stay under ASTRO_BASE',
 );
 console.log(
-  `Verified ${pages.size} pages, ${checked} local URLs, and all 15 README edition links under ${base}.`,
+  `Verified ${pages.size} pages, ${checked} local URLs, and all ${Object.keys(editions).length} README edition links under ${base}.`,
 );

@@ -1,4 +1,4 @@
-import { availableChapters } from '../lib/available-chapters.mjs';
+import { availableDocuments } from '../lib/reader-documents.mjs';
 import { machineLanguage } from '../lib/machine-language';
 import {
   loadPosition,
@@ -133,11 +133,11 @@ export function initContinueReading() {
   const path = link.getAttribute('href')!;
   const info = document.getElementById('continue-reading-info')!;
   const update = () => {
-    const candidates = availableChapters
-      .map((number) => ({
-        number,
+    const candidates = availableDocuments
+      .map((document) => ({
+        document,
         saved: loadPosition(
-          link.dataset.chapterKey!.replace(/chapter1$/, `chapter${number}`),
+          link.dataset.chapterKey!.replace(/introduction$/, document),
         ),
       }))
       .filter((entry) => entry.saved && entry.saved.progress > 0.005)
@@ -145,7 +145,7 @@ export function initContinueReading() {
     const latest = candidates[0];
     const saved = latest?.saved;
     const resumePath = latest
-      ? path.replace('chapter1', `chapter${latest.number}`)
+      ? path.replace(/introduction(?=\.|\/)/, latest.document)
       : path;
     const continuing = saved && saved.progress > 0.005;
     label.textContent = continuing ? link.dataset.continueReading! : original;

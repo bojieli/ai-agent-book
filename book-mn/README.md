@@ -6,6 +6,8 @@
 
 > **1.4 хувилбартай харьцуулбал:** 2.0 болон 3.0 хувилбарт хуучин 4-р бүлгийн асинхрон харилцан үйлчлэл, 9-р бүлгийн мультимодал агентын материалыг нэгтгэн шинэ 6-р бүлэг болгосон. Өмнөх 6, 7, 8-р бүлэг одоо 7, 8, 9-р бүлэг болсон.
 
+**Вэбээр унших:** [Монгол хэвлэл](https://bojieli.github.io/ai-agent-book/astro/mn/)
+
 **Цахим ном татах:** [PDF](https://github.com/bojieli/ai-agent-book/releases/download/latest/AI-Agents-in-Depth-mn.pdf) · [EPUB](https://github.com/bojieli/ai-agent-book/releases/download/latest/AI-Agents-in-Depth-mn.epub)
 
 ## Агуулга

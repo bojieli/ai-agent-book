@@ -40,7 +40,7 @@ const renderedLabels = (source) =>
   }));
 
 test('Chapter 9 evolution-flow layouts retain every localized label in both themes', () => {
-  assert.equal(Object.keys(editions).length, 15);
+  assert.equal(Object.keys(editions).length, 16);
   for (const { directory } of Object.values(editions))
     for (const [number, { layout, canvas }] of Object.entries(figures)) {
       const source = readFileSync(

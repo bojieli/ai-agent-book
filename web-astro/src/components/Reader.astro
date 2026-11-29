@@ -8,18 +8,16 @@ import { translator, editions, type Locale } from '../lib/i18n';
 import type { MarkdownInstance } from 'astro';
 interface Props {
   sectionLinks: Record<string, Record<string, string>>;
-  chapterNumber: number;
+  document: string;
   locale: Locale;
   chapter: MarkdownInstance<Record<string, unknown>>;
 }
-const { locale, chapter, sectionLinks, chapterNumber } = Astro.props;
+const { locale, chapter, sectionLinks, document } = Astro.props;
 const { Content, getHeadings } = chapter;
 const t = translator(locale);
 const edition = editions[locale];
-const { chapters, readingMinutes } = getBook(locale, chapterNumber);
-const current = chapters[chapterNumber - 1];
-const previous = chapters[chapterNumber - 2];
-const next = chapters[chapterNumber];
+const { contents, current, previous, next, readingMinutes } = getBook(locale, document);
+const chapterNumber = current.number;
 import '../styles/reader.css';
 const headings = getHeadings().filter((heading) => heading.depth === 2);
 const outline = getHeadings().filter(
@@ -32,7 +30,7 @@ const outline = getHeadings().filter(
   title={`${current.title} — ${t('AI Agents in Depth')}`}
   reader
 >
-  <Header locale={locale} reader chapterNumber={chapterNumber} />
+  <Header locale={locale} reader document={document} />
   <script
     is:inline
     id="section-language-links"
@@ -50,19 +48,19 @@ const outline = getHeadings().filter(
       <p class="rail-label">{t('CONTENTS')}</p>
       <nav class="chapter-navigation" aria-label={t('Chapter navigation')}>
         {
-          chapters.map((chapter) => (
+          contents.map((chapter) => (
             <a
-              class:list={{ active: chapter.number === chapterNumber }}
+              class:list={{ active: chapter.id === document }}
               aria-current={
-                chapter.number === chapterNumber ? 'page' : undefined
+                chapter.id === document ? 'page' : undefined
               }
               href={chapter.href}
-              aria-label={`${chapter.label}. ${chapter.title}`}
+              aria-label={chapter.label ? `${chapter.label}. ${chapter.title}` : chapter.title}
             >
               <>
-                <span class="rail-number" aria-hidden="true">
+                {chapter.label && <span class="rail-number" aria-hidden="true">
                   {chapter.label}
-                </span>
+                </span>}
                 <span>{chapter.title}</span>
               </>
               {chapter.external && <Icon name="external" size={12} />}
@@ -71,11 +69,11 @@ const outline = getHeadings().filter(
         }
       </nav>
       <div class="rail-bottom">
-        <a href={`${repo}/tree/main/chapter${chapterNumber}`}
+        {chapterNumber && <a href={`${repo}/tree/main/chapter${chapterNumber}`}
           ><Icon name="book" size={17} />
           {t('Companion experiments')}
           <Icon name="external" size={14} /></a
-        ><a
+        >}<a
           href={`${repo}/releases/download/latest/AI-Agents-in-Depth-${edition.pdf}.pdf`}
           ><Icon name="download" size={17} /> {t('Download the book')}</a
         >
@@ -85,14 +83,14 @@ const outline = getHeadings().filter(
       <div class="reader-topline">
         <a href={`${edition.home}#contents`}>{t('The book')}</a><span
           aria-hidden="true">/</span
-        ><span>{t('Chapter 01').replace('01', current.label)}</span><span
+        ><span>{chapterNumber ? t('Chapter 01').replace('01', current.label) : current.kind}</span><span
           class="reading-time">{readingMinutes} {t('min read')}</span
         >
       </div>
       <header class="chapter-heading">
         <p class="eyebrow">
-          <span class="chapter-badge">{current.label}</span>
-          {chapterNumber === 1 ? t('Foundations') : current.title}
+          {chapterNumber && <span class="chapter-badge">{current.label}</span>}
+          {chapterNumber === 1 ? t('Foundations') : chapterNumber ? current.title : current.kind}
         </p>
         <h1>{current.title}</h1>
         <div class="chapter-toolbar">
@@ -109,7 +107,7 @@ const outline = getHeadings().filter(
               ><Icon name="menu" size={17} /><span>{t('Sections')}</span
               ></button
             >
-            <Highlights locale={locale} chapterNumber={chapterNumber} />
+            <Highlights locale={locale} chapterNumber={chapterNumber} sectionTitle={current.kind} />
             <details class="reading-settings">
               <summary aria-label={t('Reading settings')}
                 ><span class="type-icon">Aa</span><span class="setting-label"
@@ -159,8 +157,8 @@ const outline = getHeadings().filter(
       </div>
       <details class="mobile-outline" open>
         <summary
-          >{t('In this chapter')} <span aria-hidden="true"></span></summary
-        ><nav aria-label={t('Chapter sections')}>
+          >{t(chapterNumber ? 'In this chapter' : 'On this page')} <span aria-hidden="true"></span></summary
+        ><nav aria-label={t(chapterNumber ? 'Chapter sections' : 'On this page')}>
           {
             headings.map((heading) => (
               <a href={`#${heading.slug}`}>{heading.text}</a>
@@ -185,11 +183,11 @@ const outline = getHeadings().filter(
       <article
         class="prose"
         id="chapter-content"
-        data-chapter-key={`ai-agents-in-depth:${locale}:chapter${chapterNumber}`}
+        data-chapter-key={`ai-agents-in-depth:${locale}:${document}`}
       >
         <Content />
       </article>
-      <div class="chapter-end">
+      {chapterNumber && <div class="chapter-end">
         <span class="eyebrow">{t('Put it into practice')}</span><h2>
           {
             chapterNumber === 1
@@ -207,7 +205,7 @@ const outline = getHeadings().filter(
           href={`${repo}/tree/main/chapter${chapterNumber}`}
           >{t('Explore the experiments')} <Icon name="external" /></a
         >
-      </div>
+      </div>}
       <nav class="chapter-pager" aria-label={t('Previous and next chapters')}>
         <a href={previous?.href ?? edition.home}
           ><span>← &nbsp; {t('BACK TO')}</span><strong
@@ -219,19 +217,19 @@ const outline = getHeadings().filter(
               next?.external ? '↗' : '→'
             }</span
           ><strong
-            >{next ? `${next.label} ${next.title}` : t('The book')}</strong
+            >{next ? [next.label, next.title].filter(Boolean).join(' ') : t('The book')}</strong
           ></a
         >
       </nav>
       <footer class="reader-footer">
         <a
-          href={`${repo}/blob/main/${edition.directory}/chapter${chapterNumber}${edition.suffix}.md`}
-          >{t('View chapter source')} <Icon name="external" size={13} /></a
+          href={`${repo}/blob/main/${edition.directory}/${document}${edition.suffix}.md`}
+          >{t(chapterNumber ? 'View chapter source' : 'View source')} <Icon name="external" size={13} /></a
         ><span>{t('AI Agents in Depth')} · {edition.name}</span>
       </footer>
     </main>
     <aside class="outline-rail" aria-label={t('On this page')}>
-      <p class="rail-label">{t('IN THIS CHAPTER')}</p><nav
+      <p class="rail-label">{t(chapterNumber ? 'IN THIS CHAPTER' : 'On this page')}</p><nav
         class="section-outline"
         aria-label={t('On this page')}
       >
@@ -256,14 +254,14 @@ const outline = getHeadings().filter(
     aria-labelledby="navigation-title"
   >
     <div class="dialog-heading">
-      <h2 id="navigation-title">{t('In this chapter')}</h2><button
+      <h2 id="navigation-title">{t(chapterNumber ? 'In this chapter' : 'On this page')}</h2><button
         class="icon-button"
         id="close-navigation"
         type="button"
         aria-label={t('Close chapter navigation')}><Icon name="close" /></button
       >
     </div>
-    <nav class="dialog-outline" aria-label={t('Chapter sections')}>
+    <nav class="dialog-outline" aria-label={t(chapterNumber ? 'Chapter sections' : 'On this page')}>
       {
         outline.map((heading) => (
           <a
@@ -281,19 +279,19 @@ const outline = getHeadings().filter(
         aria-label={t('Mobile chapter navigation')}
       >
         {
-          chapters.map((chapter) => (
+          contents.map((chapter) => (
             <a
-              class:list={{ active: chapter.number === chapterNumber }}
+              class:list={{ active: chapter.id === document }}
               aria-current={
-                chapter.number === chapterNumber ? 'page' : undefined
+                chapter.id === document ? 'page' : undefined
               }
               href={chapter.href}
-              aria-label={`${chapter.label}. ${chapter.title}`}
+              aria-label={chapter.label ? `${chapter.label}. ${chapter.title}` : chapter.title}
             >
               <>
-                <span class="rail-number" aria-hidden="true">
+                {chapter.label && <span class="rail-number" aria-hidden="true">
                   {chapter.label}
-                </span>
+                </span>}
                 <span>{chapter.title}</span>
               </>
               {chapter.external && <Icon name="external" size={14} />}
