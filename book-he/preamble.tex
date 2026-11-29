@@ -7,6 +7,8 @@
 
 % ── Page geometry (roughly matches the English edition's text block) ──
 \usepackage[a4paper, top=2.4cm, bottom=2.4cm, inner=2.6cm, outer=2.2cm]{geometry}
+% Line spacing of the ElegantBook editions (10pt type on ~14.3pt baselines).
+\linespread{1.19}
 
 % ── Languages: Hebrew is the main script, English rides along ────────
 % onchar=ids fonts makes every Latin run switch to the English font
@@ -50,20 +52,25 @@
 % any character the Hebrew font lacks silently disappears. Culmus ships plain
 % .otf files, which work in node mode and therefore honour the fallbacks.
 % Latin: TeX Gyre Pagella (Palatino) — same face as the English edition.
+% David and Nachlieli draw small for their nominal size: at 10pt the body
+% measured 8.3pt beside 10pt Pagella. Scale = 1.2 sets Hebrew text at the size
+% readers get in the ElegantBook editions.
 \babelfont{rm}[
   RawFeature = {mode=node;fallback=hebrewchain},
   Extension = .otf,
   UprightFont = *-Medium,
   BoldFont = *-Bold,
   ItalicFont = *-MediumItalic,
-  BoldItalicFont = *-BoldItalic]{DavidCLM}
+  BoldItalicFont = *-BoldItalic,
+  Scale = 1.2]{DavidCLM}
 \babelfont{sf}[
   RawFeature = {mode=node;fallback=hebrewchain},
   Extension = .otf,
   UprightFont = *-Light,
   BoldFont = *-Bold,
   ItalicFont = *-LightOblique,
-  BoldItalicFont = *-BoldOblique]{NachlieliCLM}
+  BoldItalicFont = *-BoldOblique,
+  Scale = 1.2]{NachlieliCLM}
 \babelfont[english]{rm}[
   RawFeature = {fallback=latinchain},
   Extension = .otf,
