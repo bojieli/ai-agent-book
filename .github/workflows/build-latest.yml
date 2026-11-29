@@ -236,8 +236,8 @@ jobs:
           grep -q SourceHanSans /tmp/zh-fonts.txt
 
       - name: Verify traditional Chinese figure fonts
-        if: github.ref == 'refs/heads/main'
-        run: python3 .github/scripts/verify_pdf_fonts.py "book-zhtw/深入理解-AI-Agent-李博杰-v3.0-zhtw.pdf"
+        if: inputs.edition == 'zh-TW' || github.ref == 'refs/heads/main'
+        run: python3 .github/scripts/verify_pdf_fonts.py "book-zhtw/深入理解-AI-Agent-李博杰-v3.0-zhtw.pdf" --outlined-dir book-zhtw/build/outlined/images/revised
 
       - name: Install Chinese reader-copy renderer
         if: github.ref == 'refs/heads/main' || inputs.edition == 'all' || inputs.edition == 'zh-CN'

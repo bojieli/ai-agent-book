@@ -1,21 +1,31 @@
 #!/usr/bin/env python3
-"""Verify that Chinese PDFs embed PingFang in SVG-derived figures.
+"""Verify that a Chinese PDF did not draw figure text in a Japanese font.
 
-Guards against the macOS-runner regression where PingFang (an on-demand font
-since macOS Sequoia) is missing and rsvg-convert silently falls back to
-Hiragino Sans, rendering Chinese figure text with Japanese glyph variants.
+Guards against the macOS-runner regression where the intended Chinese font is
+missing and the figure renderer silently falls back to Hiragino Sans, setting
+Chinese figure text with Japanese glyph variants.
 
-Usage: verify_pdf_fonts.py <pdf> [<pdf> ...]
+Figures in the CJK editions are now drawn as outlines at build time
+(scripts/i18n/outline_svg.py), so the PDF embeds no figure font at all; the
+outliner itself refuses to substitute a font when the figure's regional face
+is missing. This check therefore verifies two things:
+
+* the outlined figure copies the build used contain no live text, and
+* the PDF carries no wholesale Hiragino fallback anywhere.
+
+Usage: verify_pdf_fonts.py <pdf> [--outlined-dir DIR]
 """
 
+import argparse
 import re
 import sys
+import xml.etree.ElementTree as ET
 import zlib
 from collections import Counter
+from pathlib import Path
 
-# A handful of Hiragino streams appear even in correct builds (rare glyphs
-# PingFang lacks; the fontconfig cascade on CI falls back slightly more often
-# than local CoreText: ~12 streams vs ~4). A wholesale fallback produces 50+.
+# A handful of Hiragino streams appear even in correct builds (rare glyphs the
+# body fonts lack). A wholesale fallback produces 50+.
 HIRAGINO_LIMIT = 20
 
 
@@ -37,20 +47,47 @@ def scan(path):
     return hits
 
 
-def main():
-    failed = False
-    for path in sys.argv[1:]:
+def check_outlined(directory):
+    figures = sorted(Path(directory).glob("*.svg"))
+    if not figures:
+        return [f"no outlined figures in {directory}; did the build skip outline_svg.py?"]
+    errors, live = [], []
+    for figure in figures:
+        try:
+            root = ET.parse(figure).getroot()
+        except (OSError, ET.ParseError) as error:
+            errors.append(f"cannot check outlined figure {figure.name}: {error}")
+            continue
+        # XML namespaces can be default or prefixed (<svg:text>); neither
+        # spelling should let a label evade the check.
+        if any(node.tag.rsplit("}", 1)[-1] in {"text", "tspan", "textPath"}
+               for node in root.iter()):
+            live.append(figure.name)
+    if live:
+        errors.append(f"{len(live)} outlined figure(s) still contain live text: {', '.join(live[:5])}")
+    if not errors:
+        print(f"{directory}: {len(figures)} figures, all text outlined")
+    return errors
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pdfs", nargs="+")
+    parser.add_argument("--outlined-dir", type=Path)
+    args = parser.parse_args(argv)
+    errors = []
+    for path in args.pdfs:
         hits = scan(path)
         print(f"{path}: {dict(hits)}")
-        if hits["PingFang"] == 0:
-            print(f"  ERROR: no PingFang embedded -- figure font fallback occurred")
-            failed = True
         if hits["Hiragino"] > HIRAGINO_LIMIT:
-            print(f"  ERROR: {hits['Hiragino']} Hiragino streams (limit {HIRAGINO_LIMIT})"
-                  " -- Japanese fallback font used for Chinese figure text")
-            failed = True
-    sys.exit(1 if failed else 0)
+            errors.append(f"{hits['Hiragino']} Hiragino streams (limit {HIRAGINO_LIMIT})"
+                          " -- Japanese fallback font used for Chinese text")
+    if args.outlined_dir:
+        errors += check_outlined(args.outlined_dir)
+    for error in errors:
+        print(f"  ERROR: {error}")
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main(sys.argv[1:]))
