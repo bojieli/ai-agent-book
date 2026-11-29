@@ -54,7 +54,7 @@ def components():
 
 
 def roadmap():
-    f=Figure('全书结构：构建 Agent 与提升 Agent 能力','第一部分包括第一至六章。第二部分从第七章的评估出发，分向后训练、持续进化、多 Agent 协作和安全沙盒。',920)
+    f=Figure('全书结构：构建 Agent 与提升 Agent 能力','第一至六章建立构建方法，第七章提供评估反馈，第八至十章从参数、系统更新与协作提升能力。',890)
     f.box(20,20,400,65,fill='#dedede')
     f.text(220,60,'第一部分：如何构建 Agent',24,True)
     f.box(480,20,400,65,fill='#dedede')
@@ -76,22 +76,16 @@ def roadmap():
     f.box(480,110,400,115)
     f.text(680,153,'第 7 章 Agent 的评估',22,True)
     f.text(680,204,'哪里出错？改过后有效吗？',20)
-    f.path([(680,225),(680,247),(500,247),(500,827)])
+    f.path([(680,225),(680,247),(500,247),(500,747)])
     for y, chapter, question in [
         (282,'第 8 章 模型后训练','怎样用训练更新模型？'),
-        (442,'第 9 章 持续进化','怎样用运行经验改进系统？'),
-        (602,'第 10 章 多 Agent 协作','多位成员怎样分工、交接？'),
-        (762,'第 11 章 个人 Agent 的\n安全沙盒与本地执行','怎样按授权编辑本地文件？'),
+        (482,'第 9 章 持续进化','怎样用运行经验改进系统？'),
+        (682,'第 10 章 多 Agent 协作','多位成员怎样分工、交接？'),
     ]:
-        f.path([(500,y+65),(515,y+65)])
-        # Draw the arrowhead explicitly for renderers that omit SVG markers.
-        f.parts.append(
-            f'<path d="M 512 {y+59} L 522 {y+65} L 512 {y+71} Z" fill="#333333"/>'
-        )
+        f.path([(500,y+65),(522,y+65)],arrow=True)
         f.box(522,y,358,130)
-        multiline = '\n' in chapter
-        f.text(701,y+(38 if multiline else 46),chapter,22,True)
-        f.text(701,y+(112 if multiline else 94),question,20)
+        f.text(701,y+46,chapter,22,True)
+        f.text(701,y+94,question,20)
     f.save('fig0-2.svg')
 
 

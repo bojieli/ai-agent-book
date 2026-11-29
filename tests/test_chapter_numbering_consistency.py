@@ -17,13 +17,12 @@ CHAPTERS = {
     2: ("上下文工程", 10),
     3: ("用户记忆和知识库", 12),
     4: ("工具", 5),
-    5: ("Coding Agent 与通用 Agent", 16),
+    5: ("Coding Agent 与通用 Agent", 17),
     6: ("交互：观察与动作空间的扩展", 15),
     7: ("Agent 的评估", 14),
     8: ("模型后训练", 19),
     9: ("Agent 的持续进化", 9),
     10: ("多 Agent 协作", 6),
-    11: ("个人 Agent 的安全沙盒与本地执行", 1),
 }
 
 RENAMED_RUNS = (
@@ -76,19 +75,16 @@ def test_public_chapter_indexes_use_the_2_0_structure():
 
 def test_introduction_uses_two_parts_and_current_chapter_numbers():
     introduction = read("book/introduction.md")
-    figure_path = "images/revised/fig0-2.svg"
-    structure_figure = read(f"book/{figure_path}")
+    structure_figure = read("book/images/fig0-2.svg")
 
-    assert figure_path in introduction
-    assert "第二部分（第 7–11 章）" in introduction
-    assert "第十一章（个人 Agent 的安全沙盒与本地执行）" in introduction
-    assert "第一部分：如何构建 Agent" in structure_figure
-    assert "第二部分：如何提升能力" in structure_figure
-    assert "第 6 章 交互" in structure_figure
-    assert "第 7 章 Agent 的评估" in structure_figure
-    assert "第 10 章 多 Agent 协作" in structure_figure
-    assert "第 11 章 个人 Agent 的" in structure_figure
-    assert "安全沙盒与本地执行" in structure_figure
+    assert "第一部分“如何构建 Agent”" in introduction
+    assert "第二部分“如何提升 Agent 能力”" in introduction
+    assert "沿四个层次展开" not in introduction
+    assert "第一部分　如何构建 Agent" in structure_figure
+    assert "第二部分　如何提升 Agent 能力" in structure_figure
+    assert "第 6 章　交互" in structure_figure
+    assert "第 7 章　Agent 的评估" in structure_figure
+    assert "第 10 章　多 Agent 协作" in structure_figure
 
 
 def test_book_build_metadata_uses_v2_0_everywhere():

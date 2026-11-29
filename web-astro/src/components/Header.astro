@@ -15,7 +15,6 @@ const {
 };
 const t = translator(locale);
 const edition = editions[locale];
-const machineLanguages = chapterNumber === 11 ? [] : machineTranslation.languages;
 ---
 
 <header class:list={['site-header', { 'reader-header': reader }]}>
@@ -60,7 +59,7 @@ const machineLanguages = chapterNumber === 11 ? [] : machineTranslation.language
             locales.map((language) => (
               <a
                 href={
-                  reader && (chapterNumber !== 11 || language === 'zh-CN')
+                  reader
                     ? withBase(
                         `/${editions[language].directory}/chapter${chapterNumber}${editions[language].suffix}/`,
                       )
@@ -76,15 +75,13 @@ const machineLanguages = chapterNumber === 11 ? [] : machineTranslation.language
               </a>
             ))
           }
+          <div class="machine-language-heading" dir="auto">
+            机器翻译 / Machine translation<br /><small
+              >未经审核 / Not vetted</small
+            >
+          </div>
           {
-            machineLanguages.length > 0 && (
-              <div class="machine-language-heading" dir="auto">
-                机器翻译 / Machine translation<br /><small>未经审核 / Not vetted</small>
-              </div>
-            )
-          }
-          {
-            machineLanguages.map((language) => (
+            machineTranslation.languages.map((language) => (
               <a
                 data-machine-language={language.name}
                 href={`${reader ? withBase(`/book-en/chapter${chapterNumber}/`) : editions.en.home}?translate=${language.locale}`}

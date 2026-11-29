@@ -1,4 +1,6 @@
-# 实验 11-1 · 在沙盒中编辑表格，再受控另存
+# 实验 5-17 · 在沙盒中修改表格，再另存一份
+
+← [返回第五章正文](../../book/chapter5.md#在用户电脑上运行生成的代码) · [返回第五章实验目录](../README.md)
 
 先用 Bubblewrap 从空目录搭一个最小沙盒，再跑完整实验比较两种后端。示例使用临时生成的表格。工作进程读取获准的输入，写出带合计列的候选文件。完整实验还会在宿主验证候选内容和保存授权。
 
@@ -60,8 +62,8 @@ launcher=(systemd-run --user --scope --quiet -p CPUQuota=50% -p MemoryMax=128M -
 在仓库根目录运行下列命令。
 
 ```bash
-python3 chapter11/local-spreadsheet-sandbox/main.py --backend bwrap
-python3 chapter11/local-spreadsheet-sandbox/main.py --backend landlock
+python3 chapter5/local-spreadsheet-sandbox/main.py --backend bwrap
+python3 chapter5/local-spreadsheet-sandbox/main.py --backend landlock
 ```
 
 脚本使用 Python 标准库。所有文件和本机 TCP 监听都由脚本创建，任务结束后回收。它无需模型 API、个人文档或外部网络。后端启动失败时直接退出。
