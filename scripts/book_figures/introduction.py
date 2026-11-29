@@ -90,9 +90,11 @@ def roadmap():
         f.box(522,y,358,130)
         f.text(701,y+46,chapter,22,True)
         f.text(701,y+94,question,20)
-    f.box(480,762,400,160)
-    f.text(680,805,'第 11 章 个人 Agent 的\n安全沙盒与本地执行',22,True)
-    f.text(680,890,'怎样按授权编辑本地文件？',20)
+    f.path([(701,732),(701,755)])
+    f.parts.append('<path d="M 695 752 L 701 762 L 707 752 Z" fill="#333333"/>')
+    f.box(522,762,358,160)
+    f.text(701,805,'第 11 章 个人 Agent 的\n安全沙盒与本地执行',22,True)
+    f.text(701,890,'怎样按授权编辑本地文件？',20)
     f.save('fig0-2.svg')
 
 
