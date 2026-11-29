@@ -185,5 +185,10 @@
   "Back to reference": "返回引用",
   "Open image": "開啟圖片",
   "Wrap lines": "自動換行",
-  "Chapter {chapter} · Saved in this browser": "第 {chapter} 章 · 儲存在此瀏覽器"
+  "Chapter {chapter} · Saved in this browser": "第 {chapter} 章 · 儲存在此瀏覽器",
+  "Preface": "前言",
+  "Afterword": "後記",
+  "Appendix": "附錄",
+  "View source": "檢視原文",
+  "{section} · Saved in this browser": "{section} · 儲存在此瀏覽器中"
 }

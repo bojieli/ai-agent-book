@@ -133,5 +133,14 @@
     "suffix": ".ptbr",
     "pdf": "ptbr",
     "dir": "ltr"
+  },
+  "mn": {
+    "name": "Монгол",
+    "home": "/mn/",
+    "chapter": "/book-mn/chapter1/",
+    "directory": "book-mn",
+    "suffix": "",
+    "pdf": "mn",
+    "dir": "ltr"
   }
 }

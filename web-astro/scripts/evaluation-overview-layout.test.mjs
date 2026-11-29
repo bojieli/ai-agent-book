@@ -96,8 +96,8 @@ function crosses([x1, y1, x2, y2], box) {
   return false;
 }
 
-test('evaluation overview layouts preserve all labels, typography, and bounds in 15 editions', () => {
-  assert.equal(Object.keys(editions).length, 15);
+test('evaluation overview layouts preserve all labels, typography, and bounds in 16 editions', () => {
+  assert.equal(Object.keys(editions).length, 16);
   for (const { directory, dir } of Object.values(editions))
     for (const figure of [1, 3, 10]) {
       const source = readFigure(directory, figure);

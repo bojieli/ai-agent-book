@@ -65,7 +65,7 @@ const figures = {
 };
 
 test('Chapter 10 context layouts retain every localized source label in both themes', () => {
-  assert.equal(Object.keys(editions).length, 15);
+  assert.equal(Object.keys(editions).length, 16);
   for (const { directory } of Object.values(editions))
     for (const [number, { layout, labels: expectedCount }] of Object.entries(
       figures,

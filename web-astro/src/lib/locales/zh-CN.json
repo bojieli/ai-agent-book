@@ -185,5 +185,10 @@
   "Back to reference": "返回引用",
   "Open image": "打开图片",
   "Wrap lines": "自动换行",
-  "Chapter {chapter} · Saved in this browser": "第 {chapter} 章 · 保存在此浏览器"
+  "Chapter {chapter} · Saved in this browser": "第 {chapter} 章 · 保存在此浏览器",
+  "Preface": "前言",
+  "Afterword": "后记",
+  "Appendix": "附录",
+  "View source": "查看原文",
+  "{section} · Saved in this browser": "{section} · 保存在此浏览器中"
 }

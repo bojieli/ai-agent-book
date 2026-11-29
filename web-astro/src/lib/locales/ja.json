@@ -185,5 +185,10 @@
   "Back to reference": "参照元に戻る",
   "Open image": "画像を開く",
   "Wrap lines": "行を折り返す",
-  "Chapter {chapter} · Saved in this browser": "第{chapter}章・このブラウザに保存"
+  "Chapter {chapter} · Saved in this browser": "第{chapter}章・このブラウザに保存",
+  "Preface": "まえがき",
+  "Afterword": "あとがき",
+  "Appendix": "付録",
+  "View source": "原文を見る",
+  "{section} · Saved in this browser": "{section} · このブラウザーに保存"
 }

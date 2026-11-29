@@ -1,4 +1,4 @@
-import { availableChapters } from './available-chapters.mjs';
+import { availableDocuments, documentPath } from './reader-documents.mjs';
 import { figurePaths, sourceFigureLabels } from './figure-paths.mjs';
 import { sourceEdition } from './edition-source.mjs';
 import { withBase } from './site-path.mjs';
@@ -17,6 +17,13 @@ export function bookMarkdown({ base = '/' } = {}) {
       tree.children.splice(first, 1);
     }
     const walk = (node) => {
+      // Pandoc's unnumbered heading attribute belongs to print metadata, not
+      // visible prose or a web fragment (introduction and afterword use it).
+      if (node.type === 'heading') {
+        const last = node.children?.at(-1);
+        if (last?.type === 'text')
+          last.value = last.value.replace(/\s*\{\.unnumbered\}\s*$/, '');
+      }
       // Pandoc permits display equations with both $$ delimiters on one line.
       // remark-math parses those as inline math; restore display layout when
       // the expression occupies its own paragraph, preserving source Markdown.
@@ -230,13 +237,13 @@ export function bookMarkdown({ base = '/' } = {}) {
         node.type === 'link' &&
         !/^(?:[a-z][a-z\d+.-]*:|#|\/)/i.test(node.url)
       ) {
-        const chapterLink = node.url.match(
-          /^chapter(\d+)(?:\.[a-z]+)?\.md(?=#|$)/,
+        const documentLink = node.url.match(
+          /^(chapter\d+|introduction|afterword)(?:\.[a-z]+)?\.md(?=[#?]|$)/,
         );
-        if (chapterLink && availableChapters.includes(Number(chapterLink[1]))) {
+        if (documentLink && availableDocuments.includes(documentLink[1])) {
           node.url = node.url.replace(
-            chapterLink[0],
-            withBase(`/${directory}/chapter${chapterLink[1]}${suffix}/`, base),
+            documentLink[0],
+            withBase(documentPath({ directory, suffix }, documentLink[1]), base),
           );
         } else {
           const resolved = new URL(node.url, `${originalSite}/${directory}/`);

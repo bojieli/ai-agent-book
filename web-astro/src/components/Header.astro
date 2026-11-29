@@ -2,17 +2,19 @@
 import { translator, editions, locales, type Locale } from '../lib/i18n';
 import Icon from './Icon.astro';
 import { withBase } from '../lib/site-path.mjs';
+import { documentPath } from '../lib/reader-documents.mjs';
 import machineTranslation from '../lib/machine-translation.json';
 import { repo } from '../lib/book';
 const {
   reader = false,
   locale = 'en',
-  chapterNumber = 1,
+  document = 'chapter1',
 } = Astro.props as {
   reader?: boolean;
-  chapterNumber?: number;
+  document?: string;
   locale?: Locale;
 };
+const chapterNumber = /^chapter\d+$/.test(document) ? Number(document.slice(7)) : undefined;
 const t = translator(locale);
 const edition = editions[locale];
 ---
@@ -30,9 +32,9 @@ const edition = editions[locale];
     >
     <nav class="header-nav" aria-label={t('Main navigation')}>
       <a href={`${edition.home}#contents`}>{t('The book')}</a>
-      <a class="desktop-link" href={`${repo}/tree/main/chapter${chapterNumber}`}
+      {chapterNumber && <a class="desktop-link" href={`${repo}/tree/main/chapter${chapterNumber}`}
         >{t('Experiments')} <Icon name="external" size={15} /></a
-      >
+      >}
       <a href={repo}>GitHub <Icon name="external" size={15} /></a>
     </nav>
     <div class="header-tools">
@@ -61,7 +63,7 @@ const edition = editions[locale];
                 href={
                   reader
                     ? withBase(
-                        `/${editions[language].directory}/chapter${chapterNumber}${editions[language].suffix}/`,
+                        documentPath(editions[language], document),
                       )
                     : editions[language].home
                 }
@@ -84,7 +86,7 @@ const edition = editions[locale];
             machineTranslation.languages.map((language) => (
               <a
                 data-machine-language={language.name}
-                href={`${reader ? withBase(`/book-en/chapter${chapterNumber}/`) : editions.en.home}?translate=${language.locale}`}
+                href={`${reader ? withBase(documentPath(editions.en, document)) : editions.en.home}?translate=${language.locale}`}
                 lang={language.locale}
                 dir={'dir' in language ? language.dir : 'ltr'}
               >

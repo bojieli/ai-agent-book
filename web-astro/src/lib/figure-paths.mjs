@@ -20,6 +20,7 @@ export const sourceFigureLabels = {
   id: 'Gambar sumber',
   ja: '出典の図',
   ko: '출처 그림',
+  mn: 'Эх зураг',
   'pt-BR': 'Figura de origem',
   ru: 'Исходный рисунок',
   ta: 'மூலப் படம்',

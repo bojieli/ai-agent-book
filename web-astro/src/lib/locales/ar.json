@@ -185,5 +185,10 @@
   "Back to reference": "العودة إلى موضع الإحالة",
   "Open image": "فتح الصورة",
   "Wrap lines": "التفاف الأسطر",
-  "Chapter {chapter} · Saved in this browser": "الفصل {chapter} · محفوظ في هذا المتصفح"
+  "Chapter {chapter} · Saved in this browser": "الفصل {chapter} · محفوظ في هذا المتصفح",
+  "Preface": "المقدمة",
+  "Afterword": "الخاتمة",
+  "Appendix": "الملحق",
+  "View source": "عرض المصدر",
+  "{section} · Saved in this browser": "{section} · محفوظ في هذا المتصفح"
 }
