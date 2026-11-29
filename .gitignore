@@ -92,3 +92,5 @@ chapter1/learning-from-experience/validation/*
 
 # Local PDF/figure layout diagnostics
 /book/build/
+# Outlined figure copies the CJK PDF builds generate
+/book-*/build/

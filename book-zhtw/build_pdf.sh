@@ -38,7 +38,22 @@ done
 
 echo "Building PDF from ${#CHAPTERS[@]} files..."
 
+# ── Figures: draw label text as outlines for the PDF ───────────────────────
+# Each figure is converted separately, and each conversion would embed its own
+# subset of Noto Sans CJK; CJK subsets keep the font's shared subroutines, so
+# 114 figures added 13–44 MB of duplicate fonts. The committed SVGs keep live
+# text for editing; the PDF reads outlined copies from build/outlined first.
+FIGURE_PYTHON="${BOOK_PYTHON:-python3}"
+if ! "$FIGURE_PYTHON" -c 'import fontTools' 2>/dev/null; then
+    echo "Error: fontTools is required to outline figure text (pip install fonttools," >&2
+    echo "       or point BOOK_PYTHON at a Python that has it)" >&2
+    exit 1
+fi
+rm -rf build/outlined
+"$FIGURE_PYTHON" ../scripts/i18n/outline_svg.py images/revised build/outlined/images/revised
+
 pandoc "${CHAPTERS[@]}" \
+    --resource-path="build/outlined:." \
     -o "$OUT" \
     --from markdown+lists_without_preceding_blankline \
     --pdf-engine=xelatex \

@@ -154,6 +154,15 @@ jobs:
       - name: Refresh font cache
         run: fc-cache -f
 
+      # The CJK editions outline figure text before pandoc converts each figure
+      # (scripts/i18n/outline_svg.py); it needs fontTools, which the runner's
+      # Homebrew Python does not ship and will not pip-install into.
+      - name: Set up figure tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/figure-tools"
+          "$RUNNER_TEMP/figure-tools/bin/python" -m pip install --quiet fonttools
+          echo "BOOK_PYTHON=$RUNNER_TEMP/figure-tools/bin/python" >> "$GITHUB_ENV"
+
       # Each language is built in its own background job so the XeLaTeX
       # passes run concurrently instead of back-to-back. Output is captured per
       # language and printed after all jobs finish (interleaved live logs would
