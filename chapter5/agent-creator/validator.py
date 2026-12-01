@@ -185,6 +185,18 @@ def _run(
     timeout: int,
     extra_env: dict[str, str] | None = None,
 ) -> tuple[bool, str, float]:
+    ok, output, _stderr, elapsed = _run_streams(command, root, timeout, extra_env, merge_stderr=True)
+    return ok, output, elapsed
+
+
+def _run_streams(
+    command: list[str],
+    root: Path,
+    timeout: int,
+    extra_env: dict[str, str] | None = None,
+    *,
+    merge_stderr: bool = False,
+) -> tuple[bool, str, str, float]:
     started = time.perf_counter()
     # Generated Agents live below ``runs/`` while the experiment's repository-
     # level pytest.ini is intentionally discovered from a parent directory.
@@ -203,7 +215,7 @@ def _run(
             cwd=root,
             text=True,
             stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
+            stderr=subprocess.STDOUT if merge_stderr else subprocess.PIPE,
             timeout=timeout,
             env={
                 **os.environ,
@@ -218,8 +230,16 @@ def _run(
         if isinstance(output, bytes):
             output = output.decode("utf-8", errors="replace")
         output += f"\n[timed out after {timeout}s]"
-        return False, output[-100000:], round(time.perf_counter() - started, 3)
-    return proc.returncode == 0, proc.stdout[-100000:], round(time.perf_counter() - started, 3)
+        stderr = exc.stderr or ""
+        if isinstance(stderr, bytes):
+            stderr = stderr.decode("utf-8", errors="replace")
+        return False, output[-100000:], stderr[-100000:], round(time.perf_counter() - started, 3)
+    return (
+        proc.returncode == 0,
+        proc.stdout[-100000:],
+        (proc.stderr or "")[-100000:],
+        round(time.perf_counter() - started, 3),
+    )
 
 
 def _contains_all(text: str, expected: list[str]) -> bool:
@@ -391,7 +411,8 @@ def validate_agent(
                 command += ["--model", model]
             history = case.get("history") or []
             command += ["--history-json", json.dumps(history, ensure_ascii=False)]
-            process_ok, output, elapsed_s = _run(command, root, timeout, extra_env)
+            # CLI 契约是 stdout 上只有一个 JSON；stderr 单独收集，日志和警告不应破坏解析
+            process_ok, output, stderr, elapsed_s = _run_streams(command, root, timeout, extra_env)
             try:
                 result = json.loads(output)
                 if not isinstance(result, dict):
@@ -401,6 +422,7 @@ def validate_agent(
                     "ok": False,
                     "answer": "",
                     "raw_stdout": output,
+                    "raw_stderr": stderr,
                     "parse_error": f"{type(exc).__name__}: {exc}",
                 }
             audited = _audit_case(
