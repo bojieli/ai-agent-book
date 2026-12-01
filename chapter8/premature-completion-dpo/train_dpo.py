@@ -27,6 +27,15 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def receipt_path(path: Path) -> str:
+    """项目内的路径记为相对 ROOT 的路径；--data/--output-dir 指向项目外时记绝对路径。"""
+    resolved = path.resolve()
+    try:
+        return str(resolved.relative_to(ROOT))
+    except ValueError:
+        return str(resolved)
+
+
 def load_pairs(path: Path):
     """加载 DPO 偏好对为 datasets.Dataset（prompt/chosen/rejected 三列）。"""
     from datasets import Dataset
@@ -118,7 +127,7 @@ def train(args) -> None:
         "experiment": "8-17 premature-completion-dpo",
         "run": run,
         "model": args.model,
-        "data": str(data_path.relative_to(ROOT)),
+        "data": receipt_path(data_path),
         "data_sha256": sha256_file(data_path),
         "pair_count": len(dataset),
         "config": {
@@ -129,7 +138,7 @@ def train(args) -> None:
         },
         "started_at": started.isoformat(),
         "finished_at": finished.isoformat(),
-        "adapter_dir": str(adapter_dir.relative_to(ROOT)),
+        "adapter_dir": receipt_path(adapter_dir),
         "training_loss": next(
             (entry.get("loss") for entry in reversed(trainer.state.log_history)
              if entry.get("loss") is not None),
