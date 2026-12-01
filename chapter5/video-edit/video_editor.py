@@ -68,6 +68,19 @@ def apply_edit(source: str, plan: dict, out_path: str,
     return _apply_edit_ffmpeg(source, plan, out_path)
 
 
+def _atempo_chain(tempo: float) -> str:
+    """单个 atempo 只支持 0.5~2.0，超出范围时串联多级，让音频与视频等长。"""
+    stages = []
+    while tempo < 0.5:
+        stages.append("atempo=0.5")
+        tempo /= 0.5
+    while tempo > 2.0:
+        stages.append("atempo=2.0")
+        tempo /= 2.0
+    stages.append(f"atempo={tempo}")
+    return ",".join(stages)
+
+
 def _apply_edit_ffmpeg(source: str, plan: dict, out_path: str) -> str:
     """ffmpeg 后端：与 bpy 脚本等价的裁剪/字幕/慢动作，产出 H.264+AAC 的 mp4。"""
     start, end = float(plan["start"]), float(plan["end"])
@@ -97,8 +110,7 @@ def _apply_edit_ffmpeg(source: str, plan: dict, out_path: str) -> str:
             if factor <= 0:
                 continue
             vf_chain.append(f"setpts={factor}*PTS")
-            # atempo 只支持 0.5~2.0，用 1/factor 放慢音频。
-            af_chain.append(f"atempo={max(0.5, min(2.0, 1.0 / factor))}")
+            af_chain.append(_atempo_chain(1.0 / factor))
 
     cmd = ["ffmpeg", "-y", "-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", source]
     if vf_chain:
