@@ -262,7 +262,8 @@ class LanguageExecutor:
         """Write additional files to tmp directory."""
         root = Path(tmp_dir).resolve()
         for filename, content in files.items():
-            if not content or "IGNORE_THIS_FILE" in filename:
+            # 空字符串是合法内容（如 __init__.py、空输入文件），只跳过 None
+            if content is None or "IGNORE_THIS_FILE" in filename:
                 continue
 
             # 文件名来自模型，必须留在临时目录内（拒绝 ../ 和绝对路径）
