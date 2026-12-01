@@ -18,6 +18,7 @@ ffmpeg。**无论走哪个后端，都会把 Proposer 生成的 bpy 脚本落盘
   - slowmo    慢动作（放慢到 factor 倍时长）
 所有操作最终产出一个标准 mp4（H.264 + AAC）。
 """
+import math
 import os
 
 from blender_editor import blender_available, render_with_blender, write_bpy_script
@@ -70,6 +71,9 @@ def apply_edit(source: str, plan: dict, out_path: str,
 
 def _atempo_chain(tempo: float) -> str:
     """单个 atempo 只支持 0.5~2.0，超出范围时串联多级，让音频与视频等长。"""
+    # 模型 JSON 里的 Infinity / 1e999 会让下面的循环永不结束
+    if not (0 < tempo < math.inf):
+        raise ValueError(f"慢动作倍率非法：atempo={tempo}")
     stages = []
     while tempo < 0.5:
         stages.append("atempo=0.5")

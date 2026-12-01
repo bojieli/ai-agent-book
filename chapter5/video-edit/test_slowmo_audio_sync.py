@@ -4,7 +4,7 @@ import shutil
 import subprocess
 
 import pytest
-from video_editor import _apply_edit_ffmpeg
+from video_editor import _apply_edit_ffmpeg, _atempo_chain
 
 pytestmark = pytest.mark.skipif(
     shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None,
@@ -42,3 +42,9 @@ def test_audio_length_follows_video(clip, tmp_path, factor, expected):
     d = _durations(out)
     assert d["video"] == pytest.approx(expected, abs=0.5)
     assert d["audio"] == pytest.approx(d["video"], abs=0.3), d
+
+
+@pytest.mark.parametrize("factor", [float("inf"), 1e-320, float("nan")])
+def test_non_finite_tempo_raises_instead_of_looping(factor):
+    with pytest.raises(ValueError):
+        _atempo_chain(1.0 / factor)
