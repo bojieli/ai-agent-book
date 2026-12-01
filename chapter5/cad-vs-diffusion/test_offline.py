@@ -39,6 +39,16 @@ def test_fixture_flat_face(flange_measurement):
     assert flange_measurement["mesh_watertight"] is True
 
 
+@pytest.mark.parametrize("shift", [(100.0, 0.0, 0.0), (40.0, -25.0, 0.0), (0.0, 0.0, 7.0)])
+def test_hole_circle_independent_of_mesh_position(shift):
+    """生成式 3D 网格不一定以原点为中心，平移不应改变孔位圆直径。"""
+    mesh = measure.load_mesh(str(FIXTURE))
+    mesh.apply_translation(shift)
+    dev = measure.measure_flange(mesh, SPEC_M5)["deviations"]
+    assert dev["hole_count"]["measured"] == 4
+    assert abs(dev["hole_circle_diameter_mm"]["abs_error_mm"]) < 0.5, dev["hole_circle_diameter_mm"]
+
+
 def test_box_mesh_has_no_holes():
     box = trimesh.creation.box(extents=[80, 80, 10])
     m = measure.measure_flange(box, SPEC_M5)

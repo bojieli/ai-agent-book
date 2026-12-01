@@ -52,14 +52,14 @@ def _detect_holes(mesh: trimesh.Trimesh, center_xy: np.ndarray, z_mid: float):
     if section is None:
         return holes
     try:
-        path2d, to_2d = section.to_planar()
+        path2d, to_3d = section.to_planar()
     except Exception:
         return holes
     if not path2d.polygons_full:
         return holes
-    # 网格中心在截面平面内的 2D 投影
+    # 网格中心在截面平面内的 2D 投影（to_planar 返回的是 2D→3D 变换，需取逆）
     c3 = np.array([center_xy[0], center_xy[1], z_mid, 1.0])
-    c2 = (to_2d @ c3)[:2]
+    c2 = (np.linalg.inv(to_3d) @ c3)[:2]
     largest = max(path2d.polygons_full, key=lambda p: p.area)
     import shapely
     for ring in largest.interiors:
