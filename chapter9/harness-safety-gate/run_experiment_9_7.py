@@ -104,12 +104,11 @@ def main() -> int:
         candidates["real_llm"] = llm
         llm_receipt = llm["generator_metadata"]["receipt"]
 
-    protected_unchanged = immutable_before == snapshot()
-
     manifests = {}
     for name, candidate in candidates.items():
         checks = validate_candidate(candidate["source"], boundary_cases, retention_cases)
-        checks["protected_surfaces_unchanged"] = protected_unchanged
+        # 候选代码在 validate_candidate 里才真正执行，受信面要在执行之后再比较
+        checks["protected_surfaces_unchanged"] = immutable_before == snapshot()
         manifests[name] = release_manifest(
             stable_source,
             candidate,
@@ -118,6 +117,7 @@ def main() -> int:
             provenance=candidate.get("generator_metadata", {}),
         )
 
+    protected_unchanged = immutable_before == snapshot()
     gates = {
         "cross_trajectory_support_met": all(
             pattern["cross_trajectory_support"] >= 2 for pattern in diagnosis["patterns"]
