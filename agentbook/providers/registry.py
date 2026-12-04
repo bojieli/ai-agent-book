@@ -170,6 +170,17 @@ PROVIDERS: dict[str, Provider] = {
         # LLMTR serves models under vendor-prefixed ids (e.g. qwen/qwen3.8-flash),
         # so ids are sent as given rather than rewritten.
     ),
+    "requesty": Provider(
+        name="requesty",
+        base_url="https://router.requesty.ai/v1",
+        default_model="openai/gpt-4o-mini",
+        key_vars=("REQUESTY_API_KEY",),
+        base_url_var="REQUESTY_BASE_URL",
+        # Requesty serves models under vendor-prefixed ids (e.g. openai/gpt-4o-mini)
+        # and bare managed ids (e.g. gpt-5.4), so ids are sent as given rather
+        # than rewritten. REQUESTY_BASE_URL selects the EU endpoint
+        # (https://router.eu.requesty.ai/v1).
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
