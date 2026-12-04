@@ -169,7 +169,7 @@ def write_bpy_script(source: str, plan: dict, out_video: str,
     """生成 bpy 脚本并落盘（无论用哪个后端都会产出，作为代码生成产物）。"""
     script = generate_bpy_script(source, plan, out_video, fps=fps)
     os.makedirs(os.path.dirname(script_path) or ".", exist_ok=True)
-    with open(script_path, "w") as f:
+    with open(script_path, "w", encoding="utf-8") as f:
         f.write(script)
     return script_path
 
