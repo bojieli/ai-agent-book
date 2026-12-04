@@ -245,6 +245,7 @@ class ExecutionTools:
             result = subprocess.run(
                 popen_args,
                 shell=use_shell,
+                stdin=subprocess.DEVNULL,  # 不继承 MCP stdio 服务的协议流
                 capture_output=True,
                 text=True,
                 timeout=timeout,
