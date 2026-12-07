@@ -20,8 +20,6 @@ from pathlib import Path
 from typing import Any
 
 from openai import OpenAI
-from PIL import Image
-from playwright.sync_api import sync_playwright
 
 from agent import SYSTEM_PROMPT, _build_user_prompt, _extract_code
 from engine import LogParserEngine, ParseError, builtin_json_parser
@@ -33,8 +31,11 @@ FORMATS = [
     {
         "name": "live_pipe_parser",
         "required": ["timestamp", "level", "module", "step", "message"],
-        "script": """import logging, sys
+        # The trailing Z promises UTC, so asctime must be rendered with gmtime;
+        # logging's default converter is local time.
+        "script": """import logging, sys, time
 formatter=logging.Formatter('%(asctime)s|%(levelname)s|%(name)s|step=%(step)s|%(message)s', datefmt='%Y-%m-%dT%H:%M:%SZ')
+formatter.converter=time.gmtime
 handler=logging.StreamHandler(sys.stdout); handler.setFormatter(formatter)
 logger=logging.getLogger('checkout.worker'); logger.handlers=[handler]; logger.setLevel(logging.INFO); logger.propagate=False
 logger.info('accepted real request req-81', extra={'step': 1})
@@ -98,7 +99,18 @@ def usage(response) -> dict[str, Any]:
     }
 
 
+DISALLOWED_CALLS = {
+    "open", "exec", "eval", "compile", "__import__", "getattr", "setattr", "delattr",
+    "globals", "locals", "vars", "input", "breakpoint",
+}
+
+
 def assert_safe_parser(source: str) -> None:
+    """Static allowlist check for generated parsers.
+
+    It rejects disallowed imports, file/dynamic-code builtins and dunder
+    attribute access. This narrows what a parser can do; it is not a sandbox.
+    """
     tree = ast.parse(source)
     allowed_imports = {"re", "json", "datetime"}
     functions = [node for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))]
@@ -112,6 +124,12 @@ def assert_safe_parser(source: str) -> None:
             raise ValueError("generated parser imports a disallowed module")
         if isinstance(node, (ast.With, ast.AsyncWith, ast.ClassDef, ast.Global, ast.Nonlocal)):
             raise ValueError(f"generated parser contains disallowed {type(node).__name__}")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in DISALLOWED_CALLS:
+            raise ValueError(f"generated parser calls disallowed {node.func.id}()")
+        if isinstance(node, ast.Name) and node.id.startswith("__") and node.id.endswith("__"):
+            raise ValueError(f"generated parser references disallowed {node.id}")
+        if isinstance(node, ast.Attribute) and node.attr.startswith("__"):
+            raise ValueError(f"generated parser accesses disallowed attribute {node.attr}")
 
 
 def model_parser(
@@ -197,6 +215,8 @@ def visualize(run_dir: Path, parsed: list[dict[str, Any]]) -> tuple[dict[str, An
     html_path = run_dir / "visualization.html"
     screenshot = run_dir / "visualization.png"
     html_path.write_text(document, encoding="utf-8")
+    from playwright.sync_api import sync_playwright
+
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1800, "height": 1000})
@@ -208,6 +228,8 @@ def visualize(run_dir: Path, parsed: list[dict[str, Any]]) -> tuple[dict[str, An
 
 
 def vision_review(client: OpenAI, model: str, image_path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    from PIL import Image
+
     image = Image.open(image_path).convert("RGB")
     buffer = io.BytesIO(); image.save(buffer, format="JPEG", quality=85)
     encoded = base64.b64encode(buffer.getvalue()).decode()
@@ -282,6 +304,9 @@ def main() -> None:
             "test": test, "parsed_after_hot_update": after,
         })
 
+    # Files on disk may have changed since generation; re-check before the restart loads them.
+    for persisted in sorted(parsers_dir.glob("*.py")):
+        assert_safe_parser(persisted.read_text(encoding="utf-8"))
     restarted = LogParserEngine(); restarted.register("builtin_json", builtin_json_parser)
     loaded = restarted.load_persisted(str(parsers_dir))
     all_lines = [line for definition in live for line in definition["lines"]]
