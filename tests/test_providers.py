@@ -47,6 +47,8 @@ PROVIDER_KEY_VARS = [
     "STRAITLY_BASE_URL",
     "LLMTR_API_KEY",
     "LLMTR_BASE_URL",
+    "REQUESTY_API_KEY",
+    "REQUESTY_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -511,6 +513,38 @@ def test_llmtr_base_url_override(monkeypatch):
     assert resolve_backend("llmtr").base_url == "https://llmtr.example/v1"
 
 
+def test_requesty_key_uses_multi_model_gateway_directly(monkeypatch):
+    monkeypatch.setenv("REQUESTY_API_KEY", "test-requesty-key")
+    backend = resolve_backend("requesty")
+    assert backend.api_key == "test-requesty-key"
+    assert backend.base_url == "https://router.requesty.ai/v1"
+    assert backend.model == "openai/gpt-4o-mini"
+    assert backend.provider == "requesty"
+    assert backend.using_openrouter is False
+
+
+def test_requesty_keeps_bare_model_ids(monkeypatch):
+    monkeypatch.setenv("REQUESTY_API_KEY", "test-requesty-key")
+    backend = resolve_backend("requesty", model="claude-sonnet-5")
+    assert backend.model == "claude-sonnet-5"
+
+
+def test_explicit_requesty_keeps_gpt5_requests_on_its_endpoint(monkeypatch):
+    monkeypatch.setenv("REQUESTY_API_KEY", "direct-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fallback-key")
+    backend = resolve_backend("requesty", model="gpt-5.4")
+    assert backend.api_key == "direct-key"
+    assert backend.provider == "requesty"
+    assert backend.model == "gpt-5.4"
+    assert backend.using_openrouter is False
+
+
+def test_requesty_base_url_override(monkeypatch):
+    monkeypatch.setenv("REQUESTY_API_KEY", "test-requesty-key")
+    monkeypatch.setenv("REQUESTY_BASE_URL", "https://router.eu.requesty.ai/v1")
+    assert resolve_backend("requesty").base_url == "https://router.eu.requesty.ai/v1"
+
+
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
     monkeypatch.setenv("CHEAPERINFERENCE_API_KEY", "test-cheaperinference-key")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
@@ -724,6 +758,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "teamorouter" in SUPPORTED_PROVIDERS
     assert "straitly" in SUPPORTED_PROVIDERS
     assert "llmtr" in SUPPORTED_PROVIDERS
+    assert "requesty" in SUPPORTED_PROVIDERS
 
 
 def test_fallback_key_is_not_reusable_as_a_provider_key(monkeypatch):
