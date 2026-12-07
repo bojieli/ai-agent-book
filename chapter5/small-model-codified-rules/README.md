@@ -46,7 +46,7 @@ PYCODE
 
 #### 对照臂
 
-默认跑两臂（同一小模型，唯一差异是"是否代码化规则"）；加 `--big-model` 则再加一臂
+默认跑两臂（同一小模型，差异集中在"是否代码化规则"，具体见下表）；加 `--big-model` 则再加一臂
 **大模型裸跑基线**，扩展为三方对照：
 
 | 臂 | 模型 | 代码化规则 | 角色 |
@@ -57,16 +57,16 @@ PYCODE
 
 比较 A、B 的任务结果和政策违规情况；加入 C 后继续比较模型与工具约束的组合效果。
 
-#### 控制组 / 实验组的唯一差异（三层守卫对照）
+#### 控制组 / 实验组的差异（三层守卫对照）
 
 | | 控制组 `control` | 实验组 `codified` |
 |---|---|---|
-| ① 系统提示（第一层守卫） | 自然语言政策 | 自然语言政策（相同） |
-| ② 工具描述（第二层守卫·checklist） | 极简、无 checklist 参数 | 列出完整政策，并以可选 `expected_refundable` / `expected_reason` 参数引导模型**调用前逐条核对** |
+| ① 系统提示（第一层守卫） | 自然语言政策 | 相同的自然语言政策，另加一段【操作要求】：先查询、逐条核对、如实填写 `expected_*`，并告知不符会被拒绝 |
+| ② 工具描述（第二层守卫·checklist） | 极简、无 checklist 参数 | 列出完整政策，并以**必填**的 `expected_refundable` / `expected_reason` 参数引导模型**调用前逐条核对**（`agent.py` 的 schema 中两项都在 `required` 里） |
 | ③ 工具内部（第三层守卫·守门员） | 天真执行：被调用即取消并**无条件退款** | 基于**数据库真值**代码化校验：政策事实一律查库、时间取服务端时钟、不采信模型自报参数；违规调用直接**拒绝** |
 
 两组共用只读工具 `get_reservation`（返回真值，`hours_since_booking` 由服务端时钟算好，
-杜绝模型口算时间出错）。两组同时改变工具说明、可选参数和执行层校验，因此结果反映这一组合的效果。要分离各项贡献，需要增加消融组。执行层校验的有效性还依赖政策实现、可信状态与事务边界。
+杜绝模型口算时间出错）。两组同时改变系统提示里的操作要求、工具说明、必填核对参数和执行层校验，因此结果反映这一组合的效果。要分离各项贡献，需要增加消融组。执行层校验的有效性还依赖政策实现、可信状态与事务边界。
 
 #### 先读八个样例，再跑六十个配对案例
 
@@ -253,9 +253,20 @@ significant gain. The raw messages, tool transcripts, usage, policy truth, and
 paired analysis are in
 [`validation/real_ollama_qwen3_4b_60x2_20260730.json`](validation/real_ollama_qwen3_4b_60x2_20260730.json).
 
+Conditions that matter when reading it: 54 of the 60 cases are refundable and 6 are not, so refunding everything would score 54; each case is a single user turn, so asking "shall I proceed?" without calling cancel counts as a failure. Control failed TB004 (read 5 hours as past 24 h), TB048 and TB053 (judged refundable, asked to proceed). Codified failed TB028 and TB048 (judged refundable, did not cancel) and TB035, TB045, TB055 (queried `R001`, the example id from the shared `get_reservation` schema, instead of the task's booking). No codified failure was a wrongful block. The only non-refundable cancel attempt (TB020, with `expected_refundable=false`) was blocked; all 50 checklist calls had `expected_refundable` matching truth, 27 had a matching `expected_reason`. The schema example has since been replaced and a test added; the recorded run is unchanged and was not re-run.
+
 正式活动用本地 Ollama `qwen3:4b` 完成固定 60 个政策案例的两组配对运行，共 120 条完整
 轨迹。代码化组确实执行了数据库真值、服务端时钟与 checklist 门禁，但成功率 91.7%，
 控制组 95.0%，精确配对检验 p=0.6875，未出现显著提升。任务完成、政策违规与调用成本需要分别解读。上文 8 题示例表用于解释机制，正式结果采用本节的完整配对记录。
+
+读这组数字前，先看清几个条件：
+
+- **案例分布**：60 例中 54 例按政策应退，只有 6 例不应退（基础经济舱、下单超过 24 小时、航班正常或轻微延误）。一个对所有请求都直接退款的系统也能得 54 分，所以这组案例主要检验“该退的有没有办成”，对守卫的检验机会很少。
+- **单轮评分**：每题只有一条用户消息。模型若回复“可以退，是否继续？”而不调用取消工具，对话即结束并记为失败。
+- **失败分布**：控制组 3 例失败，TB004 把“下单 5 小时”误判为超过 24 小时，TB048、TB053 判断可退后只询问是否继续；代码化组 5 例失败，TB028、TB048 同样判断可退却未调用取消，TB035、TB045、TB055 查询的是工具参数示例里的 `R001`，而不是题目中的订单。代码化组的失败中没有一例是校验误拦。
+- **守卫与参数**：代码化组只有 1 次对不可退订单发起取消（TB020，模型自己已填 `expected_refundable=false`），被执行层拦截。50 次带核对参数的取消调用中，`expected_refundable` 与真值全部一致，`expected_reason` 有 27 次一致。
+
+`R001` 来自 `get_reservation` 参数说明里的示例编号（两组共用）。仓库已把它改为“照抄乘客消息里给出的编号”，并加了测试；上面的运行记录用的是旧说明，保持原样，没有重跑。
 
 ---
 
@@ -281,7 +292,7 @@ paired analysis are in
 
 ### One-line takeaway
 
-Same small model, same tasks: only moving business rules from the prompt into **code/tools** raised **task success from 88% to 100%** and **policy violations from 1 to 0**—and tool-side code checks intercept wrong model beliefs in real time. Claim: **codifying business rules as guards lets a small model match large-model bare reliability on complex policy** (run a large-model baseline arm with `--big-model`; see below).
+On the canonical 60-case paired run with local `qwen3:4b`, the codified arm did **not** beat the natural-language control: 55/60 vs 57/60, exact paired p=0.6875 (see "Formal manuscript result" above). 54 of the 60 cases should be refunded, so the set mainly tests whether refundable cases get completed; the guard had one chance to block a non-refundable cancel (TB020) and blocked it. The historical 8-case run further down (88% → 100% with `gpt-5.6-luna`) illustrates the mechanism and is not the headline result. The hypothesis being tested is that **codifying business rules as guards lets a small model match large-model bare reliability on complex policy** (run a large-model baseline arm with `--big-model`).
 
 ### Experiment design
 
@@ -297,7 +308,7 @@ Refund policy (NL and code share the same source of truth):
 
 #### Arms
 
-By default two arms (same small model; only difference is “codified rules or not”); `--big-model` adds a third **large-model bare baseline**:
+By default two arms (same small model; the differences are listed in the table below); `--big-model` adds a third **large-model bare baseline**:
 
 | Arm | Model | Codified rules | Role |
 |---|---|---|---|
@@ -305,17 +316,17 @@ By default two arms (same small model; only difference is “codified rules or n
 | B `control` | Small | ❌ pure NL | Control |
 | C `control` | **Large** | ❌ pure NL | Large-model baseline (`--big-model`, optional) |
 
-Expected relation **A ≈ C > B**: small model + codified guards (A) matches large bare (C), both clearly beat small bare (B).
+Hypothesised relation **A ≈ C > B**: small model + codified guards (A) matches large bare (C), both clearly beat small bare (B). The formal 60-case A vs B run did not support A > B.
 
-#### Only difference between control and treatment (three-layer guards)
+#### Differences between control and treatment (three-layer guards)
 
 | | Control `control` | Treatment `codified` |
 |---|---|---|
-| ① System prompt (layer 1) | NL policy | Same NL policy |
-| ② Tool description (layer 2 · checklist) | Minimal, no checklist params | Full policy listed; optional `expected_refundable` / `expected_reason` nudge model to **check before calling** |
+| ① System prompt (layer 1) | NL policy | Same NL policy plus an operating-requirements block: query first, check each rule, fill `expected_*` truthfully, mismatches are rejected |
+| ② Tool description (layer 2 · checklist) | Minimal, no checklist params | Full policy listed; **required** `expected_refundable` / `expected_reason` nudge model to **check before calling** (both are in the schema's `required` list in `agent.py`) |
 | ③ Inside tool (layer 3 · gatekeeper) | Naive: cancel → **unconditional refund** | Codified check on **DB truth**: policy facts from DB, server clock, ignore model self-reports; illegal calls **rejected** |
 
-Both share read-only `get_reservation` (truth; `hours_since_booking` from server clock so the model cannot mis-compute time). The clean isolation is “whether the third layer exists: in-tool codified validation.” Together they are the book’s “triple guarantee”: first two layers reduce mistakes; the third ensures mistakes do not become irreversible loss.
+Both share read-only `get_reservation` (truth; `hours_since_booking` from server clock so the model cannot mis-compute time). The arms differ in the system-prompt requirements, tool description, required checklist parameters and in-tool validation together, so results reflect that combination; separating them needs ablation arms. Together they are the book’s “triple guarantee”: first two layers reduce mistakes; the third ensures mistakes do not become irreversible loss.
 
 #### Eval tasks (8: 4 refundable / 4 non-refundable)
 
@@ -379,7 +390,7 @@ python demo.py --big-model gpt-5.6-luna
 
 `--selftest` prints policy truth for all cases and contrasts naive tool (unconditional refund → violation when non-refundable) vs codified tool (always DB truth; block non-refundable)—fastest way to understand layer 3.
 
-### Real results (`gpt-5.6-luna`, reasoning model temperature=1)
+### Historical 8-case results (`gpt-5.6-luna`, reasoning model temperature=1)
 
 ```
 指标                  控制组                     实验组

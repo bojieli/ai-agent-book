@@ -45,14 +45,20 @@ def test_source_contract_enforces_dedicated_bounded_figure_page():
     valid = deck(18) + (
         '\n\n## Long-Distance Attention (Figure 3)\n\n'
         '<img src="/paper_figure_3_long_distance.png" '
-        'style="max-height: 460px; width: 100%; object-fit: contain;" />'
+        'style="max-height: 360px; width: 100%; object-fit: contain;" />'
         '\n\nOne short caption.\n'
     )
     assert _slide_contract_issues(valid) == []
 
-    oversized = valid.replace("max-height: 460px", "max-height: 650px")
+    oversized = valid.replace("max-height: 360px", "max-height: 650px")
     assert _slide_contract_issues(oversized) == [
-        "page 18 source figure must use inline style max-height: 460px; "
+        "page 18 source figure must use inline style max-height: 360px; "
+        "width: 100%; object-fit: contain;"
+    ]
+
+    # 460 px was the old contract; it pushed the caption below the 552 px canvas.
+    assert _slide_contract_issues(valid.replace("max-height: 360px", "max-height: 460px")) == [
+        "page 18 source figure must use inline style max-height: 360px; "
         "width: 100%; object-fit: contain;"
     ]
 
