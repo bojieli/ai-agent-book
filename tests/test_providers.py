@@ -47,6 +47,8 @@ PROVIDER_KEY_VARS = [
     "STRAITLY_BASE_URL",
     "LLMTR_API_KEY",
     "LLMTR_BASE_URL",
+    "TOPXAI_API_KEY",
+    "TOPXAI_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -511,6 +513,27 @@ def test_llmtr_base_url_override(monkeypatch):
     assert resolve_backend("llmtr").base_url == "https://llmtr.example/v1"
 
 
+def test_topxai_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("TOPXAI_API_KEY", "test-topxai-key")
+    backend = resolve_backend("topxai")
+    assert backend.api_key == "test-topxai-key"
+    assert backend.base_url == "https://api.topxai.xyz/v1"
+    assert backend.model == "topx-pip"
+    assert backend.provider == "topxai"
+    assert backend.using_openrouter is False
+
+
+def test_topxai_keeps_model_ids(monkeypatch):
+    monkeypatch.setenv("TOPXAI_API_KEY", "test-topxai-key")
+    assert resolve_backend("topxai", model="topx-orb").model == "topx-orb"
+
+
+def test_topxai_base_url_override(monkeypatch):
+    monkeypatch.setenv("TOPXAI_API_KEY", "test-topxai-key")
+    monkeypatch.setenv("TOPXAI_BASE_URL", "https://topxai.example/v1")
+    assert resolve_backend("topxai").base_url == "https://topxai.example/v1"
+
+
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
     monkeypatch.setenv("CHEAPERINFERENCE_API_KEY", "test-cheaperinference-key")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
@@ -724,6 +747,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "teamorouter" in SUPPORTED_PROVIDERS
     assert "straitly" in SUPPORTED_PROVIDERS
     assert "llmtr" in SUPPORTED_PROVIDERS
+    assert "topxai" in SUPPORTED_PROVIDERS
 
 
 def test_fallback_key_is_not_reusable_as_a_provider_key(monkeypatch):

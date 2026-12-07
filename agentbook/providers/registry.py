@@ -170,6 +170,14 @@ PROVIDERS: dict[str, Provider] = {
         # LLMTR serves models under vendor-prefixed ids (e.g. qwen/qwen3.8-flash),
         # so ids are sent as given rather than rewritten.
     ),
+    "topxai": Provider(
+        name="topxai",
+        base_url="https://api.topxai.xyz/v1",
+        default_model="topx-pip",
+        key_vars=("TOPXAI_API_KEY",),
+        base_url_var="TOPXAI_BASE_URL",
+        # TopxAI serves its own topx-* model ids, so ids are sent as given.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
