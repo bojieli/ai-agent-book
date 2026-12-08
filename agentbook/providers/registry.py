@@ -197,6 +197,15 @@ PROVIDERS: dict[str, Provider] = {
         base_url_var="TOPXAI_BASE_URL",
         # TopxAI serves its own topx-* model ids, so ids are sent as given.
     ),
+    "lunomi": Provider(
+        name="lunomi",
+        base_url="https://api.lunomi.io/v1",
+        default_model="deepseek-v4.1-flash-uncensored",
+        key_vars=("LUNOMI_API_KEY",),
+        base_url_var="LUNOMI_BASE_URL",
+        # Lunomi serves open-weight models under bare ids such as
+        # deepseek-v4.1-flash-uncensored, so ids are sent as given.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
