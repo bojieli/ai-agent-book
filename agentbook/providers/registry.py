@@ -170,6 +170,16 @@ PROVIDERS: dict[str, Provider] = {
         # LLMTR serves models under vendor-prefixed ids (e.g. qwen/qwen3.8-flash),
         # so ids are sent as given rather than rewritten.
     ),
+    "morse": Provider(
+        name="morse",
+        base_url="https://inference.trymorse.ai/v1",
+        default_model="deepseek/deepseek-v4.1-flash",
+        key_vars=("MORSE_API_KEY",),
+        base_url_var="MORSE_BASE_URL",
+        # Morse serves open-weight models under vendor-prefixed ids (e.g.
+        # deepseek/deepseek-v4.1-flash), so ids are sent as given rather than
+        # rewritten.
+    ),
     "impact_relay": Provider(
         name="impact_relay",
         base_url="https://api.impact-relay.com/v1",

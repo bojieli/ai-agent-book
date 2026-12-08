@@ -47,6 +47,8 @@ PROVIDER_KEY_VARS = [
     "STRAITLY_BASE_URL",
     "LLMTR_API_KEY",
     "LLMTR_BASE_URL",
+    "MORSE_API_KEY",
+    "MORSE_BASE_URL",
     "IMPACT_RELAY_API_KEY",
     "IMPACT_RELAY_BASE_URL",
     "ARK_API_KEY",
@@ -513,6 +515,38 @@ def test_llmtr_base_url_override(monkeypatch):
     assert resolve_backend("llmtr").base_url == "https://llmtr.example/v1"
 
 
+def test_morse_key_uses_multi_model_gateway_directly(monkeypatch):
+    monkeypatch.setenv("MORSE_API_KEY", "test-morse-key")
+    backend = resolve_backend("morse")
+    assert backend.api_key == "test-morse-key"
+    assert backend.base_url == "https://inference.trymorse.ai/v1"
+    assert backend.model == "deepseek/deepseek-v4.1-flash"
+    assert backend.provider == "morse"
+    assert backend.using_openrouter is False
+
+
+def test_morse_keeps_vendor_prefixed_model_ids(monkeypatch):
+    monkeypatch.setenv("MORSE_API_KEY", "test-morse-key")
+    backend = resolve_backend("morse", model="z-ai/glm-5.3")
+    assert backend.model == "z-ai/glm-5.3"
+
+
+def test_explicit_morse_keeps_gpt5_requests_on_its_endpoint(monkeypatch):
+    monkeypatch.setenv("MORSE_API_KEY", "direct-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fallback-key")
+    backend = resolve_backend("morse", model="gpt-5.6-luna")
+    assert backend.api_key == "direct-key"
+    assert backend.provider == "morse"
+    assert backend.model == "gpt-5.6-luna"
+    assert backend.using_openrouter is False
+
+
+def test_morse_base_url_override(monkeypatch):
+    monkeypatch.setenv("MORSE_API_KEY", "test-morse-key")
+    monkeypatch.setenv("MORSE_BASE_URL", "https://morse.example/v1")
+    assert resolve_backend("morse").base_url == "https://morse.example/v1"
+
+
 def test_impact_relay_key_uses_multi_model_gateway_directly(monkeypatch):
     monkeypatch.setenv("IMPACT_RELAY_API_KEY", "test-impact-relay-key")
     backend = resolve_backend("impact_relay")
@@ -758,6 +792,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "teamorouter" in SUPPORTED_PROVIDERS
     assert "straitly" in SUPPORTED_PROVIDERS
     assert "llmtr" in SUPPORTED_PROVIDERS
+    assert "morse" in SUPPORTED_PROVIDERS
     assert "impact_relay" in SUPPORTED_PROVIDERS
 
 
