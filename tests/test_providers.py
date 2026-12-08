@@ -49,6 +49,8 @@ PROVIDER_KEY_VARS = [
     "LLMTR_BASE_URL",
     "MORSE_API_KEY",
     "MORSE_BASE_URL",
+    "IMPACT_RELAY_API_KEY",
+    "IMPACT_RELAY_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -545,6 +547,38 @@ def test_morse_base_url_override(monkeypatch):
     assert resolve_backend("morse").base_url == "https://morse.example/v1"
 
 
+def test_impact_relay_key_uses_multi_model_gateway_directly(monkeypatch):
+    monkeypatch.setenv("IMPACT_RELAY_API_KEY", "test-impact-relay-key")
+    backend = resolve_backend("impact_relay")
+    assert backend.api_key == "test-impact-relay-key"
+    assert backend.base_url == "https://api.impact-relay.com/v1"
+    assert backend.model == "deepseek-v4.1-flash-free"
+    assert backend.provider == "impact_relay"
+    assert backend.using_openrouter is False
+
+
+def test_impact_relay_keeps_bare_model_ids(monkeypatch):
+    monkeypatch.setenv("IMPACT_RELAY_API_KEY", "test-impact-relay-key")
+    backend = resolve_backend("impact_relay", model="claude-sonnet-5-5")
+    assert backend.model == "claude-sonnet-5-5"
+
+
+def test_explicit_impact_relay_keeps_gpt5_requests_on_its_endpoint(monkeypatch):
+    monkeypatch.setenv("IMPACT_RELAY_API_KEY", "direct-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fallback-key")
+    backend = resolve_backend("impact_relay", model="gpt-5.6-luna")
+    assert backend.api_key == "direct-key"
+    assert backend.provider == "impact_relay"
+    assert backend.model == "gpt-5.6-luna"
+    assert backend.using_openrouter is False
+
+
+def test_impact_relay_base_url_override(monkeypatch):
+    monkeypatch.setenv("IMPACT_RELAY_API_KEY", "test-impact-relay-key")
+    monkeypatch.setenv("IMPACT_RELAY_BASE_URL", "https://impact-relay.example/v1")
+    assert resolve_backend("impact_relay").base_url == "https://impact-relay.example/v1"
+
+
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
     monkeypatch.setenv("CHEAPERINFERENCE_API_KEY", "test-cheaperinference-key")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
@@ -759,6 +793,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "straitly" in SUPPORTED_PROVIDERS
     assert "llmtr" in SUPPORTED_PROVIDERS
     assert "morse" in SUPPORTED_PROVIDERS
+    assert "impact_relay" in SUPPORTED_PROVIDERS
 
 
 def test_fallback_key_is_not_reusable_as_a_provider_key(monkeypatch):

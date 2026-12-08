@@ -180,6 +180,15 @@ PROVIDERS: dict[str, Provider] = {
         # deepseek/deepseek-v4.1-flash), so ids are sent as given rather than
         # rewritten.
     ),
+    "impact_relay": Provider(
+        name="impact_relay",
+        base_url="https://api.impact-relay.com/v1",
+        default_model="deepseek-v4.1-flash-free",
+        key_vars=("IMPACT_RELAY_API_KEY",),
+        base_url_var="IMPACT_RELAY_BASE_URL",
+        # Impact Relay serves many vendors' models under bare ids such as
+        # claude-sonnet-5-5, so ids are sent as given rather than namespaced.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
