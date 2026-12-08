@@ -75,7 +75,7 @@ def test_search_sends_bearer_key_and_keeps_the_parallel_result_shape(monkeypatch
     assert url == "https://www.searchapi.io/api/v1/search"
     assert kwargs["headers"] == {
         "Authorization": "Bearer sa-test",
-        "User-Agent": "searchapi-integration/bojieli-ai-agent-book",
+        "User-Agent": "ai-agent-book-web-search",
     }
     assert kwargs["params"] == {
         "engine": "google",

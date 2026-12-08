@@ -8,7 +8,7 @@ import requests
 SEARCH_URL = "https://www.searchapi.io/api/v1/search"
 API_KEY_ENV = "SEARCHAPI_API_KEY"
 NUM_RESULTS = 5
-USER_AGENT = "searchapi-integration/bojieli-ai-agent-book"
+USER_AGENT = "ai-agent-book-web-search"
 # Google 没有结果时，SearchApi 返回 HTTP 200，只带这条 error，没有 organic_results。
 NO_RESULTS_ERROR = "Google didn't return any results."
 SEARCHAPI_SEARCH_TOOL = {
