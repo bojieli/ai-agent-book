@@ -83,7 +83,7 @@ GET_RESERVATION_TOOL = {
         "parameters": {
             "type": "object",
             "properties": {
-                "reservation_id": {"type": "string", "description": "预订编号，如 R001"},
+                "reservation_id": {"type": "string", "description": "预订编号，照抄乘客消息里给出的编号"},
             },
             "required": ["reservation_id"],
         },
