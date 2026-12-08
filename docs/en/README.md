@@ -127,6 +127,7 @@ It is recommended to apply for API keys from several platforms for convenient le
 | **LLMTR** | <https://llmtr.com/> | One OpenAI-compatible API key for models from multiple vendors (Qwen, Mistral, and others), prepaid pay per token | Global |
 | **Morse** | <https://trymorse.ai/inference> | One OpenAI-compatible API key for open-weight models (DeepSeek, GLM, Qwen, Kimi, Gemma, and others) | Global |
 | **Impact Relay** | <https://impact-relay.com/> | One key for GPT, Claude, Gemini, Grok and other models through an OpenAI-compatible API, plus free models, prepaid pay per token | Global |
+| **TopxAI** | <https://api.topxai.xyz/> | One OpenAI-compatible API key for TopxAI's models (topx-pip, topx-arc, topx-orb), prepaid balance or monthly plan | Global |
 | **Krill AI** | [www.krill-code.com](https://www.krill-code.com/register?invite=Q8D3L35725) | One-stop access to major global and China-domestic models (OpenAI, Claude, Gemini, Grok, Kimi, GLM, DeepSeek, Qwen, Minimax) | Global + Mainland China |
 | **OpenRouter** | <https://openrouter.ai/> | One-stop access to major global and China-domestic models (GPT, Claude, Gemini, Kimi, GLM, DeepSeek, Qwen, etc.) | Global |
 

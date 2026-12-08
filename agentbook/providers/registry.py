@@ -189,6 +189,14 @@ PROVIDERS: dict[str, Provider] = {
         # Impact Relay serves many vendors' models under bare ids such as
         # claude-sonnet-5-5, so ids are sent as given rather than namespaced.
     ),
+    "topxai": Provider(
+        name="topxai",
+        base_url="https://api.topxai.xyz/v1",
+        default_model="topx-pip",
+        key_vars=("TOPXAI_API_KEY",),
+        base_url_var="TOPXAI_BASE_URL",
+        # TopxAI serves its own topx-* model ids, so ids are sent as given.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
