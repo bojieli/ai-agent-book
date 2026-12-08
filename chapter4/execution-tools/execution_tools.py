@@ -56,11 +56,24 @@ def truncate_and_persist(
     head_part = lines[:head_n] if head_n else []
     tail_part = lines[-tail_n:] if tail_n else []
     omitted = max(len(lines) - head_n - tail_n, 0)
+    if omitted == 0:
+        # Head+tail cover the file; do not concatenate overlapping slices.
+        head_part, tail_part = lines, []
+
+    # 行数不多但单行很长（如一行压缩 JSON）时，只按行截断压不住字符数；
+    # 再把过长的行裁到平均字符预算内，完整内容仍在落盘文件里。
+    kept = head_part + tail_part
+    if kept and sum(len(line) for line in kept) > max_chars:
+        budget = max(1, max_chars // len(kept))
+        kept = [
+            line if len(line) <= budget else f"{line[:budget]}…[本行省略 {len(line) - budget} 字符]"
+            for line in kept
+        ]
+        head_part, tail_part = kept[:len(head_part)], kept[len(head_part):]
 
     guide = f"[如需完整输出，请使用 read_file 工具读取 {path}]"
     if omitted == 0:
-        # Head+tail cover the file; do not concatenate overlapping slices.
-        truncated = "\n".join(lines + [guide])
+        truncated = "\n".join(head_part + [guide])
     else:
         middle = f"... [省略 {omitted} 行，完整输出已保存至 {path}] ..."
         truncated = "\n".join(head_part + [middle] + tail_part + [guide])
