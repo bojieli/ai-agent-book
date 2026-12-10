@@ -1074,7 +1074,7 @@ A complex financial analysis task requiring:
 
 - **no_tool_calls** — the `tools` parameter is omitted from the request, so the model has no tool definitions to call.
 - **no_tool_results** — every tool result is replaced with empty content, so the message the API requires is still there but carries no observation. `--hidden-result marker` swaps in the visible `[Tool result hidden due to context mode]` placeholder instead, which is a different experiment: it tells the model an observation is being withheld.
-- **no_reasoning** — `reasoning_content` is stripped from each assistant message before it is added back to the trajectory.
+- **no_reasoning** — Assistant reasoning is removed before the next request, including native `reasoning_content` and OpenRouter’s `reasoning` and `reasoning_details`. The original provider response remains available as experiment evidence.
 - **no_history** — `_prepare_messages_for_api()` sends only the system prompt and the current task to the model — no ReAct stepis retained. So all earlier steps are forgotten and the agent tends to repeat tool calls. Full mode always sends the complete trajectory.
 
 #### Running Tests

@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
-from agent import HIDDEN_RESULT_STYLES, ContextAwareAgent, ContextMode
+from agent import ASSISTANT_REASONING_FIELDS, HIDDEN_RESULT_STYLES, ContextAwareAgent, ContextMode
 from config import PROVIDERS, SUPPORTED_PROVIDERS, canonical_provider
 from grounding import assess_groundedness, observation_quantities
 
@@ -152,6 +152,11 @@ def request_roles(turn: Dict[str, Any]) -> List[str]:
     return [message.get("role") for message in turn.get("request", {}).get("messages", [])]
 
 
+def has_assistant_reasoning(message: dict[str, Any]) -> bool:
+    """Recognize the reasoning formats that can be replayed in assistant history."""
+    return any(message.get(field) for field in ASSISTANT_REASONING_FIELDS)
+
+
 def evaluate_context_contract(
     mode: str,
     turns: List[Dict[str, Any]],
@@ -192,7 +197,7 @@ def evaluate_context_contract(
                 ),
                 "reasoning_retained_after_first_turn": len(requests) > 1
                 and any(
-                    bool(m.get("reasoning_content"))
+                    has_assistant_reasoning(m)
                     for m in requests[1].get("messages", [])
                     if m.get("role") == "assistant"
                 ),
@@ -246,13 +251,13 @@ def evaluate_context_contract(
             if m.get("role") == "assistant"
         ]
         provider_reasoning = [
-            response_message(turn).get("reasoning_content") for turn in turns
+            has_assistant_reasoning(response_message(turn)) for turn in turns
         ]
         details.update(
             {
                 "provider_generated_reasoning": any(provider_reasoning),
                 "reasoning_removed_from_history": bool(assistant_history)
-                and all(not m.get("reasoning_content") for m in assistant_history),
+                and all(not has_assistant_reasoning(m) for m in assistant_history),
                 "tool_and_result_history_retained": any(
                     "tool" in request_roles(turn) for turn in turns[1:]
                 ),

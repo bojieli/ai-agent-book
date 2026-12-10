@@ -42,6 +42,10 @@ HIDDEN_RESULT_EMPTY = ""
 HIDDEN_RESULT_STYLES = {"marker": HIDDEN_RESULT_MARKER, "empty": HIDDEN_RESULT_EMPTY}
 
 
+# Direct OpenAI-compatible APIs and OpenRouter use different assistant fields.
+ASSISTANT_REASONING_FIELDS = ("reasoning_content", "reasoning", "reasoning_details")
+
+
 class ContextMode(Enum):
     """Different context modes for ablation studies"""
     FULL = "full"  # Complete context with all components
@@ -534,22 +538,11 @@ Important: When you have gathered all necessary information and computed the fin
         ]
     
     def _prepare_assistant_message(self, message) -> Dict[str, Any]:
-        """
-        Prepare assistant message for adding to messages list, 
-        filtering out reasoning_content if in NO_REASONING mode
-        
-        Args:
-            message: The assistant message object
-            
-        Returns:
-            Dictionary representation of the message
-        """
+        """Keep the provider message intact except in the no-reasoning ablation."""
         msg_dict = message.dict() if hasattr(message, 'dict') else message.model_dump()
-        
-        # Remove reasoning_content if in NO_REASONING mode
-        if self.context_mode == ContextMode.NO_REASONING and 'reasoning_content' in msg_dict:
-            msg_dict.pop('reasoning_content')
-            
+        if self.context_mode == ContextMode.NO_REASONING:
+            for field in ASSISTANT_REASONING_FIELDS:
+                msg_dict.pop(field, None)
         return msg_dict
 
     @staticmethod

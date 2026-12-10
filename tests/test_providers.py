@@ -56,6 +56,8 @@ PROVIDER_KEY_VARS = [
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
     "ARK_API_KEY",
+    "MINIMAX_API_KEY",
+    "MINIMAX_BASE_URL",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
     "DEEPSEEK_API_KEY",
@@ -96,6 +98,7 @@ def clean_env(monkeypatch):
         ("claude-haiku-4", "anthropic/claude-haiku-4.5"),
         ("claude-opus-4", "anthropic/claude-opus-4.8"),
         ("kimi-k3", "moonshotai/kimi-k2.6"),
+        ("MiniMax-M4", "minimax/minimax-m4"),
         # Regression: two of the three original copies dropped deepseek ids to
         # the catch-all default instead of mapping them.
         ("deepseek-v4-flash", "deepseek/deepseek-v4-flash"),
@@ -602,6 +605,32 @@ def test_topxai_base_url_override(monkeypatch):
     monkeypatch.setenv("TOPXAI_API_KEY", "test-topxai-key")
     monkeypatch.setenv("TOPXAI_BASE_URL", "https://topxai.example/v1")
     assert resolve_backend("topxai").base_url == "https://topxai.example/v1"
+
+
+@pytest.mark.parametrize(
+    "base_url", [None, "https://api.minimax.io/v1"]
+)
+def test_minimax_resolves_regional_m4_with_its_own_key(monkeypatch, base_url):
+    monkeypatch.setenv("MINIMAX_API_KEY", "test-minimax-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
+    if base_url is not None:
+        monkeypatch.setenv("MINIMAX_BASE_URL", base_url)
+
+    backend = resolve_backend("minimax")
+    assert backend.api_key == "test-minimax-key"
+    assert backend.base_url == (base_url or "https://api.minimax.cn/v1")
+    assert backend.model == "MiniMax-M4"
+    assert not backend.using_openrouter
+    assert resolve_backend("minimax", model="MiniMax-M3").model == "MiniMax-M3"
+
+
+def test_minimax_fallback_keeps_m4_on_openrouter(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
+    backend = resolve_backend("minimax")
+    assert backend.api_key == "test-openrouter-key"
+    assert backend.base_url == "https://openrouter.ai/api/v1"
+    assert backend.model == "minimax/minimax-m4"
+    assert backend.using_openrouter
 
 
 def test_lunomi_key_resolves_directly(monkeypatch):

@@ -88,6 +88,7 @@ def map_model_to_openrouter(model: str, *, substitute_unknown: bool = False) -> 
     * ``claude-*`` becomes the matching Anthropic id
     * ``gemini*`` becomes ``google/<id>``
     * ``kimi-*`` becomes ``moonshotai/kimi-k2.6`` (kimi-k3 is not hosted)
+    * ``MiniMax-M4`` becomes ``minimax/minimax-m4``
     * ``deepseek-*`` becomes ``deepseek/<id>``
     * ``qwen-*`` / ``qwen2*`` / ``qwen3*`` becomes ``qwen/<id>``
     What to do with an unmapped id -- a native one such as ``doubao-*`` or
@@ -126,6 +127,8 @@ def map_model_to_openrouter(model: str, *, substitute_unknown: bool = False) -> 
         return "anthropic/claude-opus-4.8"
     if ml.startswith("gemini"):
         return "google/" + m
+    if ml == "minimax-m4":
+        return "minimax/minimax-m4"
     if ml.startswith("kimi"):
         return "moonshotai/kimi-k2.6"
     if ml.startswith("deepseek"):
