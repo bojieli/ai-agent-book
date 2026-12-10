@@ -86,7 +86,7 @@ PROVIDERS: dict[str, Provider] = {
     "atlascloud": Provider(
         name="atlascloud",
         base_url="https://api.atlascloud.ai/v1",
-        default_model="openai/gpt-4.1-mini",
+        default_model="deepseek-ai/deepseek-v4-flash",
         key_vars=("ATLASCLOUD_API_KEY",),
         base_url_var="ATLASCLOUD_BASE_URL",
         # Atlas Cloud serves models from multiple vendors under namespaced ids.
