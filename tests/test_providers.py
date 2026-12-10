@@ -55,6 +55,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "ATLARA_API_KEY",
+    "ATLARA_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -628,6 +630,41 @@ def test_lunomi_base_url_override(monkeypatch):
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
 
 
+def test_atlara_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("ATLARA_API_KEY", "test-atlara-key")
+    backend = resolve_backend("atlara")
+    assert backend.api_key == "test-atlara-key"
+    assert backend.base_url == "https://api.atlara.ai/v1"
+    assert backend.model == "DeepSeek-V4.1-Flash"
+    assert backend.provider == "atlara"
+    assert backend.using_openrouter is False
+
+
+def test_atlara_keeps_model_ids(monkeypatch):
+    monkeypatch.setenv("ATLARA_API_KEY", "test-atlara-key")
+    assert resolve_backend("atlara", model="sonnet-5.5").model == "sonnet-5.5"
+    assert (
+        resolve_backend("atlara", model="deepseek/deepseek-v4-flash").model
+        == "deepseek/deepseek-v4-flash"
+    )
+
+
+def test_explicit_atlara_keeps_gpt5_requests_on_its_endpoint(monkeypatch):
+    monkeypatch.setenv("ATLARA_API_KEY", "direct-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fallback-key")
+    backend = resolve_backend("atlara", model="gpt-5.5")
+    assert backend.api_key == "direct-key"
+    assert backend.provider == "atlara"
+    assert backend.model == "gpt-5.5"
+    assert backend.using_openrouter is False
+
+
+def test_atlara_base_url_override(monkeypatch):
+    monkeypatch.setenv("ATLARA_API_KEY", "test-atlara-key")
+    monkeypatch.setenv("ATLARA_BASE_URL", "https://atlara.example/v1")
+    assert resolve_backend("atlara").base_url == "https://atlara.example/v1"
+
+
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
     monkeypatch.setenv("CHEAPERINFERENCE_API_KEY", "test-cheaperinference-key")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
@@ -844,6 +881,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "morse" in SUPPORTED_PROVIDERS
     assert "impact_relay" in SUPPORTED_PROVIDERS
     assert "topxai" in SUPPORTED_PROVIDERS
+    assert "atlara" in SUPPORTED_PROVIDERS
 
 
 def test_fallback_key_is_not_reusable_as_a_provider_key(monkeypatch):

@@ -129,6 +129,7 @@ It is recommended to apply for API keys from several platforms for convenient le
 | **Impact Relay** | <https://impact-relay.com/> | One key for GPT, Claude, Gemini, Grok and other models through an OpenAI-compatible API, plus free models, prepaid pay per token | Global |
 | **TopxAI** | <https://api.topxai.xyz/> | One OpenAI-compatible API key for TopxAI's models (topx-pip, topx-arc, topx-orb), prepaid balance or monthly plan | Global |
 | **Lunomi** | <https://lunomi.io/> | OpenAI-compatible API for uncensored variants of open-weight models (DeepSeek V4.1 Flash, Qwen4 35B-A3B), prepaid pay per token | Global |
+| **Atlara** | <https://atlara.ai/> | Local-first, OpenAI-compatible API: the desktop app runs open models on your own computer, and one cloud key reaches Claude, GPT, Gemini, DeepSeek, Qwen and other models, pay per token | Global |
 | **Krill AI** | [www.krill-code.com](https://www.krill-code.com/register?invite=Q8D3L35725) | One-stop access to major global and China-domestic models (OpenAI, Claude, Gemini, Grok, Kimi, GLM, DeepSeek, Qwen, Minimax) | Global + Mainland China |
 | **OpenRouter** | <https://openrouter.ai/> | One-stop access to major global and China-domestic models (GPT, Claude, Gemini, Kimi, GLM, DeepSeek, Qwen, etc.) | Global |
 
