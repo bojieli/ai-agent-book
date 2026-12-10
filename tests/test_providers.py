@@ -235,7 +235,7 @@ def test_atlascloud_key_uses_multi_model_gateway_directly(monkeypatch):
     backend = resolve_backend("atlascloud")
     assert backend.api_key == "test-atlascloud-key"
     assert backend.base_url == "https://api.atlascloud.ai/v1"
-    assert backend.model == "openai/gpt-4.1-mini"
+    assert backend.model == "deepseek-ai/deepseek-v4-flash"
     assert backend.provider == "atlascloud"
     assert backend.using_openrouter is False
 
