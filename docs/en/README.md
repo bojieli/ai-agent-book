@@ -111,6 +111,7 @@ It is recommended to apply for API keys from several platforms for convenient le
 | Platform | Link | Notes | Access endpoints |
 | --- | --- | --- | --- |
 | **Kimi** (Moonshot) | <https://platform.moonshot.cn/> | Kimi series, strong in long context and Agent capabilities | Mainland China |
+| **MiniMax** | <https://platform.minimax.io/docs/api-reference/text-openai-api> | `--provider minimax` selects `MiniMax-M4`. Global keys use `MINIMAX_BASE_URL=https://api.minimax.io/v1`. | Mainland China and Global |
 | **Zhipu GLM** | <https://open.bigmodel.cn/> | GLM-4.6 etc., strong Chinese ability, cost-effective | Mainland China |
 | **Siliconflow** | <https://siliconflow.cn/> | Various open-source models (DeepSeek, Qwen, etc.), fast access from mainland China | Mainland China |
 | **DeepSeek** | <https://platform.deepseek.com/> | Official DeepSeek API | Global + Mainland China |

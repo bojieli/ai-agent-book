@@ -54,6 +54,13 @@ PROVIDERS: dict[str, Provider] = {
         key_vars=("MOONSHOT_API_KEY", "KIMI_API_KEY"),
         base_url_var="KIMI_BASE_URL",
     ),
+    "minimax": Provider(
+        name="minimax",
+        base_url="https://api.minimax.cn/v1",
+        default_model="MiniMax-M4",
+        key_vars=("MINIMAX_API_KEY",),
+        base_url_var="MINIMAX_BASE_URL",
+    ),
     "deepseek": Provider(
         name="deepseek",
         base_url="https://api.deepseek.com",

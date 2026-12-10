@@ -125,6 +125,7 @@ uv run python chapter1/context/main.py
 | 平台 | 链接 | 特色 | 访问节点 |
 | --- | --- | --- | --- |
 | **Kimi**（月之暗面） | <https://platform.moonshot.cn/> | Kimi 系列，Coding、Agent 能力强 | 中国大陆 |
+| **MiniMax** | <https://platform.minimax.cn/docs/api-reference/text-openai-api> | `--provider minimax` 使用 `MiniMax-M4`；国际账户请设置 `MINIMAX_BASE_URL=https://api.minimax.io/v1` | 中国大陆及全球 |
 | **智谱 GLM** | <https://open.bigmodel.cn/> | GLM-5.2 等，Coding、Agent 能力强 | 中国大陆 |
 | **Siliconflow** | <https://siliconflow.cn/> | 各种开源模型（DeepSeek、Qwen 等），中国大陆访问速度快 | 中国大陆 |
 | **DeepSeek** | <https://platform.deepseek.com/> | DeepSeek 官方 API | 全球 + 中国大陆 |
