@@ -1,4 +1,6 @@
-from agent import AgentTrajectory, ContextMode
+import pytest
+from agent import AgentTrajectory, ContextAwareAgent, ContextMode
+from openai.types.chat import ChatCompletionMessage
 from run_experiment_1_1 import (
     canonical_answer_correct,
     evaluate_context_contract,
@@ -54,6 +56,47 @@ def test_no_reasoning_requires_provider_reasoning_but_stripped_history():
         [turn([SYSTEM, USER]), turn([SYSTEM, USER, stripped_assistant, TOOL])],
     )
     assert result["passed"] is True
+
+
+@pytest.mark.parametrize(
+    "reasoning",
+    [
+        {"reasoning": "fixture observation"},
+        {"reasoning_details": [{"type": "reasoning.text", "text": "fixture observation"}]},
+        {
+            "reasoning_content": "fixture observation",
+            "reasoning": "fixture observation",
+            "reasoning_details": [{"type": "reasoning.encrypted", "data": "opaque-fixture"}],
+        },
+    ],
+)
+def test_gateway_reasoning_is_retained_only_in_the_full_history(reasoning):
+    reply = ChatCompletionMessage(
+        role="assistant",
+        tool_calls=[
+            {
+                "id": "call",
+                "type": "function",
+                "function": {"name": "calculate", "arguments": "{}"},
+            }
+        ],
+        **reasoning,
+    )
+    first = turn([SYSTEM, USER])
+    first["response"]["choices"][0]["message"] = reply.model_dump()
+    agent = ContextAwareAgent("test-key", ContextMode.FULL, provider="minimax", verbose=False)
+    full = agent._prepare_assistant_message(reply)
+    assert all(full[key] == value for key, value in reasoning.items())
+    full_turns = [first, turn([SYSTEM, USER, full, TOOL], reasoning=None)]
+    assert evaluate_context_contract("full", full_turns)["passed"]
+    assert not evaluate_context_contract("no_reasoning", full_turns)["passed"]
+
+    agent.context_mode = ContextMode.NO_REASONING
+    stripped = agent._prepare_assistant_message(reply)
+    assert all(key not in stripped for key in reasoning)
+    assert stripped["tool_calls"] == full["tool_calls"]
+    stripped_turns = [first, turn([SYSTEM, USER, stripped, TOOL], reasoning=None)]
+    assert evaluate_context_contract("no_reasoning", stripped_turns)["passed"]
 
 
 def test_no_tool_results_requires_literal_hidden_observations():
