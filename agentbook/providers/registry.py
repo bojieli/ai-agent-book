@@ -206,6 +206,15 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "atlara": Provider(
+        name="atlara",
+        base_url="https://api.atlara.ai/v1",
+        default_model="DeepSeek-V4.1-Flash",
+        key_vars=("ATLARA_API_KEY",),
+        base_url_var="ATLARA_BASE_URL",
+        # Atlara serves many vendors' models, mostly under bare ids such as
+        # sonnet-5.5 or gpt-5.5, so ids are sent as given rather than namespaced.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
