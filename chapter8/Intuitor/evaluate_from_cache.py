@@ -123,7 +123,7 @@ def normalize_number(text: str) -> Optional[str]:
     text = text.replace(",", "").replace(" ", "")
     
     # 提取数字（包括小数和负数）
-    match = re.search(r'-?\d+\.?\d*', text)
+    match = re.search(r'-?(?:\d+\.?\d*|\.\d+)', text)
     if match:
         num_str = match.group(0)
         try:
