@@ -206,6 +206,15 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "airub": Provider(
+        name="airub",
+        base_url="https://api.airub.ru/v1",
+        default_model="claude-sonnet-5-5",
+        key_vars=("AIRUB_API_KEY",),
+        base_url_var="AIRUB_BASE_URL",
+        # airub serves many vendors' models under bare ids such as
+        # claude-sonnet-5-5 and gpt-5.5, so ids are sent as given.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
