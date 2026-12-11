@@ -55,6 +55,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "AIRUB_API_KEY",
+    "AIRUB_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -628,6 +630,30 @@ def test_lunomi_base_url_override(monkeypatch):
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
 
 
+def test_airub_key_uses_multi_model_gateway_directly(monkeypatch):
+    monkeypatch.setenv("AIRUB_API_KEY", "test-airub-key")
+    backend = resolve_backend("airub")
+    assert backend.api_key == "test-airub-key"
+    assert backend.base_url == "https://api.airub.ru/v1"
+    assert backend.model == "claude-sonnet-5-5"
+    assert backend.provider == "airub"
+    assert backend.using_openrouter is False
+
+
+def test_airub_keeps_bare_model_ids(monkeypatch):
+    monkeypatch.setenv("AIRUB_API_KEY", "test-airub-key")
+    backend = resolve_backend("airub", model="grok-4.7")
+    assert backend.model == "grok-4.7"
+
+
+
+
+def test_airub_base_url_override(monkeypatch):
+    monkeypatch.setenv("AIRUB_API_KEY", "test-airub-key")
+    monkeypatch.setenv("AIRUB_BASE_URL", "https://airub.example/v1")
+    assert resolve_backend("airub").base_url == "https://airub.example/v1"
+
+
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
     monkeypatch.setenv("CHEAPERINFERENCE_API_KEY", "test-cheaperinference-key")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
@@ -844,6 +870,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "morse" in SUPPORTED_PROVIDERS
     assert "impact_relay" in SUPPORTED_PROVIDERS
     assert "topxai" in SUPPORTED_PROVIDERS
+    assert "airub" in SUPPORTED_PROVIDERS
 
 
 def test_fallback_key_is_not_reusable_as_a_provider_key(monkeypatch):
