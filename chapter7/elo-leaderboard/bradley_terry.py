@@ -122,7 +122,7 @@ def compute_mle_elo(df: pd.DataFrame,
     Y = Y[:cur_row]
     
     # Fit logistic regression
-    lr = LogisticRegression(fit_intercept=False, penalty=None, tol=1e-6)
+    lr = LogisticRegression(fit_intercept=False, C=np.inf, tol=1e-6)
     lr.fit(X, Y, sample_weight=sample_weights)
     
     # Convert to Elo scores

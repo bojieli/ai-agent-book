@@ -32,7 +32,7 @@ from typing import List, Optional
 
 import pandas as pd
 
-# Bradley-Terry 的 LogisticRegression 在新版 sklearn 会对 penalty=None 抛
+# Bradley-Terry 的 LogisticRegression 在新版 sklearn 会对 C=np.inf 抛
 # FutureWarning；bootstrap 会重复上百次，这里静音以保持排行榜输出整洁。
 warnings.filterwarnings("ignore", category=FutureWarning, module="sklearn")
 
