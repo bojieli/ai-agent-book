@@ -206,6 +206,15 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "aigrow": Provider(
+        name="aigrow",
+        base_url="https://aigrow.gg/v1",
+        default_model="claude-haiku-5.5",
+        key_vars=("AIGROW_API_KEY",),
+        base_url_var="AIGROW_BASE_URL",
+        # AIGROW serves many vendors' models under bare ids such as
+        # claude-haiku-5.5 and gpt-6.1-sol, so ids are sent as given.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
