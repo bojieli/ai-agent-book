@@ -55,6 +55,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "AIGROW_API_KEY",
+    "AIGROW_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -626,6 +628,27 @@ def test_lunomi_base_url_override(monkeypatch):
     monkeypatch.setenv("LUNOMI_API_KEY", "test-lunomi-key")
     monkeypatch.setenv("LUNOMI_BASE_URL", "https://lunomi.example/v1")
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
+
+
+def test_aigrow_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("AIGROW_API_KEY", "test-aigrow-key")
+    backend = resolve_backend("aigrow")
+    assert backend.api_key == "test-aigrow-key"
+    assert backend.base_url == "https://aigrow.gg/v1"
+    assert backend.model == "claude-haiku-5.5"
+    assert backend.provider == "aigrow"
+    assert backend.using_openrouter is False
+
+
+def test_aigrow_keeps_model_ids(monkeypatch):
+    monkeypatch.setenv("AIGROW_API_KEY", "test-aigrow-key")
+    assert resolve_backend("aigrow", model="gpt-6.1-sol").model == "gpt-6.1-sol"
+
+
+def test_aigrow_base_url_override(monkeypatch):
+    monkeypatch.setenv("AIGROW_API_KEY", "test-aigrow-key")
+    monkeypatch.setenv("AIGROW_BASE_URL", "https://aigrow.example/v1")
+    assert resolve_backend("aigrow").base_url == "https://aigrow.example/v1"
 
 
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
