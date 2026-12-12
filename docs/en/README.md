@@ -115,7 +115,7 @@ It is recommended to apply for API keys from several platforms for convenient le
 | **Siliconflow** | <https://siliconflow.cn/> | Various open-source models (DeepSeek, Qwen, etc.), fast access from mainland China | Mainland China |
 | **DeepSeek** | <https://platform.deepseek.com/> | Official DeepSeek API | Global + Mainland China |
 | **API Route** | <https://www.api-route.com/> | Access multiple models through an OpenAI-compatible API; use `--provider api_route` and `API_ROUTE_API_KEY`, with exact IDs from the [current catalog](https://www.api-route.com/pricing) | Global |
-| **Atlas Cloud** | <https://www.atlascloud.ai/> | Access models from multiple vendors through an OpenAI-compatible API | Global |
+| **Atlas Cloud** | [https://www.atlascloud.ai/](https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=ai-agent-book) | Access models from multiple vendors through an OpenAI-compatible API | Global |
 | **Runcrate** | <https://runcrate.ai/> | Open-weight models (DeepSeek, Qwen, GLM, Kimi, etc.) through an OpenAI-compatible API | Global |
 | **Opper** | <https://opper.ai/> | EU-hosted AI gateway, 700+ models from 50+ providers behind one OpenAI-compatible API | Global |
 | **MartLLM** | <https://martllm.com/> | One key for models from multiple vendors (DeepSeek, Qwen, GPT, Claude, Gemini, etc.) through an OpenAI-compatible API, prepaid pay-as-you-go | Global |
