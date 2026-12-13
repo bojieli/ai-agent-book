@@ -26,6 +26,8 @@ PROVIDER_KEY_VARS = [
     "API_ROUTE_BASE_URL",
     "RUNCRATE_API_KEY",
     "RUNCRATE_BASE_URL",
+    "BF16_API_KEY",
+    "BF16_BASE_URL",
     "ATLASCLOUD_API_KEY",
     "ATLASCLOUD_BASE_URL",
     "OPPER_API_KEY",
@@ -272,6 +274,39 @@ def test_runcrate_base_url_override(monkeypatch):
     monkeypatch.setenv("RUNCRATE_API_KEY", "test-runcrate-key")
     monkeypatch.setenv("RUNCRATE_BASE_URL", "https://runcrate.example/v1")
     assert resolve_backend("runcrate").base_url == "https://runcrate.example/v1"
+
+
+def test_bf16_uses_its_own_key_and_default_model(monkeypatch):
+    monkeypatch.setenv("BF16_API_KEY", "test-bf16-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
+    backend = resolve_backend("bf16")
+    assert backend.provider == "bf16"
+    assert backend.api_key == "test-bf16-key"
+    assert backend.base_url == "https://api.bf16.ai/v1"
+    assert backend.model == "qwen/qwen4-35b-a3b-uncensored"
+    assert backend.using_openrouter is False
+
+
+def test_bf16_preserves_model_id_and_base_url_override(monkeypatch):
+    monkeypatch.setenv("BF16_API_KEY", "test-bf16-key")
+    monkeypatch.setenv("BF16_BASE_URL", "https://gateway.example/v1")
+    model = "deepseek/deepseek-v4.1-flash-uncensored"
+    backend = resolve_backend("bf16", model=model)
+    assert backend.model == model
+    assert backend.base_url == "https://gateway.example/v1"
+
+
+def test_bf16_missing_key_names_its_credential():
+    with pytest.raises(ValueError, match="BF16_API_KEY"):
+        resolve_backend("bf16")
+
+
+def test_bf16_settings_do_not_affect_openai(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-openai-key")
+    original = resolve_backend("openai")
+    monkeypatch.setenv("BF16_API_KEY", "test-bf16-key")
+    monkeypatch.setenv("BF16_BASE_URL", "https://gateway.example/v1")
+    assert resolve_backend("openai") == original
 
 
 def test_opper_key_uses_multi_model_gateway_directly(monkeypatch):
@@ -833,6 +868,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "krill" in SUPPORTED_PROVIDERS
     assert "atlascloud" in SUPPORTED_PROVIDERS
     assert "runcrate" in SUPPORTED_PROVIDERS
+    assert "bf16" in SUPPORTED_PROVIDERS
     assert "opper" in SUPPORTED_PROVIDERS
     assert "uberllm" in SUPPORTED_PROVIDERS
     assert "cheaperinference" in SUPPORTED_PROVIDERS

@@ -131,6 +131,7 @@ uv run python chapter1/context/main.py
 | **API Route** | <https://www.api-route.com/> | 通过 OpenAI 兼容接口访问多种模型；使用 `--provider api_route` 和 `API_ROUTE_API_KEY`，模型 ID 以[当前目录](https://www.api-route.com/pricing)为准 | 全球 |
 | **Atlas Cloud** | <https://www.atlascloud.ai/> | 通过 OpenAI 兼容接口访问多个厂商的模型 | 全球 |
 | **Runcrate** | <https://runcrate.ai/> | 通过 OpenAI 兼容接口访问开源权重模型（DeepSeek、Qwen、GLM、Kimi 等） | 全球 |
+| **BF16** | <https://bf16.ai/docs> | 通过 OpenAI 兼容接口访问 Qwen4 35B-A3B 和 DeepSeek V4.1 Flash 的无审查版本 | 全球 |
 | **Opper** | <https://opper.ai/> | 欧盟托管的 AI 网关，通过一个 OpenAI 兼容接口访问 50+ 厂商的 700+ 模型 | 全球 |
 | **MartLLM** | <https://martllm.com/> | 一个 Key 通过 OpenAI 兼容接口访问多个厂商的模型（DeepSeek、Qwen、GPT、Claude、Gemini 等），按量预付 | 全球 |
 | **Cheaper Inference** | <https://cheaperinference.com/> | 通过 OpenAI 兼容接口访问 GPT、Claude、Gemini、DeepSeek、GLM 等模型。 | 全球 |
