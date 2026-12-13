@@ -1,3 +1,4 @@
+import remarkCjkFriendly from 'remark-cjk-friendly';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { defineConfig } from 'astro/config';
@@ -22,7 +23,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath, [bookMarkdown, { base }]],
+      remarkPlugins: [remarkCjkFriendly, remarkMath, [bookMarkdown, { base }]],
       rehypePlugins: [bookFootnotes, [rehypeKatex, { strict: false }]],
     }),
     shikiConfig: {
