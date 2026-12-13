@@ -117,6 +117,7 @@ It is recommended to apply for API keys from several platforms for convenient le
 | **API Route** | <https://www.api-route.com/> | Access multiple models through an OpenAI-compatible API; use `--provider api_route` and `API_ROUTE_API_KEY`, with exact IDs from the [current catalog](https://www.api-route.com/pricing) | Global |
 | **Atlas Cloud** | <https://www.atlascloud.ai/> | Access models from multiple vendors through an OpenAI-compatible API | Global |
 | **Runcrate** | <https://runcrate.ai/> | Open-weight models (DeepSeek, Qwen, GLM, Kimi, etc.) through an OpenAI-compatible API | Global |
+| **BF16** | <https://bf16.ai/docs> | OpenAI-compatible API for uncensored variants of Qwen4 35B-A3B and DeepSeek V4.1 Flash | Global |
 | **Opper** | <https://opper.ai/> | EU-hosted AI gateway, 700+ models from 50+ providers behind one OpenAI-compatible API | Global |
 | **MartLLM** | <https://martllm.com/> | One key for models from multiple vendors (DeepSeek, Qwen, GPT, Claude, Gemini, etc.) through an OpenAI-compatible API, prepaid pay-as-you-go | Global |
 | **Cheaper Inference** | <https://cheaperinference.com/> | Access GPT, Claude, Gemini, DeepSeek, GLM and other models through an OpenAI-compatible API. | Global |

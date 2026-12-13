@@ -99,6 +99,13 @@ PROVIDERS: dict[str, Provider] = {
         key_vars=("RUNCRATE_API_KEY",),
         base_url_var="RUNCRATE_BASE_URL",
     ),
+    "bf16": Provider(
+        name="bf16",
+        base_url="https://api.bf16.ai/v1",
+        default_model="qwen/qwen4-35b-a3b-uncensored",
+        key_vars=("BF16_API_KEY",),
+        base_url_var="BF16_BASE_URL",
+    ),
     "opper": Provider(
         name="opper",
         base_url="https://api.opper.ai/v3/compat",
