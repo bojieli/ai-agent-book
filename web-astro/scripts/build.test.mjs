@@ -984,3 +984,18 @@ test('Every edition reads preface → chapters → afterword → updates appendi
     }
   }
 });
+
+test('CJK bold spans adjacent to full-width punctuation render as <strong>', () => {
+  const cases = [
+    ['zh-CN', 'introduction', '<strong>第二章（上下文工程）</strong>是全书最关键的一章'],
+    ['zh-TW', 'introduction', '<strong>第二章（上下文工程）</strong>是全書最關鍵的一章'],
+    ['ja', 'chapter6', '<strong>Hooks（イベントフック）</strong>'],
+  ];
+  for (const [lang, doc, expected] of cases) {
+    const html = pages.find(
+      (page) => page.route === documentPath(editionData[lang], doc),
+    )?.html;
+    assert.ok(html, `Missing rendered page for ${lang}/${doc}`);
+    assert.ok(html.includes(expected), `${lang}/${doc} should render ${expected}`);
+  }
+});

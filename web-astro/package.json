@@ -22,6 +22,7 @@
     "astro": "^7.3.1",
     "katex": "^0.18.7",
     "rehype-katex": "^7.0.1",
+    "remark-cjk-friendly": "^2.3.4",
     "remark-math": "^6.0.0"
   },
   "devDependencies": {
