@@ -55,6 +55,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "ATMOROUTER_API_KEY",
+    "ATMOROUTER_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -628,6 +630,27 @@ def test_lunomi_base_url_override(monkeypatch):
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
 
 
+def test_atmorouter_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("ATMOROUTER_API_KEY", "test-atmorouter-key")
+    backend = resolve_backend("atmorouter")
+    assert backend.api_key == "test-atmorouter-key"
+    assert backend.base_url == "https://atmorouter.dev/v1"
+    assert backend.model == "zai/glm-5.4"
+    assert backend.provider == "atmorouter"
+    assert backend.using_openrouter is False
+
+
+def test_atmorouter_keeps_route_prefixed_model_ids(monkeypatch):
+    monkeypatch.setenv("ATMOROUTER_API_KEY", "test-atmorouter-key")
+    assert resolve_backend("atmorouter", model="zai/glm-5.3-flash").model == "zai/glm-5.3-flash"
+
+
+def test_atmorouter_base_url_override(monkeypatch):
+    monkeypatch.setenv("ATMOROUTER_API_KEY", "test-atmorouter-key")
+    monkeypatch.setenv("ATMOROUTER_BASE_URL", "https://atmorouter.example/v1")
+    assert resolve_backend("atmorouter").base_url == "https://atmorouter.example/v1"
+
+
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
     monkeypatch.setenv("CHEAPERINFERENCE_API_KEY", "test-cheaperinference-key")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
@@ -844,6 +867,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "morse" in SUPPORTED_PROVIDERS
     assert "impact_relay" in SUPPORTED_PROVIDERS
     assert "topxai" in SUPPORTED_PROVIDERS
+    assert "atmorouter" in SUPPORTED_PROVIDERS
 
 
 def test_fallback_key_is_not_reusable_as_a_provider_key(monkeypatch):
