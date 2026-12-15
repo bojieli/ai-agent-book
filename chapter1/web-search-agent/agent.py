@@ -16,6 +16,7 @@ from parallel_search import PARALLEL_SEARCH_TOOL, search_impl
 import searchapi_search
 import specstream_search
 import tapline_search
+import webrouter_search
 
 # 设置日志
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -114,9 +115,9 @@ class WebSearchAgent:
             base_url: API 基础 URL
             model: 使用的模型名称（默认 kimi-k3）
             verbose: 是否实时打印 ReAct 轨迹（思考/行动/观察）
-            search_provider: 搜索后端（kimi、parallel、specstream、tapline、searchapi，或 None 表示根据模型后端选择）
+            search_provider: 搜索后端（kimi、parallel、specstream、tapline、searchapi、webrouter，或 None 表示根据模型后端选择）
         """
-        if search_provider not in (None, "kimi", "parallel", "specstream", "tapline", "searchapi"):
+        if search_provider not in (None, "kimi", "parallel", "specstream", "tapline", "searchapi", "webrouter"):
             raise ValueError(f"未知搜索后端: {search_provider}")
         if search_provider == "specstream" and not specstream_search.api_key():
             raise ValueError(f"SpecStream 搜索需要设置 {specstream_search.API_KEY_ENV}")
@@ -124,6 +125,8 @@ class WebSearchAgent:
             raise ValueError(f"Tapline 搜索需要设置 {tapline_search.API_KEY_ENV}")
         if search_provider == "searchapi" and not searchapi_search.api_key():
             raise ValueError(f"SearchApi 搜索需要设置 {searchapi_search.API_KEY_ENV}")
+        if search_provider == "webrouter" and not webrouter_search.available():
+            raise ValueError(webrouter_search.INSTALL_HINT)
         # 优先使用传入的 api_key，否则从环境变量获取
         # Moonshot 为主，OpenRouter 为通用兜底（当 MOONSHOT_API_KEY 缺失时启用）
         from config import resolve_llm_backend, Config
@@ -141,6 +144,11 @@ class WebSearchAgent:
             logger.info("搜索后端：Tapline（Brave 搜索结果）。调用搜索工具时，模型生成的搜索词将发给 Tapline。")
         elif search_provider == "searchapi":
             logger.info("搜索后端：SearchApi（Google）。调用搜索工具时，模型生成的搜索词将发给 SearchApi。")
+        elif search_provider == "webrouter":
+            logger.info(
+                "搜索后端：WebRouter（无需 Key）。调用搜索工具时，模型生成的搜索词先发给 Nimble，"
+                "失败或没有结果时再按 WebRouter 的免 Key 顺序发给下一家服务商。"
+            )
         elif self.using_openrouter:
             logger.info(
                 "模型后端：OpenRouter（%s）。Formula 在此不可用，联网搜索已关闭。", model
@@ -188,6 +196,8 @@ class WebSearchAgent:
             return [tapline_search.TAPLINE_SEARCH_TOOL]
         if self.search_provider == "searchapi":
             return [searchapi_search.SEARCHAPI_SEARCH_TOOL]
+        if self.search_provider == "webrouter":
+            return [webrouter_search.WEBROUTER_SEARCH_TOOL]
         if getattr(self, "using_openrouter", False):
             return []
         if self._formula_tools is not None:
@@ -320,7 +330,7 @@ class WebSearchAgent:
         """
         获取系统提示
         """
-        if self.search_provider in ("parallel", "specstream", "tapline", "searchapi"):
+        if self.search_provider in ("parallel", "specstream", "tapline", "searchapi", "webrouter"):
             return (
                 "你是一个搜索助手。需要查证时，调用 web_search 搜索，使用简短、具体的关键词。"
                 "阅读返回的摘录，再决定是否继续搜索。回答时附上支撑结论的来源链接。"
@@ -449,7 +459,7 @@ class WebSearchAgent:
                             for tc in choice.message.tool_calls
                         ],
                     }
-                    if self.search_provider in ("parallel", "specstream", "tapline", "searchapi"):
+                    if self.search_provider in ("parallel", "specstream", "tapline", "searchapi", "webrouter"):
                         # 工具结果会继续同一轮推理，保留模型返回的推理内容。
                         assistant_message["content"] = choice.message.content
                         reasoning_fields = (
@@ -499,6 +509,10 @@ class WebSearchAgent:
                             )
                         elif tool_call_name == "web_search" and self.search_provider == "searchapi":
                             tool_result = searchapi_search.search_impl(
+                                tool_call_arguments, timeout=self._request_timeout
+                            )
+                        elif tool_call_name == "web_search" and self.search_provider == "webrouter":
+                            tool_result = webrouter_search.search_impl(
                                 tool_call_arguments, timeout=self._request_timeout
                             )
                         elif tool_call_name == "web_search":
