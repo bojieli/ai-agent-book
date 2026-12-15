@@ -55,6 +55,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "RUAPI_API_KEY",
+    "RUAPI_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -628,6 +630,37 @@ def test_lunomi_base_url_override(monkeypatch):
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
 
 
+def test_ruapi_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("RUAPI_API_KEY", "test-ruapi-key")
+    backend = resolve_backend("ruapi")
+    assert backend.api_key == "test-ruapi-key"
+    assert backend.base_url == "https://www.ruapi.ai/v1"
+    assert backend.model == "deepseek-flash"
+    assert backend.provider == "ruapi"
+    assert backend.using_openrouter is False
+
+
+def test_ruapi_keeps_model_ids(monkeypatch):
+    monkeypatch.setenv("RUAPI_API_KEY", "test-ruapi-key")
+    assert resolve_backend("ruapi", model="claude-sonnet-5-5").model == "claude-sonnet-5-5"
+
+
+def test_ruapi_base_url_override(monkeypatch):
+    monkeypatch.setenv("RUAPI_API_KEY", "test-ruapi-key")
+    monkeypatch.setenv("RUAPI_BASE_URL", "https://ruapi.example/v1")
+    assert resolve_backend("ruapi").base_url == "https://ruapi.example/v1"
+
+
+def test_explicit_ruapi_provider_is_not_hijacked_for_gpt5(monkeypatch):
+    monkeypatch.setenv("RUAPI_API_KEY", "test-ruapi-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
+    backend = resolve_backend("ruapi", model="gpt-5.4-mini")
+    assert backend.provider == "ruapi"
+    assert backend.base_url == "https://www.ruapi.ai/v1"
+    assert backend.api_key == "test-ruapi-key"
+    assert backend.model == "gpt-5.4-mini"
+
+
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
     monkeypatch.setenv("CHEAPERINFERENCE_API_KEY", "test-cheaperinference-key")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
@@ -844,6 +877,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "morse" in SUPPORTED_PROVIDERS
     assert "impact_relay" in SUPPORTED_PROVIDERS
     assert "topxai" in SUPPORTED_PROVIDERS
+    assert "ruapi" in SUPPORTED_PROVIDERS
 
 
 def test_fallback_key_is_not_reusable_as_a_provider_key(monkeypatch):
