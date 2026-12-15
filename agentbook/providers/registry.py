@@ -206,6 +206,15 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "atmorouter": Provider(
+        name="atmorouter",
+        base_url="https://atmorouter.dev/v1",
+        default_model="zai/glm-5.4",
+        key_vars=("ATMOROUTER_API_KEY",),
+        base_url_var="ATMOROUTER_BASE_URL",
+        # AtmoRouter serves models under its own route-prefixed ids (e.g.
+        # zai/glm-5.4), so ids are sent as given rather than rewritten.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
