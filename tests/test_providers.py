@@ -49,6 +49,8 @@ PROVIDER_KEY_VARS = [
     "LLMTR_BASE_URL",
     "MORSE_API_KEY",
     "MORSE_BASE_URL",
+    "FLUENCE_API_KEY",
+    "FLUENCE_BASE_URL",
     "IMPACT_RELAY_API_KEY",
     "IMPACT_RELAY_BASE_URL",
     "TOPXAI_API_KEY",
@@ -628,6 +630,28 @@ def test_lunomi_base_url_override(monkeypatch):
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
 
 
+def test_fluence_key_uses_fluence_directly(monkeypatch):
+    monkeypatch.setenv("FLUENCE_API_KEY", "test-fluence-key")
+    backend = resolve_backend("fluence")
+    assert backend.api_key == "test-fluence-key"
+    assert backend.base_url == "https://api.fluence.cloud/v1"
+    assert backend.model == "deepseek/deepseek-v4.1-flash"
+    assert backend.provider == "fluence"
+    assert backend.using_openrouter is False
+
+
+def test_fluence_keeps_vendor_prefixed_model_ids(monkeypatch):
+    monkeypatch.setenv("FLUENCE_API_KEY", "test-fluence-key")
+    backend = resolve_backend("fluence", model="z-ai/glm-5.3")
+    assert backend.model == "z-ai/glm-5.3"
+
+
+def test_fluence_base_url_override(monkeypatch):
+    monkeypatch.setenv("FLUENCE_API_KEY", "test-fluence-key")
+    monkeypatch.setenv("FLUENCE_BASE_URL", "https://fluence.example/v1")
+    assert resolve_backend("fluence").base_url == "https://fluence.example/v1"
+
+
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
     monkeypatch.setenv("CHEAPERINFERENCE_API_KEY", "test-cheaperinference-key")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
@@ -842,6 +866,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "straitly" in SUPPORTED_PROVIDERS
     assert "llmtr" in SUPPORTED_PROVIDERS
     assert "morse" in SUPPORTED_PROVIDERS
+    assert "fluence" in SUPPORTED_PROVIDERS
     assert "impact_relay" in SUPPORTED_PROVIDERS
     assert "topxai" in SUPPORTED_PROVIDERS
 
