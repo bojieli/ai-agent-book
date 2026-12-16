@@ -59,13 +59,16 @@ def search_impl(arguments: dict[str, Any], *, timeout: float) -> dict[str, Any]:
         )
     except Exception as exc:
         raise RuntimeError(f"WebRouter 搜索失败: {exc}") from exc
-    results = [
-        {
-            "title": item.title or "",
-            "url": item.url,
-            "excerpts": [item.description] if item.description else [],
-        }
-        for item in response.results
-        if isinstance(item.url, str) and item.url
-    ]
+    results = []
+    for item in response.results:
+        if not isinstance(item.url, str) or not item.url:
+            continue
+        excerpt = item.description or (getattr(item, "content", None) or "")[:500]
+        results.append(
+            {
+                "title": item.title or "",
+                "url": item.url,
+                "excerpts": [excerpt] if excerpt else [],
+            }
+        )
     return {"results": results}

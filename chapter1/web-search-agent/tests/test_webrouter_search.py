@@ -37,8 +37,8 @@ def fake_web_router(monkeypatch):
     return created
 
 
-def _result(title, url, description=""):
-    return SimpleNamespace(title=title, url=url, description=description)
+def _result(title, url, description="", content=None):
+    return SimpleNamespace(title=title, url=url, description=description, content=content)
 
 
 def test_router_reads_no_provider_keys_and_is_built_once(fake_web_router):
@@ -59,6 +59,7 @@ def test_search_keeps_the_parallel_result_shape(fake_web_router):
                 "CPython now has experimental support for free threading.",
             ),
             _result("no snippet", "https://example.org"),
+            _result("page text only", "https://example.net", content="x" * 600),
             _result("no url", ""),
         ]
     )
@@ -77,6 +78,11 @@ def test_search_keeps_the_parallel_result_shape(fake_web_router):
                 ],
             },
             {"title": "no snippet", "url": "https://example.org", "excerpts": []},
+            {
+                "title": "page text only",
+                "url": "https://example.net",
+                "excerpts": ["x" * 500],
+            },
         ]
     }
     router.search.assert_called_once_with(
