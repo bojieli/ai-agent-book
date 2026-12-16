@@ -206,6 +206,16 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "fluence": Provider(
+        name="fluence",
+        base_url="https://api.fluence.cloud/v1",
+        default_model="deepseek/deepseek-v4.1-flash",
+        key_vars=("FLUENCE_API_KEY",),
+        base_url_var="FLUENCE_BASE_URL",
+        # Fluence serves models under vendor-prefixed ids (e.g.
+        # deepseek/deepseek-v4.1-flash), so ids are sent as given rather than
+        # rewritten.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
