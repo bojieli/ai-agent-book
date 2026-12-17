@@ -10,7 +10,7 @@ mcp>=1.28,<2  # Parallel MCP search on OpenRouter
 aiohttp>=3.9.0  # 异步 HTTP 请求
 rich>=13.7.0  # 美化终端输出
 tenacity>=8.2.3  # 重试机制
-# webrouter>=0.18,<0.19  # --provider webrouter 免 Key 搜索（需要 Python 3.11+，按需安装）
+# webrouter>=0.19,<0.20  # --provider webrouter 免 Key 搜索（需要 Python 3.11+，按需安装）
 
 # 开发依赖
 httpx>=0.27,<1  # 测试直接构造 HTTP 请求和响应，不依赖 SDK 的传递依赖
