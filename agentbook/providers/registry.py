@@ -206,6 +206,15 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "hopscotch": Provider(
+        name="hopscotch",
+        base_url="https://api.hopscotchlabs.ai/v1",
+        default_model="z-ai/glm-5.3",
+        key_vars=("HOPSCOTCH_API_KEY",),
+        base_url_var="HOPSCOTCH_BASE_URL",
+        # Hopscotch serves models under pinned provider-prefixed ids (e.g.
+        # z-ai/glm-5.3) and rejects bare ids, so ids are sent as given.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,

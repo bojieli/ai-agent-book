@@ -55,6 +55,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "HOPSCOTCH_API_KEY",
+    "HOPSCOTCH_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -626,6 +628,30 @@ def test_lunomi_base_url_override(monkeypatch):
     monkeypatch.setenv("LUNOMI_API_KEY", "test-lunomi-key")
     monkeypatch.setenv("LUNOMI_BASE_URL", "https://lunomi.example/v1")
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
+
+
+def test_hopscotch_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("HOPSCOTCH_API_KEY", "test-hopscotch-key")
+    backend = resolve_backend("hopscotch")
+    assert backend.api_key == "test-hopscotch-key"
+    assert backend.base_url == "https://api.hopscotchlabs.ai/v1"
+    assert backend.model == "z-ai/glm-5.3"
+    assert backend.provider == "hopscotch"
+    assert backend.using_openrouter is False
+
+
+def test_hopscotch_keeps_model_ids(monkeypatch):
+    monkeypatch.setenv("HOPSCOTCH_API_KEY", "test-hopscotch-key")
+    assert (
+        resolve_backend("hopscotch", model="google-aistudio/gemini-4-neon").model
+        == "google-aistudio/gemini-4-neon"
+    )
+
+
+def test_hopscotch_base_url_override(monkeypatch):
+    monkeypatch.setenv("HOPSCOTCH_API_KEY", "test-hopscotch-key")
+    monkeypatch.setenv("HOPSCOTCH_BASE_URL", "https://hopscotch.example/v1")
+    assert resolve_backend("hopscotch").base_url == "https://hopscotch.example/v1"
 
 
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
