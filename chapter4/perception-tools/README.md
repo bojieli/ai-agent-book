@@ -49,6 +49,7 @@ MCP 提供统一的交互协议，但不同工具的数据来源和依赖仍然�
 - **ArXiv**：学术论文检索（免费，无需 Key）
 - **Wayback Machine**：历史网页存档（免费，无需 Key）
 - **X 帖子搜索**：通过 Xquik 获取结构化帖子与翻页游标（可选，按量计费）
+- **YouTube 字幕兜底**：直接读取字幕被拦截时，通过 TranscriptFetch 重试一次（可选，按量计费）
 
 #### 私有数据源
 - **Google Calendar**：查询日历事件
@@ -270,7 +271,8 @@ perception-tools/
 │   ├── filesystem_tools.py      # File operations
 │   ├── public_data_tools.py     # Public APIs
 │   ├── private_data_tools.py    # Private data sources
-│   └── xquik_tools.py           # X 帖子搜索（按量计费）
+│   ├── xquik_tools.py           # X 帖子搜索（按量计费）
+│   └── transcriptfetch_tools.py # YouTube 字幕兜底（可选，按量计费）
 ├── requirements.txt             # Python dependencies
 ├── env.example                  # Environment variables template
 └── README.md                    # This file
@@ -353,6 +355,22 @@ export XQUIK_API_KEY=xq_your_api_key_here
 [Search Tweets API 文档](https://docs.xquik.com/api-reference/x/search-tweets)。
 
 Xquik 是独立第三方服务，与 X Corp. 无隶属或认可关系。
+
+#### 可选 TranscriptFetch YouTube 字幕兜底
+
+`youtube_transcript` 默认通过 youtube-transcript-api 直接从 YouTube 读取字幕，
+而 YouTube 经常拦截来自云服务器和数据中心 IP 的请求。设置 `TRANSCRIPTFETCH_API_KEY`
+后，直接读取失败时会通过 TranscriptFetch API 重试一次；未设置时行为完全不变，
+也不会发出任何请求。
+
+```bash
+export TRANSCRIPTFETCH_API_KEY=tf_live_your_key_here
+```
+
+只读取字幕，不会请求音频转写，因此没有字幕的视频仍会像原来一样失败，不会按分钟计费。
+每次成功返回消耗 1 credit，失败请求不计费。语言顺序与直接路径相同：先请求
+`language_code`，没有时再请求英文。带 `translate_to_language` 的请求仍只走直接路径。
+视频 URL 会发送给 TranscriptFetch。接口说明见 [API 文档](https://transcriptfetch.com/docs)。
 
 #### 可选私有数据集成
 
@@ -556,6 +574,7 @@ A comprehensive MCP (Model Context Protocol) server providing various perception
 - **ArXiv**: Search academic papers on ArXiv (free, no API key)
 - **Wayback Machine**: Access archived web pages (free, no API key)
 - **X Post Search**: Search structured X posts through Xquik (optional, metered)
+- **YouTube Transcript Fallback**: Retry a blocked YouTube caption fetch once through TranscriptFetch (optional, metered)
 
 #### Private Data Sources
 - **Google Calendar**: Query calendar events
@@ -621,6 +640,25 @@ untrusted content. See the [Search Tweets API reference](https://docs.xquik.com/
 for query operators, billing behavior, and cursor semantics.
 
 Xquik is an independent third-party service and is not affiliated with X Corp.
+
+#### Optional TranscriptFetch fallback for YouTube transcripts
+
+`youtube_transcript` reads captions straight from YouTube through
+youtube-transcript-api, and YouTube often blocks requests from cloud and
+datacenter IPs. With `TRANSCRIPTFETCH_API_KEY` set, a failed direct fetch is
+retried once through the TranscriptFetch API. Without the key nothing changes
+and no request is sent.
+
+```bash
+export TRANSCRIPTFETCH_API_KEY=tf_live_your_key_here
+```
+
+It asks for captions only, never audio transcription, so a video without
+captions still fails as before instead of costing per minute. A successful
+response costs 1 credit and failed requests are free. Languages follow the
+direct path: `language_code` first, then English. Requests with
+`translate_to_language` stay on the direct path. The video URL is sent to
+TranscriptFetch. See the [API docs](https://transcriptfetch.com/docs).
 
 #### Optional Private Data Integrations
 
@@ -952,7 +990,8 @@ perception-tools/
 │   ├── filesystem_tools.py      # File operations
 │   ├── public_data_tools.py     # Public APIs
 │   ├── private_data_tools.py    # Private data sources
-│   └── xquik_tools.py           # Metered X post search
+│   ├── xquik_tools.py           # Metered X post search
+│   └── transcriptfetch_tools.py # Optional, metered YouTube transcript fallback
 ├── requirements.txt             # Python dependencies
 ├── env.example                  # Environment variables template
 └── README.md                    # This file
