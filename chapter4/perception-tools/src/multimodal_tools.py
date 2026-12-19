@@ -16,6 +16,7 @@ from mcp.types import TextContent
 from pydantic import Field
 
 from base import ActionResponse, validate_file_path, download_file_from_url, is_url
+import transcriptfetch_tools
 
 
 load_dotenv()
@@ -470,6 +471,32 @@ async def download_youtube_video(
         )
 
 
+def _transcript_response(video_id: str, data: dict) -> TextContent:
+    """Shape a TranscriptFetch result like the direct youtube-transcript-api result."""
+    segments = data.get("segments") or []
+    formatted_transcript = []
+    for entry in segments:
+        minutes, seconds = divmod(int(entry.get("start") or 0), 60)
+        formatted_transcript.append({"timestamp": f"{minutes:02d}:{seconds:02d}", "text": entry.get("text", "")})
+    full_text = " ".join(entry.get("text", "") for entry in segments)
+    language = data.get("language") or ""
+    result = {
+        "video_id": video_id,
+        "language": language,
+        "transcript": formatted_transcript[:100],
+        "total_entries": len(segments),
+        "full_text": full_text[:5000],
+        "full_text_length": len(full_text),
+    }
+    logging.info(f"✅ Extracted transcript through TranscriptFetch ({len(segments)} entries)")
+    action_response = ActionResponse(
+        success=True,
+        message=result,
+        metadata={"video_id": video_id, "language": language, "translated": False, "provider": "TranscriptFetch"},
+    )
+    return TextContent(type="text", text=json.dumps(action_response.model_dump()))
+
+
 async def extract_youtube_transcript(
     video_id: str,
     language_code: str = "en",
@@ -570,11 +597,20 @@ async def extract_youtube_transcript(
     except Exception as e:
         error_msg = f"YouTube transcript extraction failed: {str(e)}"
         logging.error(f"YouTube error: {traceback.format_exc()}")
-        
+        metadata = {"error_type": "youtube_error", "video_id": video_id}
+
+        # Optional fallback (off unless TRANSCRIPTFETCH_API_KEY is set): YouTube
+        # often blocks the direct fetch from cloud IPs. Translation stays direct-only.
+        if transcriptfetch_tools.api_key() and not translate_to_language:
+            data, note = await transcriptfetch_tools.fetch_captions(video_id, language_code)
+            if data:
+                return _transcript_response(video_id, data)
+            metadata["fallback"] = note
+
         action_response = ActionResponse(
             success=False,
             message=error_msg,
-            metadata={"error_type": "youtube_error", "video_id": video_id}
+            metadata=metadata
         )
         
         return TextContent(
