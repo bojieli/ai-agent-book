@@ -44,6 +44,36 @@ def _luhn_ok(number: str) -> bool:
     return checksum % 10 == 0
 
 
+# 卡号的常见书写方式（每组位数）：4-4-4-4、19 位的 4-4-4-4-3、Amex 4-6-5、Diners 4-6-4。
+_CARD_GROUPS = {(4, 4, 4, 4), (4, 4, 4, 4, 3), (4, 6, 5), (4, 6, 4)}
+
+
+def _card_spans(run: str) -> List[Tuple[int, int]]:
+    """在一串用空格 / 连字符分隔的数字里找出通过 Luhn 校验的卡号区间。
+
+    日志里卡号旁边常有有效期、金额等数字（如 "4111 1111 1111 1111 12/26"），
+    整串一起校验会失败，卡号就漏脱敏了。只尝试连写的一组数字和常见的分组写法，
+    不尝试任意组合，否则一串普通数字也很容易碰巧通过 Luhn 校验。
+    """
+    if _luhn_ok(run):
+        return [(0, len(run))]
+    groups = [m.span() for m in re.finditer(r"\d+", run)]
+    spans: List[Tuple[int, int]] = []
+    i = 0
+    while i < len(groups):
+        step = 1
+        for size in (5, 4, 3, 1):
+            window = groups[i:i + size]
+            shape = tuple(e - s for s, e in window)
+            start, end = window[0][0], window[-1][1]
+            if (size == 1 or shape in _CARD_GROUPS) and _luhn_ok(run[start:end]):
+                spans.append((start, end))
+                step = size
+                break
+        i += step
+    return spans
+
+
 def _cn_id_ok(value: str) -> bool:
     """中国大陆二代身份证号（18 位）校验码验证"""
     s = value.upper()
@@ -130,8 +160,8 @@ _RULES = [
     ),
     (
         "credit_card", "[REDACTED_CREDIT_CARD]",
-        re.compile(r"\b(?:\d[ -]?){13,19}\b"),
-        0, _luhn_ok,
+        re.compile(r"\b\d(?:[ -]?\d)*\b"),
+        0, None,
     ),
     (
         "iban", "[REDACTED_IBAN]",
@@ -159,6 +189,9 @@ _RULES = [
         0, None,
     ),
 ]
+
+# 命中片段里可能夹带无关内容的规则：由函数在片段内再定位真正要脱敏的区间。
+_SPAN_FINDERS = {"credit_card": _card_spans}
 
 # 人类可读的类别中文名，用于打印汇总
 CATEGORY_LABELS = {
@@ -203,6 +236,18 @@ def sanitize(text: str) -> Tuple[str, List[Dict]]:
             if start < 0:  # 该捕获组未参与本次匹配
                 continue
             value = text[start:end]
+            finder = _SPAN_FINDERS.get(category)
+            if finder:
+                for s, e in finder(value):
+                    candidates.append({
+                        "category": category,
+                        "placeholder": placeholder,
+                        "value": value[s:e],
+                        "start": start + s,
+                        "end": start + e,
+                        "priority": priority,
+                    })
+                continue
             if validator and not validator(value):
                 continue
             candidates.append({
