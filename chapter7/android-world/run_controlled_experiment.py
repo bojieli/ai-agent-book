@@ -1381,9 +1381,14 @@ def _append_boundary(evidence: dict[str, Any], message: str) -> None:
 
 def _choose_paired_decision(
     args: argparse.Namespace,
-    arm_summary: dict[str, dict[str, Any]],
+    episodes: list[dict[str, Any]],
     pairs: list[dict[str, Any]],
 ) -> dict[str, Any]:
+  """Compare costs on the same completed pairs used for success deltas."""
+  paired_ids = {pair["pair_id"] for pair in pairs}
+  arm_summary = aggregate_episodes(
+      row for row in episodes if str(row.get("pair_id")) in paired_ids
+  )
   if args.hypothesis == "H5C":
     return choose_efficiency_decision(arm_summary, pairs)
   return choose_decision(arm_summary, pairs)
@@ -1750,7 +1755,7 @@ def main() -> int:
           evidence["paired_comparison"] = paired_rows(evidence["episodes"])
           if args.mode == "paired":
             evidence["decision"] = _choose_paired_decision(
-                args, evidence["arm_summary"], evidence["paired_comparison"]
+                args, evidence["episodes"], evidence["paired_comparison"]
             )
           enforce_scope_claims(evidence)
           (output_dir / "evidence.json").write_text(dumps_json(evidence), encoding="utf-8")
@@ -1782,7 +1787,7 @@ def main() -> int:
     evidence["paired_comparison"] = paired_rows(evidence["episodes"])
     if args.mode == "paired":
       evidence["decision"] = _choose_paired_decision(
-          args, evidence["arm_summary"], evidence["paired_comparison"]
+          args, evidence["episodes"], evidence["paired_comparison"]
       )
     enforce_scope_claims(evidence)
     if args.mode == "candidate-rerun":

@@ -18,6 +18,7 @@ from experiment_core import (
     render_report,
 )
 from run_controlled_experiment import (
+    _choose_paired_decision,
     _context_safe_output_cap,
     _missing_retro_queue_as_empty,
     _read_nonempty_with_retry,
@@ -164,6 +165,31 @@ def test_paired_comparison_and_conservative_candidate_decision() -> None:
   assert decision["paired_regressions"] == 0
   assert decision["promote_to_full_suite_candidate"] is True
   assert decision["outcome"] == "promote_candidate_to_full_suite_rerun"
+
+
+@pytest.mark.parametrize("hypothesis", ["H1", "H5", "H5C"])
+def test_unpaired_cost_cannot_promote_a_candidate(hypothesis: str) -> None:
+  args = Namespace(hypothesis=hypothesis)
+  episodes = []
+  for index in range(4):
+    task = f"wifi-{index}"
+    episodes.extend([
+        _episode("control", task, hypothesis == "H5C" or index > 0, 10.0),
+        _episode("treatment", task, True, 10.0 if hypothesis == "H5C" else 20.0),
+    ])
+  expected = _choose_paired_decision(args, episodes, paired_rows(episodes))
+  assert expected["promote_to_full_suite_candidate"] is False
+  assert expected["mean_token_ratio_treatment_over_control"] == 1.0
+
+  control = _episode("control", "extra", True, 100.0)
+  control["llm"]["input_tokens"] = 3000
+  episodes.append(control)
+  assert _choose_paired_decision(args, episodes, paired_rows(episodes)) == expected
+
+  failed = _episode("treatment", "extra", False, 0.0)
+  failed["status"] = "error"
+  episodes.append(failed)
+  assert _choose_paired_decision(args, episodes, paired_rows(episodes)) == expected
 
 
 def test_subset_can_never_claim_full_suite_completion() -> None:
