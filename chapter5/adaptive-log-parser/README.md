@@ -206,12 +206,23 @@ python demo.py --help                # 查看全部参数
 
 ### 局限与说明
 
-- **可视化验证降级**：书中原方案是把生成的可视化代码放进**虚拟浏览器**渲染，再用
-  **Vision LLM** 检查渲染效果。本机没有 playwright/浏览器环境，因此把这一步降级为对
-  生成的解析函数做**数据结构断言**（用样本数据断言解析出的结构化字段正确）。核心闭环
-  （检测失败 → 生成解析代码 → 自动测试 → 热加载注册新解析器 → 持久化复用）是**真实实现**的。
+- **可视化验证降级**：`demo.py` 不启动浏览器，只对生成的解析函数做**数据结构断言**。
+  书中引用的正式运行由 `campaign.py` 完成（记录在 `validation/runs/20260729T212342Z-5_7-live/`）：
+  它真实启动两个日志脚本，请模型生成解析器，再用 Chromium 渲染表格、交给视觉模型审核。
+- **正式运行验证到的范围**：两个日志脚本各输出三条日志；生成、自动测试、热加载后重解析、
+  新引擎加载后解析，用的都是这 6 条。必需字段名直接写在给模型的提示里。自动测试只检查能否
+  返回结果、必需字段是否存在且非空，不核对字段值，也没有测试模型没见过的新样本；记录里生成的
+  解析器遇到 `payment-service` 这样带连字符的模块名或 `latency_ms=34.5` 就会返回 `None`。
+  表格是 `campaign.py` 里的固定模板，视觉审核只问是否可读、是否有多行、能否看到解析器名和
+  结构化字段，没有拿到原始日志或期望值，所以核对不了每行内容是否正确。
+- **时间戳**：这次运行中，竖线格式脚本用 logging 默认的本地时间，`datefmt` 却写死了 `Z`，
+  在 UTC+8 的机器上比实际 UTC 快 8 小时（`05:23:42Z` 对应真实的 `21:23:42Z`）。`campaign.py`
+  现已让该脚本按 UTC 输出，`test_campaign.py` 在不同时区下检查两种格式；运行记录保持原样。
 - **安全性**：Agent 生成的代码通过 `importlib` 直接执行，仅适用于可信实验环境；生产中应
   加沙箱、AST 白名单、资源限制等隔离手段。系统提示已约束只用标准库、无副作用。
+  `campaign.py` 的 `assert_safe_parser` 是静态检查，现在会拦下 `open()`、`__import__()`、
+  `eval()` 等调用和双下划线属性访问，重启加载已保存的解析器前也会再查一遍；它缩小了
+  生成代码能做的事，但不是沙箱。
 - **确定性**：LLM 生成代码存在不确定性，故设置了「测试不通过→带反馈重试」的迭代修复
   （最多 3 次）；仍可能失败，属正常现象，重跑即可。
 
@@ -367,8 +378,10 @@ From `python demo.py` with gpt-5.6-luna:
 
 ### Limitations
 
-- **Visual QA degraded**: book design renders viz code in a virtual browser + Vision LLM; here that step is **structural asserts** on `parse` (no playwright/browser). Core loop (fail → codegen → test → hot-load → persist) is **real**.
-- **Safety**: generated code runs via `importlib`—trusted lab only; production needs sandbox/AST allowlists/resource limits. System prompt already constrains stdlib-only, no side effects.
+- **Visual QA in `demo.py` is degraded**: `demo.py` runs **structural asserts** on `parse` only (no browser). The run cited in the book is `campaign.py` (`validation/runs/20260729T212342Z-5_7-live/`): real producer processes, model-generated parsers, a Chromium-rendered table and a Vision review.
+- **What that run verified**: two producers, three lines each; generation, automatic tests, hot-update re-parse and the fresh-engine reload all used those same 6 lines. Required field names are given to the model. Tests check that required fields exist and are non-empty, not their values, and no unseen samples were tried; the recorded parsers return `None` for a hyphenated module such as `payment-service` or for `latency_ms=34.5`. The table is a fixed template in `campaign.py`, and the Vision prompt only asks about readability, multiple rows, parser names and structured columns; it gets no raw logs or expected values, so it cannot check row contents.
+- **Timestamps**: in that run the pipe-format producer used logging's local-time default while its `datefmt` hard-coded `Z`, so on a UTC+8 machine it ran 8 hours ahead (`05:23:42Z` for a real `21:23:42Z`). `campaign.py` now renders it in UTC and `test_campaign.py` checks both formats under several time zones; the recorded run is unchanged.
+- **Safety**: generated code runs via `importlib`—trusted lab only; production needs sandbox/AST allowlists/resource limits. System prompt already constrains stdlib-only, no side effects. `campaign.py`'s `assert_safe_parser` now also rejects calls such as `open()`, `__import__()` and `eval()` and dunder attribute access, and re-checks persisted parsers before a restart loads them. It narrows what generated code can do; it is not a sandbox.
 - **Non-determinism**: LLM codegen is noisy; “fail → feedback retry” up to 3 times; remaining failures are normal—re-run.
 
 ---

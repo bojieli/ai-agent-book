@@ -87,3 +87,15 @@ def test_execution_completion_requires_full_exact_campaign():
 
     incomplete = _execution_completion(args, TASKS[:1], arms, [[row(TASKS[0].task_id)]] * 2)
     assert incomplete["campaign_complete"] is False
+
+
+def test_reservation_id_schema_has_no_copyable_example_id():
+    # The 2026-07-30 campaign's codified arm queried "R001" (the old schema
+    # example) instead of the task's id in TB035, TB045 and TB055.
+    import re
+
+    from agent import CODIFIED_CANCEL_TOOL, CONTROL_CANCEL_TOOL, GET_RESERVATION_TOOL
+
+    for tool in (GET_RESERVATION_TOOL, CONTROL_CANCEL_TOOL, CODIFIED_CANCEL_TOOL):
+        description = tool["function"]["parameters"]["properties"]["reservation_id"]["description"]
+        assert not re.search(r"\b(?:R|TB)\d{3}\b", description), description

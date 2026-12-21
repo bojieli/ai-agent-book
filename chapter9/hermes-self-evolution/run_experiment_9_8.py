@@ -99,6 +99,14 @@ def main() -> int:
     if checkout.returncode:
         print(checkout.stdout, file=sys.stderr)
         return checkout.returncode
+    # checkout keeps uncommitted edits and untracked files, so a reused worktree
+    # would carry the previous run's patch and report into this run's evidence.
+    # Ignored files (the uv environment) are kept.
+    for step in (["git", "reset", "--hard", PINNED_COMMIT], ["git", "clean", "-fd"]):
+        cleaned = run(step, cwd=source)
+        if cleaned.returncode:
+            print(cleaned.stdout, file=sys.stderr)
+            return cleaned.returncode
 
     baseline = run(["git", "rev-parse", "HEAD"], cwd=source).stdout.strip()
     if baseline != PINNED_COMMIT:

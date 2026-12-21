@@ -238,16 +238,19 @@ def _slide_contract_issues(slides: str) -> list[str]:
                     f"page {page_number} source figure must use one-line title: "
                     f"{required_title}"
                 )
+            # Slidev's canvas is 552 px tall. With the title and padding, a
+            # 460 px figure pushed the one-line caption off the page in every
+            # figure page of the v9 decks; 360 px leaves room for it.
             style_match = re.search(r"style=[\"']([^\"']*)[\"']", page)
             style = style_match.group(1) if style_match else ""
             if not all(re.search(pattern, style) for pattern in (
-                r"(?:^|;)\s*max-height:\s*460px\s*(?:;|$)",
+                r"(?:^|;)\s*max-height:\s*360px\s*(?:;|$)",
                 r"(?:^|;)\s*width:\s*100%\s*(?:;|$)",
                 r"(?:^|;)\s*object-fit:\s*contain\s*(?:;|$)",
             )):
                 issues.append(
                     f"page {page_number} source figure must use inline style "
-                    "max-height: 460px; width: 100%; object-fit: contain;"
+                    "max-height: 360px; width: 100%; object-fit: contain;"
                 )
             prose_lines = [
                 line.strip()
@@ -340,7 +343,7 @@ Slidev 语法要点：
 - 至少在 3 页中使用提供的图表/表格，且图文匹配。
 - 每页最多 4 个要点，不得粘贴长段原文，宁可精简也不要溢出。
 - 三张原论文图必须各占一张专用页面；为避免 UnoCSS 动态类漏编译，图片必须使用行内属性
-  `style="max-height: 460px; width: 100%; object-fit: contain;"`，并且页面除标题和一行
+  `style="max-height: 360px; width: 100%; object-fit: contain;"`，并且页面除标题和一行
   短图注外不得放正文，以保证整张图和图注都在页面边界内且标签可读。
 - 三张原图页面必须分别使用不会换行的精确标题：`Transformer Architecture (Figure 1)`、
   `Long-Distance Attention (Figure 3)`、`Anaphora Attention (Figure 4)`。

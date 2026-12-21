@@ -11,8 +11,26 @@ import subprocess
 import sys
 from pathlib import Path
 
+from supervise_campaigns import process_alive
+
 
 ARMS = ("baseline", "custom_goal", "no_reflection")
+
+
+def recorded_pids(output: Path) -> dict[str, list[int]]:
+    """Arm pids recorded by an earlier launch or by the supervisor."""
+    pids: dict[str, list[int]] = {arm: [] for arm in ARMS}
+    launch_path = output / "launch.json"
+    if launch_path.exists():
+        for row in json.loads(launch_path.read_text(encoding="utf-8")).get("launches", []):
+            if row.get("arm") in pids and row.get("pid"):
+                pids[row["arm"]].append(row["pid"])
+    status_path = output / "supervisor_status.json"
+    if status_path.exists():
+        for arm, pid in json.loads(status_path.read_text(encoding="utf-8")).get("pids", {}).items():
+            if arm in pids and pid:
+                pids[arm].append(pid)
+    return pids
 
 
 def main() -> int:
@@ -29,10 +47,16 @@ def main() -> int:
     logs = output / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     launches = []
+    previous = recorded_pids(output)
     for arm in ARMS:
         status_path = output / "status" / f"{arm}.json"
         if status_path.exists() and json.loads(status_path.read_text(encoding="utf-8")).get("complete"):
             launches.append({"arm": arm, "skipped": "already complete"})
+            continue
+        # A second arm process would share (and reset) the same simulation directory.
+        running = next((pid for pid in previous[arm] if process_alive(pid)), None)
+        if running:
+            launches.append({"arm": arm, "pid": running, "skipped": "already running"})
             continue
         command = [
             str(args.python.expanduser().absolute()),

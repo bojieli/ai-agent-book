@@ -86,7 +86,7 @@ PROVIDERS: dict[str, Provider] = {
     "atlascloud": Provider(
         name="atlascloud",
         base_url="https://api.atlascloud.ai/v1",
-        default_model="openai/gpt-4.1-mini",
+        default_model="deepseek-ai/deepseek-v4-flash",
         key_vars=("ATLASCLOUD_API_KEY",),
         base_url_var="ATLASCLOUD_BASE_URL",
         # Atlas Cloud serves models from multiple vendors under namespaced ids.
@@ -180,6 +180,42 @@ PROVIDERS: dict[str, Provider] = {
         # and bare managed ids (e.g. gpt-5.4), so ids are sent as given rather
         # than rewritten. REQUESTY_BASE_URL selects the EU endpoint
         # (https://router.eu.requesty.ai/v1).
+    ),
+    "morse": Provider(
+        name="morse",
+        base_url="https://inference.trymorse.ai/v1",
+        default_model="deepseek/deepseek-v4.1-flash",
+        key_vars=("MORSE_API_KEY",),
+        base_url_var="MORSE_BASE_URL",
+        # Morse serves open-weight models under vendor-prefixed ids (e.g.
+        # deepseek/deepseek-v4.1-flash), so ids are sent as given rather than
+        # rewritten.
+    ),
+    "impact_relay": Provider(
+        name="impact_relay",
+        base_url="https://api.impact-relay.com/v1",
+        default_model="deepseek-v4.1-flash-free",
+        key_vars=("IMPACT_RELAY_API_KEY",),
+        base_url_var="IMPACT_RELAY_BASE_URL",
+        # Impact Relay serves many vendors' models under bare ids such as
+        # claude-sonnet-5-5, so ids are sent as given rather than namespaced.
+    ),
+    "topxai": Provider(
+        name="topxai",
+        base_url="https://api.topxai.xyz/v1",
+        default_model="topx-pip",
+        key_vars=("TOPXAI_API_KEY",),
+        base_url_var="TOPXAI_BASE_URL",
+        # TopxAI serves its own topx-* model ids, so ids are sent as given.
+    ),
+    "lunomi": Provider(
+        name="lunomi",
+        base_url="https://api.lunomi.io/v1",
+        default_model="deepseek-v4.1-flash-uncensored",
+        key_vars=("LUNOMI_API_KEY",),
+        base_url_var="LUNOMI_BASE_URL",
+        # Lunomi serves open-weight models under bare ids such as
+        # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
     "openrouter": Provider(
         name="openrouter",

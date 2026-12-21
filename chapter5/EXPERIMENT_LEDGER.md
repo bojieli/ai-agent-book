@@ -70,14 +70,18 @@ the digest identifies an archived comparison outside Git. The [project guide](ag
   significant improvement is claimed.
 - **5-5:** local Ollama `qwen3:4b` completed all 60 frozen cases in both arms
   with database/server-clock truth and full messages/tool receipts. Codified
-  rules were 91.7% versus control 95.0% (p=0.6875).
+  rules were 91.7% versus control 95.0% (p=0.6875). 54 of 60 cases are
+  refundable; all failures were missed refunds, and three codified failures
+  queried the schema's example id `R001` (since removed from the schema).
 - **5-6:** both arms produced twenty-page Slidev decks from the hash-pinned
   real PDF and all three provenance-tracked original figure crops. Real
   rendering, iterative Vision review and the same independent judge all ran;
   both final decks scored 95 and passed with no high/medium defect. Quality
   tied, while peak context was 24,186 tokens for the split design versus
   92,601 for single-agent self-review (3.83×), and total tokens were 73,227
-  versus 298,259.
+  versus 298,259. Both judged decks nonetheless had cropped or invisible
+  captions on all three figure pages that the judge did not report; the 460 px
+  figure height that caused it is now 360 px in the source preflight.
 - **5-7:** twelve real Experiment 5-6 pages received live Kimi K3 narration,
   independent Qwen-VL-Max pixel review, and Fish Audio S1 speech. The H.264/AAC
   result is 513.010 seconds (8.55 minutes); summed page audio is 512.913
@@ -103,7 +107,10 @@ the digest identifies an archived comparison outside Git. The [project guide](ag
   were probed and abandoned, recorded in the README's honesty notes.
 - **5-10:** two live log producers emitted initially unsupported formats; real
   model-generated parsers compiled, passed tests, hot-loaded, parsed the live
-  streams, and produced a browser-rendered visualization.
+  streams, and produced a browser-rendered visualization. Scope: the same 6
+  lines were used for generation, tests and re-parsing; tests check presence,
+  not values. The pipe producer's timestamps were local time labelled `Z`
+  (8 hours ahead on that machine); `campaign.py` now emits UTC.
 - **5-11:** real local HTTP trajectories drove model diagnosis and executable
   regression tests; every test failed on the buggy service and passed after
   the fix. The official `github/github-mcp-server` created
