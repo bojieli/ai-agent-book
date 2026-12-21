@@ -139,6 +139,7 @@ uv run python chapter1/context/main.py
 | **TeamoRouter** | <https://teamorouter.com/> | 一个 Key 通过 OpenAI 兼容接口访问 Claude、GPT、Gemini、DeepSeek、GLM、Kimi、Qwen 等模型，按量预付，支持银行卡、微信、支付宝和 USDT | 全球 |
 | **Straitly** | <https://straitly.ai/> | 一个 Key 通过 OpenAI 兼容接口访问 100+ 模型（Claude、GPT、Gemini、Grok、DeepSeek 等），按 token 预付费，无订阅 | 全球 |
 | **LLMTR** | <https://llmtr.com/> | 一个 Key 通过 OpenAI 兼容接口访问多个厂商的模型（Qwen、Mistral 等），按 token 预付费 | 全球 |
+| **Requesty** | <https://www.requesty.ai/> | 一个 Key 通过 OpenAI 兼容接口访问 OpenAI、Anthropic、Google、DeepSeek 等官方模型，按量计费；可用 `REQUESTY_BASE_URL` 切换到欧盟节点 | 全球 |
 | **Morse** | <https://trymorse.ai/inference> | 一个 Key 通过 OpenAI 兼容接口访问 DeepSeek、GLM、Qwen、Kimi、Gemma 等开源权重模型 | 全球 |
 | **Impact Relay** | <https://impact-relay.com/> | 一个 Key 通过 OpenAI 兼容接口访问 GPT、Claude、Gemini、Grok 等模型，另有免费模型，按 token 预付费 | 全球 |
 | **TopxAI** | <https://api.topxai.xyz/> | 一个 Key 通过 OpenAI 兼容接口访问 TopxAI 的模型（topx-pip、topx-arc、topx-orb），预付余额或月度套餐 | 全球 |
