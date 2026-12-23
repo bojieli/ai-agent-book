@@ -585,7 +585,8 @@ async def get_crypto_price(
             "matic": "matic-network",
             "dai": "dai",
             "shib": "shiba-inu",
-            "avax": "avalanche-2"
+            "avax": "avalanche-2",
+            "xno": "nano"
         }
         
         # Use mapped ID or try the symbol directly
