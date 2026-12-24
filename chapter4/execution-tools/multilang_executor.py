@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import os
 import shutil
+import signal
 import time
 import base64
 import psutil
@@ -190,6 +191,8 @@ class LanguageExecutor:
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
                 cwd=cwd,
+                # 独立进程组：超时时连后台子进程（`cmd &`）一起杀掉
+                start_new_session=(os.name != "nt"),
             )
             
             # Write stdin if provided
@@ -232,13 +235,24 @@ class LanguageExecutor:
             except asyncio.TimeoutError:
                 execution_time = time.time() - start_time
 
-                # Kill first so pipes close, then drain remaining output
+                # Kill first so pipes close, then drain remaining output.
+                # bash 退出后，后台子进程被过继给 init、不在它的进程树里，
+                # 却仍占着管道，所以按进程组杀
+                if os.name != "nt":
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except OSError:
+                        pass
                 if psutil.pid_exists(process.pid):
                     kill_process_tree(process.pid)
                     logger.info(f'Process {process.pid} killed due to timeout')
 
-                stdout = await stdout_task
-                stderr = await stderr_task
+                # 自己 setsid 脱离进程组的子进程仍可能占着管道：限时读取
+                done, pending = await asyncio.wait({stdout_task, stderr_task}, timeout=2)
+                for task in pending:
+                    task.cancel()
+                stdout = stdout_task.result() if stdout_task in done else ""
+                stderr = stderr_task.result() if stderr_task in done else ""
                 
                 return {
                     "status": ExecutionStatus.TIMEOUT,
