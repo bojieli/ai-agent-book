@@ -206,6 +206,15 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "trustedrouter": Provider(
+        name="trustedrouter",
+        base_url="https://api.trustedrouter.com/v1",
+        default_model="deepseek/deepseek-v4-flash",
+        key_vars=("TRUSTEDROUTER_API_KEY",),
+        base_url_var="TRUSTEDROUTER_BASE_URL",
+        # TrustedRouter serves models from multiple vendors under namespaced ids.
+        namespaces_models=True,
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
