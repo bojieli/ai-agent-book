@@ -206,6 +206,15 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "droprouter": Provider(
+        name="droprouter",
+        base_url="https://droprouter.com/v1",
+        default_model="deepseek-v4.1-flash",
+        key_vars=("DROPROUTER_API_KEY",),
+        base_url_var="DROPROUTER_BASE_URL",
+        # DropRouter lists models under bare ids such as glm-5.4, so ids are
+        # sent as given.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
