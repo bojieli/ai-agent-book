@@ -55,6 +55,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "DROPROUTER_API_KEY",
+    "DROPROUTER_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -626,6 +628,27 @@ def test_lunomi_base_url_override(monkeypatch):
     monkeypatch.setenv("LUNOMI_API_KEY", "test-lunomi-key")
     monkeypatch.setenv("LUNOMI_BASE_URL", "https://lunomi.example/v1")
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
+
+
+def test_droprouter_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("DROPROUTER_API_KEY", "test-droprouter-key")
+    backend = resolve_backend("droprouter")
+    assert backend.api_key == "test-droprouter-key"
+    assert backend.base_url == "https://droprouter.com/v1"
+    assert backend.model == "deepseek-v4.1-flash"
+    assert backend.provider == "droprouter"
+    assert backend.using_openrouter is False
+
+
+def test_droprouter_keeps_model_ids(monkeypatch):
+    monkeypatch.setenv("DROPROUTER_API_KEY", "test-droprouter-key")
+    assert resolve_backend("droprouter", model="glm-5.4").model == "glm-5.4"
+
+
+def test_droprouter_base_url_override(monkeypatch):
+    monkeypatch.setenv("DROPROUTER_API_KEY", "test-droprouter-key")
+    monkeypatch.setenv("DROPROUTER_BASE_URL", "https://droprouter.example/v1")
+    assert resolve_backend("droprouter").base_url == "https://droprouter.example/v1"
 
 
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
