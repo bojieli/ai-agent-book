@@ -143,6 +143,7 @@ uv run python chapter1/context/main.py
 | **Impact Relay** | <https://impact-relay.com/> | 一个 Key 通过 OpenAI 兼容接口访问 GPT、Claude、Gemini、Grok 等模型，另有免费模型，按 token 预付费 | 全球 |
 | **TopxAI** | <https://api.topxai.xyz/> | 一个 Key 通过 OpenAI 兼容接口访问 TopxAI 的模型（topx-pip、topx-arc、topx-orb），预付余额或月度套餐 | 全球 |
 | **Lunomi** | <https://lunomi.io/> | 通过 OpenAI 兼容接口访问开源权重模型（DeepSeek V4.1 Flash、Qwen4 35B-A3B 的无审查版本），按量预付费 | 全球 |
+| **dory2-metal** | <https://github.com/maralski/dory2-metal> | 在 Apple 芯片的 Mac 上本地运行 NVIDIA Dory2.0-4B，无需密钥，免费（`--provider dory2-metal`） | 本地 |
 | **Krill AI** | [www.krill-code.com](https://www.krill-code.com/register?invite=Q8D3L35725) | 一站式访问全球及国内主流模型（OpenAI、Claude、Gemini、Grok、Kimi、GLM、DeepSeek、Qwen、Minimax） | 全球 + 中国大陆 |
 | **OpenRouter** | <https://openrouter.ai/> | 一站式访问全球及国内主流模型（GPT、Claude、Gemini、Kimi、GLM、DeepSeek、Qwen 等） | 全球 |
 
