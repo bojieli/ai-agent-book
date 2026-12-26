@@ -239,6 +239,16 @@ PROVIDERS: dict[str, Provider] = {
         base_url_var="OLLAMA_BASE_URL",
         requires_key=False,
     ),
+    "dory2-metal": Provider(
+        name="dory2-metal",
+        base_url="http://localhost:8427/v1",
+        # One model on the GPU of an Apple Silicon Mac. dory2-4b-k1 to -k4 set
+        # how many times it loops for each token; dory2-4b loops four times.
+        default_model="dory2-4b",
+        key_vars=("DORY2_METAL_API_KEY",),
+        base_url_var="DORY2_METAL_BASE_URL",
+        requires_key=False,
+    ),
 }
 
 # Provider names used interchangeably in the chapters, mapped to canonical ones.

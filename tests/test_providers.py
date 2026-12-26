@@ -65,6 +65,7 @@ PROVIDER_KEY_VARS = [
     "GEMINI_API_KEY",
     "GOOGLE_API_KEY",
     "OLLAMA_API_KEY",
+    "DORY2_METAL_API_KEY",
     "OPENROUTER_API_KEY",
     "OPENROUTER_MODEL",
     "OPENROUTER_BASE_URL",
@@ -72,6 +73,7 @@ PROVIDER_KEY_VARS = [
     "KRILL_BASE_URL",
     "KIMI_BASE_URL",
     "OLLAMA_BASE_URL",
+    "DORY2_METAL_BASE_URL",
     "OPENAI_BASE_URL",
 ]
 
@@ -750,6 +752,19 @@ def test_ollama_needs_no_key():
 def test_base_url_override(monkeypatch):
     monkeypatch.setenv("OLLAMA_BASE_URL", "http://192.168.1.5:11434/v1")
     assert resolve_backend("ollama").base_url == "http://192.168.1.5:11434/v1"
+
+
+def test_dory2_metal_needs_no_key():
+    backend = resolve_backend("dory2-metal")
+    assert backend.base_url == "http://localhost:8427/v1"
+    assert backend.model == "dory2-4b"
+    assert backend.api_key  # non-empty placeholder for the OpenAI client
+    assert backend.using_openrouter is False
+
+
+def test_dory2_metal_base_url_override(monkeypatch):
+    monkeypatch.setenv("DORY2_METAL_BASE_URL", "http://192.168.1.5:8427/v1")
+    assert resolve_backend("dory2-metal").base_url == "http://192.168.1.5:8427/v1"
 
 
 def test_explicit_model_overrides_default(monkeypatch):
