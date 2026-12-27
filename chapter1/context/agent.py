@@ -853,21 +853,11 @@ Important: When you have gathered all necessary information and computed the fin
                             f"Raw arguments: {raw_args[:500]}"
                         )
                         logger.warning(err)
-                        self.trajectory.tool_calls.append(ToolCall(
-                            tool_name=function_name,
-                            arguments={},
-                            result={"error": err},
-                        ))
-                        messages.append({
-                            "role": "tool",
-                            "tool_call_id": tool_call.id,
-                            "content": json.dumps({"error": err}),
-                        })
-                        continue
-
-                    logger.info(f"Executing tool: {function_name} with args: {function_args}")
-
-                    result = self._execute_tool(function_name, function_args)
+                        function_args = {}
+                        result = {"error": err}
+                    else:
+                        logger.info(f"Executing tool: {function_name} with args: {function_args}")
+                        result = self._execute_tool(function_name, function_args)
 
                     tool_call_record = ToolCall(
                         tool_name=function_name,
