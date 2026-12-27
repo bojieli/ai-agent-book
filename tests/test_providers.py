@@ -55,6 +55,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "AINESTRA_API_KEY",
+    "AINESTRA_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -628,6 +630,61 @@ def test_lunomi_base_url_override(monkeypatch):
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
 
 
+def test_ainestra_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("AINESTRA_API_KEY", "test-ainestra-key")
+    backend = resolve_backend("ainestra")
+    assert backend.api_key == "test-ainestra-key"
+    assert backend.base_url == "https://api.ainestracloud.com/v1"
+    assert backend.model == "deepseek-v4-pro"
+    assert backend.provider == "ainestra"
+    assert backend.using_openrouter is False
+
+
+def test_ainestra_keeps_bare_and_route_slug_model_ids(monkeypatch):
+    monkeypatch.setenv("AINESTRA_API_KEY", "test-ainestra-key")
+    assert resolve_backend("ainestra", model="glm-5.2").model == "glm-5.2"
+    assert (
+        resolve_backend("ainestra", model="default/deepseek-v4-pro").model
+        == "default/deepseek-v4-pro"
+    )
+
+
+def test_ainestra_base_url_override(monkeypatch):
+    monkeypatch.setenv("AINESTRA_API_KEY", "test-ainestra-key")
+    monkeypatch.setenv("AINESTRA_BASE_URL", "https://ainestra.example/v1")
+    assert resolve_backend("ainestra").base_url == "https://ainestra.example/v1"
+
+
+def test_explicit_ainestra_provider_is_not_hijacked_for_gpt5(monkeypatch):
+    monkeypatch.setenv("AINESTRA_API_KEY", "test-ainestra-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
+    backend = resolve_backend("ainestra", model="gpt-5.6-sol")
+    assert backend.api_key == "test-ainestra-key"
+    assert backend.base_url == "https://api.ainestracloud.com/v1"
+    assert backend.model == "gpt-5.6-sol"
+    assert backend.using_openrouter is False
+
+
+def test_default_ainestra_provider_is_rerouted_for_gpt5(monkeypatch):
+    monkeypatch.setenv("AINESTRA_API_KEY", "test-ainestra-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
+    backend = resolve_backend(
+        "ainestra", model="gpt-5.6-sol", chosen_by_reader=False
+    )
+    assert backend.api_key == "test-openrouter-key"
+    assert backend.base_url == "https://openrouter.ai/api/v1"
+    assert backend.model == "openai/gpt-5.6-sol"
+    assert backend.using_openrouter is True
+
+
+def test_ainestra_still_falls_back_when_its_key_is_missing(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
+    backend = resolve_backend("ainestra")
+    assert backend.api_key == "test-openrouter-key"
+    assert backend.base_url == "https://openrouter.ai/api/v1"
+    assert backend.using_openrouter is True
+
+
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
     monkeypatch.setenv("CHEAPERINFERENCE_API_KEY", "test-cheaperinference-key")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
@@ -844,6 +901,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "morse" in SUPPORTED_PROVIDERS
     assert "impact_relay" in SUPPORTED_PROVIDERS
     assert "topxai" in SUPPORTED_PROVIDERS
+    assert "ainestra" in SUPPORTED_PROVIDERS
 
 
 def test_fallback_key_is_not_reusable_as_a_provider_key(monkeypatch):

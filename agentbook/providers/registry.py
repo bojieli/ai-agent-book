@@ -206,6 +206,16 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "ainestra": Provider(
+        name="ainestra",
+        base_url="https://api.ainestracloud.com/v1",
+        default_model="deepseek-v4-pro",
+        key_vars=("AINESTRA_API_KEY",),
+        base_url_var="AINESTRA_BASE_URL",
+        # Ainestra Cloud serves OpenAI-compatible models under bare ids such as
+        # deepseek-v4-pro and gpt-5.6-sol as well as multi-group
+        # <route_slug>/<model> ids, so ids are sent as given.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
