@@ -2,7 +2,9 @@
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
-from agent import ContextAwareAgent, ContextMode
+import pytest
+
+from agent import HIDDEN_RESULT_MARKER, ContextAwareAgent, ContextMode
 
 
 def _choice(*, content=None, tool_calls=None):
@@ -29,8 +31,18 @@ def _choice(*, content=None, tool_calls=None):
     return SimpleNamespace(message=msg)
 
 
-def test_execute_task_survives_malformed_tool_arguments_json():
-    agent = ContextAwareAgent("test-key", ContextMode.FULL, verbose=False)
+@pytest.mark.parametrize(
+    "mode, hidden_content",
+    [
+        (ContextMode.FULL, ""),
+        (ContextMode.NO_TOOL_RESULTS, ""),
+        (ContextMode.NO_TOOL_RESULTS, HIDDEN_RESULT_MARKER),
+    ],
+)
+def test_execute_task_survives_malformed_tool_arguments_json(mode, hidden_content):
+    agent = ContextAwareAgent(
+        "test-key", mode, verbose=False, hidden_result_content=hidden_content
+    )
     bad_call = SimpleNamespace(
         id="call-bad",
         function=SimpleNamespace(
@@ -54,9 +66,15 @@ def test_execute_task_survives_malformed_tool_arguments_json():
     assert result["task_success"] is None
     assert result["success"] is True  # backwards-compatible completion alias
     assert "recovered" in (result.get("final_answer") or result.get("answer") or "")
-    tool_roles = [m for m in agent.conversation_history if m.get("role") == "tool"]
-    assert tool_roles
-    assert "Invalid tool arguments" in tool_roles[0]["content"]
+    trajectory = result["trajectory"]
+    assert "Invalid tool arguments" in trajectory.tool_calls[0].result["error"]
+    messages = trajectory.api_turns[1]["request"]["messages"]
+    (reply,) = [m for m in messages if m["role"] == "tool"]
+    assert reply["tool_call_id"] == bad_call.id
+    if mode == ContextMode.NO_TOOL_RESULTS:
+        assert reply["content"] == hidden_content
+    else:
+        assert "Invalid tool arguments" in reply["content"]
     assert agent.client.chat.completions.create.call_count == 2
 
 
