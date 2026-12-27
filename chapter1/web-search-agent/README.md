@@ -147,7 +147,7 @@ python main.py --help
 | 参数 | 说明 | 默认值 |
 |------|------|--------|
 | `query` | 要提问的问题（位置参数）；省略则进入交互模式 | 无 |
-| `--provider` | `kimi`（Formula；在 OpenRouter 上只调用模型）、`parallel`（Parallel MCP）、`specstream`（SpecStream Search API，需要 `SPECSTREAM_API_KEY`）、`tapline`（Tapline 的 Brave 搜索，需要 `TAPLINE_API_KEY`）、`searchapi`（SearchApi 的 Google 搜索，需要 `SEARCHAPI_API_KEY`）、`offline-demo`（离线示例轨迹） | 直连 Kimi 为 `kimi`，OpenRouter 为 `parallel` |
+| `--provider` | `kimi`（Formula；在 OpenRouter 上只调用模型）、`parallel`（Parallel MCP）、`specstream`（SpecStream Search API，需要 `SPECSTREAM_API_KEY`）、`tapline`（Tapline 的 Brave 搜索，需要 `TAPLINE_API_KEY`）、`searchapi`（SearchApi 的 Google 搜索，需要 `SEARCHAPI_API_KEY`）、`contextdev`（网页搜索和摘录，需要 `CONTEXT_DEV_API_KEY`）、`offline-demo`（离线示例轨迹） | 直连 Kimi 为 `kimi`，OpenRouter 为 `parallel` |
 | `--model` | 模型名称 | `kimi-k3` |
 | `--max-steps` | 最大 ReAct 迭代次数 | `5` |
 | `--base-url` | API 基础 URL | `https://api.moonshot.cn/v1` |
@@ -172,6 +172,8 @@ python main.py --output result.json "请搜索 Python 3.13 官方发行说明，
 **换一个搜索后端对比。** 设置 `SPECSTREAM_API_KEY` 后加上 `--provider specstream`，直连 Kimi 和 OpenRouter 都可以用。工具定义和 `observation` 里的结果结构与 Parallel 路线相同（`title`、`url`、`excerpts`），所以同一个问题可以分别用两个后端跑一遍，直接比较模型拿到的资料和最终引用。搜索词只在模型调用工具时发到 `https://api.specstream.ai/v1/web-search`，每次取 5 条结果。设置 `TAPLINE_API_KEY` 后加上 `--provider tapline`，用同样的方式拿到 Brave 的搜索结果，搜索词只在模型调用工具时发到 `https://api.tapline.sh/v1/brave-search/search`，每次取前 5 条。
 
 同样的方式也可以用 SearchApi：设置 `SEARCHAPI_API_KEY` 后加上 `--provider searchapi`，结果来自 Google 网页搜索，结构同样是 `title`、`url`、`excerpts`。搜索词只在模型调用工具时发到 `https://www.searchapi.io/api/v1/search`，每次取 5 条结果。排名靠后的结果，Google 常给出 `https://www.google.com/goto?url=…` 形式的跳转链接，在浏览器里打开会跳到原网页；程序原样保留这些链接。
+
+要比较模型引用的段落，设置 `CONTEXT_DEV_API_KEY` 后运行 `python main.py "Python 3.13 的自由线程有什么限制？" --provider contextdev`。仅在模型调用工具时，搜索词才发到 `https://api.context.dev/v1/search`。每次最多取 5 条网页结果，每页最多 600 个字符的[相关摘录](https://docs.context.dev/search/page-content)，缺少摘录时用网页摘要。每 10 条网页结果收取 1 个额度，摘录另加 1 个；模型可能多次调用搜索工具。
 
 **交互模式**（每次提问独立，`search_and_answer` 会重置对话历史，无跨问题上下文）：
 
@@ -277,6 +279,7 @@ python examples.py
 - `specstream_search.search_impl()`: `specstream` 模式的搜索实现，返回同样结构的资料
 - `tapline_search.search_impl()`: `tapline` 模式的搜索实现，返回同样结构的资料
 - `searchapi_search.search_impl()`: `searchapi` 模式的搜索实现，返回同样结构的资料
+- `contextdev_search.search_impl()`: 返回相关段落，缺失时用网页摘要
 - `format_trace_step()`: 将一条轨迹步骤渲染为可读文本
 - `run_offline_demo()`: 离线回放示例轨迹，无需 API Key 即可演示 ReAct 循环
 
@@ -463,7 +466,7 @@ python main.py --help
 | Flag | Description | Default |
 |------|-------------|---------|
 | `query` | Question (positional); omit for interactive mode | none |
-| `--provider` | `kimi` (Formula, or model-only on OpenRouter), `parallel` (Parallel MCP), `specstream` (SpecStream Search API, needs `SPECSTREAM_API_KEY`), `tapline` (Brave results through Tapline, needs `TAPLINE_API_KEY`), `searchapi` (Google results via SearchApi, needs `SEARCHAPI_API_KEY`), `offline-demo` (offline sample trace) | `kimi` on direct Kimi, `parallel` on OpenRouter |
+| `--provider` | `kimi` (Formula, or model-only on OpenRouter), `parallel` (Parallel MCP), `specstream` (SpecStream Search API, needs `SPECSTREAM_API_KEY`), `tapline` (Brave results through Tapline, needs `TAPLINE_API_KEY`), `searchapi` (Google results via SearchApi, needs `SEARCHAPI_API_KEY`), `contextdev` (web search with highlights, needs `CONTEXT_DEV_API_KEY`), `offline-demo` (offline sample trace) | `kimi` on direct Kimi, `parallel` on OpenRouter |
 | `--model` | Model name | `kimi-k3` |
 | `--max-steps` | Max ReAct iterations | `5` |
 | `--base-url` | API base URL | `https://api.moonshot.cn/v1` |
@@ -488,6 +491,8 @@ The CLI displays the search backend at startup. It sends the model's search term
 **Compare search backends.** Set `SPECSTREAM_API_KEY` and add `--provider specstream`, on direct Kimi or OpenRouter. The tool schema and the `observation` payload have the same shape as the Parallel route (`title`, `url`, `excerpts`), so you can run one question through both and compare what the model read with what it cited. Search terms go to `https://api.specstream.ai/v1/web-search` only when the model calls the tool, five results per call. Set `TAPLINE_API_KEY` and add `--provider tapline` to compare Brave results the same way. Search terms go to `https://api.tapline.sh/v1/brave-search/search` only when the model calls the tool, and the first five results go to the model.
 
 SearchApi works the same way: set `SEARCHAPI_API_KEY` and add `--provider searchapi`. Results come from Google web search, in the same `title`, `url`, `excerpts` shape. Search terms go to `https://www.searchapi.io/api/v1/search` only when the model calls the tool, five results per call. Google often serves lower-ranked results as `https://www.google.com/goto?url=…` redirect links, which open the original page in a browser; the agent keeps them as returned.
+
+To compare passages with the model’s citations, set `CONTEXT_DEV_API_KEY` and run `python main.py "What are the limits of free threading in Python 3.13?" --provider contextdev`. Only a tool call sends the model’s search terms to `https://api.context.dev/v1/search`. Each call requests up to five web results with up to 600 characters of [matching passages](https://docs.context.dev/search/page-content) per page, falling back to the page description. [Pricing](https://docs.context.dev/account/credits#search-by-index): 1 credit per 10 web results, +1 with highlights. The model can call the tool more than once.
 
 **Interactive mode** (ongoing dialogue):
 
@@ -561,6 +566,7 @@ Includes:
 - `specstream_search.search_impl()`: the same result shape in `specstream` mode
 - `tapline_search.search_impl()`: the same result shape in `tapline` mode
 - `searchapi_search.search_impl()`: the same result shape in `searchapi` mode
+- `contextdev_search.search_impl()`: matching passages or a page description in the same result shape
 - `format_trace_step()`: render one trace step as readable text
 - `run_offline_demo()`: offline sample-trace replay (no API key)
 
