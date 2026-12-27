@@ -2,6 +2,8 @@
 
 假设模型刚用计算器得到一个结果，下一轮却看不到这条工具消息。它还能可靠地继续计算吗？本实验用同一任务的不同上下文版本，帮助你理解模型的行为为什么取决于它实际收到的信息。
 
+第一次做实验 1-1，可以先做[离线练习](#learning-3)。不用配 API Key，也不用把整个 Agent 敲一遍。读一份现成的换汇记录，改一个下标，看看第一轮和第二轮发给模型的消息有什么不同。
+
 [English](#english)
 
 [一次调用留下哪些上下文](#learning-0) · [配置消融实验的模型](#learning-1) · [对照完整上下文与缺失的工具结果](#learning-2) · [沿算式定位差异](#learning-3) · [阅读消息组装代码](#learning-4) · [实验局限](#learning-5)
@@ -456,14 +458,14 @@ python main.py --mode ablation --ablation-modes full no_history --output my_abla
 
 ## 沿算式定位差异
 
-在实验目录运行下面的代码，不需要模型账号。先查执行记录里第一笔欧元换汇的结果，再读各组第二轮发给模型的消息。这里保留消息的原有顺序，用 `repr` 让空字符串也能看见。
+在 `chapter1/context` 目录下把下面的代码存为 `read_trace.py`，运行 `python read_trace.py`。只用到 Python 标准库。先猜一下，换汇工具已经算出了美元金额，第二轮请求里有几条工具消息？每条里都有金额吗？
 
 ```python
 import json
 from pathlib import Path
 
 path = Path("validation/real_20260825T025409Z/evidence.json")
-for arm in json.loads(path.read_text())["arms"]:
+for arm in json.loads(path.read_text(encoding="utf-8"))["arms"]:
     if arm["mode"] not in {"full", "no_tool_results", "no_history"}:
         continue
     first = arm["tool_calls"][0]
@@ -474,7 +476,9 @@ for arm in json.loads(path.read_text())["arms"]:
         print("第一条工具消息：", repr(replies[0]))
 ```
 
-三组的换汇工具都把 210 万欧元换成了 2,282,608.70 美元。完整组第二轮有三条工具消息，第一条就带着这个数；隐藏结果组也有三条，但内容都是空字符串；移除历史组连这三条消息都看不到。现在再看为什么有的组反复换汇：从执行日志里能找到先前的结果，并不能保证模型作下一步决定时也读得到它。
+三组都把 210 万欧元换成了 2,282,608.70 美元。看每组金额后面的数字，`full` 和 `no_tool_results` 都有三条工具消息。再看各自的第一条消息，前者有 `"converted_amount": 2282608.7`，后者只有 `''`，这是 `repr` 显示的空字符串。`no_history` 连一条工具消息也没有。
+
+把 `arm["api_turns"][1]` 改成 `arm["api_turns"][0]` 再跑一次。为什么三组的工具消息条数都变成了 0，金额却没变？第一轮发请求时，模型还没提出换汇。金额取自整次运行的 `tool_calls`，消息取自你选的那一轮请求。想看 `no_history` 组怎样省去前几轮消息，可以接着读 [agent.py](agent.py) 的 `_prepare_messages_for_api()`。
 
 ### 结果解读
 
