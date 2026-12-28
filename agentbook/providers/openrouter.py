@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import os
 
+from .models import resolve_base_url
+
 __all__ = [
     "OPENROUTER_BASE_URL",
     "OPENROUTER_DEFAULT_MODEL",
@@ -75,7 +77,7 @@ def openrouter_base_url() -> str:
         The value of ``OPENROUTER_BASE_URL`` if set and non-empty, otherwise
         the default public endpoint.
     """
-    return os.getenv("OPENROUTER_BASE_URL", "").strip() or OPENROUTER_BASE_URL
+    return resolve_base_url(OPENROUTER_BASE_URL, "OPENROUTER_BASE_URL")
 
 
 def map_model_to_openrouter(model: str, *, substitute_unknown: bool = False) -> str:
