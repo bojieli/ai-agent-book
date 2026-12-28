@@ -206,6 +206,13 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "xindu": Provider(
+        name="xindu",
+        base_url="https://xindu.xyz/v1",
+        default_model="gpt-6.3-astra",
+        key_vars=("XINDU_API_KEY",),
+        base_url_var="XINDU_BASE_URL",
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,

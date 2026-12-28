@@ -6,7 +6,9 @@ replaces, plus the resolution rules that are easy to regress.
 
 import dataclasses
 
+import httpx
 import pytest
+from openai import OpenAI
 
 from agentbook.providers import (
     OPENROUTER_DEFAULT_MODEL,
@@ -55,6 +57,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "XINDU_API_KEY",
+    "XINDU_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -143,6 +147,50 @@ def test_direct_provider_key_is_used(monkeypatch):
     assert backend.base_url == "https://api.moonshot.cn/v1"
     assert backend.model == "kimi-k3"
     assert backend.using_openrouter is False
+
+
+@pytest.mark.parametrize("suffix", ["/chat/completions", "/chat/completions/", "///"])
+def test_sdk_appends_the_chat_path_once(monkeypatch, suffix):
+    monkeypatch.setenv("KIMI_BASE_URL", "https://proxy.example/team/v1" + suffix)
+    backend = resolve_backend("kimi", api_key="test-kimi-key")
+    requests = []
+
+    def respond(request):
+        requests.append(request)
+        return httpx.Response(200, json={"choices": []})
+
+    with OpenAI(
+        api_key=backend.api_key,
+        base_url=backend.base_url,
+        http_client=httpx.Client(transport=httpx.MockTransport(respond)),
+    ) as client:
+        client.chat.completions.create(
+            model=backend.model, messages=[{"role": "user", "content": "hi"}]
+        )
+
+    assert [str(request.url) for request in requests] == [
+        "https://proxy.example/team/v1/chat/completions"
+    ]
+
+
+def test_openrouter_override_is_the_same_for_direct_and_fallback_routes(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+    base = "https://proxy.example/router/api/v1"
+    monkeypatch.setenv("OPENROUTER_BASE_URL", base + "/chat/completions/")
+    assert resolve_backend("openrouter").base_url == base
+    assert resolve_backend("kimi").base_url == base
+
+
+def test_base_url_keeps_nonterminal_paths_and_query_values(monkeypatch):
+    url = "https://proxy.example/chat/completions/team?next=/chat/completions"
+    monkeypatch.setenv("KIMI_BASE_URL", url)
+    assert resolve_backend("kimi", api_key="test-kimi-key").base_url == url
+
+
+def test_backend_repr_omits_the_api_key():
+    backend = resolve_backend("kimi", api_key="test-kimi-key")
+    assert backend.api_key not in repr(backend)
+    assert backend.model in repr(backend)
 
 
 def test_legacy_kimi_key_still_accepted(monkeypatch):
@@ -626,6 +674,39 @@ def test_lunomi_base_url_override(monkeypatch):
     monkeypatch.setenv("LUNOMI_API_KEY", "test-lunomi-key")
     monkeypatch.setenv("LUNOMI_BASE_URL", "https://lunomi.example/v1")
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
+
+
+def test_xindu_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("XINDU_API_KEY", "test-xindu-key")
+    backend = resolve_backend("xindu")
+    assert backend.provider == "xindu"
+    assert backend.api_key == "test-xindu-key"
+    assert backend.base_url == "https://xindu.xyz/v1"
+    assert backend.model == "gpt-6.3-astra"
+    assert backend.using_openrouter is False
+
+
+def test_explicit_xindu_keeps_gpt5_on_the_configured_endpoint(monkeypatch):
+    monkeypatch.setenv("XINDU_API_KEY", "test-xindu-key")
+    monkeypatch.setenv("XINDU_BASE_URL", "https://proxy.example/v1")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+    backend = resolve_backend("xindu", model="gpt-5.4")
+    assert backend.api_key == "test-xindu-key"
+    assert backend.base_url == "https://proxy.example/v1"
+    assert backend.model == "gpt-5.4"
+    assert backend.using_openrouter is False
+
+
+def test_missing_xindu_key_uses_only_the_universal_fallback(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-openai-key")
+    with pytest.raises(ValueError, match="XINDU_API_KEY"):
+        resolve_backend("xindu")
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+    backend = resolve_backend("xindu")
+    assert backend.api_key == "test-router-key"
+    assert backend.base_url == "https://openrouter.ai/api/v1"
+    assert backend.using_openrouter is True
 
 
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):

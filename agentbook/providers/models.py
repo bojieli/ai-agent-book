@@ -8,9 +8,21 @@ siblings.
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
 __all__ = ["Backend", "Provider"]
+
+
+def resolve_base_url(default: str, env_var: str | None) -> str:
+    """Read a base URL override, accepting a pasted Chat Completions endpoint."""
+    override = os.getenv(env_var, "").strip() if env_var else ""
+    if not override:
+        return default
+    # The SDK appends /chat/completions itself. Keep any proxy prefix and query.
+    url = urlsplit(override)
+    path = url.path.rstrip("/").removesuffix("/chat/completions").rstrip("/")
+    return url._replace(path=path).geturl()
 
 
 @dataclass(frozen=True)
@@ -68,9 +80,7 @@ class Provider:
             The value of ``base_url_var`` if that variable is set and non-empty,
             otherwise the built-in ``base_url``.
         """
-        if self.base_url_var:
-            return os.getenv(self.base_url_var, "").strip() or self.base_url
-        return self.base_url
+        return resolve_base_url(self.base_url, self.base_url_var)
 
 
 @dataclass(frozen=True)
@@ -88,7 +98,7 @@ class Backend:
             rather than the provider's own API.
     """
 
-    api_key: str
+    api_key: str = field(repr=False)
     base_url: str
     model: str
     provider: str
