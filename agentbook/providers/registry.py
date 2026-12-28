@@ -206,6 +206,15 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "wafer": Provider(
+        name="wafer",
+        base_url="https://pass.wafer.ai/v1",
+        default_model="DeepSeek-V4.1-Flash",
+        key_vars=("WAFER_API_KEY",),
+        base_url_var="WAFER_BASE_URL",
+        # Wafer serves open-weight models under bare ids such as
+        # DeepSeek-V4.1-Flash, so ids are sent as given.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,

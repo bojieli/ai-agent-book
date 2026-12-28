@@ -55,6 +55,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "WAFER_API_KEY",
+    "WAFER_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -628,6 +630,27 @@ def test_lunomi_base_url_override(monkeypatch):
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
 
 
+def test_wafer_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("WAFER_API_KEY", "test-wafer-key")
+    backend = resolve_backend("wafer")
+    assert backend.api_key == "test-wafer-key"
+    assert backend.base_url == "https://pass.wafer.ai/v1"
+    assert backend.model == "DeepSeek-V4.1-Flash"
+    assert backend.provider == "wafer"
+    assert backend.using_openrouter is False
+
+
+def test_wafer_keeps_model_ids(monkeypatch):
+    monkeypatch.setenv("WAFER_API_KEY", "test-wafer-key")
+    assert resolve_backend("wafer", model="GLM-5.3").model == "GLM-5.3"
+
+
+def test_wafer_base_url_override(monkeypatch):
+    monkeypatch.setenv("WAFER_API_KEY", "test-wafer-key")
+    monkeypatch.setenv("WAFER_BASE_URL", "https://wafer.example/v1")
+    assert resolve_backend("wafer").base_url == "https://wafer.example/v1"
+
+
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
     monkeypatch.setenv("CHEAPERINFERENCE_API_KEY", "test-cheaperinference-key")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
@@ -844,6 +867,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "morse" in SUPPORTED_PROVIDERS
     assert "impact_relay" in SUPPORTED_PROVIDERS
     assert "topxai" in SUPPORTED_PROVIDERS
+    assert "wafer" in SUPPORTED_PROVIDERS
 
 
 def test_fallback_key_is_not_reusable_as_a_provider_key(monkeypatch):
