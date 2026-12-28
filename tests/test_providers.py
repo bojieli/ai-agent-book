@@ -57,6 +57,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "XINDU_API_KEY",
+    "XINDU_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -672,6 +674,39 @@ def test_lunomi_base_url_override(monkeypatch):
     monkeypatch.setenv("LUNOMI_API_KEY", "test-lunomi-key")
     monkeypatch.setenv("LUNOMI_BASE_URL", "https://lunomi.example/v1")
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
+
+
+def test_xindu_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("XINDU_API_KEY", "test-xindu-key")
+    backend = resolve_backend("xindu")
+    assert backend.provider == "xindu"
+    assert backend.api_key == "test-xindu-key"
+    assert backend.base_url == "https://xindu.xyz/v1"
+    assert backend.model == "gpt-6.3-astra"
+    assert backend.using_openrouter is False
+
+
+def test_explicit_xindu_keeps_gpt5_on_the_configured_endpoint(monkeypatch):
+    monkeypatch.setenv("XINDU_API_KEY", "test-xindu-key")
+    monkeypatch.setenv("XINDU_BASE_URL", "https://proxy.example/v1")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+    backend = resolve_backend("xindu", model="gpt-5.4")
+    assert backend.api_key == "test-xindu-key"
+    assert backend.base_url == "https://proxy.example/v1"
+    assert backend.model == "gpt-5.4"
+    assert backend.using_openrouter is False
+
+
+def test_missing_xindu_key_uses_only_the_universal_fallback(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-openai-key")
+    with pytest.raises(ValueError, match="XINDU_API_KEY"):
+        resolve_backend("xindu")
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+    backend = resolve_backend("xindu")
+    assert backend.api_key == "test-router-key"
+    assert backend.base_url == "https://openrouter.ai/api/v1"
+    assert backend.using_openrouter is True
 
 
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
