@@ -55,6 +55,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "VOIGHT_API_KEY",
+    "VOIGHT_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -628,6 +630,27 @@ def test_lunomi_base_url_override(monkeypatch):
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
 
 
+def test_voight_key_resolves_directly(monkeypatch):
+    monkeypatch.setenv("VOIGHT_API_KEY", "test-voight-key")
+    backend = resolve_backend("voight")
+    assert backend.api_key == "test-voight-key"
+    assert backend.base_url == "https://gateway.voight.xyz/v1"
+    assert backend.model == "qwen/qwen3.8-27b"
+    assert backend.provider == "voight"
+    assert backend.using_openrouter is False
+
+
+def test_voight_keeps_vendor_prefixed_model_ids(monkeypatch):
+    monkeypatch.setenv("VOIGHT_API_KEY", "test-voight-key")
+    assert resolve_backend("voight", model="z-ai/glm-5.4").model == "z-ai/glm-5.4"
+
+
+def test_voight_base_url_override(monkeypatch):
+    monkeypatch.setenv("VOIGHT_API_KEY", "test-voight-key")
+    monkeypatch.setenv("VOIGHT_BASE_URL", "https://voight.example/v1")
+    assert resolve_backend("voight").base_url == "https://voight.example/v1"
+
+
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
     monkeypatch.setenv("CHEAPERINFERENCE_API_KEY", "test-cheaperinference-key")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
@@ -842,6 +865,7 @@ def test_supported_providers_covers_registry_and_aliases():
     assert "straitly" in SUPPORTED_PROVIDERS
     assert "llmtr" in SUPPORTED_PROVIDERS
     assert "morse" in SUPPORTED_PROVIDERS
+    assert "voight" in SUPPORTED_PROVIDERS
     assert "impact_relay" in SUPPORTED_PROVIDERS
     assert "topxai" in SUPPORTED_PROVIDERS
 

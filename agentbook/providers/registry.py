@@ -206,6 +206,15 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "voight": Provider(
+        name="voight",
+        base_url="https://gateway.voight.xyz/v1",
+        default_model="qwen/qwen3.8-27b",
+        key_vars=("VOIGHT_API_KEY",),
+        base_url_var="VOIGHT_BASE_URL",
+        # Voight serves models under vendor-prefixed ids (e.g. z-ai/glm-5.4),
+        # so ids are sent as given rather than rewritten.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
