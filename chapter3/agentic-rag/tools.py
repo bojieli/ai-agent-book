@@ -124,9 +124,11 @@ class KnowledgeBaseTools:
                 search_results = data.get("sparse_results", [])
                 
             for item in search_results:
-                # Extract doc_id and chunk_id from the result
-                doc_id = item.get("doc_id", "")
-                chunk_id = item.get("chunk_id", f"{doc_id}_chunk_{len(results)}")
+                # Extract doc_id and chunk_id from the result. DocumentIndexer
+                # stores chunks under their own id and puts both ids in the metadata
+                metadata = item.get("metadata") or {}
+                doc_id = metadata.get("doc_id", item.get("doc_id", ""))
+                chunk_id = metadata.get("chunk_id", f"{doc_id}_chunk_{len(results)}")
                 
                 # Get the text field and score based on result type
                 text = item.get("text", "")
@@ -137,7 +139,7 @@ class KnowledgeBaseTools:
                     chunk_id=chunk_id,
                     text=text,
                     score=score,
-                    metadata=item.get("metadata", {})
+                    metadata=metadata
                 )
                 results.append(result.to_dict())
             
