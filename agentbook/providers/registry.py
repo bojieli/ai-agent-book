@@ -206,6 +206,15 @@ PROVIDERS: dict[str, Provider] = {
         # Lunomi serves open-weight models under bare ids such as
         # deepseek-v4.1-flash-uncensored, so ids are sent as given.
     ),
+    "aiapi_network": Provider(
+        name="aiapi_network",
+        base_url="https://api.aiapi.network/v1",
+        default_model="deepseek-v4.1-flash",
+        key_vars=("AI_API_KEY",),
+        base_url_var="AIAPI_NETWORK_BASE_URL",
+        # AI API serves many vendors' models under bare ids such as
+        # glm-5.3-flash, so ids are sent as given rather than namespaced.
+    ),
     "openrouter": Provider(
         name="openrouter",
         base_url=OPENROUTER_BASE_URL,
@@ -244,6 +253,7 @@ PROVIDERS: dict[str, Provider] = {
 # Provider names used interchangeably in the chapters, mapped to canonical ones.
 _ALIASES = {
     "api-route": "api_route",
+    "aiapi-network": "aiapi_network",
     "moonshot": "kimi",
     "ark": "doubao",
     "google": "gemini",

@@ -55,6 +55,8 @@ PROVIDER_KEY_VARS = [
     "TOPXAI_BASE_URL",
     "LUNOMI_API_KEY",
     "LUNOMI_BASE_URL",
+    "AI_API_KEY",
+    "AIAPI_NETWORK_BASE_URL",
     "ARK_API_KEY",
     "MOONSHOT_API_KEY",
     "KIMI_API_KEY",
@@ -626,6 +628,44 @@ def test_lunomi_base_url_override(monkeypatch):
     monkeypatch.setenv("LUNOMI_API_KEY", "test-lunomi-key")
     monkeypatch.setenv("LUNOMI_BASE_URL", "https://lunomi.example/v1")
     assert resolve_backend("lunomi").base_url == "https://lunomi.example/v1"
+
+
+@pytest.mark.parametrize("name", ["aiapi_network", "aiapi-network"])
+def test_aiapi_network_key_resolves_directly(monkeypatch, name):
+    monkeypatch.setenv("AI_API_KEY", "test-aiapi-network-key")
+    backend = resolve_backend(name)
+    assert backend.api_key == "test-aiapi-network-key"
+    assert backend.base_url == "https://api.aiapi.network/v1"
+    assert backend.model == "deepseek-v4.1-flash"
+    assert backend.provider == "aiapi_network"
+    assert backend.using_openrouter is False
+
+
+def test_aiapi_network_keeps_model_ids(monkeypatch):
+    monkeypatch.setenv("AI_API_KEY", "test-aiapi-network-key")
+    assert resolve_backend("aiapi_network", model="glm-5.3-flash").model == "glm-5.3-flash"
+
+
+def test_aiapi_network_base_url_override(monkeypatch):
+    monkeypatch.setenv("AI_API_KEY", "test-aiapi-network-key")
+    monkeypatch.setenv("AIAPI_NETWORK_BASE_URL", "https://aiapi-network.example/v1")
+    assert resolve_backend("aiapi_network").base_url == "https://aiapi-network.example/v1"
+
+
+def test_explicit_aiapi_network_provider_is_not_hijacked_for_gpt5(monkeypatch):
+    monkeypatch.setenv("AI_API_KEY", "test-aiapi-network-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
+    backend = resolve_backend("aiapi_network", model="gpt-5.6-luna")
+    assert backend.base_url == "https://api.aiapi.network/v1"
+    assert backend.api_key == "test-aiapi-network-key"
+    assert backend.model == "gpt-5.6-luna"
+
+
+def test_ai_api_key_is_not_used_for_other_providers(monkeypatch):
+    """AI_API_KEY is a generic name, so only the named provider may read it."""
+    monkeypatch.setenv("AI_API_KEY", "test-aiapi-network-key")
+    with pytest.raises(ValueError):
+        resolve_backend("openai")
 
 
 def test_explicit_cheaperinference_provider_is_not_hijacked_for_gpt5(monkeypatch):
