@@ -259,8 +259,11 @@ class DocumentIndexer:
                     f"{self.kb_config.local_base_url}/index",
                     json={
                         "text": chunk["text"],
-                        "doc_id": chunk["doc_id"],
+                        # The pipeline keeps one entry per doc_id, so each
+                        # chunk needs its own id or it replaces the previous one
+                        "doc_id": chunk["chunk_id"],
                         "metadata": {
+                            "doc_id": chunk["doc_id"],
                             "chunk_id": chunk["chunk_id"],
                             "chunk_index": chunk["chunk_index"],
                             "char_count": chunk["char_count"]

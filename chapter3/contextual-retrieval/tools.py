@@ -120,11 +120,11 @@ class KnowledgeBaseTools:
                     return []
             
             for item in results_field:
-                # Extract doc_id - the field name varies between results
-                doc_id = item.get("doc_id", "")
-                
                 # Use doc_id as chunk_id since the retrieval pipeline indexes chunks
-                chunk_id = doc_id
+                chunk_id = item.get("doc_id", "")
+                # DocumentIndexer keeps the id of the source document in the metadata
+                metadata = item.get("metadata") or {}
+                doc_id = metadata.get("doc_id", chunk_id)
                 
                 # Get text from the result
                 text = item.get("text", "")
@@ -137,7 +137,7 @@ class KnowledgeBaseTools:
                     chunk_id=chunk_id,
                     text=text,
                     score=score,
-                    metadata=item.get("metadata", {})
+                    metadata=metadata
                 )
                 results.append(result.to_dict())
             
