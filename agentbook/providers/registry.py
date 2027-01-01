@@ -117,6 +117,14 @@ PROVIDERS: dict[str, Provider] = {
         # MartLLM serves models from multiple vendors under namespaced ids.
         namespaces_models=True,
     ),
+    "infron": Provider(
+        name="infron",
+        base_url="https://llm.onerouter.pro/v1",
+        default_model="openai/gpt-4o-mini",
+        key_vars=("INFRON_API_KEY",),
+        base_url_var="INFRON_BASE_URL",
+        namespaces_models=True,
+    ),
     "cheaperinference": Provider(
         name="cheaperinference",
         base_url="https://api.cheaperinference.com/v1",
