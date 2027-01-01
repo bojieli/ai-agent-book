@@ -37,6 +37,8 @@ PROVIDER_KEY_VARS = [
     "SILICONFLOW_API_KEY",
     "UBERLLM_API_KEY",
     "UBERLLM_BASE_URL",
+    "INFRON_API_KEY",
+    "INFRON_BASE_URL",
     "WORLDROUTER_API_KEY",
     "WORLDROUTER_BASE_URL",
     "ONOMEO_API_KEY",
@@ -335,6 +337,42 @@ def test_uberllm_base_url_override(monkeypatch):
     monkeypatch.setenv("UBERLLM_API_KEY", "test-uberllm-key")
     monkeypatch.setenv("UBERLLM_BASE_URL", "https://uberllm.example/v1")
     assert resolve_backend("uberllm").base_url == "https://uberllm.example/v1"
+
+
+def test_infron_uses_its_own_key_and_namespaced_default(monkeypatch):
+    monkeypatch.setenv("INFRON_API_KEY", "test-infron-key")
+    backend = resolve_backend("infron")
+    assert backend.api_key == "test-infron-key"
+    assert backend.base_url == "https://llm.onerouter.pro/v1"
+    assert backend.model == "openai/gpt-4o-mini"
+    assert backend.provider == "infron"
+    assert backend.using_openrouter is False
+
+
+def test_infron_preserves_qualified_model_and_base_url_override(monkeypatch):
+    monkeypatch.setenv("INFRON_API_KEY", "test-infron-key")
+    monkeypatch.setenv("INFRON_BASE_URL", "https://infron.example/v1")
+    backend = resolve_backend("infron", model="google/gemma-4-31b-it")
+    assert backend.base_url == "https://infron.example/v1"
+    assert backend.model == "google/gemma-4-31b-it"
+
+
+def test_explicit_infron_keeps_bare_gpt5_on_its_endpoint(monkeypatch):
+    monkeypatch.setenv("INFRON_API_KEY", "direct-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fallback-key")
+    backend = resolve_backend("infron", model="gpt-5-mini")
+    assert backend.api_key == "direct-key"
+    assert backend.base_url == "https://llm.onerouter.pro/v1"
+    assert backend.model == "openai/gpt-5-mini"
+    assert backend.using_openrouter is False
+
+
+def test_infron_without_key_uses_openrouter_fallback(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fallback-key")
+    backend = resolve_backend("infron")
+    assert backend.api_key == "fallback-key"
+    assert backend.using_openrouter is True
+    assert backend.model == "openai/gpt-4o-mini"
 
 
 def test_cheaperinference_key_uses_gateway_directly(monkeypatch):
