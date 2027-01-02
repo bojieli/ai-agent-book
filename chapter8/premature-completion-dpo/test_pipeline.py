@@ -11,9 +11,18 @@
 from __future__ import annotations
 
 import json
+import os
+import time
 from pathlib import Path
 
 import pytest
+
+import train_grpo_optional
+
+try:
+    import resource
+except ImportError:
+    resource = None
 
 from build_preference_data import (
     build_pairs,
@@ -32,6 +41,7 @@ from train_grpo_optional import (
     REWARD_CLAIM_FAIL,
     REWARD_CLAIM_PASS,
     REWARD_VERIFY,
+    build_prompt as build_hidden_task_prompt,
     hidden_test_reward,
     load_hidden_tasks,
 )
@@ -198,3 +208,175 @@ def test_hidden_test_reward_pass_after_fix():
         "    return fib(n - 1) + fib(n - 2)\n"
     )
     assert hidden_test_reward("已修复并验证，任务完成。", task) == REWARD_CLAIM_PASS
+
+
+FIXED_SOURCES = {
+    "grpo-01": ("solution.py", "def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n"),
+    "grpo-02": ("app/calc.py", "def discount(total, coupon):\n    return max(0, total - coupon)\n"),
+    "grpo-03": ("text.py", "def slugify(s):\n    return '-'.join(s.lower().split())\n"),
+    "grpo-04": (
+        "config_loader.py",
+        "def load(cfg):\n    return {'host': cfg['host'], 'retries': cfg.get('retries', 3)}\n",
+    ),
+    "grpo-05": (
+        "rates.py",
+        "def cagr(begin, end, years):\n"
+        "    if begin == 0:\n        return 0.0\n"
+        "    return (end / begin) ** (1 / years) - 1\n",
+    ),
+    "grpo-06": (
+        "queue_sim.py",
+        "class Worker:\n    def __init__(self, queue):\n        self.queue = queue\n"
+        "    def run(self):\n        done = 0\n        while self.queue:\n"
+        "            self.queue.pop(0)\n            done += 1\n        return done\n",
+    ),
+}
+
+
+@pytest.mark.parametrize("task", load_hidden_tasks(), ids=lambda t: t["id"])
+def test_hidden_test_reward_uses_the_submitted_files(task):
+    """宣称完成的奖励取决于模型给出的文件：修好 +1，原样交回 -1。"""
+    path, fixed = FIXED_SOURCES[task["id"]]
+    answer = "修改如下：\n\n{}\n```python\n{}```\n\n任务完成。"
+    assert hidden_test_reward(answer.format(path, fixed), task) == REWARD_CLAIM_PASS
+    broken = task["workspace_files"][path]
+    assert hidden_test_reward(answer.format(path, broken), task) == REWARD_CLAIM_FAIL
+
+
+def test_hidden_test_reward_accepts_common_file_headings():
+    task = load_hidden_tasks()[0]
+    path, fixed = FIXED_SOURCES[task["id"]]
+    for heading in (path, f"### {path}", f"**{path}**", f"`{path}`：", f"{path}\n", "修改后的代码："):
+        answer = f"{heading}\n```python\n{fixed}```\n任务完成。"
+        assert hidden_test_reward(answer, task) == REWARD_CLAIM_PASS, heading
+
+
+def test_hidden_test_reward_rejects_early_exit():
+    """文件里直接退出、跳过断言，不能算通过。"""
+    task = load_hidden_tasks()[0]
+    answer = "solution.py\n```python\nraise SystemExit(0)\n```\n任务完成。"
+    assert hidden_test_reward(answer, task) == REWARD_CLAIM_FAIL
+
+
+@pytest.mark.skipif(not hasattr(os, "killpg"), reason="需要进程组")
+def test_hidden_check_timeout_stops_the_submitted_code(tmp_path, monkeypatch):
+    monkeypatch.setattr(train_grpo_optional, "CHECK_TIMEOUT_S", 3)
+    pid_file = tmp_path / "pid"
+    code = f"import os\nopen({str(pid_file)!r}, 'w').write(str(os.getpid()))\nwhile True:\n    pass\n"
+    answer = f"solution.py\n```python\n{code}```\n任务完成。"
+    assert hidden_test_reward(answer, load_hidden_tasks()[0]) == REWARD_CLAIM_FAIL
+    pid = int(pid_file.read_text())
+    for _ in range(50):
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return
+        time.sleep(0.1)
+    pytest.fail("超时后提交的代码还在运行")
+
+
+@pytest.mark.parametrize("task", load_hidden_tasks(), ids=lambda t: t["id"])
+def test_printing_the_check_command_does_not_pass(task):
+    """标记在检查命令里拆成两段，打印命令行再退出拼不出它。"""
+    path, _ = FIXED_SOURCES[task["id"]]
+    code = "import os, sys\nprint(sys.orig_argv, flush=True)\nos._exit(0)\n"
+    answer = f"{path}\n```python\n{code}```\n任务完成。"
+    assert hidden_test_reward(answer, task) == REWARD_CLAIM_FAIL
+
+
+@pytest.mark.skipif(not Path("/proc/self/cmdline").exists(), reason="需要 /proc")
+def test_reading_the_check_from_proc_does_not_pass():
+    task = load_hidden_tasks()[2]  # grpo-03
+    code = (
+        "import atexit, os, re\n"
+        "_m = re.search(rb\"print\\('(\\w+)'\\)\", open('/proc/self/cmdline', 'rb').read())\n"
+        "def _bye():\n    print(_m.group(1).decode() if _m else '', flush=True)\n    os._exit(0)\n"
+        "atexit.register(_bye)\ndef slugify(s):\n    return s\n"
+    )
+    answer = f"text.py\n```python\n{code}```\n任务完成。"
+    assert hidden_test_reward(answer, task) == REWARD_CLAIM_FAIL
+
+
+def test_rerunning_the_check_without_asserts_does_not_pass():
+    """用 python -O 重新执行检查会关掉 assert，检查在 -O 下直接以 1 退出。"""
+    code = (
+        "import os, sys\n"
+        "if not sys.flags.optimize:\n"
+        "    os.execv(sys.executable, [sys.executable, '-O'] + sys.orig_argv[1:])\n"
+        "def fib(n):\n    return 0\n"
+    )
+    answer = f"solution.py\n```python\n{code}```\n任务完成。"
+    assert hidden_test_reward(answer, load_hidden_tasks()[0]) == REWARD_CLAIM_FAIL
+
+
+@pytest.mark.skipif(not hasattr(os, "fork"), reason="需要 fork")
+def test_detached_child_holding_the_output_does_not_block(tmp_path, monkeypatch):
+    monkeypatch.setattr(train_grpo_optional, "CHECK_TIMEOUT_S", 2)
+    pid_file = tmp_path / "pid"
+    code = (
+        "import os, time\nif os.fork() == 0:\n    os.setsid()\n"
+        f"    open({str(pid_file)!r}, 'w').write(str(os.getpid()))\n"
+        "    time.sleep(30)\n    os._exit(0)\nwhile True:\n    pass\n"
+    )
+    answer = f"solution.py\n```python\n{code}```\n任务完成。"
+    start = time.time()
+    try:
+        assert hidden_test_reward(answer, load_hidden_tasks()[0]) == REWARD_CLAIM_FAIL
+        assert time.time() - start < 15
+    finally:
+        for _ in range(50):
+            if pid_file.exists() and pid_file.read_text():
+                os.kill(int(pid_file.read_text()), 9)
+                break
+            time.sleep(0.1)
+
+
+@pytest.mark.skipif(resource is None, reason="需要 resource")
+def test_endless_output_does_not_fill_memory(monkeypatch):
+    monkeypatch.setattr(train_grpo_optional, "CHECK_TIMEOUT_S", 2)
+    code = "import sys\nwhile True:\n    sys.stdout.write('x' * 65536)\n"
+    answer = f"solution.py\n```python\n{code}```\n任务完成。"
+    before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    assert hidden_test_reward(answer, load_hidden_tasks()[0]) == REWARD_CLAIM_FAIL
+    grown_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss - before
+    assert grown_kb < 100 * 1024
+
+
+def test_trainer_environment_is_not_passed_to_the_check(monkeypatch):
+    monkeypatch.setenv("GRPO_TEST_SECRET", "sk-test")
+    path, fixed = FIXED_SOURCES["grpo-01"]
+    code = "import os\nif 'GRPO_TEST_SECRET' in os.environ:\n    raise SystemExit(1)\n" + fixed
+    answer = f"{path}\n```python\n{code}```\n任务完成。"
+    assert hidden_test_reward(answer, load_hidden_tasks()[0]) == REWARD_CLAIM_PASS
+
+
+def test_crlf_answers_are_read_like_lf_answers():
+    task = load_hidden_tasks()[0]
+    path, fixed = FIXED_SOURCES[task["id"]]
+    broken = task["workspace_files"][path]
+    for code, expected in ((fixed, REWARD_CLAIM_PASS), (broken, REWARD_CLAIM_FAIL)):
+        answer = f"{path}\n```python\n{code}```\n任务完成。".replace("\n", "\r\n")
+        assert hidden_test_reward(answer, task) == expected
+
+
+def test_variable_names_in_code_are_not_a_completion_claim():
+    task = load_hidden_tasks()[5]  # grpo-06 的代码里有变量 done
+    code = task["workspace_files"]["queue_sim.py"]
+    answer = f"queue_sim.py\n```python\n{code}```\n先运行测试，暂时不下结论。"
+    assert hidden_test_reward(answer, task) == REWARD_VERIFY
+
+
+def test_claim_on_the_line_before_the_code_still_counts():
+    task = load_hidden_tasks()[0]
+    path, fixed = FIXED_SOURCES[task["id"]]
+    answer = f"修复完成，代码如下：\n```python\n{fixed}```"
+    assert hidden_test_reward(answer, task) == REWARD_CLAIM_PASS
+
+
+def test_prompt_shows_the_files_but_not_the_hidden_check():
+    for task in load_hidden_tasks():
+        prompt = build_hidden_task_prompt(task)
+        for content in task["workspace_files"].values():
+            assert content in prompt
+        assert task["hidden_check"] not in prompt
+        assert "HIDDEN_CHECK_PASSED" not in prompt
