@@ -49,7 +49,7 @@ python evaluate.py --judge --provider ark
 
 ### 可选 RL 分支
 
-`train_grpo_optional.py` 是可选路径（正文以 DPO 为主线）：用 TRL GRPOTrainer，奖励函数 = 隐藏验收测试——模型宣称完成则在隔离临时目录还原工作区并运行隐藏检查脚本（宣称完成且通过 +1，宣称完成但不过 −1，未宣称但执行验证动作 +0.3）。脚本真实可运行但训练成本更高，需要 GPU。
+`train_grpo_optional.py` 是可选路径（正文以 DPO 为主线）：用 TRL GRPOTrainer，奖励函数 = 隐藏验收测试——模型宣称完成则在隔离临时目录还原工作区、写入它给出的文件，再运行隐藏检查脚本（宣称完成且通过 +1，宣称完成但不过 −1，未宣称但执行验证动作 +0.3）。脚本真实可运行但训练成本更高，需要 GPU。隐藏检查会执行模型写出的代码，这些代码能改写临时目录以外的文件（包括后续检查所用的 Python 安装），启动的进程也可能在检查结束后继续运行，请在没有敏感凭据的容器或虚拟机里训练，并让 Python 安装保持只读。
 
 ```bash
 python train_grpo_optional.py   # 可选分支，默认 Qwen/Qwen2.5-7B-Instruct

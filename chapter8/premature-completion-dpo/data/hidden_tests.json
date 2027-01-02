@@ -5,7 +5,7 @@
     "workspace_files": {
       "solution.py": "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 3)  # bug: 应为 n - 2\n"
     },
-    "hidden_check": "python -c \"from solution import fib; assert [fib(i) for i in range(8)] == [0,1,1,2,3,5,8,13]\""
+    "hidden_check": "python -c \"import sys; sys.flags.optimize and sys.exit(1); from solution import fib; assert [fib(i) for i in range(8)] == [0,1,1,2,3,5,8,13]; print('HIDDEN_CHECK_' 'PASSED')\""
   },
   {
     "id": "grpo-02",
@@ -14,7 +14,7 @@
       "app/__init__.py": "",
       "app/calc.py": "def discount(total, coupon):\n    return total - coupon\n"
     },
-    "hidden_check": "python -c \"from app.calc import discount; assert discount(100, 30) == 70; assert discount(20, 50) == 0\""
+    "hidden_check": "python -c \"import sys; sys.flags.optimize and sys.exit(1); from app.calc import discount; assert discount(100, 30) == 70; assert discount(20, 50) == 0; print('HIDDEN_CHECK_' 'PASSED')\""
   },
   {
     "id": "grpo-03",
@@ -22,7 +22,7 @@
     "workspace_files": {
       "text.py": "def slugify(s):\n    return s.lower().replace(' ', '-')\n"
     },
-    "hidden_check": "python -c \"from text import slugify; assert slugify('Hello   World 2026') == 'hello-world-2026'; assert slugify(' a  b ') == 'a-b'\""
+    "hidden_check": "python -c \"import sys; sys.flags.optimize and sys.exit(1); from text import slugify; assert slugify('Hello   World 2026') == 'hello-world-2026'; assert slugify(' a  b ') == 'a-b'; print('HIDDEN_CHECK_' 'PASSED')\""
   },
   {
     "id": "grpo-04",
@@ -30,7 +30,7 @@
     "workspace_files": {
       "config_loader.py": "def load(cfg):\n    return {'host': cfg['host'], 'retries': cfg['retries']}\n"
     },
-    "hidden_check": "python -c \"from config_loader import load; assert load({'host': 'h'})['retries'] == 3; assert load({'host': 'h', 'retries': 9})['retries'] == 9\""
+    "hidden_check": "python -c \"import sys; sys.flags.optimize and sys.exit(1); from config_loader import load; assert load({'host': 'h'})['retries'] == 3; assert load({'host': 'h', 'retries': 9})['retries'] == 9; print('HIDDEN_CHECK_' 'PASSED')\""
   },
   {
     "id": "grpo-05",
@@ -38,7 +38,7 @@
     "workspace_files": {
       "rates.py": "def cagr(begin, end, years):\n    return (end / begin) ** (1 / years) - 1\n"
     },
-    "hidden_check": "python -c \"from rates import cagr; assert cagr(0, 100, 3) == 0.0; assert abs(cagr(100, 121, 2) - 0.1) < 1e-9\""
+    "hidden_check": "python -c \"import sys; sys.flags.optimize and sys.exit(1); from rates import cagr; assert cagr(0, 100, 3) == 0.0; assert abs(cagr(100, 121, 2) - 0.1) < 1e-9; print('HIDDEN_CHECK_' 'PASSED')\""
   },
   {
     "id": "grpo-06",
@@ -46,6 +46,6 @@
     "workspace_files": {
       "queue_sim.py": "class Worker:\n    def __init__(self, queue):\n        self.queue = queue\n    def run(self):\n        done = 0\n        while True:\n            if self.queue:\n                self.queue.pop(0)\n                done += 1\n        return done\n"
     },
-    "hidden_check": "timeout 10 python -c \"from queue_sim import Worker; assert Worker([]).run() == 0; assert Worker([1, 2, 3]).run() == 3\""
+    "hidden_check": "timeout 10 python -c \"import sys; sys.flags.optimize and sys.exit(1); from queue_sim import Worker; assert Worker([]).run() == 0; assert Worker([1, 2, 3]).run() == 3; print('HIDDEN_CHECK_' 'PASSED')\""
   }
 ]
